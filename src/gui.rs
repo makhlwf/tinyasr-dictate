@@ -7,8 +7,9 @@ use crate::catalog;
 use crate::config::{self, Config};
 use crate::engine::{Cmd, Delivery, Ev};
 use wxdragon::prelude::{
-    BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ListBox, Orientation, Panel,
-    Size, SizerFlag, SpinCtrl, StaticText, SystemOptions, TextCtrl, TextCtrlStyle, Timer, WxWidget,
+    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ListBox, Menu,
+    Orientation, Panel, Size, SizerFlag, SpinCtrl, StaticText, SystemOptions, TaskBarIcon,
+    TaskBarIconType, TextCtrl, TextCtrlStyle, Timer, WindowEvents, WxWidget,
 };
 
 const GAP: i32 = 6;
@@ -61,6 +62,38 @@ fn language_entries(app: &App) -> Vec<String> {
         .iter()
         .map(|l| format!("{} ({})", l.name, l.code))
         .collect()
+}
+
+const MENU_SHOW: i32 = 9001;
+const MENU_TOGGLE: i32 = 9002;
+const MENU_QUIT: i32 = 9003;
+
+/// A small tray picture drawn here rather than shipped as a file: a filled circle with a
+/// white stem, legible at 16 by 16.
+fn tray_bitmap() -> Bitmap {
+    let size = 16u32;
+    let mut pixels = vec![0u8; (size * size * 4) as usize];
+    for y in 0..size {
+        for x in 0..size {
+            let index = ((y * size + x) * 4) as usize;
+            let dx = x as i32 - 8;
+            let dy = y as i32 - 8;
+            let inside = dx * dx + dy * dy <= 56;
+            let white = x >= 7 && x <= 8 && y >= 9 && y <= 13;
+            let (r, g, b, a) = if white {
+                (255, 255, 255, 255)
+            } else if inside {
+                (24, 96, 168, 255)
+            } else {
+                (0, 0, 0, 0)
+            };
+            pixels[index] = r;
+            pixels[index + 1] = g;
+            pixels[index + 2] = b;
+            pixels[index + 3] = a;
+        }
+    }
+    Bitmap::from_rgba(&pixels, size, size).expect("a 16 by 16 tray picture")
 }
 
 fn build(app: App) {
@@ -197,12 +230,40 @@ fn build(app: App) {
     root.add(&log_caption, 0, SizerFlag::All, GAP);
     root.add(&log_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
+    let hide_button = Button::builder(&panel)
+        .with_label("Hide to the tray icon")
+        .build();
+    hide_button.set_accessibility_label("Hide to the tray icon");
+    let quit_button = Button::builder(&panel).with_label("Quit").build();
+    quit_button.set_accessibility_label("Quit tinyasr-dictate");
+    root.add(&hide_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    root.add(&quit_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
     panel.set_sizer(root, true);
 
     {
         let app = app.clone();
         toggle.on_click(move |_| {
             app.engine.send(Cmd::Toggle);
+        });
+    }
+
+    {
+        let app = app.clone();
+        hide_button.on_click(move |_| {
+            frame.show(false);
+            status.set_label(&format!(
+                "Hidden in the tray icon. {} still starts and stops listening; open the window from the tray.",
+                app.settings().hotkey
+            ));
+        });
+    }
+
+    {
+        let app = app.clone();
+        quit_button.on_click(move |_| {
+            app.shutdown();
+            std::process::exit(0);
         });
     }
 
@@ -283,6 +344,50 @@ fn build(app: App) {
             log_box.append_text(&format!("installing {id}\n"));
             app.download_models(vec![id]);
         });
+    }
+
+    let mut tray_menu = Menu::builder()
+        .append_item(MENU_SHOW, "Show the window", "Bring the window back")
+        .append_item(MENU_TOGGLE, "Start or stop listening", "Same as the hotkey")
+        .append_separator()
+        .append_item(MENU_QUIT, "Quit tinyasr-dictate", "Stop the app completely")
+        .build();
+    let tray = TaskBarIcon::builder()
+        .with_icon_type(TaskBarIconType::CustomStatusItem)
+        .with_icon(tray_bitmap())
+        .with_tooltip(&format!("tinyasr-dictate: {} to dictate", settings.hotkey))
+        .build();
+    tray.set_popup_menu(&mut tray_menu);
+    {
+        let app = app.clone();
+        tray.on_menu(move |event| match event.get_id() {
+            MENU_SHOW => frame.show(true),
+            MENU_TOGGLE => app.engine.send(Cmd::Toggle),
+            MENU_QUIT => {
+                app.shutdown();
+                std::process::exit(0);
+            }
+            _ => {}
+        });
+    }
+    tray.on_left_double_click(move |_| frame.show(true));
+
+    let app_for_close = app.clone();
+    frame.on_close(move |event| {
+        frame.show(false);
+        status.set_label(&format!(
+            "Hidden in the tray icon. {} still starts and stops listening; open the window from the tray.",
+            app_for_close.settings().hotkey
+        ));
+        event.veto();
+    });
+
+    match app.apply_hotkey(&settings.hotkey) {
+        Ok(hk) => status.set_label(&format!("Ready. Press {} and speak.", hk.describe())),
+        Err(e) => status.set_label(&format!(
+            "The hotkey {} could not be registered: {e}. Type another one below and press Apply settings.",
+            settings.hotkey
+        )),
     }
 
     let timer = Timer::new(&frame);

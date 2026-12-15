@@ -47,14 +47,28 @@ jobs:
           Copy-Item README.md dist/
           Compress-Archive -Path dist/* -DestinationPath tinyasr-dictate-windows-x64.zip -Force
 
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0' }
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "installer\tinyasr-dictate.iss"
+          if (-not (Test-Path "dist-installer\tinyasr-dictate-setup.exe")) { throw "the installer was not built" }
+
       - uses: actions/upload-artifact@v4
         with:
           name: tinyasr-dictate-windows-x64
-          path: tinyasr-dictate-windows-x64.zip
+          path: |
+            tinyasr-dictate-windows-x64.zip
+            dist-installer/tinyasr-dictate-setup.exe
 
       - name: Attach the zip to the release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: tinyasr-dictate-windows-x64.zip
+          files: |
+            tinyasr-dictate-windows-x64.zip
+            dist-installer/tinyasr-dictate-setup.exe
           generate_release_notes: true
