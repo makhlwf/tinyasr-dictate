@@ -1,6 +1,11 @@
 //! The window.
 //!
 //! Native Win32 controls only.
+
+use crate::app::App;
+use crate::catalog;
+use crate::config::{self, Config};
+use crate::engine::{Cmd, Delivery, Ev};
 use wxdragon::prelude::{
     BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ListBox, Orientation, Panel,
     Size, SizerFlag, SpinCtrl, StaticText, SystemOptions, TextCtrl, TextCtrlStyle, Timer, WxWidget,
@@ -169,11 +174,12 @@ fn build(app: App) {
         .with_initial_value(settings.server_port as i32)
         .build();
     port.set_accessibility_label("Server port");
+    let server_text = match app.server_url() {
+        Some(url) => format!("Server running at {url}"),
+        None => "Server not running.".to_string(),
+    };
     let server_info = StaticText::builder(&panel)
-        .with_label(match app.server_url() {
-            Some(url) => format!("Server running at {url}"),
-            None => "Server not running.".to_string(),
-        })
+        .with_label(&server_text)
         .build();
     server_info.set_accessibility_label("Server status");
     root.add(&server_check, 0, SizerFlag::Left | SizerFlag::Right, GAP);
