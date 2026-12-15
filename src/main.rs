@@ -5,14 +5,12 @@
 //! and Narrator read them the way they read any other Windows program. The recognizer
 //! is tinyasr, which runs entirely on this machine: no audio leaves it.
 
-#![cfg_attr(all(windows, not(debug_assertions), feature = "gui"), windows_subsystem = "windows")]
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod app;
 mod audio;
 mod catalog;
 mod config;
-#[cfg(all(feature = "console", not(feature = "gui")))]
-mod console;
 mod engine;
 #[cfg(feature = "gui")]
 mod gui;
@@ -28,18 +26,9 @@ fn main() {
     let app = app::App::new();
 
     #[cfg(feature = "gui")]
-    {
-        gui::run(app);
-        return;
-    }
+    gui::run(app);
 
-    #[cfg(all(feature = "console", not(feature = "gui")))]
-    {
-        console::run(app);
-        return;
-    }
-
-    #[cfg(not(any(feature = "gui", feature = "console")))]
+    #[cfg(not(feature = "gui"))]
     {
         config::log("built without the GUI: serving the API only");
         if let Err(e) = app.apply_server() {
