@@ -1,7 +1,10 @@
 //! The window.
 //!
 //! Native Win32 controls only.
-use wxdragon::prelude::*;
+use wxdragon::prelude::{
+    BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ListBox, Orientation, Panel,
+    Size, SizerFlag, SpinCtrl, StaticText, SystemOptions, TextCtrl, TextCtrlStyle, Timer, WxWidget,
+};
 
 const GAP: i32 = 6;
 
