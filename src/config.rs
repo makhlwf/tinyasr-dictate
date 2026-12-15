@@ -1,0 +1,144 @@
+//! Settings, paths and a plain text log.
+//!
+//! Everything the app remembers lives in one JSON file under the user's local app
+//! data, and the log is a plain text file next to it, because a windowed build has
+//! no console to print to.
+
+use serde::{Deserialize, Serialize};
+use std::fs;
+use std::io::Write;
+use std::path::PathBuf;
+use std::sync::Mutex;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+pub const APP_NAME: &str = "tinyasr-dictate";
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Config {
+    /// Global hotkey, written as modifiers and a key joined by '+', e.g. "ctrl+alt+space".
+    pub hotkey: String,
+    /// Language code the app listens in, e.g. "ar" or "en".
+    pub language: String,
+    /// Type the transcript into the focused window when it is not ours.
+    pub insert_into_focused: bool,
+    /// Also put the transcript on the clipboard.
+    pub copy_also: bool,
+    /// Beam width of tinyasr's full-context pass (1 is greedy and fastest).
+    pub beam: u32,
+    /// Run the OpenAI-compatible server.
+    pub server_enabled: bool,
+    pub server_port: u16,
+    /// Use the tinypar paragraph model when it is downloaded.
+    pub paragraphs: bool,
+    /// Play a short tone when listening starts and stops.
+    pub sounds: bool,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Config {
+            hotkey: "ctrl+alt+space".to_string(),
+            language: "ar".to_string(),
+            insert_into_focused: true,
+            copy_also: true,
+            beam: 4,
+            server_enabled: false,
+            server_port: 8765,
+            paragraphs: true,
+            sounds: true,
+        }
+    }
+}
+
+impl Config {
+    pub fn path() -> PathBuf {
+        data_dir().join("config.json")
+    }
+
+    pub fn load() -> Config {
+        match fs::read_to_string(Self::path()) {
+            Ok(text) => serde_json::from_str(&text).unwrap_or_default(),
+            Err(_) => Config::default(),
+        }
+    }
+
+    pub fn save(&self) {
+        let path = Self::path();
+        if let Some(dir) = path.parent() {
+            let _ = fs::create_dir_all(dir);
+        }
+        match serde_json::to_string_pretty(self) {
+            Ok(text) => {
+                if let Err(e) = fs::write(&path, text) {
+                    log(&format!("could not save settings: {e}"));
+                }
+            }
+            Err(e) => log(&format!("could not encode settings: {e}")),
+        }
+    }
+}
+
+/// `%LOCALAPPDATA%\tinyasr-dictate`, or a folder beside the executable if that is unset.
+pub fn data_dir() -> PathBuf {
+    if let Ok(base) = std::env::var("LOCALAPPDATA") {
+        return PathBuf::from(base).join(APP_NAME);
+    }
+    if let Ok(base) = std::env::var("APPDATA") {
+        return PathBuf::from(base).join(APP_NAME);
+    }
+    std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|p| p.to_path_buf()))
+        .unwrap_or_else(|| PathBuf::from("."))
+        .join(APP_NAME)
+}
+
+pub fn models_dir() -> PathBuf {
+    data_dir().join("models")
+}
+
+static LOG_LOCK: Mutex<()> = Mutex::new(());
+
+/// Append one line to the log file. Never panics: logging must not take the app down.
+pub fn log(message: &str) {
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    if let Ok(_guard) = LOG_LOCK.lock() {
+        let dir = data_dir();
+        let _ = fs::create_dir_all(&dir);
+        if let Ok(mut file) = fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(dir.join("log.txt"))
+        {
+            let _ = writeln!(file, "{stamp} {message}");
+        }
+    }
+    #[cfg(debug_assertions)]
+    eprintln!("{message}");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn defaults_round_trip() {
+        let cfg = Config::default();
+        let text = serde_json::to_string(&cfg).unwrap();
+        let back: Config = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.hotkey, "ctrl+alt+space");
+        assert_eq!(back.server_port, 8765);
+        assert!(back.insert_into_focused);
+    }
+
+    #[test]
+    fn missing_fields_fall_back() {
+        let back: Config = serde_json::from_str(r#"{"hotkey":"ctrl+shift+d"}"#).unwrap();
+        assert_eq!(back.hotkey, "ctrl+shift+d");
+        assert_eq!(back.beam, 4);
+    }
+}

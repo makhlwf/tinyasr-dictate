@@ -1,0 +1,349 @@
+//! The window.
+//!
+//! Native Win32 controls only.
+use wxdragon::prelude::*;
+
+const GAP: i32 = 6;
+
+pub fn run(app: App) {
+    SystemOptions::set_option_by_int("msw.no-manifest-check", 1);
+    let result = wxdragon::main(move |_| build(app));
+    if let Err(e) = result {
+        config::log(&format!("the window could not start: {e}"));
+    }
+}
+
+fn code_in(choice: &str) -> Option<String> {
+    let start = choice.rfind('(')?;
+    let end = choice.rfind(')')?;
+    if end > start + 1 {
+        Some(choice[start + 1..end].to_string())
+    } else {
+        None
+    }
+}
+
+fn model_entries(app: &App) -> Vec<String> {
+    catalog::MODELS
+        .iter()
+        .map(|model| {
+            let languages: Vec<&str> = catalog::languages_of(model.id)
+                .iter()
+                .map(|l| l.name)
+                .collect();
+            let installed = if app.store.installed(model.id) {
+                "downloaded"
+            } else {
+                "not downloaded"
+            };
+            format!(
+                "{} - {} - {} MB - {}",
+                model.id,
+                languages.join(", "),
+                model.size_mib,
+                installed
+            )
+        })
+        .collect()
+}
+
+fn language_entries(app: &App) -> Vec<String> {
+    app.store
+        .installed_languages()
+        .iter()
+        .map(|l| format!("{} ({})", l.name, l.code))
+        .collect()
+}
+
+fn build(app: App) {
+    let settings = app.settings();
+
+    let frame = Frame::builder()
+        .with_title("tinyasr-dictate")
+        .with_size(Size::new(880, 780))
+        .build();
+    let panel = Panel::builder(&frame).build();
+    let root = BoxSizer::builder(Orientation::Vertical).build();
+
+    let status_caption = StaticText::builder(&panel).with_label("Status").build();
+    status_caption.set_accessibility_label("Status heading");
+    let status = StaticText::builder(&panel)
+        .with_label("Ready. Press the hotkey and speak.")
+        .build();
+    status.set_accessibility_label("Status");
+    root.add(&status_caption, 0, SizerFlag::All, GAP);
+    root.add(&status, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let toggle = Button::builder(&panel)
+        .with_label(&format!("Start listening ({})", settings.hotkey))
+        .build();
+    toggle.set_accessibility_label("Start or stop listening");
+    root.add(&toggle, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let language_caption = StaticText::builder(&panel).with_label("Language").build();
+    language_caption.set_accessibility_label("Language heading");
+    let languages = language_entries(&app);
+    let language = Choice::builder(&panel)
+        .with_choices(languages.clone())
+        .with_selection(if languages.is_empty() { None } else { Some(0) })
+        .build();
+    language.set_accessibility_label("Language to listen in");
+    root.add(&language_caption, 0, SizerFlag::All, GAP);
+    root.add(&language, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let insert = CheckBox::builder(&panel)
+        .with_label("Type the text into the focused window")
+        .with_value(settings.insert_into_focused)
+        .build();
+    insert.set_accessibility_label("Type the text into the focused window");
+    root.add(&insert, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let copy = CheckBox::builder(&panel)
+        .with_label("Also copy it to the clipboard")
+        .with_value(settings.copy_also)
+        .build();
+    copy.set_accessibility_label("Also copy it to the clipboard");
+    root.add(&copy, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let paragraphs = CheckBox::builder(&panel)
+        .with_label("Add paragraphs and line breaks")
+        .with_value(settings.paragraphs)
+        .build();
+    paragraphs.set_accessibility_label("Add paragraphs and line breaks");
+    root.add(&paragraphs, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let sounds = CheckBox::builder(&panel)
+        .with_label("Play a tone when listening starts and stops")
+        .with_value(settings.sounds)
+        .build();
+    sounds.set_accessibility_label("Play a tone when listening starts and stops");
+    root.add(&sounds, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let hotkey_caption = StaticText::builder(&panel)
+        .with_label("Hotkey, for example ctrl+alt+space")
+        .build();
+    hotkey_caption.set_accessibility_label("Hotkey heading");
+    let hotkey = TextCtrl::builder(&panel).with_value(&settings.hotkey).build();
+    hotkey.set_accessibility_label("Hotkey, for example control alt space");
+    root.add(&hotkey_caption, 0, SizerFlag::All, GAP);
+    root.add(&hotkey, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let apply_button = Button::builder(&panel).with_label("Apply settings").build();
+    apply_button.set_accessibility_label("Apply settings");
+    root.add(&apply_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let models_caption = StaticText::builder(&panel).with_label("Models").build();
+    models_caption.set_accessibility_label("Models heading");
+    let models = ListBox::builder(&panel)
+        .with_choices(model_entries(&app))
+        .with_size(Size::new(-1, 190))
+        .build();
+    models.set_accessibility_label("Models to download");
+    let install_button = Button::builder(&panel)
+        .with_label("Install the selected model")
+        .build();
+    install_button.set_accessibility_label("Install the selected model");
+    let gauge = Gauge::builder(&panel).with_range(1000).build();
+    gauge.set_accessibility_label("Progress");
+    let download_info = StaticText::builder(&panel).with_label("").build();
+    download_info.set_accessibility_label("Progress text");
+    root.add(&models_caption, 0, SizerFlag::All, GAP);
+    root.add(&models, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    root.add(&install_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    root.add(&gauge, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    root.add(&download_info, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let server_check = CheckBox::builder(&panel)
+        .with_label("Run the OpenAI-compatible server on this machine")
+        .with_value(settings.server_enabled)
+        .build();
+    server_check.set_accessibility_label("Run the OpenAI-compatible server on this machine");
+    let port_caption = StaticText::builder(&panel).with_label("Server port").build();
+    port_caption.set_accessibility_label("Server port heading");
+    let port = SpinCtrl::builder(&panel)
+        .with_min_value(1024)
+        .with_max_value(65535)
+        .with_initial_value(settings.server_port as i32)
+        .build();
+    port.set_accessibility_label("Server port");
+    let server_info = StaticText::builder(&panel)
+        .with_label(match app.server_url() {
+            Some(url) => format!("Server running at {url}"),
+            None => "Server not running.".to_string(),
+        })
+        .build();
+    server_info.set_accessibility_label("Server status");
+    root.add(&server_check, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+    root.add(&port_caption, 0, SizerFlag::All, GAP);
+    root.add(&port, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    root.add(&server_info, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let log_caption = StaticText::builder(&panel).with_label("Log").build();
+    log_caption.set_accessibility_label("Log heading");
+    let log_box = TextCtrl::builder(&panel)
+        .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
+        .with_size(Size::new(-1, 130))
+        .build();
+    log_box.set_accessibility_label("Log");
+    root.add(&log_caption, 0, SizerFlag::All, GAP);
+    root.add(&log_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    panel.set_sizer(root, true);
+
+    {
+        let app = app.clone();
+        toggle.on_click(move |_| {
+            app.engine.send(Cmd::Toggle);
+        });
+    }
+
+    {
+        let app = app.clone();
+        apply_button.on_click(move |_| {
+            let hotkey_text = hotkey.get_value();
+            let code = language.get_string_selection().and_then(|c| code_in(&c));
+            let insert_value = insert.get_value();
+            let copy_value = copy.get_value();
+            let sounds_value = sounds.get_value();
+            let paragraphs_value = paragraphs.get_value();
+            let server_value = server_check.get_value();
+            let port_value = port.value().clamp(1024, 65535) as u16;
+
+            let saved: Config = app.update(|c| {
+                c.hotkey = hotkey_text.clone();
+                if let Some(code) = code.clone() {
+                    c.language = code;
+                }
+                c.insert_into_focused = insert_value;
+                c.copy_also = copy_value;
+                c.sounds = sounds_value;
+                c.paragraphs = paragraphs_value;
+                c.server_enabled = server_value;
+                c.server_port = port_value;
+            });
+
+            let mut notes: Vec<String> = Vec::new();
+            match app.apply_hotkey(&saved.hotkey) {
+                Ok(hk) => {
+                    notes.push(format!("Hotkey {}.", hk.describe()));
+                    toggle.set_label(&format!("Start listening ({})", hk.describe()));
+                }
+                Err(e) => notes.push(format!("Hotkey not changed: {e}")),
+            }
+            match app.apply_server() {
+                Ok(Some(url)) => {
+                    notes.push(format!("Server running at {url}"));
+                    server_info.set_label(&format!("Server running at {url}"));
+                }
+                Ok(None) => {
+                    notes.push("Server stopped.".to_string());
+                    server_info.set_label("Server not running.");
+                }
+                Err(e) => {
+                    notes.push(format!("Server not started: {e}"));
+                    server_info.set_label(&format!("Server not running: {e}"));
+                }
+            }
+            let message = notes.join(" ");
+            status.set_label(&message);
+            log_box.append_text(&format!("{message}\n"));
+        });
+    }
+
+    {
+        let app = app.clone();
+        install_button.on_click(move |_| {
+            let Some(index) = models.get_selection() else {
+                status.set_label("Pick a model in the list first.");
+                return;
+            };
+            let Some(entry) = models.get_string(index) else {
+                status.set_label("Pick a model in the list first.");
+                return;
+            };
+            let Some(id) = entry.split(' ').next() else {
+                status.set_label("That entry does not name a model.");
+                return;
+            };
+            let id = id.trim().to_string();
+            if id.is_empty() {
+                status.set_label("That entry does not name a model.");
+                return;
+            }
+            status.set_label(&format!("Getting the {id} model…"));
+            log_box.append_text(&format!("installing {id}\n"));
+            app.download_models(vec![id]);
+        });
+    }
+
+    let timer = Timer::new(&frame);
+    {
+        let app = app.clone();
+        timer.on_tick(move |_| {
+            for event in app.engine.poll() {
+                match event {
+                    Ev::Status(text) => status.set_label(&text),
+                    Ev::Listening(now) => {
+                        let hotkey_text = app.settings().hotkey;
+                        if now {
+                            toggle.set_label(&format!("Stop listening ({hotkey_text})"));
+                        } else {
+                            toggle.set_label(&format!("Start listening ({hotkey_text})"));
+                        }
+                    }
+                    Ev::Transcript { text, delivery } => {
+                        let where_it_went = match delivery {
+                            Delivery::Typed => "typed into the focused window",
+                            Delivery::Clipboard => "copied to the clipboard",
+                            Delivery::Nothing => "not delivered",
+                        };
+                        status.set_label(&format!("{text} ({where_it_went})"));
+                        log_box.append_text(&format!("{text}\n"));
+                    }
+                    Ev::Error(message) => {
+                        status.set_label(&message);
+                        log_box.append_text(&format!("error: {message}\n"));
+                    }
+                }
+            }
+
+            if let Some(state) = app.download_state() {
+                gauge.set_value((state.fraction() * 1000.0) as i32);
+                let text = match &state.error {
+                    Some(error) => format!("{} failed: {error}", state.label),
+                    None if state.finished => format!("{} finished.", state.label),
+                    None => format!(
+                        "{}: {} of {} MB",
+                        state.label,
+                        state.done / 1_000_000,
+                        state.total / 1_000_000
+                    ),
+                };
+                download_info.set_label(&text);
+                if state.finished {
+                    if let Some(error) = &state.error {
+                        log_box.append_text(&format!("install error: {error}\n"));
+                    }
+                    app.clear_download();
+                    gauge.set_value(0);
+                    let entries = model_entries(&app);
+                    let refs: Vec<&str> = entries.iter().map(|s| s.as_str()).collect();
+                    models.set_items(&refs);
+                    let languages = language_entries(&app);
+                    language.clear();
+                    for entry in &languages {
+                        language.append(entry);
+                    }
+                    if !languages.is_empty() {
+                        language.set_selection(0);
+                    }
+                }
+            }
+        });
+    }
+    timer.start(250, false);
+    std::mem::forget(timer);
+
+    frame.show(true);
+    frame.centre();
+}
