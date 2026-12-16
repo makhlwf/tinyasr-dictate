@@ -9,6 +9,11 @@ on:
   # visible before it can reach main.
   pull_request:
   workflow_dispatch:
+    inputs:
+      macos:
+        description: "Build the macOS app as well (needs macOS runner minutes on the account)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -144,7 +149,13 @@ jobs:
   # macOS and Linux are the same program with a different platform layer behind it. They are
   # separate jobs rather than a matrix because each one packages differently, and because a
   # broken macOS build must not stop the Windows release from going out.
+  #
+  # The macOS job only runs when it is asked for: on a private repository macOS runners come
+  # out of a separate paid allowance, so a push must not spend it by accident. Turn it on
+  # either with the repository variable BUILD_MACOS=true, or for a single run with the
+  # "Build the macOS app as well" box in the workflow dispatch form. See the README.
   macos:
+    if: vars.BUILD_MACOS == 'true' || inputs.macos == true
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v7

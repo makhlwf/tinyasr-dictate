@@ -60,17 +60,64 @@ POST http://127.0.0.1:8765/v1/audio/transcriptions
 only, so nothing outside this machine can reach it, and it needs no API key. Audio
 must be WAV.
 
+## Other platforms
+
+The recogniser lives in a crate of its own, `crates/core`, which has no window system
+and no Windows in it: the engine asks for a microphone, the keyboard, the clipboard and
+a tone through traits, and each front-end answers. The desktop front-end in this
+repository answers with Win32 on Windows, and with wxWidgets plus the platform's own
+APIs elsewhere.
+
+Where each platform stands right now:
+
+| | Windows | Linux (X11) | Linux (Wayland) | macOS |
+| --- | --- | --- | --- | --- |
+| Transcription, live text, file transcription, language following | yes | yes | yes | yes |
+| The local OpenAI-compatible server | yes | yes | yes | yes |
+| Clipboard | yes | yes | yes | yes |
+| Typing into the focused window | yes | yes | no, and the app says so | not yet |
+| Global hotkey | yes | yes | not yet | not yet |
+
+Wayland deliberately does not let one application type into another or register global
+hotkeys, so on Wayland the app transcribes and puts the text on the clipboard and tells
+you that the hotkey and typing are unavailable. It does not pretend, and it does not
+fail silently.
+
 ## Building it
 
-Windows, Rust 1.85 or newer, and the MSVC build tools (wxDragon compiles a vendored
-wxWidgets with CMake the first time):
+Rust 1.85 or newer, and on Windows the MSVC build tools. wxDragon compiles a vendored
+wxWidgets with CMake the first time, which takes a while; on Linux it needs GTK3's
+headers, and the microphone needs ALSA's:
 
 ```
 cargo build --release
 ```
 
-GitHub Actions does the same on every push and attaches the built exe to a release
-when a `v*` tag is pushed.
+The engine alone needs none of that:
+
+```
+cargo build -p tinyasr-dictate-core
+cargo test  -p tinyasr-dictate-core
+```
+
+GitHub Actions builds Windows and Linux on every push, and attaches the built files to
+a release when a `v*` tag is pushed.
+
+### Turning the macOS build on
+
+The macOS job is in the workflow, complete, but it does not run on its own. macOS
+runners on a private repository are billed separately from the Linux and Windows
+allowance, so a push must not spend them by accident. To enable it:
+
+1. Make sure the account has macOS runner minutes available (Settings, Billing, or an
+   Actions spending limit that covers them).
+2. Either set the repository variable `BUILD_MACOS` to `true` (Settings, Secrets and
+   variables, Actions, Variables), or tick "Build the macOS app as well" when starting
+   the workflow by hand from the Actions tab.
+
+Until then the job is skipped, not cancelled, and Windows and Linux carry on. The macOS
+build is unsigned: without an Apple Developer certificate Gatekeeper will refuse it
+until the user allows it once in System Settings, Privacy and Security.
 
 ## Licence
 
