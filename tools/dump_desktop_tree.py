@@ -31,6 +31,7 @@ def describe(accessible, parent: ET.Element) -> None:
         name = accessible.name or ""
         states = accessible.getState()
         showing = states.contains(pyatspi.STATE_SHOWING)
+        focusable = states.contains(pyatspi.STATE_FOCUSABLE)
     except Exception:
         return
     node = ET.SubElement(
@@ -41,6 +42,7 @@ def describe(accessible, parent: ET.Element) -> None:
             "name": name,
             "text": text_of(accessible),
             "showing": "true" if showing else "false",
+            "focusable": "true" if focusable else "false",
         },
     )
     try:
