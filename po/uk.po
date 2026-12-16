@@ -1,0 +1,332 @@
+# Ukrainian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s позначено. Усього позначено: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "Не вдалося завантажити %s. Вікно завантаження їх перелічує."
+
+msgid "%s could not be registered: %s"
+msgstr "Не вдалося зареєструвати %s: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s знято. Усього позначено: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Додавати абзаци та розриви рядків"
+
+msgid "Also copy it to the clipboard"
+msgstr "Також копіювати до буфера обміну"
+
+msgid "Apply settings"
+msgstr "Застосувати налаштування"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Cancel this, or close this window"
+msgstr "Скасувати це або закрити це вікно"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Виберіть звуковий файл для розшифрування"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Задайте сполучення клавіш, натиснувши його"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Close the window and keep listening"
+msgstr "Закрити вікно й далі слухати"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Закрити вікно й далі слухати в області сповіщень"
+
+msgid "Copied %s"
+msgstr "%s скопійовано"
+
+msgid "Dictation"
+msgstr "Диктування"
+
+msgid "Downloading the %s model…"
+msgstr "Завантаження моделі %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Завантаження моделі %s… %s МБ"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Завантаження моделі %s… %s з %s МБ"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Готово. Натисніть «Закрити», щоб прибрати це вікно."
+
+msgid "Follow the language being spoken"
+msgstr "Стежити за мовою, яку промовляють"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Стежити за мовою, яку промовляють, і змінювати модель, коли вона змінюється"
+
+msgid "Hold %s down to talk."
+msgstr "Утримуйте %s, щоб говорити."
+
+msgid "Hotkey %s."
+msgstr "Сполучення клавіш %s."
+
+msgid "Hotkey heading"
+msgstr "Заголовок сполучення клавіш"
+
+msgid "Hotkey not changed: %s"
+msgstr "Сполучення клавіш не змінено: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Сполучення клавіш, наприклад control alt пробіл"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Сполучення клавіш, наприклад ctrl+alt+пробіл"
+
+msgid "How the hotkey works"
+msgstr "Як працює сполучення клавіш"
+
+msgid "How the hotkey works heading"
+msgstr "Заголовок як працює сполучення клавіш"
+
+msgid "Install the checked models"
+msgstr "Установити позначені моделі"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Language heading"
+msgstr "Заголовок мова"
+
+msgid "Language to listen in"
+msgstr "Мова прослуховування"
+
+msgid "Loading the %s model…"
+msgstr "Завантаження моделі %s…"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Log heading"
+msgstr "Заголовок журнал"
+
+msgid "Log, one line per event"
+msgstr "Журнал, один рядок на подію"
+
+msgid "Models"
+msgstr "Моделі"
+
+msgid "Models heading"
+msgstr "Заголовок моделі"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Моделі. Натисніть пробіл, щоб позначити ті, що потрібно завантажити"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Нічого не почуто. Натисніть сполучення клавіш і говоріть."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Грати звук на початку та в кінці прослуховування"
+
+msgid "Press %s to start and stop."
+msgstr "Натисніть %s, щоб почати й зупинити."
+
+msgid "Progress"
+msgstr "Поступ"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Вийти з tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Готово. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Готово. Утримуйте %s і говоріть."
+
+msgid "Ready. Press %s and speak."
+msgstr "Готово. Натисніть %s і говоріть."
+
+msgid "Server port set to %s."
+msgstr "Порт сервера встановлено на %s."
+
+msgid "Server running at %s"
+msgstr "Сервер працює на %s"
+
+msgid "Server stopped."
+msgstr "Сервер зупинено."
+
+msgid "Start and stop listening"
+msgstr "Почати й зупинити прослуховування"
+
+msgid "Starting."
+msgstr "Запуск."
+
+msgid "Status"
+msgstr "Стан"
+
+msgid "Status heading"
+msgstr "Заголовок стан"
+
+msgid "Stopped. %s starts it again."
+msgstr "Зупинено. %s запустить знову."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Це не номер порту від 1024 до 65535."
+
+msgid "The endpoint is %s"
+msgstr "Адреса: %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Файл не розшифровано. %s"
+
+msgid "The server could not start: %s"
+msgstr "Сервер не зміг запуститися: %s"
+
+msgid "The server did not start."
+msgstr "Сервер не запустився."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Сервер не працює. Запустіть його в меню «Сервер»."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Текст не вдалося ні ввести, ні скопіювати. Він у журналі."
+
+msgid "The text is in %s"
+msgstr "Текст у %s"
+
+msgid "Transcribe an audio file"
+msgstr "Розшифрувати звуковий файл"
+
+msgid "Transcribe an audio file…"
+msgstr "Розшифрувати звуковий файл…"
+
+msgid "Type the text into the focused window"
+msgstr "Вводити текст в активне вікно"
+
+msgid "What has happened, newest last"
+msgstr "Що сталося, найновіше внизу"
+
+msgid "What is happening now"
+msgstr "Що відбувається зараз"
+
+msgid "What it hears, as you speak"
+msgstr "Що він чує, поки ви говорите"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Заголовок що він чує, поки ви говорите"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Що він чує, поки ви говорите. Прогортайте стрілками під час диктування."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s МБ - %s"
+
+msgid "downloaded"
+msgstr "завантажено"
+
+msgid "not downloaded"
+msgstr "не завантажено"
+
+msgid "Follow the computer"
+msgstr "Стежити за комп'ютером"
+
+msgid "Use the language the computer is set to"
+msgstr "Використовувати мову, задану в комп'ютері"
+
+msgid "&Interface language"
+msgstr "&Мова інтерфейсу"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Після перезапуску вікно стежитиме за мовою комп'ютера."
+
+msgid "The window will be in %s after a restart."
+msgstr "Після перезапуску вікно буде мовою %s."
+
+msgid "That language is not in this build."
+msgstr "Цієї мови немає в цій збірці."
+
+msgid "The engine did not start"
+msgstr "Рушій не запустився"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Language: %s"
+msgstr "Мова: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Завантаження %s, %s з %s мегабайтів"
+
+msgid "Status: %s"
+msgstr "Стан: %s"
+
+msgid "Error: %s"
+msgstr "Помилка: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Зупинити прослуховування й розшифрувати"
+
+msgid "Start listening"
+msgstr "Почати прослуховування"
+
+msgid "Stop listening"
+msgstr "Зупинити прослуховування"
+
+msgid "Keep dictation running in the background"
+msgstr "Залишити диктування працювати у фоні"
+
+msgid "Dictate in the background"
+msgstr "Диктувати у фоні"
+
+msgid "Stop the background dictation"
+msgstr "Зупинити диктування у фоні"
+
+msgid "Stop background dictation"
+msgstr "Зупинити диктування у фоні"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Відкрити налаштування доступності, щоб слова вводилися в інших застосунках"
+
+msgid "Allow typing into other apps"
+msgstr "Дозволити введення в інших застосунках"
+
+msgid "Live text: %s"
+msgstr "Живий текст: %s"
+
+msgid "Version %s"
+msgstr "Версія %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, установлено"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, завантаження, %s відсотків"
+
+msgid "%s, downloading"
+msgstr "%s, завантаження"
+
+msgid "%s, download failed: %s"
+msgstr "%s, завантаження не вдалося: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, не встановлено"
+
+msgid "Download"
+msgstr "Завантажити"
+
+msgid "%s megabytes"
+msgstr "%s мегабайтів"
+

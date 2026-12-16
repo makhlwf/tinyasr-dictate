@@ -1,0 +1,332 @@
+# Dutch translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s aangevinkt. %s in totaal aangevinkt."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s kon niet worden gedownload. Het downloadvenster noemt ze."
+
+msgid "%s could not be registered: %s"
+msgstr "%s kon niet worden geregistreerd: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s uitgevinkt. %s in totaal aangevinkt."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Alinea's en regeleinden toevoegen"
+
+msgid "Also copy it to the clipboard"
+msgstr "Ook naar het klembord kopiëren"
+
+msgid "Apply settings"
+msgstr "Instellingen toepassen"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Cancel this, or close this window"
+msgstr "Dit annuleren, of dit venster sluiten"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Kies het audiobestand om uit te schrijven"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Kies de sneltoets door erop te drukken"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Close the window and keep listening"
+msgstr "Sluit het venster en blijf luisteren"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Sluit het venster en blijf luisteren in het systeemvak"
+
+msgid "Copied %s"
+msgstr "%s gekopieerd"
+
+msgid "Dictation"
+msgstr "Dictaat"
+
+msgid "Downloading the %s model…"
+msgstr "Model %s wordt gedownload…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Model %s wordt gedownload… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Model %s wordt gedownload… %s van %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Klaar. Druk op Sluiten om dit venster weg te halen."
+
+msgid "Follow the language being spoken"
+msgstr "Volg de taal die gesproken wordt"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Volg de taal die gesproken wordt en wissel van model als die verandert"
+
+msgid "Hold %s down to talk."
+msgstr "Houd %s ingedrukt om te spreken."
+
+msgid "Hotkey %s."
+msgstr "Sneltoets %s."
+
+msgid "Hotkey heading"
+msgstr "Kop sneltoets"
+
+msgid "Hotkey not changed: %s"
+msgstr "Sneltoets niet gewijzigd: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Sneltoets, bijvoorbeeld control alt spatie"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Sneltoets, bijvoorbeeld ctrl+alt+spatie"
+
+msgid "How the hotkey works"
+msgstr "Hoe de sneltoets werkt"
+
+msgid "How the hotkey works heading"
+msgstr "Kop hoe de sneltoets werkt"
+
+msgid "Install the checked models"
+msgstr "Installeer de aangevinkte modellen"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Language heading"
+msgstr "Kop taal"
+
+msgid "Language to listen in"
+msgstr "Taal om in te luisteren"
+
+msgid "Loading the %s model…"
+msgstr "Model %s wordt geladen…"
+
+msgid "Log"
+msgstr "Logboek"
+
+msgid "Log heading"
+msgstr "Kop logboek"
+
+msgid "Log, one line per event"
+msgstr "Logboek, één regel per gebeurtenis"
+
+msgid "Models"
+msgstr "Modellen"
+
+msgid "Models heading"
+msgstr "Kop modellen"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modellen. Druk op spatie om aan te vinken wat gedownload moet worden"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Er is niets gehoord. Druk op de sneltoets en spreek."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Speel een toon bij het begin en einde van het luisteren"
+
+msgid "Press %s to start and stop."
+msgstr "Druk op %s om te starten en te stoppen."
+
+msgid "Progress"
+msgstr "Voortgang"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate afsluiten"
+
+msgid "Ready. %s"
+msgstr "Gereed. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Gereed. Houd %s ingedrukt en spreek."
+
+msgid "Ready. Press %s and speak."
+msgstr "Gereed. Druk op %s en spreek."
+
+msgid "Server port set to %s."
+msgstr "Serverpoort ingesteld op %s."
+
+msgid "Server running at %s"
+msgstr "Server draait op %s"
+
+msgid "Server stopped."
+msgstr "Server gestopt."
+
+msgid "Start and stop listening"
+msgstr "Begin en stop met luisteren"
+
+msgid "Starting."
+msgstr "Bezig met starten."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status heading"
+msgstr "Kop status"
+
+msgid "Stopped. %s starts it again."
+msgstr "Gestopt. %s start het weer."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Dat is geen poortnummer tussen 1024 en 65535."
+
+msgid "The endpoint is %s"
+msgstr "Het adres is %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Het bestand is niet uitgeschreven. %s"
+
+msgid "The server could not start: %s"
+msgstr "De server kon niet starten: %s"
+
+msgid "The server did not start."
+msgstr "De server is niet gestart."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "De server draait niet. Start hem via het menu Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "De tekst kon niet worden getypt of gekopieerd. Hij staat in het logboek."
+
+msgid "The text is in %s"
+msgstr "De tekst staat in %s"
+
+msgid "Transcribe an audio file"
+msgstr "Een audiobestand uitschrijven"
+
+msgid "Transcribe an audio file…"
+msgstr "Een audiobestand uitschrijven…"
+
+msgid "Type the text into the focused window"
+msgstr "Typ de tekst in het actieve venster"
+
+msgid "What has happened, newest last"
+msgstr "Wat er is gebeurd, nieuwste onderaan"
+
+msgid "What is happening now"
+msgstr "Wat er nu gebeurt"
+
+msgid "What it hears, as you speak"
+msgstr "Wat het hoort terwijl je spreekt"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Kop wat het hoort terwijl je spreekt"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Wat het hoort terwijl je spreekt. Blader er met de pijltjes door tijdens het dicteren."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "gedownload"
+
+msgid "not downloaded"
+msgstr "niet gedownload"
+
+msgid "Follow the computer"
+msgstr "Volg de computer"
+
+msgid "Use the language the computer is set to"
+msgstr "Gebruik de taal die op de computer is ingesteld"
+
+msgid "&Interface language"
+msgstr "&Interfacetaal"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Na een herstart volgt het venster de taal van de computer."
+
+msgid "The window will be in %s after a restart."
+msgstr "Na een herstart staat het venster in het %s."
+
+msgid "That language is not in this build."
+msgstr "Die taal zit niet in deze versie."
+
+msgid "The engine did not start"
+msgstr "De engine is niet gestart"
+
+msgid "Ready"
+msgstr "Gereed"
+
+msgid "Language: %s"
+msgstr "Taal: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s wordt gedownload, %s van %s megabyte"
+
+msgid "Status: %s"
+msgstr "Status: %s"
+
+msgid "Error: %s"
+msgstr "Fout: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Stop met luisteren en schrijf uit"
+
+msgid "Start listening"
+msgstr "Begin met luisteren"
+
+msgid "Stop listening"
+msgstr "Stop met luisteren"
+
+msgid "Keep dictation running in the background"
+msgstr "Laat het dictaat op de achtergrond doorlopen"
+
+msgid "Dictate in the background"
+msgstr "Dicteer op de achtergrond"
+
+msgid "Stop the background dictation"
+msgstr "Stop het dictaat op de achtergrond"
+
+msgid "Stop background dictation"
+msgstr "Stop het dictaat op de achtergrond"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Open de toegankelijkheidsinstellingen zodat de woorden in andere apps kunnen worden getypt"
+
+msgid "Allow typing into other apps"
+msgstr "Typen in andere apps toestaan"
+
+msgid "Live text: %s"
+msgstr "Live tekst: %s"
+
+msgid "Version %s"
+msgstr "Versie %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, geïnstalleerd"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, bezig met downloaden, %s procent"
+
+msgid "%s, downloading"
+msgstr "%s, bezig met downloaden"
+
+msgid "%s, download failed: %s"
+msgstr "%s, download mislukt: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, niet geïnstalleerd"
+
+msgid "Download"
+msgstr "Downloaden"
+
+msgid "%s megabytes"
+msgstr "%s megabyte"
+
