@@ -71,6 +71,9 @@ jobs:
           $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0' }
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "installer\tinyasr-dictate.iss"
           if (-not (Test-Path "dist-installer\tinyasr-dictate-setup.exe")) { throw "the installer was not built" }
+          # Two names for the same installer: the one people have links to, and the one an
+          # updater looks for beside its .minisig.
+          Copy-Item dist-installer/tinyasr-dictate-setup.exe tinyasr-dictate-setup.exe
           Copy-Item dist-installer/tinyasr-dictate-setup.exe tinyasr-dictate_setup.exe
 
       - name: Sign the release files
