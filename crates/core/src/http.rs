@@ -130,24 +130,39 @@ mod imp {
 #[cfg(not(windows))]
 mod imp {
     use std::io::Read;
+    use std::time::Duration;
+
+    /// Long enough for a slow model download on a phone, short enough that a dead connection
+    /// fails instead of hanging the app.
+    const TIMEOUT: Duration = Duration::from_secs(120);
 
     pub fn get_bytes(
         url: &str,
         expected_total: u64,
         progress: &mut dyn FnMut(u64, u64),
     ) -> Result<Vec<u8>, String> {
-        let response = ureq::get(url)
+        // ureq 3 puts the settings on an agent and hands back an http::Response. The TLS
+        // underneath is rustls with its own bundled roots, which is the reason this path
+        // works on Android: there is no system certificate file to point rustls at there.
+        let agent: ureq::Agent = ureq::Agent::config_builder()
+            .timeout_global(Some(TIMEOUT))
+            .build()
+            .into();
+        let mut response = agent
+            .get(url)
             .call()
             .map_err(|e| format!("could not reach {url}: {e}"))?;
         let total = if expected_total > 0 {
             expected_total
         } else {
             response
-                .header("content-length")
+                .headers()
+                .get("content-length")
+                .and_then(|value| value.to_str().ok())
                 .and_then(|value| value.parse().ok())
                 .unwrap_or(0)
         };
-        let mut reader = response.into_reader();
+        let mut reader = response.body_mut().as_reader();
         let mut out = Vec::new();
         let mut buffer = vec![0u8; 64 * 1024];
         loop {
@@ -159,6 +174,9 @@ mod imp {
             }
             out.extend_from_slice(&buffer[..read]);
             progress(out.len() as u64, total);
+        }
+        if out.is_empty() {
+            return Err(format!("{url} sent nothing back"));
         }
         Ok(out)
     }
