@@ -1,0 +1,332 @@
+# Estonian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s märgitud. Kokku märgitud: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s ei õnnestunud alla laadida. Allalaadimise aken loetleb need."
+
+msgid "%s could not be registered: %s"
+msgstr "%s ei õnnestunud registreerida: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s tühistatud. Kokku märgitud: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Lisa lõigud ja reavahetused"
+
+msgid "Also copy it to the clipboard"
+msgstr "Kopeeri ka lõikelauale"
+
+msgid "Apply settings"
+msgstr "Rakenda seaded"
+
+msgid "Cancel"
+msgstr "Tühista"
+
+msgid "Cancel this, or close this window"
+msgstr "Tühista see või sulge see aken"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Vali helifail, mille tekstiks teisendada"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Määra kiirklahv seda vajutades"
+
+msgid "Close"
+msgstr "Sulge"
+
+msgid "Close the window and keep listening"
+msgstr "Sulge aken ja jätka kuulamist"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Sulge aken ja jätka kuulamist süsteemisalves"
+
+msgid "Copied %s"
+msgstr "%s kopeeritud"
+
+msgid "Dictation"
+msgstr "Dikteerimine"
+
+msgid "Downloading the %s model…"
+msgstr "Laaditakse alla %s mudelit…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Laaditakse alla %s mudelit… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Laaditakse alla %s mudelit… %s / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Valmis. Vajuta Sulge, et see aken kõrvale panna."
+
+msgid "Follow the language being spoken"
+msgstr "Järgi räägitavat keelt"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Järgi räägitavat keelt ja vaheta mudelit, kui see muutub"
+
+msgid "Hold %s down to talk."
+msgstr "Hoia %s all, et rääkida."
+
+msgid "Hotkey %s."
+msgstr "Kiirklahv %s."
+
+msgid "Hotkey heading"
+msgstr "Pealkiri kiirklahv"
+
+msgid "Hotkey not changed: %s"
+msgstr "Kiirklahvi ei muudetud: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Kiirklahv, näiteks control alt tühik"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Kiirklahv, näiteks ctrl+alt+tühik"
+
+msgid "How the hotkey works"
+msgstr "Kuidas kiirklahv töötab"
+
+msgid "How the hotkey works heading"
+msgstr "Pealkiri kuidas kiirklahv töötab"
+
+msgid "Install the checked models"
+msgstr "Paigalda märgitud mudelid"
+
+msgid "Language"
+msgstr "Keel"
+
+msgid "Language heading"
+msgstr "Pealkiri keel"
+
+msgid "Language to listen in"
+msgstr "Kuulamise keel"
+
+msgid "Loading the %s model…"
+msgstr "Laaditakse %s mudelit…"
+
+msgid "Log"
+msgstr "Logi"
+
+msgid "Log heading"
+msgstr "Pealkiri logi"
+
+msgid "Log, one line per event"
+msgstr "Logi, üks rida sündmuse kohta"
+
+msgid "Models"
+msgstr "Mudelid"
+
+msgid "Models heading"
+msgstr "Pealkiri mudelid"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Mudelid. Vajuta tühikut, et märkida allalaaditavad"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Midagi ei kuuldud. Vajuta kiirklahvi ja räägi."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Esita toon kuulamise alguses ja lõpus"
+
+msgid "Press %s to start and stop."
+msgstr "Vajuta %s, et alustada ja peatada."
+
+msgid "Progress"
+msgstr "Edenemine"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Sulge tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Valmis. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Valmis. Hoia %s all ja räägi."
+
+msgid "Ready. Press %s and speak."
+msgstr "Valmis. Vajuta %s ja räägi."
+
+msgid "Server port set to %s."
+msgstr "Serveri port on %s."
+
+msgid "Server running at %s"
+msgstr "Server töötab aadressil %s"
+
+msgid "Server stopped."
+msgstr "Server peatatud."
+
+msgid "Start and stop listening"
+msgstr "Alusta ja peata kuulamine"
+
+msgid "Starting."
+msgstr "Käivitub."
+
+msgid "Status"
+msgstr "Olek"
+
+msgid "Status heading"
+msgstr "Pealkiri olek"
+
+msgid "Stopped. %s starts it again."
+msgstr "Peatatud. %s käivitab selle uuesti."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "See ei ole pordi number vahemikus 1024 kuni 65535."
+
+msgid "The endpoint is %s"
+msgstr "Aadress on %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Faili ei teisendatud tekstiks. %s"
+
+msgid "The server could not start: %s"
+msgstr "Serverit ei õnnestunud käivitada: %s"
+
+msgid "The server did not start."
+msgstr "Server ei käivitunud."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Server ei tööta. Käivita see menüüst Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Teksti ei õnnestunud sisestada ega kopeerida. See on logis."
+
+msgid "The text is in %s"
+msgstr "Tekst on %s"
+
+msgid "Transcribe an audio file"
+msgstr "Teisenda helifail tekstiks"
+
+msgid "Transcribe an audio file…"
+msgstr "Teisenda helifail tekstiks…"
+
+msgid "Type the text into the focused window"
+msgstr "Sisesta tekst aktiivsesse aknasse"
+
+msgid "What has happened, newest last"
+msgstr "Mis on juhtunud, uusim all"
+
+msgid "What is happening now"
+msgstr "Mis praegu toimub"
+
+msgid "What it hears, as you speak"
+msgstr "Mida see kuuleb, kui räägid"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Pealkiri mida see kuuleb, kui räägid"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Mida see kuuleb, kui räägid. Dikteerimise ajal liigu nooltega."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "alla laaditud"
+
+msgid "not downloaded"
+msgstr "pole alla laaditud"
+
+msgid "Follow the computer"
+msgstr "Järgi arvutit"
+
+msgid "Use the language the computer is set to"
+msgstr "Kasuta arvutisse seatud keelt"
+
+msgid "&Interface language"
+msgstr "&Liidese keel"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Pärast taaskäivitust järgib aken arvuti keelt."
+
+msgid "The window will be in %s after a restart."
+msgstr "Pärast taaskäivitust on aken keeles %s."
+
+msgid "That language is not in this build."
+msgstr "Seda keelt selles versioonis ei ole."
+
+msgid "The engine did not start"
+msgstr "Mootor ei käivitunud"
+
+msgid "Ready"
+msgstr "Valmis"
+
+msgid "Language: %s"
+msgstr "Keel: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Laaditakse alla %s, %s / %s megabaiti"
+
+msgid "Status: %s"
+msgstr "Olek: %s"
+
+msgid "Error: %s"
+msgstr "Viga: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Peata kuulamine ja teisenda tekstiks"
+
+msgid "Start listening"
+msgstr "Alusta kuulamist"
+
+msgid "Stop listening"
+msgstr "Lõpeta kuulamine"
+
+msgid "Keep dictation running in the background"
+msgstr "Jäta dikteerimine taustal tööle"
+
+msgid "Dictate in the background"
+msgstr "Dikteeri taustal"
+
+msgid "Stop the background dictation"
+msgstr "Peata taustal dikteerimine"
+
+msgid "Stop background dictation"
+msgstr "Peata taustal dikteerimine"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Ava ligipääsetavuse seaded, et sõnu saaks teistesse rakendustesse sisestada"
+
+msgid "Allow typing into other apps"
+msgstr "Luba sisestamine teistesse rakendustesse"
+
+msgid "Live text: %s"
+msgstr "Reaalajas tekst: %s"
+
+msgid "Version %s"
+msgstr "Versioon %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, paigaldatud"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, allalaadimine, %s protsenti"
+
+msgid "%s, downloading"
+msgstr "%s, allalaadimine"
+
+msgid "%s, download failed: %s"
+msgstr "%s, allalaadimine ebaõnnestus: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, pole paigaldatud"
+
+msgid "Download"
+msgstr "Laadi alla"
+
+msgid "%s megabytes"
+msgstr "%s megabaiti"
+
