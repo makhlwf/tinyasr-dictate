@@ -249,6 +249,9 @@ jobs:
             set -e
             adb install -r apk/tinyasr-dictate-android-x86_64-debug.apk
             adb shell pm grant app.tinyasr.dictate android.permission.RECORD_AUDIO || true
+            # Without this the system puts its own notification dialog over the app and the
+            # accessibility dump captures that dialog instead of the app's controls.
+            adb shell pm grant app.tinyasr.dictate android.permission.POST_NOTIFICATIONS || true
             adb shell am start -n app.tinyasr.dictate/.MainActivity
             sleep 10
             # A real screenshot, so the dark theme is checked in pixels and not by assumption.
