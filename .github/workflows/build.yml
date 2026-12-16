@@ -146,6 +146,14 @@ jobs:
         with:
           files: |
             tinyasr-dictate-windows-x64.zip
+            tinyasr-dictate-windows-x64.zip.minisig
+            tinyasr-dictate-setup.exe
+            tinyasr-dictate-setup.exe.minisig
+            tinyasr-dictate.zip
+            tinyasr-dictate.zip.minisig
+            tinyasr-dictate_setup.exe
+            tinyasr-dictate_setup.exe.minisig
+          generate_release_notes: true
   # macOS and Linux are the same program with a different platform layer behind it. They are
   # separate jobs rather than a matrix because each one packages differently, and because a
   # broken macOS build must not stop the Windows release from going out.
@@ -301,9 +309,11 @@ jobs:
           curl -sSLo minisign.tar.gz \
             https://github.com/jedisct1/minisign/releases/download/0.11/minisign-0.11-linux.tar.gz
           tar -xzf minisign.tar.gz
-          # The tarball's binary is not marked executable, so it is found by name and made
-          # executable here rather than being silently skipped.
-          minisign="$(find . -type f -name minisign | head -1)"
+          # The tarball carries one binary per architecture, so the one for this machine is
+          # asked for by name; the first match used to be aarch64, which cannot run here. Its
+          # executable bit is missing, so it is set before anything tries to run it.
+          arch="$(uname -m)"
+          minisign="$(find . -type f -path "*/$arch/minisign" | head -1)"
           if [ -z "$minisign" ]; then
             echo "the minisign download did not contain a binary"
             exit 1
@@ -335,12 +345,3 @@ jobs:
           files: |
             tinyasr-dictate-linux-x64.tar.gz
             tinyasr-dictate-linux-x64.tar.gz.minisig
-
-            tinyasr-dictate-windows-x64.zip.minisig
-            tinyasr-dictate-setup.exe
-            tinyasr-dictate-setup.exe.minisig
-            tinyasr-dictate.zip
-            tinyasr-dictate.zip.minisig
-            tinyasr-dictate_setup.exe
-            tinyasr-dictate_setup.exe.minisig
-          generate_release_notes: true
