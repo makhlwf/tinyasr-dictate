@@ -1,0 +1,332 @@
+# Slovak translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s označené. Celkom označených: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s sa nepodarilo stiahnuť. Okno na sťahovanie ich uvádza."
+
+msgid "%s could not be registered: %s"
+msgstr "%s sa nepodarilo zaregistrovať: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s odznačené. Celkom označených: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Pridaj odseky a zlomy riadkov"
+
+msgid "Also copy it to the clipboard"
+msgstr "Skopíruj aj do schránky"
+
+msgid "Apply settings"
+msgstr "Použiť nastavenia"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Cancel this, or close this window"
+msgstr "Zrušiť toto alebo zavrieť toto okno"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Vyber zvukový súbor na prepis"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Nastav skratku stlačením"
+
+msgid "Close"
+msgstr "Zavrieť"
+
+msgid "Close the window and keep listening"
+msgstr "Zavri okno a počúvaj ďalej"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Zavri okno a počúvaj ďalej v systémovej oblasti"
+
+msgid "Copied %s"
+msgstr "%s skopírované"
+
+msgid "Dictation"
+msgstr "Diktovanie"
+
+msgid "Downloading the %s model…"
+msgstr "Sťahuje sa model %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Sťahuje sa model %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Sťahuje sa model %s… %s z %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Hotovo. Stlač Zavrieť, aby si toto okno odložil."
+
+msgid "Follow the language being spoken"
+msgstr "Sleduj jazyk, ktorým sa hovorí"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Sleduj jazyk, ktorým sa hovorí, a pri zmene prepni model"
+
+msgid "Hold %s down to talk."
+msgstr "Podrž %s a hovor."
+
+msgid "Hotkey %s."
+msgstr "Skratka %s."
+
+msgid "Hotkey heading"
+msgstr "Nadpis skratka"
+
+msgid "Hotkey not changed: %s"
+msgstr "Skratka sa nezmenila: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Skratka, napríklad control alt medzerník"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Skratka, napríklad ctrl+alt+medzerník"
+
+msgid "How the hotkey works"
+msgstr "Ako skratka funguje"
+
+msgid "How the hotkey works heading"
+msgstr "Nadpis ako skratka funguje"
+
+msgid "Install the checked models"
+msgstr "Nainštaluj označené modely"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Language heading"
+msgstr "Nadpis jazyk"
+
+msgid "Language to listen in"
+msgstr "Jazyk počúvania"
+
+msgid "Loading the %s model…"
+msgstr "Načítava sa model %s…"
+
+msgid "Log"
+msgstr "Záznam"
+
+msgid "Log heading"
+msgstr "Nadpis záznam"
+
+msgid "Log, one line per event"
+msgstr "Záznam, jeden riadok na udalosť"
+
+msgid "Models"
+msgstr "Modely"
+
+msgid "Models heading"
+msgstr "Nadpis modely"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modely. Stlač medzerník na označenie tých na stiahnutie"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Nič nebolo počuť. Stlač skratku a hovor."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Prehraj tón pri začiatku a konci počúvania"
+
+msgid "Press %s to start and stop."
+msgstr "Stlač %s na spustenie a zastavenie."
+
+msgid "Progress"
+msgstr "Priebeh"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Ukončiť tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Pripravené. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Pripravené. Podrž %s a hovor."
+
+msgid "Ready. Press %s and speak."
+msgstr "Pripravené. Stlač %s a hovor."
+
+msgid "Server port set to %s."
+msgstr "Port servera je nastavený na %s."
+
+msgid "Server running at %s"
+msgstr "Server beží na %s"
+
+msgid "Server stopped."
+msgstr "Server zastavený."
+
+msgid "Start and stop listening"
+msgstr "Spusti a zastav počúvanie"
+
+msgid "Starting."
+msgstr "Spúšťa sa."
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Status heading"
+msgstr "Nadpis stav"
+
+msgid "Stopped. %s starts it again."
+msgstr "Zastavené. %s ho spustí znova."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "To nie je číslo portu medzi 1024 a 65535."
+
+msgid "The endpoint is %s"
+msgstr "Adresa je %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Súbor nebol prepísaný. %s"
+
+msgid "The server could not start: %s"
+msgstr "Server sa nepodarilo spustiť: %s"
+
+msgid "The server did not start."
+msgstr "Server sa nespustil."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Server nebeží. Spusti ho v ponuke Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Text sa nepodarilo napísať ani skopírovať. Je v zázname."
+
+msgid "The text is in %s"
+msgstr "Text je v %s"
+
+msgid "Transcribe an audio file"
+msgstr "Prepíš zvukový súbor"
+
+msgid "Transcribe an audio file…"
+msgstr "Prepíš zvukový súbor…"
+
+msgid "Type the text into the focused window"
+msgstr "Napíš text do aktívneho okna"
+
+msgid "What has happened, newest last"
+msgstr "Čo sa stalo, najnovšie naspodu"
+
+msgid "What is happening now"
+msgstr "Čo sa deje teraz"
+
+msgid "What it hears, as you speak"
+msgstr "Čo počuje, keď hovoríš"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Nadpis čo počuje, keď hovoríš"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Čo počuje, keď hovoríš. Počas diktovania sa pohybuj šípkami."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "stiahnuté"
+
+msgid "not downloaded"
+msgstr "nie je stiahnuté"
+
+msgid "Follow the computer"
+msgstr "Sleduj počítač"
+
+msgid "Use the language the computer is set to"
+msgstr "Použi jazyk nastavený v počítači"
+
+msgid "&Interface language"
+msgstr "&Jazyk rozhrania"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Po reštarte bude okno sledovať jazyk počítača."
+
+msgid "The window will be in %s after a restart."
+msgstr "Po reštarte bude okno v jazyku %s."
+
+msgid "That language is not in this build."
+msgstr "Tento jazyk nie je v tomto builde."
+
+msgid "The engine did not start"
+msgstr "Jadro sa nespustilo"
+
+msgid "Ready"
+msgstr "Pripravené"
+
+msgid "Language: %s"
+msgstr "Jazyk: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Sťahuje sa %s, %s z %s megabajtov"
+
+msgid "Status: %s"
+msgstr "Stav: %s"
+
+msgid "Error: %s"
+msgstr "Chyba: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Zastav počúvanie a prepíš"
+
+msgid "Start listening"
+msgstr "Začni počúvať"
+
+msgid "Stop listening"
+msgstr "Prestaň počúvať"
+
+msgid "Keep dictation running in the background"
+msgstr "Nechaj diktovanie bežať na pozadí"
+
+msgid "Dictate in the background"
+msgstr "Diktuj na pozadí"
+
+msgid "Stop the background dictation"
+msgstr "Zastav diktovanie na pozadí"
+
+msgid "Stop background dictation"
+msgstr "Zastav diktovanie na pozadí"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Otvor nastavenia prístupnosti, aby sa slová mohli písať do iných aplikácií"
+
+msgid "Allow typing into other apps"
+msgstr "Povol písanie do iných aplikácií"
+
+msgid "Live text: %s"
+msgstr "Text naživo: %s"
+
+msgid "Version %s"
+msgstr "Verzia %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, nainštalované"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, sťahovanie, %s percent"
+
+msgid "%s, downloading"
+msgstr "%s, sťahovanie"
+
+msgid "%s, download failed: %s"
+msgstr "%s, sťahovanie zlyhalo: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, nie je nainštalované"
+
+msgid "Download"
+msgstr "Stiahnuť"
+
+msgid "%s megabytes"
+msgstr "%s megabajtov"
+

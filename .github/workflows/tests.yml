@@ -293,15 +293,14 @@ jobs:
             # The tree checks come first: they are the ones that can pass today, and their output
             # is worth having even when the download assertion below fails.
             python3 tools/check_android_ui.py window.xml
+            # --settled also requires the status line to have stopped saying it is downloading
+            # and a row to say installed, so the line a screen reader hears first cannot regress.
             echo "--- the tree after the tap:"
-            python3 tools/check_android_ui.py window-after.xml
-            # Written as an if, not as `grep ... && exit 1`: each line here is its own sh -c, and
-            # a failed grep as the last command makes the whole line exit 1, which failed the job
-            # on a healthy run.
-            if grep -q "download failed" window-after.xml; then
-              echo "the app reported a failed download in the row itself"
-              exit 1
-            fi
+            python3 tools/check_android_ui.py window-after.xml --settled
+            # One line, not a multi-line if: each line here is its own sh -c, so the `then` body
+            # and the `fi` arrived as separate shells and the job died with "Syntax error: end of
+            # file unexpected (expecting fi)" on a healthy run.
+            if grep -q "download failed" window-after.xml; then echo "the app reported a failed download in the row itself"; exit 1; fi
             grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; exit 1; }
 
       - name: Keep what the run showed

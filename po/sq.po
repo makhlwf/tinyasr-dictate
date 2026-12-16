@@ -1,0 +1,332 @@
+# Albanian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s u shënua. Gjithsej të shënuar: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s nuk mund të shkarkohej. Dritarja e shkarkimit i liston ato."
+
+msgid "%s could not be registered: %s"
+msgstr "%s nuk mund të regjistrohej: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s u hoq. Gjithsej të shënuar: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Shto paragrafë dhe ndarje rreshtash"
+
+msgid "Also copy it to the clipboard"
+msgstr "Kopjoje edhe në kujtesën e ndërmjetme"
+
+msgid "Apply settings"
+msgstr "Zbato cilësimet"
+
+msgid "Cancel"
+msgstr "Anulo"
+
+msgid "Cancel this, or close this window"
+msgstr "Anulo këtë ose mbyll këtë dritare"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Zgjidh skedarin audio për transkriptim"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Vendos shkurtoren duke e shtypur"
+
+msgid "Close"
+msgstr "Mbyll"
+
+msgid "Close the window and keep listening"
+msgstr "Mbyll dritaren dhe vazhdo dëgjimin"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Mbyll dritaren dhe vazhdo dëgjimin në panelin e sistemit"
+
+msgid "Copied %s"
+msgstr "%s u kopjua"
+
+msgid "Dictation"
+msgstr "Diktim"
+
+msgid "Downloading the %s model…"
+msgstr "Po shkarkohet modeli %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Po shkarkohet modeli %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Po shkarkohet modeli %s… %s nga %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Përfundoi. Shtyp Mbyll për ta hequr këtë dritare."
+
+msgid "Follow the language being spoken"
+msgstr "Ndiq gjuhën që flitet"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Ndiq gjuhën që flitet dhe ndërro modelin kur ndryshon"
+
+msgid "Hold %s down to talk."
+msgstr "Mbaje %s të shtypur për të folur."
+
+msgid "Hotkey %s."
+msgstr "Shkurtorja %s."
+
+msgid "Hotkey heading"
+msgstr "Titulli shkurtore"
+
+msgid "Hotkey not changed: %s"
+msgstr "Shkurtorja nuk u ndryshua: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Shkurtore, për shembull control alt hapësirë"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Shkurtore, për shembull ctrl+alt+hapësirë"
+
+msgid "How the hotkey works"
+msgstr "Si funksionon shkurtorja"
+
+msgid "How the hotkey works heading"
+msgstr "Titulli si funksionon shkurtorja"
+
+msgid "Install the checked models"
+msgstr "Instalo modelet e shënuara"
+
+msgid "Language"
+msgstr "Gjuha"
+
+msgid "Language heading"
+msgstr "Titulli gjuha"
+
+msgid "Language to listen in"
+msgstr "Gjuha për dëgjim"
+
+msgid "Loading the %s model…"
+msgstr "Po ngarkohet modeli %s…"
+
+msgid "Log"
+msgstr "Regjistri"
+
+msgid "Log heading"
+msgstr "Titulli regjistri"
+
+msgid "Log, one line per event"
+msgstr "Regjistri, një rresht për ngjarje"
+
+msgid "Models"
+msgstr "Modelet"
+
+msgid "Models heading"
+msgstr "Titulli modelet"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modelet. Shtyp hapësirën për të shënuar ato që do të shkarkohen"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Nuk u dëgjua asgjë. Shtyp shkurtoren dhe fol."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Luaj një ton kur dëgjimi fillon dhe ndalon"
+
+msgid "Press %s to start and stop."
+msgstr "Shtyp %s për të nisur dhe ndalur."
+
+msgid "Progress"
+msgstr "Përparimi"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Dil nga tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Gati. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Gati. Mbaje %s të shtypur dhe fol."
+
+msgid "Ready. Press %s and speak."
+msgstr "Gati. Shtyp %s dhe fol."
+
+msgid "Server port set to %s."
+msgstr "Porta e serverit u vendos në %s."
+
+msgid "Server running at %s"
+msgstr "Serveri punon në %s"
+
+msgid "Server stopped."
+msgstr "Serveri u ndal."
+
+msgid "Start and stop listening"
+msgstr "Nis dhe ndal dëgjimin"
+
+msgid "Starting."
+msgstr "Po nis."
+
+msgid "Status"
+msgstr "Gjendja"
+
+msgid "Status heading"
+msgstr "Titulli gjendja"
+
+msgid "Stopped. %s starts it again."
+msgstr "Ndalur. %s e nis përsëri."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Ky nuk është numër porte midis 1024 dhe 65535."
+
+msgid "The endpoint is %s"
+msgstr "Adresa është %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Skedari nuk u transkriptua. %s"
+
+msgid "The server could not start: %s"
+msgstr "Serveri nuk mundi të nisej: %s"
+
+msgid "The server did not start."
+msgstr "Serveri nuk u nis."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Serveri nuk punon. Nise nga menuja Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Teksti nuk mund të shkruhej ose të kopjohej. Është në regjistër."
+
+msgid "The text is in %s"
+msgstr "Teksti është në %s"
+
+msgid "Transcribe an audio file"
+msgstr "Transkripto një skedar audio"
+
+msgid "Transcribe an audio file…"
+msgstr "Transkripto një skedar audio…"
+
+msgid "Type the text into the focused window"
+msgstr "Shkruaje tekstin në dritaren aktive"
+
+msgid "What has happened, newest last"
+msgstr "Çfarë ka ndodhur, më i riu poshtë"
+
+msgid "What is happening now"
+msgstr "Çfarë po ndodh tani"
+
+msgid "What it hears, as you speak"
+msgstr "Çfarë dëgjon, ndërsa flet"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Titulli çfarë dëgjon, ndërsa flet"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Çfarë dëgjon, ndërsa flet. Lëviz me shigjetat gjatë diktimit."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "u shkarkua"
+
+msgid "not downloaded"
+msgstr "nuk u shkarkua"
+
+msgid "Follow the computer"
+msgstr "Ndiq kompjuterin"
+
+msgid "Use the language the computer is set to"
+msgstr "Përdor gjuhën e vendosur në kompjuter"
+
+msgid "&Interface language"
+msgstr "&Gjuha e ndërfaqes"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Pas rinisjes dritarja do të ndjekë gjuhën e kompjuterit."
+
+msgid "The window will be in %s after a restart."
+msgstr "Pas rinisjes dritarja do të jetë në %s."
+
+msgid "That language is not in this build."
+msgstr "Ajo gjuhë nuk është në këtë version."
+
+msgid "The engine did not start"
+msgstr "Motori nuk u nis"
+
+msgid "Ready"
+msgstr "Gati"
+
+msgid "Language: %s"
+msgstr "Gjuha: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Po shkarkohet %s, %s nga %s megabajt"
+
+msgid "Status: %s"
+msgstr "Gjendja: %s"
+
+msgid "Error: %s"
+msgstr "Gabim: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Ndalo dëgjimin dhe transkripto"
+
+msgid "Start listening"
+msgstr "Nis dëgjimin"
+
+msgid "Stop listening"
+msgstr "Ndalo dëgjimin"
+
+msgid "Keep dictation running in the background"
+msgstr "Lëre diktimin të punojë në sfond"
+
+msgid "Dictate in the background"
+msgstr "Dikto në sfond"
+
+msgid "Stop the background dictation"
+msgstr "Ndalo diktimin në sfond"
+
+msgid "Stop background dictation"
+msgstr "Ndalo diktimin në sfond"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Hap cilësimet e aksesueshmërisë që fjalët të shkruhen në aplikacione të tjera"
+
+msgid "Allow typing into other apps"
+msgstr "Lejo shkrimin në aplikacione të tjera"
+
+msgid "Live text: %s"
+msgstr "Tekst drejtpërdrejt: %s"
+
+msgid "Version %s"
+msgstr "Versioni %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, i instaluar"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, po shkarkohet, %s përqind"
+
+msgid "%s, downloading"
+msgstr "%s, po shkarkohet"
+
+msgid "%s, download failed: %s"
+msgstr "%s, shkarkimi dështoi: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, nuk është i instaluar"
+
+msgid "Download"
+msgstr "Shkarko"
+
+msgid "%s megabytes"
+msgstr "%s megabajt"
+

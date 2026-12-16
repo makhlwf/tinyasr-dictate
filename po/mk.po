@@ -1,0 +1,332 @@
+# Macedonian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: mk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n%10==1 && n%100!=11 ? 0 : 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s означено. Вкупно означени: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s не може да се преземе. Прозорецот за преземање ги наведува."
+
+msgid "%s could not be registered: %s"
+msgstr "%s не може да се регистрира: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s одзначено. Вкупно означени: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Додај пасуси и преломи на ред"
+
+msgid "Also copy it to the clipboard"
+msgstr "Копирај и во привремената меморија"
+
+msgid "Apply settings"
+msgstr "Примени поставки"
+
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Cancel this, or close this window"
+msgstr "Откажи го ова или затвори го овој прозорец"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Избери звучна датотека за препишување"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Постави кратенка со притискање на неа"
+
+msgid "Close"
+msgstr "Затвори"
+
+msgid "Close the window and keep listening"
+msgstr "Затвори го прозорецот и продолжи да слушаш"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Затвори го прозорецот и продолжи да слушаш во системската лента"
+
+msgid "Copied %s"
+msgstr "%s е копирано"
+
+msgid "Dictation"
+msgstr "Диктирање"
+
+msgid "Downloading the %s model…"
+msgstr "Се презема моделот %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Се презема моделот %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Се презема моделот %s… %s од %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Готово. Притисни Затвори за да го тргнеш овој прозорец."
+
+msgid "Follow the language being spoken"
+msgstr "Следи го јазикот што се зборува"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Следи го јазикот што се зборува и смени модел кога ќе се промени"
+
+msgid "Hold %s down to talk."
+msgstr "Држи %s за да зборуваш."
+
+msgid "Hotkey %s."
+msgstr "Кратенка %s."
+
+msgid "Hotkey heading"
+msgstr "Наслов кратенка"
+
+msgid "Hotkey not changed: %s"
+msgstr "Кратенката не е променета: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Кратенка, на пример control alt празно место"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Кратенка, на пример ctrl+alt+празно место"
+
+msgid "How the hotkey works"
+msgstr "Како работи кратенката"
+
+msgid "How the hotkey works heading"
+msgstr "Наслов како работи кратенката"
+
+msgid "Install the checked models"
+msgstr "Инсталирај ги означените модели"
+
+msgid "Language"
+msgstr "Јазик"
+
+msgid "Language heading"
+msgstr "Наслов јазик"
+
+msgid "Language to listen in"
+msgstr "Јазик за слушање"
+
+msgid "Loading the %s model…"
+msgstr "Се вчитува моделот %s…"
+
+msgid "Log"
+msgstr "Дневник"
+
+msgid "Log heading"
+msgstr "Наслов дневник"
+
+msgid "Log, one line per event"
+msgstr "Дневник, еден ред по настан"
+
+msgid "Models"
+msgstr "Модели"
+
+msgid "Models heading"
+msgstr "Наслов модели"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Модели. Притисни празно место за да ги означиш тие за преземање"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Ништо не се слушна. Притисни ја кратенката и зборувај."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Пушти тон кога слушањето почнува и завршува"
+
+msgid "Press %s to start and stop."
+msgstr "Притисни %s за почеток и запирање."
+
+msgid "Progress"
+msgstr "Напредок"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Затвори tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Готово. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Готово. Држи %s и зборувај."
+
+msgid "Ready. Press %s and speak."
+msgstr "Готово. Притисни %s и зборувај."
+
+msgid "Server port set to %s."
+msgstr "Портата на серверот е поставена на %s."
+
+msgid "Server running at %s"
+msgstr "Серверот работи на %s"
+
+msgid "Server stopped."
+msgstr "Серверот е запрен."
+
+msgid "Start and stop listening"
+msgstr "Почни и запре слушање"
+
+msgid "Starting."
+msgstr "Се стартува."
+
+msgid "Status"
+msgstr "Состојба"
+
+msgid "Status heading"
+msgstr "Наслов состојба"
+
+msgid "Stopped. %s starts it again."
+msgstr "Запрено. %s повторно ќе го стартува."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Тоа не е број на порта помеѓу 1024 и 65535."
+
+msgid "The endpoint is %s"
+msgstr "Адресата е %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Датотеката не е препишана. %s"
+
+msgid "The server could not start: %s"
+msgstr "Серверот не можеше да стартува: %s"
+
+msgid "The server did not start."
+msgstr "Серверот не стартуваше."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Серверот не работи. Стартувај го од менито Сервер."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Текстот не можеше да се внесе или копира. Тој е во дневникот."
+
+msgid "The text is in %s"
+msgstr "Текстот е во %s"
+
+msgid "Transcribe an audio file"
+msgstr "Препиши звучна датотека"
+
+msgid "Transcribe an audio file…"
+msgstr "Препиши звучна датотека…"
+
+msgid "Type the text into the focused window"
+msgstr "Внеси го текстот во активниот прозорец"
+
+msgid "What has happened, newest last"
+msgstr "Што се случило, најновото најдолу"
+
+msgid "What is happening now"
+msgstr "Што се случува сега"
+
+msgid "What it hears, as you speak"
+msgstr "Што слуша додека зборуваш"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Наслов што слуша додека зборуваш"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Што слуша додека зборуваш. Листај со стрелките додека диктираш."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "преземено"
+
+msgid "not downloaded"
+msgstr "не е преземено"
+
+msgid "Follow the computer"
+msgstr "Следи го сметачот"
+
+msgid "Use the language the computer is set to"
+msgstr "Користи го јазикот поставен на сметачот"
+
+msgid "&Interface language"
+msgstr "&Јазик на интерфејсот"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "По повторно стартување прозорецот ќе го следи јазикот на сметачот."
+
+msgid "The window will be in %s after a restart."
+msgstr "По повторно стартување прозорецот ќе биде на %s."
+
+msgid "That language is not in this build."
+msgstr "Тој јазик не е во ова издание."
+
+msgid "The engine did not start"
+msgstr "Моторот не стартуваше"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Language: %s"
+msgstr "Јазик: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Се презема %s, %s од %s мегабајти"
+
+msgid "Status: %s"
+msgstr "Состојба: %s"
+
+msgid "Error: %s"
+msgstr "Грешка: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Запри слушање и препиши"
+
+msgid "Start listening"
+msgstr "Почни да слушаш"
+
+msgid "Stop listening"
+msgstr "Престани да слушаш"
+
+msgid "Keep dictation running in the background"
+msgstr "Остави го диктирањето да работи во позадина"
+
+msgid "Dictate in the background"
+msgstr "Диктирај во позадина"
+
+msgid "Stop the background dictation"
+msgstr "Запри го диктирањето во позадина"
+
+msgid "Stop background dictation"
+msgstr "Запри диктирање во позадина"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Отвори ги поставките за пристапност за да можат зборовите да се внесуваат во други апликации"
+
+msgid "Allow typing into other apps"
+msgstr "Дозволи внесување во други апликации"
+
+msgid "Live text: %s"
+msgstr "Текст во живо: %s"
+
+msgid "Version %s"
+msgstr "Верзија %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, инсталиран"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, преземање, %s проценти"
+
+msgid "%s, downloading"
+msgstr "%s, преземање"
+
+msgid "%s, download failed: %s"
+msgstr "%s, преземањето не успеа: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, не е инсталиран"
+
+msgid "Download"
+msgstr "Преземи"
+
+msgid "%s megabytes"
+msgstr "%s мегабајти"
+

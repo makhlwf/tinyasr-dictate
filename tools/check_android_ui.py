@@ -37,7 +37,7 @@ def words_of(node, children):
     return [word for word in out if word]
 
 
-def main(path: str) -> int:
+def main(path: str, settled: bool = False) -> int:
     tree = ET.parse(path)
     nodes = list(tree.iter("node"))
     children = {}
@@ -87,6 +87,25 @@ def main(path: str) -> int:
             print(f"  {node.get('class')} {node.get('bounds')}")
         failures.append(f"{len(silent)} silent focus stop(s)")
 
+    # After a model has been installed the status line must stop saying it is downloading: a
+    # screen reader user hears that line first and would think the download never finished.
+    if settled:
+        status_lines = [n.get("content-desc") or "" for n in nodes
+                        if (n.get("content-desc") or "").startswith("Status:")]
+        if not status_lines:
+            print("\nno status line in the tree to check after the install")
+            failures.append("no status line")
+        else:
+            still = [line for line in status_lines if "download" in line.lower()]
+            if still:
+                print(f"\nthe status line still says it is downloading: {still[0]!r}")
+                failures.append("status line still says downloading")
+            else:
+                print(f"\nthe status line settled after the install: {status_lines[0]!r}")
+        if not any("installed" in line.lower() for line in announced):
+            print("\nno model row says it is installed")
+            failures.append("no installed row")
+
     if failures:
         print("\nFAILED: " + "; ".join(failures))
         return 1
@@ -96,4 +115,5 @@ def main(path: str) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    arguments = [argument for argument in sys.argv[1:] if not argument.startswith("--")]
+    sys.exit(main(arguments[0], settled="--settled" in sys.argv[1:]))
