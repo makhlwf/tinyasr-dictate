@@ -1,0 +1,347 @@
+# Vietnamese translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "Đã chọn %s. Tổng cộng đã chọn %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "Không tải được %s. Cửa sổ tải xuống liệt kê chúng."
+
+msgid "%s could not be registered: %s"
+msgstr "Không đăng ký được %s: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "Đã bỏ chọn %s. Tổng cộng đã chọn %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Thêm đoạn văn và ngắt dòng"
+
+msgid "Also copy it to the clipboard"
+msgstr "Cũng sao chép vào bộ nhớ tạm"
+
+msgid "Apply settings"
+msgstr "Áp dụng cài đặt"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Cancel this, or close this window"
+msgstr "Hủy việc này, hoặc đóng cửa sổ này"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Chọn tệp âm thanh để chuyển thành văn bản"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Đặt phím tắt bằng cách nhấn nó"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Close the window and keep listening"
+msgstr "Đóng cửa sổ và tiếp tục nghe"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Đóng cửa sổ và tiếp tục nghe trong khay hệ thống"
+
+msgid "Copied %s"
+msgstr "Đã sao chép %s"
+
+msgid "Dictation"
+msgstr "Đọc chính tả"
+
+msgid "Downloading the %s model…"
+msgstr "Đang tải mô hình %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Đang tải mô hình %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Đang tải mô hình %s… %s trên %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Xong. Nhấn Đóng để cất cửa sổ này đi."
+
+msgid "Follow the language being spoken"
+msgstr "Theo ngôn ngữ đang nói"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Theo ngôn ngữ đang nói và đổi mô hình khi ngôn ngữ thay đổi"
+
+msgid "Hold %s down to talk."
+msgstr "Giữ %s để nói."
+
+msgid "Hotkey %s."
+msgstr "Phím tắt %s."
+
+msgid "Hotkey heading"
+msgstr "Tiêu đề phím tắt"
+
+msgid "Hotkey not changed: %s"
+msgstr "Phím tắt không đổi: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Phím tắt, ví dụ control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Phím tắt, ví dụ ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "Phím tắt hoạt động thế nào"
+
+msgid "How the hotkey works heading"
+msgstr "Tiêu đề phím tắt hoạt động thế nào"
+
+msgid "Install the checked models"
+msgstr "Cài các mô hình đã chọn"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Language heading"
+msgstr "Tiêu đề ngôn ngữ"
+
+msgid "Language to listen in"
+msgstr "Ngôn ngữ để nghe"
+
+msgid "Loading the %s model…"
+msgstr "Đang mở mô hình %s…"
+
+msgid "Log"
+msgstr "Nhật ký"
+
+msgid "Log heading"
+msgstr "Tiêu đề nhật ký"
+
+msgid "Log, one line per event"
+msgstr "Nhật ký, mỗi sự kiện một dòng"
+
+msgid "Models"
+msgstr "Mô hình"
+
+msgid "Models heading"
+msgstr "Tiêu đề mô hình"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Mô hình. Nhấn phím cách để chọn những mô hình cần tải"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Không nghe thấy gì. Nhấn phím tắt và nói."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Phát tiếng khi bắt đầu và kết thúc nghe"
+
+msgid "Press %s to start and stop."
+msgstr "Nhấn %s để bắt đầu và dừng."
+
+msgid "Progress"
+msgstr "Tiến trình"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Thoát tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Sẵn sàng. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Sẵn sàng. Giữ %s và nói."
+
+msgid "Ready. Press %s and speak."
+msgstr "Sẵn sàng. Nhấn %s và nói."
+
+msgid "Server port set to %s."
+msgstr "Đã đặt cổng máy chủ là %s."
+
+msgid "Server running at %s"
+msgstr "Máy chủ đang chạy tại %s"
+
+msgid "Server stopped."
+msgstr "Đã dừng máy chủ."
+
+msgid "Start and stop listening"
+msgstr "Bắt đầu và dừng nghe"
+
+msgid "Starting."
+msgstr "Đang bắt đầu."
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Status heading"
+msgstr "Tiêu đề trạng thái"
+
+msgid "Stopped. %s starts it again."
+msgstr "Đã dừng. %s sẽ bắt đầu lại."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Đó không phải số cổng từ 1024 đến 65535."
+
+msgid "The endpoint is %s"
+msgstr "Địa chỉ là %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Tệp chưa được chuyển thành văn bản. %s"
+
+msgid "The server could not start: %s"
+msgstr "Không khởi động được máy chủ: %s"
+
+msgid "The server did not start."
+msgstr "Máy chủ không khởi động."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Máy chủ không chạy. Hãy khởi động trong menu Máy chủ."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Không nhập hoặc sao chép được văn bản. Nó ở trong nhật ký."
+
+msgid "The text is in %s"
+msgstr "Văn bản ở trong %s"
+
+msgid "Transcribe an audio file"
+msgstr "Chuyển tệp âm thanh thành văn bản"
+
+msgid "Transcribe an audio file…"
+msgstr "Chuyển tệp âm thanh thành văn bản…"
+
+msgid "Type the text into the focused window"
+msgstr "Nhập văn bản vào cửa sổ đang hoạt động"
+
+msgid "What has happened, newest last"
+msgstr "Đã xảy ra gì, mới nhất ở dưới"
+
+msgid "What is happening now"
+msgstr "Đang xảy ra gì"
+
+msgid "What it hears, as you speak"
+msgstr "Nó nghe được gì khi bạn nói"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Tiêu đề nó nghe được gì khi bạn nói"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Nó nghe được gì khi bạn nói. Dùng phím mũi tên khi đọc chính tả."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabyte - %s"
+
+msgid "downloaded"
+msgstr "đã tải"
+
+msgid "not downloaded"
+msgstr "chưa tải"
+
+msgid "Follow the computer"
+msgstr "Theo máy tính"
+
+msgid "Use the language the computer is set to"
+msgstr "Dùng ngôn ngữ đã đặt trên máy tính"
+
+msgid "&Interface language"
+msgstr "&Ngôn ngữ giao diện"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Sau khi khởi động lại, cửa sổ sẽ theo ngôn ngữ của máy tính."
+
+msgid "The window will be in %s after a restart."
+msgstr "Sau khi khởi động lại, cửa sổ sẽ ở %s."
+
+msgid "That language is not in this build."
+msgstr "Bản dựng này không có ngôn ngữ đó."
+
+msgid "The engine did not start"
+msgstr "Bộ máy không khởi động"
+
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+msgid "Language: %s"
+msgstr "Ngôn ngữ: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Đang tải %s, %s trên %s megabyte"
+
+msgid "Status: %s"
+msgstr "Trạng thái: %s"
+
+msgid "Error: %s"
+msgstr "Lỗi: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Dừng nghe và chuyển thành văn bản"
+
+msgid "Start listening"
+msgstr "Bắt đầu nghe"
+
+msgid "Stop listening"
+msgstr "Dừng nghe"
+
+msgid "Keep dictation running in the background"
+msgstr "Để đọc chính tả chạy nền"
+
+msgid "Dictate in the background"
+msgstr "Đọc chính tả ở chế độ nền"
+
+msgid "Stop the background dictation"
+msgstr "Dừng đọc chính tả ở chế độ nền"
+
+msgid "Stop background dictation"
+msgstr "Dừng đọc chính tả ở chế độ nền"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Mở cài đặt trợ năng để các từ được nhập vào ứng dụng khác"
+
+msgid "Allow typing into other apps"
+msgstr "Cho phép nhập vào ứng dụng khác"
+
+msgid "Live text: %s"
+msgstr "Văn bản trực tiếp: %s"
+
+msgid "Version %s"
+msgstr "Phiên bản %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, đã cài"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, đang tải, %s phần trăm"
+
+msgid "%s, downloading"
+msgstr "%s, đang tải"
+
+msgid "%s, download failed: %s"
+msgstr "%s, tải thất bại: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, chưa cài"
+
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "%s megabytes"
+msgstr "%s megabyte"
+
+msgid "&File"
+msgstr "&Tệp"
+
+msgid "&Server"
+msgstr "&Máy chủ"
+
+msgid "&Help"
+msgstr "&Trợ giúp"
+
+msgid "Press it once to start and once to stop"
+msgstr "Nhấn một lần để bắt đầu và một lần để dừng"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Giữ để nói và thả ra để dừng"
+
