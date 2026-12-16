@@ -199,7 +199,6 @@ private fun Screen(
 }
 
 @Composable
-@Composable
 private fun Models(onDownload: suspend (String) -> JSONObject) {
     val scope = rememberCoroutineScope()
     var models by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
