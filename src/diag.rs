@@ -1,9 +1,9 @@
 //! Diagnostics for the tray icon bug.
 //!
-//! The app was closing when the Applications key was pressed on the tray icon, with no
-//! message and no confirmation. Guessing at the cause twice was enough, so this build
-//! writes down what actually happens: every message that reaches the windows, and a file
-//! if the process dies of an exception.
+//! The app was closing when the Applications key was pressed on the tray icon. The log this
+//! module writes found the cause: the tray menu was freed while the icon still pointed at it.
+//! The log stays, because it is what settled it: every message that reaches the windows, and a
+//! file if the process ever dies of an exception.
 //!
 //! Everything lands in `%LOCALAPPDATA%\tinyasr-dictate\`:
 //! - `messages.log`: window messages, one line each, flushed as they arrive.
@@ -12,11 +12,8 @@
 
 use std::cell::RefCell;
 use std::io::Write;
-use std::rc::Rc;
 
 thread_local! {
-    /// What to do with a tray menu choice made through our own menu.
-    static TRAY_ACTION: RefCell<Option<Rc<dyn Fn(i32)>>> = const { RefCell::new(None) };
     /// The frame's handle, so its messages can be told apart from the icon's.
     static FRAME_HANDLE: RefCell<isize> = const { RefCell::new(0) };
 }
@@ -113,29 +110,18 @@ unsafe extern "system" fn unhandled_exception(
 
 #[cfg(windows)]
 mod watch {
-    use super::{append, note, FRAME_HANDLE, TRAY_ACTION};
+    use super::{append, note, FRAME_HANDLE};
     use std::ffi::c_void;
-    use std::rc::Rc;
     use std::sync::Mutex;
-    use windows::Win32::Foundation::{BOOL, HWND, LPARAM, LRESULT, POINT, WPARAM};
+    use windows::Win32::Foundation::{BOOL, HWND, LPARAM, LRESULT, WPARAM};
     use windows::Win32::System::Threading::GetCurrentProcessId;
     use windows::Win32::UI::WindowsAndMessaging::{
-        AppendMenuW, CallWindowProcW, CreatePopupMenu, DefWindowProcW, DestroyMenu, EnumWindows,
-        GetClassNameW, GetCursorPos, GetWindowThreadProcessId, IsWindowVisible, PostMessageW,
-        SetForegroundWindow, SetWindowLongPtrW, TrackPopupMenu, GWLP_WNDPROC, MF_SEPARATOR,
-        MF_STRING, TPM_RETURNCMD, TPM_RIGHTBUTTON, WM_APP, WM_CLOSE, WM_COMMAND, WM_CONTEXTMENU,
-        WM_DESTROY, WM_ENDSESSION, WM_HOTKEY, WM_KEYDOWN, WM_KEYUP, WM_LBUTTONUP, WM_MENUCOMMAND,
-        WM_MENUSELECT, WM_NCDESTROY, WM_QUIT, WM_RBUTTONUP, WM_SYSCOMMAND, WM_SYSKEYDOWN,
-        WM_SYSKEYUP,
+        CallWindowProcW, DefWindowProcW, EnumWindows, GetClassNameW, GetWindowThreadProcessId,
+        IsWindowVisible, RegisterWindowMessageW, SetWindowLongPtrW, GWLP_WNDPROC, WM_CLOSE,
+        WM_COMMAND, WM_CONTEXTMENU, WM_DESTROY, WM_ENDSESSION, WM_HOTKEY, WM_KEYDOWN, WM_KEYUP,
+        WM_LBUTTONUP, WM_MENUCOMMAND, WM_MENUSELECT, WM_NCDESTROY, WM_QUIT, WM_RBUTTONUP,
+        WM_SYSCOMMAND, WM_SYSKEYDOWN, WM_SYSKEYUP,
     };
-
-    /// Menu items of our own, so a keyboard-invoked tray menu is ours end to end.
-    pub const SHOW: i32 = 9100;
-    pub const TOGGLE: i32 = 9101;
-    pub const QUIT: i32 = 9102;
-    /// Posted to the icon window when our menu has been used.
-    const DISPATCH: u32 = WM_APP + 1;
-    const WM_NULL_MESSAGE: u32 = 0;
 
     static ORIGINALS: Mutex<Vec<(isize, isize)>> = Mutex::new(Vec::new());
 
@@ -146,11 +132,44 @@ mod watch {
     }
 
     fn title_of(hwnd: HWND) -> String {
+        // Asking a window for its title re-enters this same window proc, because Windows
+        // answers WM_GETTEXT by calling it. The nested question gets no answer instead of
+        // recursing down the stack.
+        thread_local! {
+            static ASKING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+        }
+        if ASKING.with(|asking| asking.replace(true)) {
+            return String::new();
+        }
         let mut buffer = [0u16; 256];
         let len = unsafe {
             windows::Win32::UI::WindowsAndMessaging::GetWindowTextW(hwnd, &mut buffer)
         };
+        ASKING.with(|asking| asking.set(false));
         String::from_utf16_lossy(&buffer[..len.max(0) as usize])
+    }
+
+    /// The notification area's callback to a wxWidgets tray icon. wxWidgets registers this
+    /// name, so registering the same name here gives us the same number for this session and
+    /// the log can name what the shell asked for.
+    fn icon_message() -> u32 {
+        static ID: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
+        *ID.get_or_init(|| unsafe {
+            RegisterWindowMessageW(windows::core::w!("wxTaskBarIconMessage"))
+        })
+    }
+
+    fn icon_event(lparam: isize) -> &'static str {
+        match lparam as u32 {
+            0x0200 => "mouse moved",
+            0x0201 => "left button down",
+            0x0202 => "left button up",
+            0x0203 => "left double click",
+            0x0204 => "right button down",
+            0x0205 => "right button up",
+            0x0206 => "right double click",
+            _ => "another icon event",
+        }
     }
 
     fn name_of(message: u32) -> &'static str {
@@ -183,7 +202,9 @@ mod watch {
     fn noise(message: u32) -> bool {
         matches!(
             message,
-            0x000F // WM_PAINT
+            0x000D // WM_GETTEXT
+            | 0x000E // WM_GETTEXTLENGTH
+            | 0x000F // WM_PAINT
             | 0x0014 // WM_ERASEBKGND
             | 0x0020 // WM_SETCURSOR
             | 0x0024 // WM_GETMINMAXINFO
@@ -234,27 +255,16 @@ mod watch {
             );
         }
 
-        // The keyboard path: the notification area sends this when the menu key is pressed
-        // on the icon. Only the icon's own window is ours to answer; every other window keeps
-        // its normal behaviour, including the download and transcription windows.
-        let is_icon = !is_frame && class_of(hwnd).to_lowercase().contains("taskbar");
-        if is_icon && (message == WM_CONTEXTMENU || message == WM_RBUTTONUP) {
+        // The notification area's own callback: this is what the Applications key and a
+        // right-click on the icon produce. It is recorded and passed on to wxWidgets, which
+        // answers it by opening the tray menu.
+        if message == icon_message() {
             note(&format!(
-                "{} on the tray icon window {:#x}; showing our own menu",
-                if message == WM_CONTEXTMENU { "WM_CONTEXTMENU" } else { "WM_RBUTTONUP" },
+                "the shell asked the tray icon for {} ({}), window {:#x}",
+                icon_event(lparam.0),
+                lparam.0,
                 hwnd.0 as isize
             ));
-            show_menu(hwnd);
-            return LRESULT(0);
-        }
-        if message == DISPATCH {
-            let id = wparam.0 as i32;
-            TRAY_ACTION.with(|action| {
-                if let Some(action) = action.borrow().as_ref() {
-                    action(id);
-                }
-            });
-            return LRESULT(0);
         }
 
         let original = ORIGINALS
@@ -276,44 +286,6 @@ mod watch {
     }
 
     type WNDPROC = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
-
-    /// Our own popup menu, shown where the keyboard asks for it.
-    unsafe fn show_menu(hwnd: HWND) {
-        note("showing the tray menu ourselves");
-        let Ok(menu) = CreatePopupMenu() else {
-            note("the tray menu could not be made");
-            return;
-        };
-        let _ = AppendMenuW(menu, MF_STRING, SHOW as usize, windows::core::w!("Show the window"));
-        let _ = AppendMenuW(
-            menu,
-            MF_STRING,
-            TOGGLE as usize,
-            windows::core::w!("Start or stop listening"),
-        );
-        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, windows::core::PCWSTR::null());
-        let _ = AppendMenuW(menu, MF_STRING, QUIT as usize, windows::core::w!("Quit tinyasr-dictate"));
-        let mut point = POINT::default();
-        let _ = GetCursorPos(&mut point);
-        let _ = SetForegroundWindow(hwnd);
-        let chosen = TrackPopupMenu(
-            menu,
-            TPM_RETURNCMD | TPM_RIGHTBUTTON,
-            point.x,
-            point.y,
-            0,
-            hwnd,
-            None,
-        );
-        let _ = DestroyMenu(menu);
-        // Windows wants a message posted after the menu closes, or the next one misbehaves.
-        let _ = PostMessageW(hwnd, WM_NULL_MESSAGE, WPARAM(0), LPARAM(0));
-        if chosen.0 != 0 {
-            note(&format!("tray menu chose {}", chosen.0));
-            // Back through the window proc, so the action runs on this thread in order.
-            let _ = PostMessageW(hwnd, DISPATCH, WPARAM(chosen.0 as usize), LPARAM(0));
-        }
-    }
 
     unsafe extern "system" fn collect(hwnd: HWND, _lparam: LPARAM) -> BOOL {
         let mut owner = 0u32;
@@ -352,20 +324,12 @@ mod watch {
         note("watching the windows for messages");
     }
 
-    /// What a tray menu choice should do.
-    pub fn on_tray_action(action: impl Fn(i32) + 'static) {
-        TRAY_ACTION.with(|slot| *slot.borrow_mut() = Some(Rc::new(action)));
-    }
-
     #[allow(dead_code)]
     fn unused(_: *mut c_void) {}
 }
 
 #[cfg(windows)]
-pub use watch::{on_tray_action, windows_of_this_process, QUIT as TRAY_QUIT_ITEM, SHOW as TRAY_SHOW_ITEM, TOGGLE as TRAY_TOGGLE_ITEM};
-
-#[cfg(not(windows))]
-pub fn on_tray_action(_action: impl Fn(i32) + 'static) {}
+pub use watch::windows_of_this_process;
 
 #[cfg(not(windows))]
 pub fn windows_of_this_process(_frame: isize) {}

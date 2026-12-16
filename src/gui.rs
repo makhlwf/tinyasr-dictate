@@ -725,7 +725,13 @@ fn build(app: App) {
         .with_icon(tray_bitmap())
         .with_tooltip(&format!("tinyasr-dictate: {} to dictate", settings.hotkey))
         .build();
+    // The tray icon only keeps a bare pointer to this menu: wxWidgets copies items out of it
+    // when the menu opens and never takes ownership of it. Dropping the Rust wrapper at the
+    // end of this function therefore deleted the wxMenu while the icon still pointed at it,
+    // and opening the menu then read freed memory: that was the access violation. The menu is
+    // kept for the life of the process, which is exactly how long the icon can ask for it.
     tray.set_popup_menu(&mut tray_menu);
+    let _tray_menu_kept_alive = Box::leak(Box::new(tray_menu));
     {
         let app = app.clone();
         tray.on_menu(move |event| match event.get_id() {
@@ -783,33 +789,6 @@ fn build(app: App) {
         ),
     }
 
-    // The same actions serve the wx menu and our own menu, so the two cannot drift.
-    let tray_actions = {
-        let app = app.clone();
-        let window = frame;
-        move |id: i32| match id {
-            TRAY_SHOW => window.show(true),
-            TRAY_TOGGLE => app.engine.send(Cmd::Toggle),
-            TRAY_QUIT => {
-                let ask = MessageDialog::builder(
-                    &window,
-                    "Quit tinyasr-dictate? It stops listening until you start it again.",
-                    "Quit",
-                )
-                .with_style(MessageDialogStyle::YesNo)
-                .build();
-                if ask.show_modal() == ID_YES {
-                    app.shutdown();
-                    std::process::exit(0);
-                }
-            }
-            _ => {}
-        }
-    };
-    {
-        let tray_actions = tray_actions.clone();
-        crate::diag::on_tray_action(move |id| tray_actions(id));
-    }
     crate::diag::windows_of_this_process(frame.get_handle() as isize);
 
     {
