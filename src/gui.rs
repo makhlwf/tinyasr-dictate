@@ -41,6 +41,78 @@ fn say(status: &StaticText, text: &str, priority: Priority) {
     announce_with_priority(*status, text, priority);
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum ShortcutAction {
+    Dictate,
+}
+
+/// The one shortcut this app has, in the shape the shortcuts dialog wants.
+#[derive(Clone)]
+struct Keymap {
+    chord: Option<wx_utils::shortcuts::KeyChord>,
+    default_chord: Option<wx_utils::shortcuts::KeyChord>,
+}
+
+impl wx_utils::shortcuts::ShortcutModel for Keymap {
+    type Action = ShortcutAction;
+
+    fn tabs(&self) -> Vec<String> {
+        vec!["Dictation".to_string()]
+    }
+
+    fn tab_scope(&self, _tab: usize) -> wx_utils::shortcuts::TabScope {
+        wx_utils::shortcuts::TabScope::Global
+    }
+
+    fn actions(&self, _tab: usize) -> Vec<ShortcutAction> {
+        vec![ShortcutAction::Dictate]
+    }
+
+    fn action_name(&self, _action: ShortcutAction) -> String {
+        "Start and stop listening".to_string()
+    }
+
+    fn chord(&self, _tab: usize, _action: ShortcutAction) -> Option<wx_utils::shortcuts::KeyChord> {
+        self.chord.clone()
+    }
+
+    fn set_chord(
+        &mut self,
+        _tab: usize,
+        _action: ShortcutAction,
+        chord: Option<wx_utils::shortcuts::KeyChord>,
+    ) {
+        self.chord = chord;
+    }
+
+    fn reset_action(&mut self, _tab: usize, _action: ShortcutAction) {
+        self.chord = self.default_chord.clone();
+    }
+
+    fn reset_all(&mut self, _tab: usize) {
+        self.chord = self.default_chord.clone();
+    }
+}
+
+/// Write a chord the way the settings file stores it, for example "ctrl+alt+space".
+fn chord_text(chord: &wx_utils::shortcuts::KeyChord) -> String {
+    let mut parts: Vec<String> = Vec::new();
+    if chord.ctrl || chord.raw_ctrl {
+        parts.push("ctrl".to_string());
+    }
+    if chord.alt {
+        parts.push("alt".to_string());
+    }
+    if chord.shift {
+        parts.push("shift".to_string());
+    }
+    if chord.win {
+        parts.push("win".to_string());
+    }
+    parts.push(chord.key.to_lowercase());
+    parts.join("+")
+}
+
 fn model_entries(app: &App, marked: &[bool]) -> Vec<String> {
     catalog::MODELS
         .iter()
@@ -209,6 +281,12 @@ fn build(app: App) {
     root.add(&mode_caption, 0, SizerFlag::All, GAP);
     root.add(&mode, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
+    let shortcut_button = Button::builder(&panel)
+        .with_label("Choose the hotkey by pressing it")
+        .build();
+    shortcut_button.set_accessibility_label("Choose the hotkey by pressing it");
+    root.add(&shortcut_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
     let apply_button = Button::builder(&panel).with_label("Apply settings").build();
     apply_button.set_accessibility_label("Apply settings");
     root.add(&apply_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
@@ -301,6 +379,46 @@ fn build(app: App) {
         quit_button.on_click(move |_| {
             app.shutdown();
             std::process::exit(0);
+        });
+    }
+
+    {
+        let app = app.clone();
+        shortcut_button.on_click(move |_| {
+            let typed = hotkey.get_value();
+            let map = Keymap {
+                chord: wx_utils::shortcuts::KeyChord::parse(&typed),
+                default_chord: wx_utils::shortcuts::KeyChord::parse(&Config::default().hotkey),
+            };
+            let Some(chosen) = wx_utils::shortcuts::prompt_for_shortcuts(&frame, &map) else {
+                return;
+            };
+            let Some(chord) = chosen.chord else {
+                say(
+                    &status,
+                    "No hotkey is set now. The old one is still in use.",
+                    Priority::Medium,
+                );
+                return;
+            };
+            let text = chord_text(&chord);
+            hotkey.set_value(&text);
+            let saved: Config = app.update(|c| c.hotkey = text);
+            match app.apply_hotkey(&saved.hotkey, saved.hotkey_hold) {
+                Ok(hk) => {
+                    toggle.set_label(&format!("Start listening ({})", hk.describe()));
+                    say(
+                        &status,
+                        &format!("Hotkey {}.", hk.describe()),
+                        Priority::Medium,
+                    );
+                }
+                Err(e) => say(
+                    &status,
+                    &format!("{} could not be registered: {e}", chord.to_display_string()),
+                    Priority::High,
+                ),
+            }
         });
     }
 

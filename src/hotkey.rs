@@ -131,7 +131,7 @@ pub fn parse(text: &str) -> Result<Hotkey, String> {
     Ok(hk)
 }
 
-fn vk_for(part: &str) -> Result<u32, String> {
+pub(crate) fn vk_for(part: &str) -> Result<u32, String> {
     let named = match part {
         "space" => Some(0x20),
         "tab" => Some(0x09),
@@ -180,6 +180,24 @@ fn vk_for(part: &str) -> Result<u32, String> {
         }
         if c.is_ascii_digit() {
             return Ok(c as u32);
+        }
+        // The shortcut dialog hands back a chord whose key is the character it types.
+        let punctuation = match c {
+            b';' => Some(0xBA),
+            b'=' => Some(0xBB),
+            b',' => Some(0xBC),
+            b'-' => Some(0xBD),
+            b'.' => Some(0xBE),
+            b'/' => Some(0xBF),
+            b'`' => Some(0xC0),
+            b'[' => Some(0xDB),
+            b'\\' => Some(0xDC),
+            b']' => Some(0xDD),
+            b'\'' => Some(0xDE),
+            _ => None,
+        };
+        if let Some(vk) = punctuation {
+            return Ok(vk);
         }
     }
     Err(format!("'{part}' is not a key I know; try letters, digits, F1-F24, or names like space or pageup"))

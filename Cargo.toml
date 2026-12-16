@@ -23,7 +23,7 @@ flate2 = "1"
 hound = "3"
 wxdragon = { version = "0.9", optional = true }
 live-region = { version = "0.3", optional = true }
-wx-utils = { version = "0.5", optional = true }
+wx-utils = { version = "0.5", optional = true, features = ["shortcuts"] }
 
 [target.'cfg(windows)'.dependencies]
 cpal = "0.15"
