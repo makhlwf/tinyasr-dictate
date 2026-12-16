@@ -394,6 +394,13 @@ fn build(app: App) {
     paragraphs.set_accessibility_label("Add paragraphs and line breaks");
     root.add(&paragraphs, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
+    let follow = CheckBox::builder(&panel)
+        .with_label("Follow the language being spoken, and switch models when it changes")
+        .with_value(settings.auto_language)
+        .build();
+    follow.set_accessibility_label("Follow the language being spoken");
+    root.add(&follow, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
     let sounds = CheckBox::builder(&panel)
         .with_label("Play a tone when listening starts and stops")
         .with_value(settings.sounds)
@@ -566,6 +573,7 @@ fn build(app: App) {
             let insert_value = insert.get_value();
             let copy_value = copy.get_value();
             let sounds_value = sounds.get_value();
+            let follow_value = follow.get_value();
             let paragraphs_value = paragraphs.get_value();
 
             let saved: Config = app.update(|c| {
@@ -577,6 +585,7 @@ fn build(app: App) {
                 c.insert_into_focused = insert_value;
                 c.copy_also = copy_value;
                 c.sounds = sounds_value;
+                c.auto_language = follow_value;
                 c.paragraphs = paragraphs_value;
             });
 
@@ -927,6 +936,12 @@ fn build(app: App) {
                             live_box.set_value(&text);
                         }
                         *shown = text;
+                    }
+                    Ev::Language(name) => {
+                        // A marker line, so he can tell where the language changed without it
+                        // ever reaching the transcript.
+                        live_box.append_text(&format!("\n[{name}]\n"));
+                        log_box.append_text(&format!("language: {name}\n"));
                     }
                     Ev::Listening(now) => {
                         let hotkey_text = app.settings().hotkey;

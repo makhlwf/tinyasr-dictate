@@ -40,6 +40,8 @@ pub enum Ev {
     },
     /// The text so far, as it is being recognized, for the window to show live.
     Live(String),
+    /// The language the identifier chose, by its spoken name.
+    Language(String),
     Error(String),
 }
 
@@ -146,13 +148,31 @@ fn dictate(
     }
 
     let _ = events.send(Ev::Status(format!("Loading the {model_id} model…")));
-    let models = store.get(&model_id, config.paragraphs)?;
 
-    let mut options = tinyasr::Options::default();
-    options.beam = (config.beam.max(1)) as usize;
-    options.start_lang = config.language.clone();
-    let language = config.language.as_str();
-    let mut session = Session::new(&models, &[language], options);
+    // The language identifier, when following the spoken language is on. Anything wrong with
+    // it only turns the feature off for this utterance; dictation carries on as it was.
+    let lid = if config.auto_language {
+        let loaded = store.lid_path().and_then(|path| {
+            std::fs::read(&path).map_err(|e| format!("the language identifier could not be read: {e}"))
+        });
+        match loaded {
+            Ok(bytes) => match tinyasr::lid::Model::from_bytes(&bytes) {
+                Ok(model) => Some(model),
+                Err(e) => {
+                    config::log(&format!("language following is off: {e}"));
+                    let _ = events.send(Ev::Status(format!("Language following is off: {e}")));
+                    None
+                }
+            },
+            Err(e) => {
+                config::log(&format!("language following is off: {e}"));
+                let _ = events.send(Ev::Status(format!("Language following is off: {e}")));
+                None
+            }
+        }
+    } else {
+        None
+    };
 
     let (audio_tx, audio_rx) = channel::<Vec<f32>>();
     let capture = crate::audio::start(audio_tx).map_err(|e| format!("{e}"))?;
@@ -167,40 +187,98 @@ fn dictate(
     let mut last_live = String::new();
     let mut last_live_at = std::time::Instant::now();
     let mut stopping = false;
-    while !stopping {
-        match cmds.recv_timeout(Duration::from_millis(20)) {
-            Ok(Cmd::Stop) | Ok(Cmd::Toggle) => stopping = true,
-            Ok(Cmd::Shutdown) => {
-                drop(capture);
-                return Ok(None);
+    let mut current_model = model_id;
+    let mut language = config.language.clone();
+    let mut sentence: Vec<f32> = Vec::new();
+
+    // One session at a time: a session belongs to one model, and Arabic and English live in
+    // different ones. A switch drops this session and starts the other model at a sentence
+    // end, which is why it can never cut a sentence in half.
+    'utterance: loop {
+        let models = store.get(&current_model, config.paragraphs)?;
+        let mut options = tinyasr::Options::default();
+        options.beam = (config.beam.max(1)) as usize;
+        options.start_lang = language.clone();
+        let mut session = Session::new(&models, &[language.as_str()], options);
+
+        loop {
+            if stopping {
+                break;
             }
-            Ok(_) | Err(RecvTimeoutError::Timeout) => {}
-            Err(RecvTimeoutError::Disconnected) => {
-                drop(capture);
-                return Ok(None);
+            match cmds.recv_timeout(Duration::from_millis(20)) {
+                Ok(Cmd::Stop) | Ok(Cmd::Toggle) => stopping = true,
+                Ok(Cmd::Shutdown) => {
+                    drop(capture);
+                    return Ok(None);
+                }
+                Ok(_) | Err(RecvTimeoutError::Timeout) => {}
+                Err(RecvTimeoutError::Disconnected) => {
+                    drop(capture);
+                    return Ok(None);
+                }
             }
-        }
-        while let Ok(block) = audio_rx.try_recv() {
-            collect(&mut words, session.push(&block));
-            // The window shows the words as they arrive, but not on every chunk: a screen
-            // reader cannot keep up with that, and neither can a reader.
-            if last_live_at.elapsed() >= Duration::from_millis(150) {
-                let text = join_words(&words);
-                if text != last_live {
-                    last_live = text.clone();
-                    last_live_at = std::time::Instant::now();
-                    let _ = events.send(Ev::Live(text));
+            while let Ok(block) = audio_rx.try_recv() {
+                if lid.is_some() {
+                    sentence.extend_from_slice(&block);
+                }
+                let pushed = session.push(&block);
+                let mut ended = false;
+                for event in &pushed {
+                    if let Event::Eou { p, .. } = event {
+                        if *p >= 0.5 {
+                            ended = true;
+                        }
+                    }
+                }
+                collect(&mut words, pushed);
+                // The window shows the words as they arrive, but not on every chunk: a screen
+                // reader cannot keep up with that, and neither can a reader.
+                if last_live_at.elapsed() >= Duration::from_millis(150) {
+                    let text = join_words(&words);
+                    if text != last_live {
+                        last_live = text.clone();
+                        last_live_at = std::time::Instant::now();
+                        let _ = events.send(Ev::Live(text));
+                    }
+                }
+                if ended {
+                    if let Some(identifier) = lid.as_ref() {
+                        match heard_language(identifier, &sentence, &language) {
+                            Some(next) if next.code != language && next.model != current_model => {
+                                let _ = events.send(Ev::Language(next.name.clone()));
+                                let _ = events.send(Ev::Status(format!(
+                                    "Heard {}; switching to it.",
+                                    next.name
+                                )));
+                                config::log(&format!(
+                                    "language switch: {} ({}) after {} samples",
+                                    next.name,
+                                    next.code,
+                                    sentence.len()
+                                ));
+                                sentence.clear();
+                                current_model = next.model.to_string();
+                                language = next.code;
+                                continue 'utterance;
+                            }
+                            _ => sentence.clear(),
+                        }
+                    }
                 }
             }
         }
+
+        // Stopping: everything still in the queue belongs to this session.
+        while let Ok(block) = audio_rx.try_recv() {
+            collect(&mut words, session.push(&block));
+        }
+        let _ = events.send(Ev::Status("Finishing…".to_string()));
+        collect(&mut words, session.finish());
+        break 'utterance;
     }
 
     drop(capture);
-    while let Ok(block) = audio_rx.try_recv() {
-        collect(&mut words, session.push(&block));
-    }
-    let _ = events.send(Ev::Status("Finishing…".to_string()));
-    collect(&mut words, session.finish());
+
     let final_text = join_words(&words);
     if final_text != last_live {
         let _ = events.send(Ev::Live(final_text));
@@ -210,6 +288,58 @@ fn dictate(
     }
     let _ = events.send(Ev::Listening(false));
     Ok(Some(join_words(&words)))
+}
+
+/// A language the identifier is sure enough about to change model for.
+struct Heard {
+    code: String,
+    name: String,
+    model: &'static str,
+}
+
+/// What the language identifier makes of `audio`, or nothing when it is not sure enough.
+///
+/// The rules are deliberately strict, because a wrong switch costs the rest of the sentence:
+/// the best language needs 0.55 of the probability, and needs to beat the language in use by
+/// 0.25. Anything less keeps the current model, so the app does not flip back and forth on a
+/// short or noisy sentence.
+fn heard_language(identifier: &tinyasr::lid::Model, audio: &[f32], current: &str) -> Option<Heard> {
+    const A_SECOND: usize = 16_000;
+    const TEN_SECONDS: usize = 16_000 * 10;
+    if audio.len() < A_SECOND {
+        return None;
+    }
+    let window = if audio.len() > TEN_SECONDS {
+        &audio[audio.len() - TEN_SECONDS..]
+    } else {
+        audio
+    };
+    let probabilities = identifier.predict(window, tinyasr::lid::Mode::Fast);
+    let ranked = identifier.top(&probabilities, 3);
+    let (best, best_p) = *ranked.first()?;
+    if best_p < 0.55 {
+        return None;
+    }
+    let current_p = identifier
+        .languages()
+        .iter()
+        .position(|code| code == current)
+        .map(|index| probabilities[index])
+        .unwrap_or(0.0);
+    if best_p - current_p < 0.25 {
+        return None;
+    }
+    let model = crate::catalog::model_for_code(best)?;
+    let name = crate::catalog::LANGUAGES
+        .iter()
+        .find(|language| language.code == best)
+        .map(|language| language.name.to_string())
+        .unwrap_or_else(|| best.to_string());
+    Some(Heard {
+        code: best.to_string(),
+        name,
+        model,
+    })
 }
 
 fn collect(words: &mut Vec<Word>, events: Vec<Event>) {

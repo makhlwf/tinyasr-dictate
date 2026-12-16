@@ -19,6 +19,8 @@ pub const UPSTREAM: &str = "8b01c3b21473ace649920802c28b4af8032a249e";
 
 pub const VAD_FILE: &str = "silero_vad.onnx";
 pub const PARA_FILE: &str = "tinypar.tpar";
+/// The language identifier, which is only downloaded when he turns language following on.
+pub const LID_FILE: &str = "tinylid.bin";
 
 fn url_for(name: &str) -> String {
     format!("https://raw.githubusercontent.com/dkaraush/tinyasr/{UPSTREAM}/models/{name}.gz")
@@ -26,14 +28,16 @@ fn url_for(name: &str) -> String {
 
 pub struct Store {
     dir: PathBuf,
-    cache: Mutex<Option<(String, Arc<Models>)>>,
+    /// The models in memory, most recently used last. Two is what following the spoken
+    /// language needs; more would only cost memory.
+    cache: Mutex<Vec<(String, Arc<Models>)>>,
 }
 
 impl Store {
     pub fn new(dir: PathBuf) -> Store {
         Store {
             dir,
-            cache: Mutex::new(None),
+            cache: Mutex::new(Vec::new()),
         }
     }
 
@@ -62,10 +66,12 @@ impl Store {
             .cache
             .lock()
             .map_err(|_| "the model cache is poisoned".to_string())?;
-        if let Some((cached_id, models)) = slot.as_ref() {
-            if cached_id == id {
-                return Ok(models.clone());
-            }
+        if let Some(index) = slot.iter().position(|(cached_id, _)| cached_id == id) {
+            // Move it to the end, so the least recently used one is the one let go.
+            let entry = slot.remove(index);
+            let models = entry.1.clone();
+            slot.push(entry);
+            return Ok(models);
         }
         let asr = fs::read(self.model_path(id)).map_err(|e| {
             format!(
@@ -98,7 +104,10 @@ impl Store {
             .clamp(1, 4);
         models.set_threads(threads);
         let models = Arc::new(models);
-        *slot = Some((id.to_string(), models.clone()));
+        slot.push((id.to_string(), models.clone()));
+        while slot.len() > 2 {
+            slot.remove(0);
+        }
         Ok(models)
     }
 
@@ -117,6 +126,17 @@ impl Store {
         }
         let target = self.model_path(id);
         self.download_to(&format!("{id}.tzf"), &target, progress)
+    }
+
+    /// The language identifier's file, downloaded the first time it is needed.
+    pub fn lid_path(&self) -> Result<PathBuf, String> {
+        let path = self.dir.join(LID_FILE);
+        if !path.is_file() {
+            fs::create_dir_all(&self.dir)
+                .map_err(|e| format!("could not create {}: {e}", self.dir.display()))?;
+            self.download_to("tinylid.bin", &path, &mut |_, _| {})?;
+        }
+        Ok(path)
     }
 
     fn download_to(

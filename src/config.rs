@@ -33,6 +33,8 @@ pub struct Config {
     pub server_port: u16,
     /// Use the tinypar paragraph model when it is downloaded.
     pub paragraphs: bool,
+    /// Follow the language being spoken, switching models at sentence ends. Experimental.
+    pub auto_language: bool,
     /// Play a short tone when listening starts and stops.
     pub sounds: bool,
 }
@@ -49,6 +51,7 @@ impl Default for Config {
             server_enabled: false,
             server_port: 8765,
             paragraphs: true,
+            auto_language: false,
             sounds: true,
         }
     }
