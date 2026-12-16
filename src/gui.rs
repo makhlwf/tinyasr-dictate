@@ -7,9 +7,11 @@ use crate::catalog;
 use crate::config::{self, Config};
 use crate::engine::{Cmd, Delivery, Ev};
 use live_region::{announce_with_priority, set_live_region, Priority};
+use wxdragon::widgets::checklistbox::CheckListBoxEventData;
 use wxdragon::prelude::{
-    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, ID_OK, ListBox, Menu,
-    MenuBar, MessageDialog, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
+    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, Frame, Gauge, ID_OK,
+    ID_YES, Menu,
+    MenuBar, MessageDialog, MessageDialogStyle, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
     TaskBarIcon, TaskBarIconType, TextCtrl, TextCtrlStyle, TextEntryDialog, Timer, WindowEventData,
     WindowEvents, WxWidget,
 };
@@ -113,19 +115,16 @@ fn chord_text(chord: &wx_utils::shortcuts::KeyChord) -> String {
     parts.join("+")
 }
 
-fn model_entries(app: &App, marked: &[bool]) -> Vec<String> {
+fn model_entries(app: &App) -> Vec<String> {
     catalog::MODELS
         .iter()
-        .enumerate()
-        .map(|(index, model)| {
+        .map(|model| {
             let languages: Vec<&str> = catalog::languages_of(model.id)
                 .iter()
                 .map(|l| l.name)
                 .collect();
             let installed = if app.store.installed(model.id) {
                 "downloaded"
-            } else if marked.get(index).copied().unwrap_or(false) {
-                "marked for download"
             } else {
                 "not downloaded"
             };
@@ -140,10 +139,25 @@ fn model_entries(app: &App, marked: &[bool]) -> Vec<String> {
         .collect()
 }
 
-fn fill_models(app: &App, models: &ListBox, marked: &[bool]) {
-    let entries = model_entries(app, marked);
-    let refs: Vec<&str> = entries.iter().map(|s| s.as_str()).collect();
-    models.set_items(&refs);
+/// Refill the list, keeping the boxes the user has already checked.
+fn fill_models(app: &App, models: &CheckListBox) {
+    let checked: Vec<String> = (0..models.get_count())
+        .filter(|index| models.is_checked(*index))
+        .filter_map(|index| models.get_string(index as usize))
+        .map(|row| row.split(' ').next().unwrap_or_default().to_string())
+        .collect();
+    models.clear();
+    for entry in model_entries(app) {
+        models.append(&entry);
+    }
+    for index in 0..models.get_count() {
+        if let Some(row) = models.get_string(index as usize) {
+            let id = row.split(' ').next().unwrap_or_default().to_string();
+            if checked.iter().any(|c| c == &id) {
+                models.check(index, true);
+            }
+        }
+    }
 }
 
 fn language_entries(app: &App) -> Vec<String> {
@@ -154,8 +168,9 @@ fn language_entries(app: &App) -> Vec<String> {
         .collect()
 }
 
-const MENU_SHOW: i32 = 9001;
-const MENU_TOGGLE: i32 = 9002;
+const TRAY_SHOW: i32 = 9100;
+const TRAY_TOGGLE: i32 = 9101;
+const TRAY_QUIT: i32 = 9102;
 const MENU_QUIT: i32 = 9003;
 const MENU_HIDE: i32 = 9004;
 const MENU_SERVER_START: i32 = 9010;
@@ -217,6 +232,17 @@ fn build(app: App) {
         .build();
     toggle.set_accessibility_label("Start or stop listening");
     root.add(&toggle, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    // Close and quit sit at the top, where he can find them without scrolling, and Alt+F4
+    // does exactly what the first of them does.
+    let hide_button = Button::builder(&panel)
+        .with_label("Close the window and keep listening")
+        .build();
+    hide_button.set_accessibility_label("Close the window and keep listening in the tray");
+    let quit_button = Button::builder(&panel).with_label("Quit tinyasr-dictate").build();
+    quit_button.set_accessibility_label("Quit tinyasr-dictate");
+    root.add(&hide_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    root.add(&quit_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let language_caption = StaticText::builder(&panel).with_label("Language").build();
     language_caption.set_accessibility_label("Language heading");
@@ -293,25 +319,51 @@ fn build(app: App) {
 
     let models_caption = StaticText::builder(&panel).with_label("Models").build();
     models_caption.set_accessibility_label("Models heading");
-    let marked: std::rc::Rc<std::cell::RefCell<Vec<bool>>> =
-        std::rc::Rc::new(std::cell::RefCell::new(vec![false; catalog::MODELS.len()]));
-    let models = ListBox::builder(&panel)
-        .with_choices(model_entries(&app, &marked.borrow()))
+    let models = CheckListBox::builder(&panel)
+        .with_choices(model_entries(&app))
         .with_size(Size::new(-1, 190))
         .build();
-    models.set_accessibility_label("Models. Mark the ones to download, then install them");
-    let mark_button = Button::builder(&panel)
-        .with_label("Mark or unmark the selected model")
-        .build();
-    mark_button.set_accessibility_label("Mark or unmark the selected model for download");
+    models.set_accessibility_label("Models. Press Space to check the ones to download");
     let install_button = Button::builder(&panel)
-        .with_label("Install the marked models")
+        .with_label("Install the checked models")
         .build();
-    install_button.set_accessibility_label("Install the marked models");
+    install_button.set_accessibility_label("Install the checked models");
     root.add(&models_caption, 0, SizerFlag::All, GAP);
     root.add(&models, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    root.add(&mark_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&install_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    // The download window: a gauge, the line being worked on, and a text box he can browse.
+    let download_window = Frame::builder()
+        .with_title("Downloading models")
+        .with_size(Size::new(620, 420))
+        .build();
+    let download_panel = Panel::builder(&download_window).build();
+    let download_sizer = BoxSizer::builder(Orientation::Vertical).build();
+    let download_line = StaticText::builder(&download_panel)
+        .with_label("Nothing is downloading.")
+        .build();
+    download_line.set_accessibility_label("What is downloading now");
+    let download_gauge = Gauge::builder(&download_panel).with_range(1000).build();
+    download_gauge.set_accessibility_label("Download progress");
+    let download_caption = StaticText::builder(&download_panel)
+        .with_label("What has happened, newest last")
+        .build();
+    download_caption.set_accessibility_label("Download log heading");
+    let download_log = TextCtrl::builder(&download_panel)
+        .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
+        .with_size(Size::new(-1, 220))
+        .build();
+    download_log.set_accessibility_label("Download log, one line per event");
+    let download_cancel = Button::builder(&download_panel).with_label("Cancel").build();
+    download_cancel.set_accessibility_label("Cancel the download, or close this window");
+    download_sizer.add(&download_line, 0, SizerFlag::Expand | SizerFlag::All, GAP);
+    download_sizer.add(&download_gauge, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    download_sizer.add(&download_caption, 0, SizerFlag::All, GAP);
+    download_sizer.add(&download_log, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    download_sizer.add(&download_cancel, 0, SizerFlag::Expand | SizerFlag::All, GAP);
+    download_panel.set_sizer(download_sizer, true);
+    let download_shown = std::rc::Rc::new(std::cell::Cell::new(0usize));
+    let download_done = std::rc::Rc::new(std::cell::Cell::new(false));
 
     let log_caption = StaticText::builder(&panel).with_label("Log").build();
     log_caption.set_accessibility_label("Log heading");
@@ -322,15 +374,6 @@ fn build(app: App) {
     log_box.set_accessibility_label("Log");
     root.add(&log_caption, 0, SizerFlag::All, GAP);
     root.add(&log_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let hide_button = Button::builder(&panel)
-        .with_label("Hide to the tray icon")
-        .build();
-    hide_button.set_accessibility_label("Hide to the tray icon");
-    let quit_button = Button::builder(&panel).with_label("Quit").build();
-    quit_button.set_accessibility_label("Quit tinyasr-dictate");
-    root.add(&hide_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    root.add(&quit_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let file_menu = Menu::builder()
         .append_item(MENU_HIDE, "Hide to the tray icon", "Keep waiting for the hotkey with no window")
@@ -464,31 +507,23 @@ fn build(app: App) {
     }
 
     {
-        let app = app.clone();
-        let marked = marked.clone();
-        mark_button.on_click(move |_| {
-            let Some(index) = models.get_selection() else {
-                status.set_label("Pick a model in the list first.");
+        let models_for_toggle = models;
+        models.toggled(move |event: CheckListBoxEventData| {
+            let Some(index) = event.get_selection() else {
                 return;
             };
-            let at = index as usize;
-            let (state, count) = {
-                let mut flags = marked.borrow_mut();
-                if at >= flags.len() {
-                    status.set_label("Pick a model in the list first.");
-                    return;
-                }
-                flags[at] = !flags[at];
-                let count = flags.iter().filter(|m| **m).count();
-                (flags[at], count)
-            };
-            fill_models(&app, &models, &marked.borrow());
-            models.set_selection(index, true);
-            let name = catalog::MODELS[at].id;
-            let note = if state {
-                format!("{name} marked for download. {count} marked in all.")
+            let checked = event.is_checked().unwrap_or(false);
+            let name = models_for_toggle
+                .get_string(index as usize)
+                .and_then(|row| row.split(' ').next().map(|word| word.to_string()))
+                .unwrap_or_else(|| format!("model {}", index + 1));
+            let count = (0..models_for_toggle.get_count())
+                .filter(|index| models_for_toggle.is_checked(*index))
+                .count();
+            let note = if checked {
+                format!("{name} checked. {count} checked in all.")
             } else {
-                format!("{name} unmarked. {count} marked in all.")
+                format!("{name} unchecked. {count} checked in all.")
             };
             say(&status, &note, Priority::Medium);
             log_box.append_text(&format!("{note}\n"));
@@ -497,101 +532,76 @@ fn build(app: App) {
 
     {
         let app = app.clone();
-        let marked = marked.clone();
+        let download_shown = download_shown.clone();
+        let download_done = download_done.clone();
         install_button.on_click(move |_| {
-            let chosen: Vec<String> = catalog::MODELS
-                .iter()
-                .enumerate()
-                .filter(|(index, _)| marked.borrow().get(*index).copied().unwrap_or(false))
-                .map(|(_, model)| model.id.to_string())
+            let chosen: Vec<String> = (0..models.get_count())
+                .filter(|index| models.is_checked(*index))
+                .filter_map(|index| models.get_string(index as usize))
+                .map(|row| row.split(' ').next().unwrap_or_default().to_string())
+                .filter(|id| !id.is_empty())
                 .collect();
             if chosen.is_empty() {
                 say(
                     &status,
-                    "Mark one or more models in the list first, with the mark button.",
+                    "Check one or more models in the list first, with the space bar.",
                     Priority::Medium,
                 );
                 return;
             }
-            let names = chosen.join(", ");
-            let count = chosen.len();
-            log_box.append_text(&format!("installing {names}\n"));
-            let store = app.store.clone();
-            let app_after = app.clone();
-            let marked_after = marked.clone();
-            wx_utils::progress::run_with_progress(
-                &frame,
-                "Downloading models",
-                &format!("Getting {names}"),
-                move |progress| {
-                    let mut done: Vec<String> = Vec::new();
-                    let mut failed: Vec<String> = Vec::new();
-                    for (index, model) in chosen.iter().enumerate() {
-                        if progress.is_cancelled() {
-                            break;
-                        }
-                        progress.set_message(&format!("Getting {model}, {} of {count}", index + 1));
-                        progress.set(0, None);
-                        let outcome = store.install(model, &mut |written, total| {
-                            progress.set(written, if total > 0 { Some(total) } else { None });
-                        });
-                        match outcome {
-                            Ok(()) => done.push(model.clone()),
-                            Err(e) => failed.push(format!("{model} ({e})")),
-                        }
-                    }
-                    (done, failed)
-                },
-                move |(done, failed), ended| {
-                    {
-                        let mut flags = marked_after.borrow_mut();
-                        for (index, model) in catalog::MODELS.iter().enumerate() {
-                            if let Some(flag) = flags.get_mut(index) {
-                                if app_after.store.installed(model.id) {
-                                    *flag = false;
-                                }
-                            }
-                        }
-                    }
-                    fill_models(&app_after, &models, &marked_after.borrow());
-                    let languages = language_entries(&app_after);
-                    language.clear();
-                    for entry in &languages {
-                        language.append(entry);
-                    }
-                    if !languages.is_empty() {
-                        language.set_selection(0);
-                    }
-                    let mut note = String::new();
-                    if !done.is_empty() {
-                        note.push_str(&format!("Downloaded {}.", done.join(", ")));
-                    }
-                    if !failed.is_empty() {
-                        note.push_str(&format!(" Could not download {}.", failed.join("; ")));
-                    }
-                    if ended == wx_utils::progress::Ended::Cancelled {
-                        note.push_str(" Stopped when you pressed Cancel.");
-                    }
-                    if note.trim().is_empty() {
-                        note = "Nothing was downloaded.".to_string();
-                    }
-                    let urgency = if failed.is_empty() {
-                        Priority::Medium
-                    } else {
-                        Priority::High
-                    };
-                    say(&status, &note, urgency);
-                    log_box.append_text(&format!("{note}\n"));
-                },
+            download_log.set_value("");
+            download_shown.set(0);
+            download_done.set(false);
+            download_cancel.set_label("Cancel");
+            download_line.set_label("Starting");
+            download_gauge.set_value(0);
+            download_window.show(true);
+            download_window.centre();
+            say(
+                &status,
+                &format!(
+                    "Getting {}. The download window shows what is happening.",
+                    chosen.join(", ")
+                ),
+                Priority::Medium,
+            );
+            app.download_models(chosen);
+        });
+    }
+
+    {
+        let app = app.clone();
+        let download_done = download_done.clone();
+        download_cancel.on_click(move |_| {
+            if download_done.get() {
+                download_window.show(false);
+                app.clear_download();
+                return;
+            }
+            app.cancel_download();
+            say(
+                &status,
+                "Stopping after the model being downloaded now.",
+                Priority::Medium,
             );
         });
     }
 
+    {
+        let window = download_window;
+        window.on_close(move |event| {
+            window.show(false);
+            if let WindowEventData::General(inner) = event {
+                inner.veto();
+            }
+        });
+    }
+
     let mut tray_menu = Menu::builder()
-        .append_item(MENU_SHOW, "Show the window", "Bring the window back")
-        .append_item(MENU_TOGGLE, "Start or stop listening", "Same as the hotkey")
+        .append_item(TRAY_SHOW, "Show the window", "Bring the window back")
+        .append_item(TRAY_TOGGLE, "Start or stop listening", "Same as the hotkey")
         .append_separator()
-        .append_item(MENU_QUIT, "Quit tinyasr-dictate", "Stop the app completely")
+        .append_item(TRAY_QUIT, "Quit tinyasr-dictate", "Stop the app completely")
         .build();
     let tray = TaskBarIcon::builder()
         .with_icon_type(TaskBarIconType::CustomStatusItem)
@@ -602,11 +612,22 @@ fn build(app: App) {
     {
         let app = app.clone();
         tray.on_menu(move |event| match event.get_id() {
-            MENU_SHOW => frame.show(true),
-            MENU_TOGGLE => app.engine.send(Cmd::Toggle),
-            MENU_QUIT => {
-                app.shutdown();
-                std::process::exit(0);
+            TRAY_SHOW => frame.show(true),
+            TRAY_TOGGLE => app.engine.send(Cmd::Toggle),
+            TRAY_QUIT => {
+                // The tray menu can be opened with the keyboard, and an accidental selection
+                // there must not end the app without a word.
+                let ask = MessageDialog::builder(
+                    &frame,
+                    "Quit tinyasr-dictate? It stops listening until you start it again.",
+                    "Quit",
+                )
+                .with_style(MessageDialogStyle::YesNo)
+                .build();
+                if ask.show_modal() == ID_YES {
+                    app.shutdown();
+                    std::process::exit(0);
+                }
             }
             _ => {}
         });
@@ -723,6 +744,52 @@ fn build(app: App) {
     {
         let app = app.clone();
         timer.on_tick(move |_| {
+            if let Some(state) = app.download_state() {
+                download_line.set_label(&state.label);
+                let fraction = if state.total > 0 {
+                    state.done as f64 / state.total as f64
+                } else {
+                    0.0
+                };
+                download_gauge.set_value((fraction * 1000.0) as i32);
+                let shown = download_shown.get();
+                for line in state.lines.iter().skip(shown) {
+                    download_log.append_text(&format!("{line}\n"));
+                }
+                download_shown.set(state.lines.len());
+                if state.finished && !download_done.get() {
+                    download_done.set(true);
+                    download_cancel.set_label("Close");
+                    download_line.set_label("Finished. Press Close to put this window away.");
+                    fill_models(&app, &models);
+                    let languages = language_entries(&app);
+                    language.clear();
+                    for entry in &languages {
+                        language.append(entry);
+                    }
+                    if !languages.is_empty() {
+                        language.set_selection(0);
+                    }
+                    let failed = state
+                        .lines
+                        .iter()
+                        .filter(|line| line.starts_with("Failed"))
+                        .count();
+                    let note = if failed == 0 {
+                        "The downloads finished.".to_string()
+                    } else {
+                        format!("{failed} could not be downloaded. The download window lists them.")
+                    };
+                    let urgency = if failed == 0 {
+                        Priority::Medium
+                    } else {
+                        Priority::High
+                    };
+                    say(&status, &note, urgency);
+                    log_box.append_text(&format!("{note}\n"));
+                }
+            }
+
             for event in app.engine.poll() {
                 match event {
                     Ev::Status(text) => say(&status, &text, Priority::Medium),

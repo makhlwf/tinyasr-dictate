@@ -36,7 +36,9 @@ jobs:
             target/release/wxWidgets
             target/release/wxwidgets_cmake_build
             target/release/wxdragon_sys_cmake_build
-          key: wxwidgets-3.3.4-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          # Not keyed on Cargo.lock: adding a dependency should not throw away a twenty
+          # minute wxWidgets build. The version in the key is what matters.
+          key: wxwidgets-3.3.4-${{ runner.os }}
 
       # The updater compares the running version against the release tag, so the
       # version compiled in has to be the tag rather than whatever Cargo.toml says.
