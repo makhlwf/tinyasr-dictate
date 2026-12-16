@@ -47,16 +47,17 @@ object Engine {
 
     fun start(context: Context, scope: CoroutineScope, language: String = "") {
         if (pollJob != null) return
+        Strings.load(context)
         val dataDir = File(context.filesDir, "tinyasr-dictate").apply { mkdirs() }
         val started = JSONObject(Native.nativeStart(dataDir.absolutePath, language))
         if (!started.optBoolean("ok")) {
             _state.value = _state.value.copy(
-                status = "The engine did not start",
+                status = Strings.t("The engine did not start"),
                 error = started.optString("error", "unknown error"),
             )
             return
         }
-        _state.value = _state.value.copy(ready = true, status = "Ready")
+        _state.value = _state.value.copy(ready = true, status = Strings.t("Ready"))
         pollJob = scope.launch(Dispatchers.Default) {
             while (true) {
                 drain()
@@ -81,7 +82,9 @@ object Engine {
                 "listening" -> state = state.copy(listening = event.optBoolean("on"))
                 "live" -> state = state.copy(live = event.optString("text"))
                 "status" -> state = state.copy(status = event.optString("text"))
-                "language" -> state = state.copy(status = "Language: ${event.optString("name")}")
+                "language" -> state = state.copy(
+                    status = Strings.t("Language: %s", event.optString("name")),
+                )
                 "error" -> state = state.copy(error = event.optString("text"))
                 "transcript" -> state = state.copy(transcript = event.optString("text"))
             }
@@ -98,15 +101,26 @@ object Engine {
                 "tone" -> tone(action.optString("tone"))
                 "note" -> {
                     val text = action.optString("text")
-                    state = state.copy(status = text)
                     // "download <id> <done>/<total>": the engine says how far a download has
-                    // got, and the screen shows it on the model's own row.
+                    // got. Those are machine words, so they are never shown: the row gets the
+                    // numbers and the status line gets a sentence with a language name and
+                    // megabytes in it.
                     val parts = text.split(' ')
                     if (parts.size == 3 && parts[0] == "download") {
                         val pair = parts[2].split('/')
                         val done = pair.getOrNull(0)?.toLongOrNull() ?: 0L
                         val total = pair.getOrNull(1)?.toLongOrNull() ?: 0L
                         _progress.value = _progress.value + (parts[1] to (done to total))
+                        state = state.copy(
+                            status = Strings.t(
+                                "Downloading %s, %s of %s megabytes",
+                                languageName(parts[1]),
+                                (done / 1_000_000).toString(),
+                                (total / 1_000_000).toString(),
+                            ),
+                        )
+                    } else {
+                        state = state.copy(status = text)
                     }
                 }
             }
@@ -133,8 +147,15 @@ object Engine {
     fun models(): List<JSONObject> {
         val reply = JSONObject(Native.nativeModels())
         val list = reply.optJSONArray("models") ?: return emptyList()
-        return (0 until list.length()).map { list.getJSONObject(it) }
+        val models = (0 until list.length()).map { list.getJSONObject(it) }
+        names = models.associate { it.optString("id") to it.optString("name") }
+        return models
     }
+
+    /** The language names of the catalogue, so a sentence can name a language and not a file. */
+    private var names: Map<String, String> = emptyMap()
+
+    private fun languageName(id: String): String = names[id] ?: id
 
     /**
      * Download and install one model. Blocking, so call it off the main thread.

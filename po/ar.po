@@ -258,3 +258,75 @@ msgstr "ستكون النافذة بـ%s بعد إعادة التشغيل."
 msgid "That language is not in this build."
 msgstr "هذه اللغة غير موجودة في هذا الإصدار."
 
+msgid "The engine did not start"
+msgstr "لم يبدأ المحرّك"
+
+msgid "Ready"
+msgstr "جاهز"
+
+msgid "Language: %s"
+msgstr "اللغة: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "جارٍ تنزيل %s، %s من %s ميغابايت"
+
+msgid "Status: %s"
+msgstr "الحالة: %s"
+
+msgid "Error: %s"
+msgstr "خطأ: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "أوقف الاستماع وحوّل إلى نص"
+
+msgid "Start listening"
+msgstr "ابدأ الاستماع"
+
+msgid "Stop listening"
+msgstr "أوقف الاستماع"
+
+msgid "Keep dictation running in the background"
+msgstr "أبقِ الإملاء يعمل في الخلفية"
+
+msgid "Dictate in the background"
+msgstr "أملِ في الخلفية"
+
+msgid "Stop the background dictation"
+msgstr "أوقف الإملاء في الخلفية"
+
+msgid "Stop background dictation"
+msgstr "أوقف الإملاء في الخلفية"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "افتح إعدادات إمكانية الوصول لتُكتب الكلمات في التطبيقات الأخرى"
+
+msgid "Allow typing into other apps"
+msgstr "اسمح بالكتابة في التطبيقات الأخرى"
+
+msgid "Live text: %s"
+msgstr "النص المباشر: %s"
+
+msgid "Version %s"
+msgstr "الإصدار %s"
+
+msgid "%s, %s, installed"
+msgstr "%s، %s، مُنزّل"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s، قيد التنزيل، %s بالمئة"
+
+msgid "%s, downloading"
+msgstr "%s، قيد التنزيل"
+
+msgid "%s, download failed: %s"
+msgstr "%s، فشل التنزيل: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s، %s، غير مُنزّل"
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "%s megabytes"
+msgstr "%s ميغابايت"
+
