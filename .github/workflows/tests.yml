@@ -157,15 +157,21 @@ jobs:
       - name: Build the window
         run: cargo build -p tinyasr-dictate
 
+      # XDG_DATA_HOME is where the window keeps its settings and log on Linux, so the run can
+      # choose the settings it starts with instead of inheriting whatever is in the home folder.
       - name: Read the tree in English
+        env:
+          XDG_DATA_HOME: ${{ github.workspace }}/.testdata-en
         run: |
           xvfb-run -a dbus-run-session -- python3 tools/dump_desktop_tree.py target/debug/tinyasr-dictate tree.xml 120
           python3 tools/check_desktop_ui.py tree.xml
 
       - name: Read the tree in Arabic
+        env:
+          XDG_DATA_HOME: ${{ github.workspace }}/.testdata-ar
         run: |
-          mkdir -p target/debug/tinyasr-dictate
-          printf '{"language_ui":"ar"}' > target/debug/tinyasr-dictate/config.json
+          mkdir -p "$XDG_DATA_HOME/tinyasr-dictate"
+          printf '{"language_ui":"ar"}' > "$XDG_DATA_HOME/tinyasr-dictate/config.json"
           xvfb-run -a dbus-run-session -- python3 tools/dump_desktop_tree.py target/debug/tinyasr-dictate tree-ar.xml 120
           python3 tools/check_desktop_ui.py tree-ar.xml --language ar
 
