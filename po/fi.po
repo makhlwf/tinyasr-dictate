@@ -1,0 +1,332 @@
+# Finnish translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s valittu. Yhteensä %s valittu."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s ei voitu ladata. Latausikkuna luettelee ne."
+
+msgid "%s could not be registered: %s"
+msgstr "%s ei voitu rekisteröidä: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s poistettu valinnasta. Yhteensä %s valittu."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Lisää kappaleet ja rivinvaihdot"
+
+msgid "Also copy it to the clipboard"
+msgstr "Kopioi myös leikepöydälle"
+
+msgid "Apply settings"
+msgstr "Käytä asetukset"
+
+msgid "Cancel"
+msgstr "Peruuta"
+
+msgid "Cancel this, or close this window"
+msgstr "Peruuta tämä tai sulje tämä ikkuna"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Valitse purettava äänitiedosto"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Valitse pikanäppäin painamalla sitä"
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Close the window and keep listening"
+msgstr "Sulje ikkuna ja jatka kuuntelua"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Sulje ikkuna ja jatka kuuntelua ilmaisinalueella"
+
+msgid "Copied %s"
+msgstr "%s kopioitu"
+
+msgid "Dictation"
+msgstr "Sanelu"
+
+msgid "Downloading the %s model…"
+msgstr "Ladataan mallia %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Ladataan mallia %s… %s Mt"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Ladataan mallia %s… %s / %s Mt"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Valmis. Paina Sulje, niin tämä ikkuna poistuu."
+
+msgid "Follow the language being spoken"
+msgstr "Seuraa puhuttua kieltä"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Seuraa puhuttua kieltä ja vaihda malli, kun kieli vaihtuu"
+
+msgid "Hold %s down to talk."
+msgstr "Pidä %s painettuna ja puhu."
+
+msgid "Hotkey %s."
+msgstr "Pikanäppäin %s."
+
+msgid "Hotkey heading"
+msgstr "Otsikko pikanäppäin"
+
+msgid "Hotkey not changed: %s"
+msgstr "Pikanäppäintä ei vaihdettu: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Pikanäppäin, esimerkiksi control alt välilyönti"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Pikanäppäin, esimerkiksi ctrl+alt+välilyönti"
+
+msgid "How the hotkey works"
+msgstr "Näin pikanäppäin toimii"
+
+msgid "How the hotkey works heading"
+msgstr "Otsikko näin pikanäppäin toimii"
+
+msgid "Install the checked models"
+msgstr "Asenna valitut mallit"
+
+msgid "Language"
+msgstr "Kieli"
+
+msgid "Language heading"
+msgstr "Otsikko kieli"
+
+msgid "Language to listen in"
+msgstr "Kuuntelukieli"
+
+msgid "Loading the %s model…"
+msgstr "Ladataan mallia %s…"
+
+msgid "Log"
+msgstr "Loki"
+
+msgid "Log heading"
+msgstr "Otsikko loki"
+
+msgid "Log, one line per event"
+msgstr "Loki, yksi rivi tapahtumaa kohden"
+
+msgid "Models"
+msgstr "Mallit"
+
+msgid "Models heading"
+msgstr "Otsikko mallit"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Mallit. Paina välilyöntiä valitaksesi ladattavat"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Mitään ei kuulunut. Paina pikanäppäintä ja puhu."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Toista ääni, kun kuuntelu alkaa ja päättyy"
+
+msgid "Press %s to start and stop."
+msgstr "Paina %s aloittaaksesi ja lopettaaksesi."
+
+msgid "Progress"
+msgstr "Edistyminen"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Lopeta tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Valmis. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Valmis. Pidä %s painettuna ja puhu."
+
+msgid "Ready. Press %s and speak."
+msgstr "Valmis. Paina %s ja puhu."
+
+msgid "Server port set to %s."
+msgstr "Palvelimen portiksi asetettu %s."
+
+msgid "Server running at %s"
+msgstr "Palvelin käynnissä osoitteessa %s"
+
+msgid "Server stopped."
+msgstr "Palvelin pysäytetty."
+
+msgid "Start and stop listening"
+msgstr "Aloita ja lopeta kuuntelu"
+
+msgid "Starting."
+msgstr "Käynnistetään."
+
+msgid "Status"
+msgstr "Tila"
+
+msgid "Status heading"
+msgstr "Otsikko tila"
+
+msgid "Stopped. %s starts it again."
+msgstr "Pysäytetty. %s käynnistää sen uudelleen."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Se ei ole porttinumero väliltä 1024–65535."
+
+msgid "The endpoint is %s"
+msgstr "Osoite on %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Tiedostoa ei purettu. %s"
+
+msgid "The server could not start: %s"
+msgstr "Palvelin ei käynnistynyt: %s"
+
+msgid "The server did not start."
+msgstr "Palvelin ei käynnistynyt."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Palvelin ei ole käynnissä. Käynnistä se Palvelin-valikosta."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Tekstiä ei voitu kirjoittaa eikä kopioida. Se on lokissa."
+
+msgid "The text is in %s"
+msgstr "Teksti on tiedostossa %s"
+
+msgid "Transcribe an audio file"
+msgstr "Pura äänitiedosto tekstiksi"
+
+msgid "Transcribe an audio file…"
+msgstr "Pura äänitiedosto tekstiksi…"
+
+msgid "Type the text into the focused window"
+msgstr "Kirjoita teksti aktiiviseen ikkunaan"
+
+msgid "What has happened, newest last"
+msgstr "Mitä on tapahtunut, uusin viimeisenä"
+
+msgid "What is happening now"
+msgstr "Mitä tapahtuu nyt"
+
+msgid "What it hears, as you speak"
+msgstr "Mitä se kuulee, kun puhut"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Otsikko mitä se kuulee, kun puhut"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Mitä se kuulee, kun puhut. Selaa nuolilla sanellessasi."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s Mt - %s"
+
+msgid "downloaded"
+msgstr "ladattu"
+
+msgid "not downloaded"
+msgstr "ei ladattu"
+
+msgid "Follow the computer"
+msgstr "Seuraa tietokonetta"
+
+msgid "Use the language the computer is set to"
+msgstr "Käytä kieltä, joka tietokoneelle on asetettu"
+
+msgid "&Interface language"
+msgstr "&Käyttöliittymän kieli"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Uudelleenkäynnistyksen jälkeen ikkuna seuraa tietokoneen kieltä."
+
+msgid "The window will be in %s after a restart."
+msgstr "Uudelleenkäynnistyksen jälkeen ikkuna on kielellä %s."
+
+msgid "That language is not in this build."
+msgstr "Sitä kieltä ei ole tässä versiossa."
+
+msgid "The engine did not start"
+msgstr "Moottori ei käynnistynyt"
+
+msgid "Ready"
+msgstr "Valmis"
+
+msgid "Language: %s"
+msgstr "Kieli: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Ladataan %s, %s / %s megatavua"
+
+msgid "Status: %s"
+msgstr "Tila: %s"
+
+msgid "Error: %s"
+msgstr "Virhe: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Lopeta kuuntelu ja pura tekstiksi"
+
+msgid "Start listening"
+msgstr "Aloita kuuntelu"
+
+msgid "Stop listening"
+msgstr "Lopeta kuuntelu"
+
+msgid "Keep dictation running in the background"
+msgstr "Jätä sanelu käyntiin taustalle"
+
+msgid "Dictate in the background"
+msgstr "Sanelu taustalla"
+
+msgid "Stop the background dictation"
+msgstr "Pysäytä taustasanelu"
+
+msgid "Stop background dictation"
+msgstr "Pysäytä taustasanelu"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Avaa esteettömyysasetukset, jotta sanat voi kirjoittaa muihin sovelluksiin"
+
+msgid "Allow typing into other apps"
+msgstr "Salli kirjoittaminen muihin sovelluksiin"
+
+msgid "Live text: %s"
+msgstr "Reaaliaikainen teksti: %s"
+
+msgid "Version %s"
+msgstr "Versio %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, asennettu"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, ladataan, %s prosenttia"
+
+msgid "%s, downloading"
+msgstr "%s, ladataan"
+
+msgid "%s, download failed: %s"
+msgstr "%s, lataus epäonnistui: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ei asennettu"
+
+msgid "Download"
+msgstr "Lataa"
+
+msgid "%s megabytes"
+msgstr "%s megatavua"
+

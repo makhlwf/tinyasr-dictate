@@ -1,0 +1,332 @@
+# Swedish translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s markerat. %s markerade totalt."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s kunde inte hämtas. Hämtningsfönstret listar dem."
+
+msgid "%s could not be registered: %s"
+msgstr "%s kunde inte registreras: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s avmarkerat. %s markerade totalt."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Lägg till stycken och radbrytningar"
+
+msgid "Also copy it to the clipboard"
+msgstr "Kopiera även till urklipp"
+
+msgid "Apply settings"
+msgstr "Använd inställningarna"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Cancel this, or close this window"
+msgstr "Avbryt detta, eller stäng det här fönstret"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Välj ljudfilen som ska skrivas ut"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Välj kortkommandot genom att trycka på det"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Close the window and keep listening"
+msgstr "Stäng fönstret och fortsätt lyssna"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Stäng fönstret och fortsätt lyssna i aktivitetsfältet"
+
+msgid "Copied %s"
+msgstr "%s kopierades"
+
+msgid "Dictation"
+msgstr "Diktering"
+
+msgid "Downloading the %s model…"
+msgstr "Hämtar modellen %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Hämtar modellen %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Hämtar modellen %s… %s av %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Klart. Tryck på Stäng för att ta bort det här fönstret."
+
+msgid "Follow the language being spoken"
+msgstr "Följ språket som talas"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Följ språket som talas och byt modell när det ändras"
+
+msgid "Hold %s down to talk."
+msgstr "Håll %s nedtryckt för att tala."
+
+msgid "Hotkey %s."
+msgstr "Kortkommando %s."
+
+msgid "Hotkey heading"
+msgstr "Rubrik kortkommando"
+
+msgid "Hotkey not changed: %s"
+msgstr "Kortkommandot ändrades inte: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Kortkommando, till exempel control alt blanksteg"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Kortkommando, till exempel ctrl+alt+blanksteg"
+
+msgid "How the hotkey works"
+msgstr "Så fungerar kortkommandot"
+
+msgid "How the hotkey works heading"
+msgstr "Rubrik så fungerar kortkommandot"
+
+msgid "Install the checked models"
+msgstr "Installera de markerade modellerna"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Language heading"
+msgstr "Rubrik språk"
+
+msgid "Language to listen in"
+msgstr "Språk att lyssna på"
+
+msgid "Loading the %s model…"
+msgstr "Läser in modellen %s…"
+
+msgid "Log"
+msgstr "Logg"
+
+msgid "Log heading"
+msgstr "Rubrik logg"
+
+msgid "Log, one line per event"
+msgstr "Logg, en rad per händelse"
+
+msgid "Models"
+msgstr "Modeller"
+
+msgid "Models heading"
+msgstr "Rubrik modeller"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modeller. Tryck på blanksteg för att markera dem som ska hämtas"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Inget hördes. Tryck på kortkommandot och tala."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Spela en ton när lyssnandet börjar och slutar"
+
+msgid "Press %s to start and stop."
+msgstr "Tryck på %s för att börja och sluta."
+
+msgid "Progress"
+msgstr "Förlopp"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Avsluta tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Klar. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Klar. Håll %s nedtryckt och tala."
+
+msgid "Ready. Press %s and speak."
+msgstr "Klar. Tryck på %s och tala."
+
+msgid "Server port set to %s."
+msgstr "Serverporten är %s."
+
+msgid "Server running at %s"
+msgstr "Servern körs på %s"
+
+msgid "Server stopped."
+msgstr "Servern stoppades."
+
+msgid "Start and stop listening"
+msgstr "Börja och sluta lyssna"
+
+msgid "Starting."
+msgstr "Startar."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status heading"
+msgstr "Rubrik status"
+
+msgid "Stopped. %s starts it again."
+msgstr "Stoppat. %s startar det igen."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Det är inte ett portnummer mellan 1024 och 65535."
+
+msgid "The endpoint is %s"
+msgstr "Adressen är %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Filen skrevs inte ut. %s"
+
+msgid "The server could not start: %s"
+msgstr "Servern kunde inte starta: %s"
+
+msgid "The server did not start."
+msgstr "Servern startade inte."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Servern körs inte. Starta den i menyn Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Texten kunde inte skrivas in eller kopieras. Den finns i loggen."
+
+msgid "The text is in %s"
+msgstr "Texten finns i %s"
+
+msgid "Transcribe an audio file"
+msgstr "Skriv ut en ljudfil"
+
+msgid "Transcribe an audio file…"
+msgstr "Skriv ut en ljudfil…"
+
+msgid "Type the text into the focused window"
+msgstr "Skriv in texten i det aktiva fönstret"
+
+msgid "What has happened, newest last"
+msgstr "Vad som har hänt, nyast sist"
+
+msgid "What is happening now"
+msgstr "Vad som händer nu"
+
+msgid "What it hears, as you speak"
+msgstr "Vad den hör medan du talar"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Rubrik vad den hör medan du talar"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Vad den hör medan du talar. Bläddra med piltangenterna när du dikterar."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "hämtad"
+
+msgid "not downloaded"
+msgstr "inte hämtad"
+
+msgid "Follow the computer"
+msgstr "Följ datorn"
+
+msgid "Use the language the computer is set to"
+msgstr "Använd språket datorn är inställd på"
+
+msgid "&Interface language"
+msgstr "&Gränssnittsspråk"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Efter en omstart följer fönstret datorns språk."
+
+msgid "The window will be in %s after a restart."
+msgstr "Efter en omstart är fönstret på %s."
+
+msgid "That language is not in this build."
+msgstr "Det språket finns inte i den här versionen."
+
+msgid "The engine did not start"
+msgstr "Motorn startade inte"
+
+msgid "Ready"
+msgstr "Klar"
+
+msgid "Language: %s"
+msgstr "Språk: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Hämtar %s, %s av %s megabyte"
+
+msgid "Status: %s"
+msgstr "Status: %s"
+
+msgid "Error: %s"
+msgstr "Fel: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Sluta lyssna och skriv ut"
+
+msgid "Start listening"
+msgstr "Börja lyssna"
+
+msgid "Stop listening"
+msgstr "Sluta lyssna"
+
+msgid "Keep dictation running in the background"
+msgstr "Låt dikteringen fortsätta i bakgrunden"
+
+msgid "Dictate in the background"
+msgstr "Diktera i bakgrunden"
+
+msgid "Stop the background dictation"
+msgstr "Stoppa bakgrundsdikteringen"
+
+msgid "Stop background dictation"
+msgstr "Stoppa bakgrundsdikteringen"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Öppna tillgänglighetsinställningarna så att orden kan skrivas in i andra appar"
+
+msgid "Allow typing into other apps"
+msgstr "Tillåt att skriva i andra appar"
+
+msgid "Live text: %s"
+msgstr "Livstext: %s"
+
+msgid "Version %s"
+msgstr "Version %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, installerad"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, hämtar, %s procent"
+
+msgid "%s, downloading"
+msgstr "%s, hämtar"
+
+msgid "%s, download failed: %s"
+msgstr "%s, hämtningen misslyckades: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, inte installerad"
+
+msgid "Download"
+msgstr "Hämta"
+
+msgid "%s megabytes"
+msgstr "%s megabyte"
+

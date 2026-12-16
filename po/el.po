@@ -1,0 +1,332 @@
+# Greek translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s επιλέχθηκε. Σύνολο επιλεγμένων: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "Δεν ήταν δυνατή η λήψη %s. Το παράθυρο λήψης τα απαριθμεί."
+
+msgid "%s could not be registered: %s"
+msgstr "Δεν ήταν δυνατή η καταχώριση %s: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s αποεπιλέχθηκε. Σύνολο επιλεγμένων: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Προσθήκη παραγράφων και αλλαγών γραμμής"
+
+msgid "Also copy it to the clipboard"
+msgstr "Αντιγραφή και στο πρόχειρο"
+
+msgid "Apply settings"
+msgstr "Εφαρμογή ρυθμίσεων"
+
+msgid "Cancel"
+msgstr "Άκυρο"
+
+msgid "Cancel this, or close this window"
+msgstr "Άκυρο σε αυτό ή κλείσιμο αυτού του παραθύρου"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Επιλέξτε το αρχείο ήχου για μεταγραφή"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Ορίστε τη συντόμευση πατώντας την"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Close the window and keep listening"
+msgstr "Κλείσιμο του παραθύρου και συνέχεια ακρόασης"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Κλείσιμο του παραθύρου και συνέχεια ακρόασης στη γραμμή εργασιών"
+
+msgid "Copied %s"
+msgstr "Το %s αντιγράφηκε"
+
+msgid "Dictation"
+msgstr "Υπαγόρευση"
+
+msgid "Downloading the %s model…"
+msgstr "Λήψη του μοντέλου %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Λήψη του μοντέλου %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Λήψη του μοντέλου %s… %s από %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Τέλος. Πατήστε Κλείσιμο για να φύγει αυτό το παράθυρο."
+
+msgid "Follow the language being spoken"
+msgstr "Ακολούθηση της γλώσσας που μιλιέται"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Ακολούθηση της γλώσσας που μιλιέται και αλλαγή μοντέλου όταν αλλάζει"
+
+msgid "Hold %s down to talk."
+msgstr "Κρατήστε πατημένο το %s για να μιλήσετε."
+
+msgid "Hotkey %s."
+msgstr "Συντόμευση %s."
+
+msgid "Hotkey heading"
+msgstr "Επικεφαλίδα συντόμευση"
+
+msgid "Hotkey not changed: %s"
+msgstr "Η συντόμευση δεν άλλαξε: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Συντόμευση, για παράδειγμα control alt διάστημα"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Συντόμευση, για παράδειγμα ctrl+alt+διάστημα"
+
+msgid "How the hotkey works"
+msgstr "Πώς λειτουργεί η συντόμευση"
+
+msgid "How the hotkey works heading"
+msgstr "Επικεφαλίδα πώς λειτουργεί η συντόμευση"
+
+msgid "Install the checked models"
+msgstr "Εγκατάσταση των επιλεγμένων μοντέλων"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Language heading"
+msgstr "Επικεφαλίδα γλώσσα"
+
+msgid "Language to listen in"
+msgstr "Γλώσσα ακρόασης"
+
+msgid "Loading the %s model…"
+msgstr "Φόρτωση του μοντέλου %s…"
+
+msgid "Log"
+msgstr "Μητρώο"
+
+msgid "Log heading"
+msgstr "Επικεφαλίδα μητρώο"
+
+msgid "Log, one line per event"
+msgstr "Μητρώο, μία γραμμή ανά συμβάν"
+
+msgid "Models"
+msgstr "Μοντέλα"
+
+msgid "Models heading"
+msgstr "Επικεφαλίδα μοντέλα"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Μοντέλα. Πατήστε διάστημα για να επιλέξετε όσα θα ληφθούν"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Δεν ακούστηκε τίποτα. Πατήστε τη συντόμευση και μιλήστε."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Αναπαραγωγή ήχου όταν αρχίζει και σταματά η ακρόαση"
+
+msgid "Press %s to start and stop."
+msgstr "Πατήστε %s για έναρξη και διακοπή."
+
+msgid "Progress"
+msgstr "Πρόοδος"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Έξοδος από το tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Έτοιμο. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Έτοιμο. Κρατήστε πατημένο το %s και μιλήστε."
+
+msgid "Ready. Press %s and speak."
+msgstr "Έτοιμο. Πατήστε %s και μιλήστε."
+
+msgid "Server port set to %s."
+msgstr "Η θύρα του διακομιστή ορίστηκε σε %s."
+
+msgid "Server running at %s"
+msgstr "Ο διακομιστής εκτελείται στο %s"
+
+msgid "Server stopped."
+msgstr "Ο διακομιστής σταμάτησε."
+
+msgid "Start and stop listening"
+msgstr "Έναρξη και διακοπή ακρόασης"
+
+msgid "Starting."
+msgstr "Γίνεται εκκίνηση."
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "Status heading"
+msgstr "Επικεφαλίδα κατάσταση"
+
+msgid "Stopped. %s starts it again."
+msgstr "Σταμάτησε. Το %s το ξεκινά ξανά."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Αυτό δεν είναι αριθμός θύρας από 1024 έως 65535."
+
+msgid "The endpoint is %s"
+msgstr "Η διεύθυνση είναι %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Το αρχείο δεν μεταγράφηκε. %s"
+
+msgid "The server could not start: %s"
+msgstr "Ο διακομιστής δεν μπόρεσε να ξεκινήσει: %s"
+
+msgid "The server did not start."
+msgstr "Ο διακομιστής δεν ξεκίνησε."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Ο διακομιστής δεν εκτελείται. Ξεκινήστε τον από το μενού Διακομιστής."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Το κείμενο δεν γράφτηκε ούτε αντιγράφηκε. Είναι στο μητρώο."
+
+msgid "The text is in %s"
+msgstr "Το κείμενο είναι στο %s"
+
+msgid "Transcribe an audio file"
+msgstr "Μεταγραφή αρχείου ήχου"
+
+msgid "Transcribe an audio file…"
+msgstr "Μεταγραφή αρχείου ήχου…"
+
+msgid "Type the text into the focused window"
+msgstr "Γράψιμο του κειμένου στο ενεργό παράθυρο"
+
+msgid "What has happened, newest last"
+msgstr "Τι συνέβη, το νεότερο τελευταίο"
+
+msgid "What is happening now"
+msgstr "Τι συμβαίνει τώρα"
+
+msgid "What it hears, as you speak"
+msgstr "Τι ακούει όσο μιλάτε"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Επικεφαλίδα τι ακούει όσο μιλάτε"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Τι ακούει όσο μιλάτε. Περιηγηθείτε με τα βέλη όσο υπαγορεύετε."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "ελήφθη"
+
+msgid "not downloaded"
+msgstr "δεν ελήφθη"
+
+msgid "Follow the computer"
+msgstr "Ακολούθηση του υπολογιστή"
+
+msgid "Use the language the computer is set to"
+msgstr "Χρήση της γλώσσας του υπολογιστή"
+
+msgid "&Interface language"
+msgstr "&Γλώσσα διεπαφής"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Μετά από επανεκκίνηση, το παράθυρο θα ακολουθεί τη γλώσσα του υπολογιστή."
+
+msgid "The window will be in %s after a restart."
+msgstr "Μετά από επανεκκίνηση, το παράθυρο θα είναι στα %s."
+
+msgid "That language is not in this build."
+msgstr "Αυτή η γλώσσα δεν υπάρχει σε αυτή την έκδοση."
+
+msgid "The engine did not start"
+msgstr "Η μηχανή δεν ξεκίνησε"
+
+msgid "Ready"
+msgstr "Έτοιμο"
+
+msgid "Language: %s"
+msgstr "Γλώσσα: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Λήψη %s, %s από %s megabyte"
+
+msgid "Status: %s"
+msgstr "Κατάσταση: %s"
+
+msgid "Error: %s"
+msgstr "Σφάλμα: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Διακοπή ακρόασης και μεταγραφή"
+
+msgid "Start listening"
+msgstr "Έναρξη ακρόασης"
+
+msgid "Stop listening"
+msgstr "Διακοπή ακρόασης"
+
+msgid "Keep dictation running in the background"
+msgstr "Να συνεχίσει η υπαγόρευση στο παρασκήνιο"
+
+msgid "Dictate in the background"
+msgstr "Υπαγόρευση στο παρασκήνιο"
+
+msgid "Stop the background dictation"
+msgstr "Διακοπή υπαγόρευσης στο παρασκήνιο"
+
+msgid "Stop background dictation"
+msgstr "Διακοπή υπαγόρευσης στο παρασκήνιο"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Άνοιγμα ρυθμίσεων προσβασιμότητας ώστε οι λέξεις να γράφονται σε άλλες εφαρμογές"
+
+msgid "Allow typing into other apps"
+msgstr "Να επιτρέπεται η γραφή σε άλλες εφαρμογές"
+
+msgid "Live text: %s"
+msgstr "Ζωντανό κείμενο: %s"
+
+msgid "Version %s"
+msgstr "Έκδοση %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, εγκατεστημένο"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, γίνεται λήψη, %s τοις εκατό"
+
+msgid "%s, downloading"
+msgstr "%s, γίνεται λήψη"
+
+msgid "%s, download failed: %s"
+msgstr "%s, η λήψη απέτυχε: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, δεν είναι εγκατεστημένο"
+
+msgid "Download"
+msgstr "Λήψη"
+
+msgid "%s megabytes"
+msgstr "%s megabyte"
+
