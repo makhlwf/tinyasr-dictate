@@ -22,6 +22,10 @@ pub struct Config {
     pub hotkey_hold: bool,
     /// Language code the app listens in, e.g. "ar" or "en".
     pub language: String,
+    /// Language of the app's own interface, e.g. "ar" or "de". Empty means follow the system.
+    /// This is not the dictation language: a person can read the window in Arabic and dictate
+    /// in English, and the two settings stay separate.
+    pub language_ui: String,
     /// Type the transcript into the focused window when it is not ours.
     pub insert_into_focused: bool,
     /// Also put the transcript on the clipboard.
@@ -45,6 +49,7 @@ impl Default for Config {
             hotkey: "ctrl+alt+space".to_string(),
             hotkey_hold: false,
             language: "ar".to_string(),
+            language_ui: String::new(),
             insert_into_focused: true,
             copy_also: true,
             beam: 4,

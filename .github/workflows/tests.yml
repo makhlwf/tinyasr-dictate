@@ -37,10 +37,18 @@ jobs:
       - name: Install the library the microphone needs
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libasound2-dev
+          # gettext is what turns po/*.po into the catalogs embedded in the binary; without it
+          # the build still succeeds and silently ships English only.
+          sudo apt-get install -y --no-install-recommends libasound2-dev gettext
 
       # No window in these: the engine, the models, the settings, the API server and the
       # file decoder, with the GUI feature off so nothing needs a display.
+      # A catalog whose msgid no longer exists, or whose translation dropped a %s, compiles
+      # without complaint and then shows the wrong thing or nothing. This catches both, and it
+      # needs no gettext.
+      - name: The translation catalogs match the code
+        run: python3 tools/check_translations.py
+
       - name: The tests that need no window
         run: cargo test --workspace --no-default-features
 
@@ -59,6 +67,11 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           key: tinyasr-dictate-check-windows
+
+      - name: Install gettext, which compiles the translation catalogs
+        run: |
+          choco install gettext --no-progress -y
+          "C:\Program Files\gettext-utils\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Cache the wxWidgets build
         uses: actions/cache@v6
@@ -84,7 +97,7 @@ jobs:
       - name: Install the libraries wxWidgets and the microphone need
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
+          sudo apt-get install -y --no-install-recommends gettext \
             libgtk-3-dev libasound2-dev cmake ninja-build pkg-config libsecret-1-dev \
             libjpeg-dev libtiff-dev libpng-dev libexpat1-dev \
             libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libxtst-dev
@@ -282,7 +295,13 @@ jobs:
             python3 tools/check_android_ui.py window.xml
             echo "--- the tree after the tap:"
             python3 tools/check_android_ui.py window-after.xml
-            grep -q "download failed" window-after.xml && { echo "the app reported a failed download in the row itself"; exit 1; }
+            # Written as an if, not as `grep ... && exit 1`: each line here is its own sh -c, and
+            # a failed grep as the last command makes the whole line exit 1, which failed the job
+            # on a healthy run.
+            if grep -q "download failed" window-after.xml; then
+              echo "the app reported a failed download in the row itself"
+              exit 1
+            fi
             grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; exit 1; }
 
       - name: Keep what the run showed

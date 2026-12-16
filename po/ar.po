@@ -1,0 +1,242 @@
+# Arabic translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%11==0 ? 4 : 5);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s محدّد. %s محدّد إجمالاً."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "تعذّر تنزيل %s. نافذة التنزيل تسردها."
+
+msgid "%s could not be registered: %s"
+msgstr "تعذّر تسجيل %s: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s غير محدّد. %s محدّد إجمالاً."
+
+msgid "Add paragraphs and line breaks"
+msgstr "أضف فقرات وفواصل أسطر"
+
+msgid "Also copy it to the clipboard"
+msgstr "انسخه أيضاً إلى الحافظة"
+
+msgid "Apply settings"
+msgstr "طبّق الإعدادات"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Cancel this, or close this window"
+msgstr "ألغِ هذا، أو أغلق هذه النافذة"
+
+msgid "Choose the audio file to transcribe"
+msgstr "اختر الملف الصوتي لتحويله إلى نص"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "اختر مفتاح الاختصار بالضغط عليه"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Close the window and keep listening"
+msgstr "أغلق النافذة وأكمل الاستماع"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "أغلق النافذة وأكمل الاستماع في شريط النظام"
+
+msgid "Copied %s"
+msgstr "نُسخ %s"
+
+msgid "Dictation"
+msgstr "الإملاء"
+
+msgid "Downloading the %s model…"
+msgstr "جارٍ تنزيل نموذج %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "جارٍ تنزيل نموذج %s… %s ميغابايت"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "جارٍ تنزيل نموذج %s… %s من %s ميغابايت"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "انتهى. اضغط إغلاق لإخفاء هذه النافذة."
+
+msgid "Follow the language being spoken"
+msgstr "تابع اللغة المنطوقة"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "تابع اللغة المنطوقة، وبدّل النموذج عند تغيّرها"
+
+msgid "Hold %s down to talk."
+msgstr "استمر ضاغطاً على %s للتحدث."
+
+msgid "Hotkey %s."
+msgstr "مفتاح الاختصار %s."
+
+msgid "Hotkey heading"
+msgstr "عنوان مفتاح الاختصار"
+
+msgid "Hotkey not changed: %s"
+msgstr "لم يتغيّر مفتاح الاختصار: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "مفتاح الاختصار، مثلاً control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "مفتاح الاختصار، مثلاً ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "كيف يعمل مفتاح الاختصار"
+
+msgid "How the hotkey works heading"
+msgstr "عنوان: كيف يعمل مفتاح الاختصار"
+
+msgid "Install the checked models"
+msgstr "نزّل النماذج المحددة"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Language heading"
+msgstr "عنوان اللغة"
+
+msgid "Language to listen in"
+msgstr "لغة الاستماع"
+
+msgid "Loading the %s model…"
+msgstr "جارٍ تحميل نموذج %s…"
+
+msgid "Log"
+msgstr "السجل"
+
+msgid "Log heading"
+msgstr "عنوان السجل"
+
+msgid "Log, one line per event"
+msgstr "السجل، سطر لكل حدث"
+
+msgid "Models"
+msgstr "النماذج"
+
+msgid "Models heading"
+msgstr "عنوان النماذج"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "النماذج. اضغط مسافة لتحديد ما تريد تنزيله"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "لم يُسمع شيء. اضغط مفتاح الاختصار وتحدّث."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "شغّل نغمة عند بدء الاستماع وإيقافه"
+
+msgid "Press %s to start and stop."
+msgstr "اضغط %s للبدء والإيقاف."
+
+msgid "Progress"
+msgstr "التقدّم"
+
+msgid "Quit tinyasr-dictate"
+msgstr "أغلق tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "جاهز. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "جاهز. استمر ضاغطاً على %s وتحدّث."
+
+msgid "Ready. Press %s and speak."
+msgstr "جاهز. اضغط %s وتحدّث."
+
+msgid "Server port set to %s."
+msgstr "ضُبط منفذ الخادم على %s."
+
+msgid "Server running at %s"
+msgstr "الخادم يعمل على %s"
+
+msgid "Server stopped."
+msgstr "توقّف الخادم."
+
+msgid "Start and stop listening"
+msgstr "ابدأ وأوقف الاستماع"
+
+msgid "Starting."
+msgstr "جارٍ البدء."
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Status heading"
+msgstr "عنوان الحالة"
+
+msgid "Stopped. %s starts it again."
+msgstr "توقّف. %s يبدأه من جديد."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "هذا ليس رقم منفذ بين 1024 و65535."
+
+msgid "The endpoint is %s"
+msgstr "العنوان هو %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "لم يُحوّل الملف إلى نص. %s"
+
+msgid "The server could not start: %s"
+msgstr "تعذّر تشغيل الخادم: %s"
+
+msgid "The server did not start."
+msgstr "لم يبدأ الخادم."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "الخادم لا يعمل. شغّله من قائمة الخادم."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "لم يُكتب النص ولم يُنسخ. موجود في السجل."
+
+msgid "The text is in %s"
+msgstr "النص في %s"
+
+msgid "Transcribe an audio file"
+msgstr "حوّل ملفاً صوتياً إلى نص"
+
+msgid "Transcribe an audio file…"
+msgstr "حوّل ملفاً صوتياً إلى نص…"
+
+msgid "Type the text into the focused window"
+msgstr "اكتب النص في النافذة النشطة"
+
+msgid "What has happened, newest last"
+msgstr "ما حدث، الأحدث في الأسفل"
+
+msgid "What is happening now"
+msgstr "ما يحدث الآن"
+
+msgid "What it hears, as you speak"
+msgstr "ما يسمعه أثناء حديثك"
+
+msgid "What it hears, as you speak, heading"
+msgstr "عنوان: ما يسمعه أثناء حديثك"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "ما يسمعه أثناء حديثك. تنقّل بالأسهم أثناء الإملاء."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s ميغابايت - %s"
+
+msgid "downloaded"
+msgstr "مُنزّل"
+
+msgid "not downloaded"
+msgstr "غير مُنزّل"
+

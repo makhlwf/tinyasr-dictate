@@ -7,7 +7,13 @@ description = "The dictation engine, the models, the settings and the API server
 license = "GPL-3.0-or-later"
 repository = "https://github.com/makhlwf/tinyasr-dictate"
 
+# The engine reports what it is doing in words the user reads, so its strings are translatable
+# too: they land in the same catalog as the front-end's.
+[package.metadata.patois]
+translatable = true
+
 [dependencies]
+patois = "0.3"
 tinyasr = { git = "https://github.com/dkaraush/tinyasr", rev = "8b01c3b21473ace649920802c28b4af8032a249e" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

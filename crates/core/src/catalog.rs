@@ -12,7 +12,12 @@ pub struct ModelInfo {
 
 pub struct Language {
     pub code: &'static str,
+    /// The language's English name, for logs and for the settings file.
     pub name: &'static str,
+    /// The language's name in its own script, which is what a language list shows: a person
+    /// looking for their language recognises "العربية" and not necessarily "Arabic". This is the
+    /// one name that is not translated, so the list reads the same in every interface language.
+    pub endonym: &'static str,
     pub model: &'static str,
 }
 
@@ -63,7 +68,7 @@ pub const MODELS: &[ModelInfo] = &[
 /// front-end asks this instead of showing the id. An unknown id comes back as itself rather
 /// than as an empty string, so a model added upstream still shows something.
 pub fn display_name(model: &str) -> String {
-    let names: Vec<&str> = languages_of(model).iter().map(|l| l.name).collect();
+    let names: Vec<&str> = languages_of(model).iter().map(|l| l.endonym).collect();
     if names.is_empty() {
         return model.to_string();
     }
@@ -77,87 +82,116 @@ pub fn display_name(model: &str) -> String {
 }
 
 pub const LANGUAGES: &[Language] = &[
-    Language { code: "am", name: "Amharic", model: "am" },
-    Language { code: "ar", name: "Arabic", model: "ar" },
-    Language { code: "be", name: "Belarusian", model: "be" },
-    Language { code: "bg", name: "Bulgarian", model: "bg-sr-hr-bs-sl-mk" },
-    Language { code: "sr", name: "Serbian", model: "bg-sr-hr-bs-sl-mk" },
-    Language { code: "hr", name: "Croatian", model: "bg-sr-hr-bs-sl-mk" },
-    Language { code: "bs", name: "Bosnian", model: "bg-sr-hr-bs-sl-mk" },
-    Language { code: "sl", name: "Slovenian", model: "bg-sr-hr-bs-sl-mk" },
-    Language { code: "mk", name: "Macedonian", model: "bg-sr-hr-bs-sl-mk" },
-    Language { code: "bn", name: "Bengali", model: "bn" },
-    Language { code: "el", name: "Greek", model: "el" },
-    Language { code: "en", name: "English", model: "en-es-it-pt" },
-    Language { code: "es", name: "Spanish", model: "en-es-it-pt" },
-    Language { code: "it", name: "Italian", model: "en-es-it-pt" },
-    Language { code: "pt", name: "Portuguese", model: "en-es-it-pt" },
-    Language { code: "en", name: "English", model: "en-fa" },
-    Language { code: "fa", name: "Persian", model: "en-fa" },
-    Language { code: "en", name: "English", model: "en-km" },
-    Language { code: "km", name: "Khmer", model: "en-km" },
-    Language { code: "en", name: "English", model: "en-ru-uk" },
-    Language { code: "ru", name: "Russian", model: "en-ru-uk" },
-    Language { code: "uk", name: "Ukrainian", model: "en-ru-uk" },
-    Language { code: "fa", name: "Persian", model: "fa" },
-    Language { code: "fr", name: "French", model: "fr-de" },
-    Language { code: "de", name: "German", model: "fr-de" },
-    Language { code: "gu", name: "Gujarati", model: "gu-bn-pa-si-or-as" },
-    Language { code: "bn", name: "Bengali", model: "gu-bn-pa-si-or-as" },
-    Language { code: "pa", name: "Punjabi", model: "gu-bn-pa-si-or-as" },
-    Language { code: "si", name: "Sinhala", model: "gu-bn-pa-si-or-as" },
-    Language { code: "or", name: "Odia", model: "gu-bn-pa-si-or-as" },
-    Language { code: "as", name: "Assamese", model: "gu-bn-pa-si-or-as" },
-    Language { code: "he", name: "Hebrew", model: "he" },
-    Language { code: "hi", name: "Hindi", model: "hi-mr-ur" },
-    Language { code: "mr", name: "Marathi", model: "hi-mr-ur" },
-    Language { code: "ur", name: "Urdu", model: "hi-mr-ur" },
-    Language { code: "hu", name: "Hungarian", model: "hu-fi-et" },
-    Language { code: "fi", name: "Finnish", model: "hu-fi-et" },
-    Language { code: "et", name: "Estonian", model: "hu-fi-et" },
-    Language { code: "id", name: "Indonesian", model: "id-ms" },
-    Language { code: "ms", name: "Malay", model: "id-ms" },
-    Language { code: "ja", name: "Japanese", model: "ja" },
-    Language { code: "ka", name: "Georgian", model: "ka-hy" },
-    Language { code: "hy", name: "Armenian", model: "ka-hy" },
-    Language { code: "kk", name: "Kazakh", model: "kk-ky" },
-    Language { code: "ky", name: "Kyrgyz", model: "kk-ky" },
-    Language { code: "ko", name: "Korean", model: "ko" },
-    Language { code: "ku", name: "Kurmanji", model: "ku" },
-    Language { code: "ckb", name: "Sorani", model: "ku" },
-    Language { code: "lt", name: "Lithuanian", model: "lt-lv" },
-    Language { code: "lv", name: "Latvian", model: "lt-lv" },
-    Language { code: "mn", name: "Mongolian", model: "mn" },
-    Language { code: "my", name: "Burmese", model: "my" },
-    Language { code: "nl", name: "Dutch", model: "nl-sv-no-da-is-af" },
-    Language { code: "sv", name: "Swedish", model: "nl-sv-no-da-is-af" },
-    Language { code: "no", name: "Norwegian", model: "nl-sv-no-da-is-af" },
-    Language { code: "da", name: "Danish", model: "nl-sv-no-da-is-af" },
-    Language { code: "is", name: "Icelandic", model: "nl-sv-no-da-is-af" },
-    Language { code: "af", name: "Afrikaans", model: "nl-sv-no-da-is-af" },
-    Language { code: "pl", name: "Polish", model: "pl-cs-sk" },
-    Language { code: "cs", name: "Czech", model: "pl-cs-sk" },
-    Language { code: "sk", name: "Slovak", model: "pl-cs-sk" },
-    Language { code: "ro", name: "Romanian", model: "ro-sq" },
-    Language { code: "sq", name: "Albanian", model: "ro-sq" },
-    Language { code: "ta", name: "Tamil", model: "ta-te-kn-ml" },
-    Language { code: "te", name: "Telugu", model: "ta-te-kn-ml" },
-    Language { code: "kn", name: "Kannada", model: "ta-te-kn-ml" },
-    Language { code: "ml", name: "Malayalam", model: "ta-te-kn-ml" },
-    Language { code: "tg", name: "Tajik", model: "tg" },
-    Language { code: "th", name: "Thai", model: "th-lo" },
-    Language { code: "lo", name: "Lao", model: "th-lo" },
-    Language { code: "tk", name: "Turkmen", model: "tk" },
-    Language { code: "tr", name: "Turkish", model: "tr-az" },
-    Language { code: "az", name: "Azerbaijani", model: "tr-az" },
-    Language { code: "tt", name: "Tatar", model: "tt-ba" },
-    Language { code: "ba", name: "Bashkir", model: "tt-ba" },
-    Language { code: "uz", name: "Uzbek (Latin)", model: "uz" },
-    Language { code: "uz_cyrillic", name: "Uzbek (Cyrillic)", model: "uz" },
-    Language { code: "vi", name: "Vietnamese", model: "vi" },
-    Language { code: "yue", name: "Cantonese", model: "yue" },
-    Language { code: "zh", name: "Chinese", model: "zh" },
+    Language { code: "am", name: "Amharic", endonym: "አማርኛ", model: "am" },
+    Language { code: "ar", name: "Arabic", endonym: "العربية", model: "ar" },
+    Language { code: "be", name: "Belarusian", endonym: "Беларуская", model: "be" },
+    Language { code: "bg", name: "Bulgarian", endonym: "Български", model: "bg-sr-hr-bs-sl-mk" },
+    Language { code: "sr", name: "Serbian", endonym: "Српски", model: "bg-sr-hr-bs-sl-mk" },
+    Language { code: "hr", name: "Croatian", endonym: "Hrvatski", model: "bg-sr-hr-bs-sl-mk" },
+    Language { code: "bs", name: "Bosnian", endonym: "Bosanski", model: "bg-sr-hr-bs-sl-mk" },
+    Language { code: "sl", name: "Slovenian", endonym: "Slovenščina", model: "bg-sr-hr-bs-sl-mk" },
+    Language { code: "mk", name: "Macedonian", endonym: "Македонски", model: "bg-sr-hr-bs-sl-mk" },
+    Language { code: "bn", name: "Bengali", endonym: "বাংলা", model: "bn" },
+    Language { code: "el", name: "Greek", endonym: "Ελληνικά", model: "el" },
+    Language { code: "en", name: "English", endonym: "English", model: "en-es-it-pt" },
+    Language { code: "es", name: "Spanish", endonym: "Español", model: "en-es-it-pt" },
+    Language { code: "it", name: "Italian", endonym: "Italiano", model: "en-es-it-pt" },
+    Language { code: "pt", name: "Portuguese", endonym: "Português", model: "en-es-it-pt" },
+    Language { code: "en", name: "English", endonym: "English", model: "en-fa" },
+    Language { code: "fa", name: "Persian", endonym: "فارسی", model: "en-fa" },
+    Language { code: "en", name: "English", endonym: "English", model: "en-km" },
+    Language { code: "km", name: "Khmer", endonym: "ខ្មែរ", model: "en-km" },
+    Language { code: "en", name: "English", endonym: "English", model: "en-ru-uk" },
+    Language { code: "ru", name: "Russian", endonym: "Русский", model: "en-ru-uk" },
+    Language { code: "uk", name: "Ukrainian", endonym: "Українська", model: "en-ru-uk" },
+    Language { code: "fa", name: "Persian", endonym: "فارسی", model: "fa" },
+    Language { code: "fr", name: "French", endonym: "Français", model: "fr-de" },
+    Language { code: "de", name: "German", endonym: "Deutsch", model: "fr-de" },
+    Language { code: "gu", name: "Gujarati", endonym: "ગુજરાતી", model: "gu-bn-pa-si-or-as" },
+    Language { code: "bn", name: "Bengali", endonym: "বাংলা", model: "gu-bn-pa-si-or-as" },
+    Language { code: "pa", name: "Punjabi", endonym: "ਪੰਜਾਬੀ", model: "gu-bn-pa-si-or-as" },
+    Language { code: "si", name: "Sinhala", endonym: "සිංහල", model: "gu-bn-pa-si-or-as" },
+    Language { code: "or", name: "Odia", endonym: "ଓଡ଼ିଆ", model: "gu-bn-pa-si-or-as" },
+    Language { code: "as", name: "Assamese", endonym: "অসমীয়া", model: "gu-bn-pa-si-or-as" },
+    Language { code: "he", name: "Hebrew", endonym: "עברית", model: "he" },
+    Language { code: "hi", name: "Hindi", endonym: "हिन्दी", model: "hi-mr-ur" },
+    Language { code: "mr", name: "Marathi", endonym: "मराठी", model: "hi-mr-ur" },
+    Language { code: "ur", name: "Urdu", endonym: "اردو", model: "hi-mr-ur" },
+    Language { code: "hu", name: "Hungarian", endonym: "Magyar", model: "hu-fi-et" },
+    Language { code: "fi", name: "Finnish", endonym: "Suomi", model: "hu-fi-et" },
+    Language { code: "et", name: "Estonian", endonym: "Eesti", model: "hu-fi-et" },
+    Language { code: "id", name: "Indonesian", endonym: "Bahasa Indonesia", model: "id-ms" },
+    Language { code: "ms", name: "Malay", endonym: "Bahasa Melayu", model: "id-ms" },
+    Language { code: "ja", name: "Japanese", endonym: "日本語", model: "ja" },
+    Language { code: "ka", name: "Georgian", endonym: "ქართული", model: "ka-hy" },
+    Language { code: "hy", name: "Armenian", endonym: "Հայերեն", model: "ka-hy" },
+    Language { code: "kk", name: "Kazakh", endonym: "Қазақша", model: "kk-ky" },
+    Language { code: "ky", name: "Kyrgyz", endonym: "Кыргызча", model: "kk-ky" },
+    Language { code: "ko", name: "Korean", endonym: "한국어", model: "ko" },
+    Language { code: "ku", name: "Kurmanji", endonym: "Kurdî", model: "ku" },
+    Language { code: "ckb", name: "Sorani", endonym: "کوردی", model: "ku" },
+    Language { code: "lt", name: "Lithuanian", endonym: "Lietuvių", model: "lt-lv" },
+    Language { code: "lv", name: "Latvian", endonym: "Latviešu", model: "lt-lv" },
+    Language { code: "mn", name: "Mongolian", endonym: "Монгол", model: "mn" },
+    Language { code: "my", name: "Burmese", endonym: "မြန်မာ", model: "my" },
+    Language { code: "nl", name: "Dutch", endonym: "Nederlands", model: "nl-sv-no-da-is-af" },
+    Language { code: "sv", name: "Swedish", endonym: "Svenska", model: "nl-sv-no-da-is-af" },
+    Language { code: "no", name: "Norwegian", endonym: "Norsk", model: "nl-sv-no-da-is-af" },
+    Language { code: "da", name: "Danish", endonym: "Dansk", model: "nl-sv-no-da-is-af" },
+    Language { code: "is", name: "Icelandic", endonym: "Íslenska", model: "nl-sv-no-da-is-af" },
+    Language { code: "af", name: "Afrikaans", endonym: "Afrikaans", model: "nl-sv-no-da-is-af" },
+    Language { code: "pl", name: "Polish", endonym: "Polski", model: "pl-cs-sk" },
+    Language { code: "cs", name: "Czech", endonym: "Čeština", model: "pl-cs-sk" },
+    Language { code: "sk", name: "Slovak", endonym: "Slovenčina", model: "pl-cs-sk" },
+    Language { code: "ro", name: "Romanian", endonym: "Română", model: "ro-sq" },
+    Language { code: "sq", name: "Albanian", endonym: "Shqip", model: "ro-sq" },
+    Language { code: "ta", name: "Tamil", endonym: "தமிழ்", model: "ta-te-kn-ml" },
+    Language { code: "te", name: "Telugu", endonym: "తెలుగు", model: "ta-te-kn-ml" },
+    Language { code: "kn", name: "Kannada", endonym: "ಕನ್ನಡ", model: "ta-te-kn-ml" },
+    Language { code: "ml", name: "Malayalam", endonym: "മലയാളം", model: "ta-te-kn-ml" },
+    Language { code: "tg", name: "Tajik", endonym: "Тоҷикӣ", model: "tg" },
+    Language { code: "th", name: "Thai", endonym: "ไทย", model: "th-lo" },
+    Language { code: "lo", name: "Lao", endonym: "ລາວ", model: "th-lo" },
+    Language { code: "tk", name: "Turkmen", endonym: "Türkmençe", model: "tk" },
+    Language { code: "tr", name: "Turkish", endonym: "Türkçe", model: "tr-az" },
+    Language { code: "az", name: "Azerbaijani", endonym: "Azərbaycan dili", model: "tr-az" },
+    Language { code: "tt", name: "Tatar", endonym: "Татарча", model: "tt-ba" },
+    Language { code: "ba", name: "Bashkir", endonym: "Башҡортса", model: "tt-ba" },
+    Language { code: "uz", name: "Uzbek (Latin)", endonym: "Oʻzbekcha", model: "uz" },
+    Language { code: "uz_cyrillic", name: "Uzbek (Cyrillic)", endonym: "Ўзбекча", model: "uz" },
+    Language { code: "vi", name: "Vietnamese", endonym: "Tiếng Việt", model: "vi" },
+    Language { code: "yue", name: "Cantonese", endonym: "粵語", model: "yue" },
+    Language { code: "zh", name: "Chinese", endonym: "中文", model: "zh" },
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Every language has to say its own name, because the language list shows that and nothing
+    /// else. A missing endonym would show an empty row to a screen reader.
+    #[test]
+    fn every_language_names_itself() {
+        for language in LANGUAGES {
+            assert!(
+                !language.endonym.trim().is_empty(),
+                "{} has no endonym",
+                language.code
+            );
+            // English, Afrikaans and a few others are spelled the same in both, so the check is
+            // that the endonym exists, not that it differs.
+            assert!(language.endonym.len() < 60, "{} has a suspicious endonym", language.code);
+        }
+    }
+
+    /// The row for a model names its languages the way those languages are written.
+    #[test]
+    fn a_model_row_uses_endonyms() {
+        assert!(display_name("ar").starts_with("العربية"));
+        assert!(display_name("fr-de").contains("Deutsch"));
+        assert!(display_name("ja").contains("日本語"));
+    }
+}
 
 /// The languages of one model, in the model's own order.
 pub fn languages_of(model: &str) -> Vec<&'static Language> {

@@ -1305,6 +1305,16 @@ dependencies = [
  "inventory",
  "patois-macros",
  "sys-locale",
+ "wxdragon",
+]
+
+[[package]]
+name = "patois-build"
+version = "0.1.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2470fefdad3ea533eb4847c9c6017b24fe75c13155a07a4f2d147c234f6a81b2"
+dependencies = [
+ "serde_json",
 ]
 
 [[package]]
@@ -2047,6 +2057,8 @@ version = "0.1.0"
 dependencies = [
  "cpal",
  "live-region",
+ "patois",
+ "patois-build",
  "ship-shape",
  "tinyasr-dictate-core",
  "windows 0.101.0",
@@ -2070,6 +2082,7 @@ version = "0.1.0"
 dependencies = [
  "flate2",
  "hound",
+ "patois",
  "serde",
  "serde_json",
  "symphonia",
