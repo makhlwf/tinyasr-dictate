@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Çfarë dëgjon, ndërsa flet",
   "What it hears, as you speak, heading": "Titulli çfarë dëgjon, ndërsa flet",
   "What it hears, as you speak. Arrow through it while you dictate.": "Çfarë dëgjon, ndërsa flet. Lëviz me shigjetat gjatë diktimit.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "u shkarkua",
   "not downloaded": "nuk u shkarkua",
   "Follow the computer": "Ndiq kompjuterin",
@@ -104,5 +103,11 @@
   "%s, download failed: %s": "%s, shkarkimi dështoi: %s",
   "%s, %s, not installed": "%s, %s, nuk është i instaluar",
   "Download": "Shkarko",
-  "%s megabytes": "%s megabajt"
+  "%s megabytes": "%s megabajt",
+  "&File": "&Skedar",
+  "&Server": "&Server",
+  "&Help": "&Ndihmë",
+  "Press it once to start and once to stop": "Shtyp një herë për të nisur dhe një herë për të ndalur",
+  "Hold it down to talk and let go to stop": "Mbaje shtypur për të folur, lësho për të ndalur",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s megabajt - %s"
 }

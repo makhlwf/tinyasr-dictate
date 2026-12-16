@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Hvað það heyrir þegar þú talar",
   "What it hears, as you speak, heading": "Fyrirsögn hvað það heyrir þegar þú talar",
   "What it hears, as you speak. Arrow through it while you dictate.": "Hvað það heyrir þegar þú talar. Farðu með örvum í gegnum það meðan þú ritar.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "sótt",
   "not downloaded": "ekki sótt",
   "Follow the computer": "Fylgdu tölvunni",
@@ -104,5 +103,11 @@
   "%s, download failed: %s": "%s, sókn mistókst: %s",
   "%s, %s, not installed": "%s, %s, ekki uppsett",
   "Download": "Sækja",
-  "%s megabytes": "%s megabæt"
+  "%s megabytes": "%s megabæt",
+  "&File": "&Skrá",
+  "&Server": "&Þjónn",
+  "&Help": "&Hjálp",
+  "Press it once to start and once to stop": "Ýttu einu sinni til að byrja og einu sinni til að stöðva",
+  "Hold it down to talk and let go to stop": "Haltu niðri til að tala, slepptu til að stöðva",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s megabæt - %s"
 }

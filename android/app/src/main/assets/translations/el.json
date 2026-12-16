@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Τι ακούει όσο μιλάτε",
   "What it hears, as you speak, heading": "Επικεφαλίδα τι ακούει όσο μιλάτε",
   "What it hears, as you speak. Arrow through it while you dictate.": "Τι ακούει όσο μιλάτε. Περιηγηθείτε με τα βέλη όσο υπαγορεύετε.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "ελήφθη",
   "not downloaded": "δεν ελήφθη",
   "Follow the computer": "Ακολούθηση του υπολογιστή",
@@ -104,5 +103,11 @@
   "%s, download failed: %s": "%s, η λήψη απέτυχε: %s",
   "%s, %s, not installed": "%s, %s, δεν είναι εγκατεστημένο",
   "Download": "Λήψη",
-  "%s megabytes": "%s megabyte"
+  "%s megabytes": "%s megabyte",
+  "&File": "&Αρχείο",
+  "&Server": "&Διακομιστής",
+  "&Help": "&Βοήθεια",
+  "Press it once to start and once to stop": "Πατήστε μία φορά για έναρξη και μία για διακοπή",
+  "Hold it down to talk and let go to stop": "Κρατήστε πατημένο για ομιλία, αφήστε για διακοπή",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s megabyte - %s"
 }

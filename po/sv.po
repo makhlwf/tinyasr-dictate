@@ -231,8 +231,8 @@ msgstr "Rubrik vad den hör medan du talar"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Vad den hör medan du talar. Bläddra med piltangenterna när du dikterar."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabyte - %s"
 
 msgid "downloaded"
 msgstr "hämtad"
@@ -329,4 +329,19 @@ msgstr "Hämta"
 
 msgid "%s megabytes"
 msgstr "%s megabyte"
+
+msgid "&File"
+msgstr "&Arkiv"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Hjälp"
+
+msgid "Press it once to start and once to stop"
+msgstr "Tryck en gång för att starta och en gång för att stoppa"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Håll ned för att tala och släpp för att stoppa"
 

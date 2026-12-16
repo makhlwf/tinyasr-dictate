@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Что он слышит, пока вы говорите",
   "What it hears, as you speak, heading": "Заголовок что он слышит, пока вы говорите",
   "What it hears, as you speak. Arrow through it while you dictate.": "Что он слышит, пока вы говорите. Пролистывайте стрелками во время диктовки.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s МБ - %s",
   "downloaded": "скачано",
   "not downloaded": "не скачано",
   "Follow the computer": "Следовать за компьютером",
@@ -104,5 +103,11 @@
   "%s, download failed: %s": "%s, загрузка не удалась: %s",
   "%s, %s, not installed": "%s, %s, не установлено",
   "Download": "Скачать",
-  "%s megabytes": "%s мегабайт"
+  "%s megabytes": "%s мегабайт",
+  "&File": "&Файл",
+  "&Server": "&Сервер",
+  "&Help": "&Справка",
+  "Press it once to start and once to stop": "Нажмите один раз, чтобы начать, и ещё раз, чтобы остановить",
+  "Hold it down to talk and let go to stop": "Удерживайте, чтобы говорить, отпустите, чтобы остановить",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s мегабайт - %s"
 }

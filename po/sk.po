@@ -231,8 +231,8 @@ msgstr "Nadpis čo počuje, keď hovoríš"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Čo počuje, keď hovoríš. Počas diktovania sa pohybuj šípkami."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabajtov - %s"
 
 msgid "downloaded"
 msgstr "stiahnuté"
@@ -329,4 +329,19 @@ msgstr "Stiahnuť"
 
 msgid "%s megabytes"
 msgstr "%s megabajtov"
+
+msgid "&File"
+msgstr "&Súbor"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Pomocník"
+
+msgid "Press it once to start and once to stop"
+msgstr "Stlačte raz na spustenie a raz na zastavenie"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Podržte na hovorenie, pustite na zastavenie"
 

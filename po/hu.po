@@ -231,8 +231,8 @@ msgstr "Címsor mit hall, miközben beszélsz"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Mit hall, miközben beszélsz. Diktálás közben lépkedj a nyilakkal."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabájt - %s"
 
 msgid "downloaded"
 msgstr "letöltve"
@@ -329,4 +329,19 @@ msgstr "Letöltés"
 
 msgid "%s megabytes"
 msgstr "%s megabájt"
+
+msgid "&File"
+msgstr "&Fájl"
+
+msgid "&Server"
+msgstr "&Kiszolgáló"
+
+msgid "&Help"
+msgstr "&Súgó"
+
+msgid "Press it once to start and once to stop"
+msgstr "Nyomd meg egyszer az indításhoz és egyszer a leállításhoz"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Tartsd nyomva a beszédhez, engedd el a leállításhoz"
 

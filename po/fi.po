@@ -231,8 +231,8 @@ msgstr "Otsikko mitä se kuulee, kun puhut"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Mitä se kuulee, kun puhut. Selaa nuolilla sanellessasi."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s Mt - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megatavua - %s"
 
 msgid "downloaded"
 msgstr "ladattu"
@@ -329,4 +329,19 @@ msgstr "Lataa"
 
 msgid "%s megabytes"
 msgstr "%s megatavua"
+
+msgid "&File"
+msgstr "&Tiedosto"
+
+msgid "&Server"
+msgstr "&Palvelin"
+
+msgid "&Help"
+msgstr "&Ohje"
+
+msgid "Press it once to start and once to stop"
+msgstr "Paina kerran aloittaaksesi ja kerran lopettaaksesi"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Pidä painettuna puhuaksesi, vapauta lopettaaksesi"
 

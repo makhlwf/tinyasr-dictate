@@ -72,7 +72,6 @@
   "What it hears, as you speak": "जब आप बोलते हैं तब यह क्या सुनता है",
   "What it hears, as you speak, heading": "शीर्षक जब आप बोलते हैं तब यह क्या सुनता है",
   "What it hears, as you speak. Arrow through it while you dictate.": "जब आप बोलते हैं तब यह क्या सुनता है। श्रुतलेख के समय तीर कुंजियों से देखें।",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "डाउनलोड हुआ",
   "not downloaded": "डाउनलोड नहीं हुआ",
   "Follow the computer": "कंप्यूटर का पालन करें",
@@ -104,5 +103,11 @@
   "%s, download failed: %s": "%s, डाउनलोड विफल: %s",
   "%s, %s, not installed": "%s, %s, इंस्टॉल नहीं है",
   "Download": "डाउनलोड करें",
-  "%s megabytes": "%s मेगाबाइट"
+  "%s megabytes": "%s मेगाबाइट",
+  "&File": "&फ़ाइल",
+  "&Server": "&सर्वर",
+  "&Help": "&सहायता",
+  "Press it once to start and once to stop": "शुरू करने के लिए एक बार दबाएँ, रोकने के लिए फिर दबाएँ",
+  "Hold it down to talk and let go to stop": "बोलने के लिए दबाए रखें, रोकने के लिए छोड़ें",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s मेगाबाइट - %s"
 }

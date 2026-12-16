@@ -231,8 +231,8 @@ msgstr "Επικεφαλίδα τι ακούει όσο μιλάτε"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Τι ακούει όσο μιλάτε. Περιηγηθείτε με τα βέλη όσο υπαγορεύετε."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabyte - %s"
 
 msgid "downloaded"
 msgstr "ελήφθη"
@@ -329,4 +329,19 @@ msgstr "Λήψη"
 
 msgid "%s megabytes"
 msgstr "%s megabyte"
+
+msgid "&File"
+msgstr "&Αρχείο"
+
+msgid "&Server"
+msgstr "&Διακομιστής"
+
+msgid "&Help"
+msgstr "&Βοήθεια"
+
+msgid "Press it once to start and once to stop"
+msgstr "Πατήστε μία φορά για έναρξη και μία για διακοπή"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Κρατήστε πατημένο για ομιλία, αφήστε για διακοπή"
 

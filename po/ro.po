@@ -231,8 +231,8 @@ msgstr "Titlu ce aude în timp ce vorbești"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Ce aude în timp ce vorbești. Parcurge cu săgețile în timp ce dictezi."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megaocteți - %s"
 
 msgid "downloaded"
 msgstr "descărcat"
@@ -329,4 +329,19 @@ msgstr "Descarcă"
 
 msgid "%s megabytes"
 msgstr "%s megaocteți"
+
+msgid "&File"
+msgstr "&Fișier"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Ajutor"
+
+msgid "Press it once to start and once to stop"
+msgstr "Apasă o dată pentru a porni și încă o dată pentru a opri"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Ține apăsat pentru a vorbi, eliberează pentru a opri"
 

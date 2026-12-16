@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Што слуша додека зборуваш",
   "What it hears, as you speak, heading": "Наслов што слуша додека зборуваш",
   "What it hears, as you speak. Arrow through it while you dictate.": "Што слуша додека зборуваш. Листај со стрелките додека диктираш.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "преземено",
   "not downloaded": "не е преземено",
   "Follow the computer": "Следи го сметачот",
@@ -104,5 +103,11 @@
   "%s, download failed: %s": "%s, преземањето не успеа: %s",
   "%s, %s, not installed": "%s, %s, не е инсталиран",
   "Download": "Преземи",
-  "%s megabytes": "%s мегабајти"
+  "%s megabytes": "%s мегабајти",
+  "&File": "&Датотека",
+  "&Server": "&Сервер",
+  "&Help": "&Помош",
+  "Press it once to start and once to stop": "Притисни еднаш за почеток и еднаш за запирање",
+  "Hold it down to talk and let go to stop": "Држи за говор, пушти за запирање",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s мегабајти - %s"
 }

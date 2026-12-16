@@ -231,8 +231,8 @@ msgstr "Encabezado lo que oye mientras hablas"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Lo que oye mientras hablas. Recórrelo con las flechas mientras dictas."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabytes - %s"
 
 msgid "downloaded"
 msgstr "descargado"
@@ -329,4 +329,19 @@ msgstr "Descargar"
 
 msgid "%s megabytes"
 msgstr "%s megabytes"
+
+msgid "&File"
+msgstr "&Archivo"
+
+msgid "&Server"
+msgstr "&Servidor"
+
+msgid "&Help"
+msgstr "&Ayuda"
+
+msgid "Press it once to start and once to stop"
+msgstr "Pulsa una vez para empezar y otra para parar"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Mantén pulsado para hablar y suelta para parar"
 

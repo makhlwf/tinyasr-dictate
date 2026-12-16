@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Was es hört, während Sie sprechen",
   "What it hears, as you speak, heading": "Überschrift Was es hört, während Sie sprechen",
   "What it hears, as you speak. Arrow through it while you dictate.": "Was es hört, während Sie sprechen. Mit den Pfeiltasten durchgehen, während Sie diktieren.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "heruntergeladen",
   "not downloaded": "nicht heruntergeladen",
   "Follow the computer": "Dem Computer folgen",
@@ -104,5 +103,11 @@
   "%s, download failed: %s": "%s, Download fehlgeschlagen: %s",
   "%s, %s, not installed": "%s, %s, nicht installiert",
   "Download": "Herunterladen",
-  "%s megabytes": "%s Megabyte"
+  "%s megabytes": "%s Megabyte",
+  "&File": "&Datei",
+  "&Server": "&Server",
+  "&Help": "&Hilfe",
+  "Press it once to start and once to stop": "Einmal drücken zum Starten und Stoppen",
+  "Hold it down to talk and let go to stop": "Gedrückt halten zum Sprechen, loslassen zum Stoppen",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s Megabyte - %s"
 }

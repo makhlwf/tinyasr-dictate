@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Hvad den hører, mens du taler",
   "What it hears, as you speak, heading": "Overskrift hvad den hører, mens du taler",
   "What it hears, as you speak. Arrow through it while you dictate.": "Hvad den hører, mens du taler. Bladr med piletasterne, mens du dikterer.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "hentet",
   "not downloaded": "ikke hentet",
   "Follow the computer": "Følg computeren",
@@ -104,5 +103,11 @@
   "%s, download failed: %s": "%s, hentningen mislykkedes: %s",
   "%s, %s, not installed": "%s, %s, ikke installeret",
   "Download": "Hent",
-  "%s megabytes": "%s megabyte"
+  "%s megabytes": "%s megabyte",
+  "&File": "&Filer",
+  "&Server": "&Server",
+  "&Help": "&Hjælp",
+  "Press it once to start and once to stop": "Tryk én gang for at starte og én gang for at stoppe",
+  "Hold it down to talk and let go to stop": "Hold nede for at tale, slip for at stoppe",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s megabyte - %s"
 }

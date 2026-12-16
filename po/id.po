@@ -231,8 +231,8 @@ msgstr "Judul apa yang didengarnya saat Anda berbicara"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Apa yang didengarnya saat Anda berbicara. Telusuri dengan tombol panah saat mendikte."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabita - %s"
 
 msgid "downloaded"
 msgstr "terunduh"
@@ -329,4 +329,19 @@ msgstr "Unduh"
 
 msgid "%s megabytes"
 msgstr "%s megabita"
+
+msgid "&File"
+msgstr "&Berkas"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Bantuan"
+
+msgid "Press it once to start and once to stop"
+msgstr "Tekan sekali untuk mulai dan sekali untuk berhenti"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Tahan untuk berbicara, lepas untuk berhenti"
 

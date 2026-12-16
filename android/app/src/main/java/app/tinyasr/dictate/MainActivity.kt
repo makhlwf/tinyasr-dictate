@@ -275,7 +275,9 @@ private fun Models(onDownload: suspend (String) -> JSONObject) {
             )
             // The code, for transparency, kept out of speech so it is not read twice.
             Text(
-                text = "$id - $size MiB",
+                // The detail line under the row is read out too, so it says megabytes in words
+                // rather than "MiB", which a screen reader spells out letter by letter.
+                text = "$id - " + Strings.t("%s megabytes", size.toString()),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.clearAndSetSemantics {},

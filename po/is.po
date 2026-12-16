@@ -231,8 +231,8 @@ msgstr "Fyrirsögn hvað það heyrir þegar þú talar"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Hvað það heyrir þegar þú talar. Farðu með örvum í gegnum það meðan þú ritar."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabæt - %s"
 
 msgid "downloaded"
 msgstr "sótt"
@@ -329,4 +329,19 @@ msgstr "Sækja"
 
 msgid "%s megabytes"
 msgstr "%s megabæt"
+
+msgid "&File"
+msgstr "&Skrá"
+
+msgid "&Server"
+msgstr "&Þjónn"
+
+msgid "&Help"
+msgstr "&Hjálp"
+
+msgid "Press it once to start and once to stop"
+msgstr "Ýttu einu sinni til að byrja og einu sinni til að stöðva"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Haltu niðri til að tala, slepptu til að stöðva"
 

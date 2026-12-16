@@ -231,8 +231,8 @@ msgstr "Titulli çfarë dëgjon, ndërsa flet"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Çfarë dëgjon, ndërsa flet. Lëviz me shigjetat gjatë diktimit."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabajt - %s"
 
 msgid "downloaded"
 msgstr "u shkarkua"
@@ -329,4 +329,19 @@ msgstr "Shkarko"
 
 msgid "%s megabytes"
 msgstr "%s megabajt"
+
+msgid "&File"
+msgstr "&Skedar"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Ndihmë"
+
+msgid "Press it once to start and once to stop"
+msgstr "Shtyp një herë për të nisur dhe një herë për të ndalur"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Mbaje shtypur për të folur, lësho për të ndalur"
 
