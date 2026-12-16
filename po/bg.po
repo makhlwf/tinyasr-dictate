@@ -1,0 +1,332 @@
+# Bulgarian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s избрано. Общо избрани: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s не можа да се изтегли. Прозорецът за изтегляне ги изброява."
+
+msgid "%s could not be registered: %s"
+msgstr "%s не можа да се регистрира: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s премахнато. Общо избрани: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Добавяй абзаци и нови редове"
+
+msgid "Also copy it to the clipboard"
+msgstr "Копирай също в клипборда"
+
+msgid "Apply settings"
+msgstr "Приложи настройките"
+
+msgid "Cancel"
+msgstr "Отказ"
+
+msgid "Cancel this, or close this window"
+msgstr "Отказ от това или затваряне на този прозорец"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Изберете звуковия файл за транскрибиране"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Задайте клавишната комбинация, като я натиснете"
+
+msgid "Close"
+msgstr "Затвори"
+
+msgid "Close the window and keep listening"
+msgstr "Затвори прозореца и продължи да слушаш"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Затвори прозореца и продължи да слушаш в системната област"
+
+msgid "Copied %s"
+msgstr "%s е копирано"
+
+msgid "Dictation"
+msgstr "Диктовка"
+
+msgid "Downloading the %s model…"
+msgstr "Изтегля се моделът %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Изтегля се моделът %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Изтегля се моделът %s… %s от %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Готово. Натиснете Затвори, за да скриете този прозорец."
+
+msgid "Follow the language being spoken"
+msgstr "Следвай езика, който се говори"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Следвай езика, който се говори, и сменяй модела при промяна"
+
+msgid "Hold %s down to talk."
+msgstr "Задръжте %s, за да говорите."
+
+msgid "Hotkey %s."
+msgstr "Клавишна комбинация %s."
+
+msgid "Hotkey heading"
+msgstr "Заглавие клавишна комбинация"
+
+msgid "Hotkey not changed: %s"
+msgstr "Клавишната комбинация не е променена: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Клавишна комбинация, например control alt интервал"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Клавишна комбинация, например ctrl+alt+интервал"
+
+msgid "How the hotkey works"
+msgstr "Как работи клавишната комбинация"
+
+msgid "How the hotkey works heading"
+msgstr "Заглавие как работи клавишната комбинация"
+
+msgid "Install the checked models"
+msgstr "Инсталирай избраните модели"
+
+msgid "Language"
+msgstr "Език"
+
+msgid "Language heading"
+msgstr "Заглавие език"
+
+msgid "Language to listen in"
+msgstr "Език за слушане"
+
+msgid "Loading the %s model…"
+msgstr "Зарежда се моделът %s…"
+
+msgid "Log"
+msgstr "Дневник"
+
+msgid "Log heading"
+msgstr "Заглавие дневник"
+
+msgid "Log, one line per event"
+msgstr "Дневник, един ред на събитие"
+
+msgid "Models"
+msgstr "Модели"
+
+msgid "Models heading"
+msgstr "Заглавие модели"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Модели. Натиснете интервал, за да изберете кои да се изтеглят"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Нищо не се чу. Натиснете комбинацията и говорете."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Издавай звук при начало и край на слушането"
+
+msgid "Press %s to start and stop."
+msgstr "Натиснете %s, за да започнете и спрете."
+
+msgid "Progress"
+msgstr "Напредък"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Изход от tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Готово. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Готово. Задръжте %s и говорете."
+
+msgid "Ready. Press %s and speak."
+msgstr "Готово. Натиснете %s и говорете."
+
+msgid "Server port set to %s."
+msgstr "Портът на сървъра е %s."
+
+msgid "Server running at %s"
+msgstr "Сървърът работи на %s"
+
+msgid "Server stopped."
+msgstr "Сървърът е спрян."
+
+msgid "Start and stop listening"
+msgstr "Започни и спри слушането"
+
+msgid "Starting."
+msgstr "Стартиране."
+
+msgid "Status"
+msgstr "Състояние"
+
+msgid "Status heading"
+msgstr "Заглавие състояние"
+
+msgid "Stopped. %s starts it again."
+msgstr "Спряно. %s ще го стартира отново."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Това не е номер на порт между 1024 и 65535."
+
+msgid "The endpoint is %s"
+msgstr "Адресът е %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Файлът не е транскрибиран. %s"
+
+msgid "The server could not start: %s"
+msgstr "Сървърът не можа да стартира: %s"
+
+msgid "The server did not start."
+msgstr "Сървърът не стартира."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Сървърът не работи. Стартирайте го от менюто Сървър."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Текстът не можа да бъде написан или копиран. Намира се в дневника."
+
+msgid "The text is in %s"
+msgstr "Текстът е в %s"
+
+msgid "Transcribe an audio file"
+msgstr "Транскрибирай звуков файл"
+
+msgid "Transcribe an audio file…"
+msgstr "Транскрибирай звуков файл…"
+
+msgid "Type the text into the focused window"
+msgstr "Напиши текста в активния прозорец"
+
+msgid "What has happened, newest last"
+msgstr "Какво се е случило, най-новото най-долу"
+
+msgid "What is happening now"
+msgstr "Какво се случва сега"
+
+msgid "What it hears, as you speak"
+msgstr "Какво чува, докато говорите"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Заглавие какво чува, докато говорите"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Какво чува, докато говорите. Прелиствайте със стрелките, докато диктувате."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "изтеглено"
+
+msgid "not downloaded"
+msgstr "не е изтеглено"
+
+msgid "Follow the computer"
+msgstr "Следвай компютъра"
+
+msgid "Use the language the computer is set to"
+msgstr "Използвай езика, зададен на компютъра"
+
+msgid "&Interface language"
+msgstr "&Език на интерфейса"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "След рестарт прозорецът ще следва езика на компютъра."
+
+msgid "The window will be in %s after a restart."
+msgstr "След рестарт прозорецът ще е на %s."
+
+msgid "That language is not in this build."
+msgstr "Този език не е в тази версия."
+
+msgid "The engine did not start"
+msgstr "Двигателят не стартира"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Language: %s"
+msgstr "Език: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Изтегля се %s, %s от %s мегабайта"
+
+msgid "Status: %s"
+msgstr "Състояние: %s"
+
+msgid "Error: %s"
+msgstr "Грешка: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Спри слушането и транскрибирай"
+
+msgid "Start listening"
+msgstr "Започни да слушаш"
+
+msgid "Stop listening"
+msgstr "Спри да слушаш"
+
+msgid "Keep dictation running in the background"
+msgstr "Остави диктовката да работи във фонов режим"
+
+msgid "Dictate in the background"
+msgstr "Диктувай във фонов режим"
+
+msgid "Stop the background dictation"
+msgstr "Спри фоновата диктовка"
+
+msgid "Stop background dictation"
+msgstr "Спри фоновата диктовка"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Отвори настройките за достъпност, за да могат думите да се пишат в други приложения"
+
+msgid "Allow typing into other apps"
+msgstr "Разреши писане в други приложения"
+
+msgid "Live text: %s"
+msgstr "Текст на живо: %s"
+
+msgid "Version %s"
+msgstr "Версия %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, инсталиран"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, изтегляне, %s процента"
+
+msgid "%s, downloading"
+msgstr "%s, изтегляне"
+
+msgid "%s, download failed: %s"
+msgstr "%s, изтеглянето се провали: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, не е инсталиран"
+
+msgid "Download"
+msgstr "Изтегли"
+
+msgid "%s megabytes"
+msgstr "%s мегабайта"
+

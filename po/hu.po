@@ -1,0 +1,332 @@
+# Hungarian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s bejelölve. Összesen %s bejelölve."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s letöltése nem sikerült. A letöltési ablak felsorolja őket."
+
+msgid "%s could not be registered: %s"
+msgstr "%s regisztrálása nem sikerült: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s kijelölése megszüntetve. Összesen %s bejelölve."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Bekezdések és sortörések hozzáadása"
+
+msgid "Also copy it to the clipboard"
+msgstr "Másolás a vágólapra is"
+
+msgid "Apply settings"
+msgstr "Beállítások alkalmazása"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Cancel this, or close this window"
+msgstr "Ennek megszakítása, vagy az ablak bezárása"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Válaszd ki az átírandó hangfájlt"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Állítsd be a gyorsbillentyűt a lenyomásával"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Close the window and keep listening"
+msgstr "Ablak bezárása és hallgatás tovább"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Ablak bezárása és hallgatás tovább a tálcán"
+
+msgid "Copied %s"
+msgstr "%s másolva"
+
+msgid "Dictation"
+msgstr "Diktálás"
+
+msgid "Downloading the %s model…"
+msgstr "%s modell letöltése…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "%s modell letöltése… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "%s modell letöltése… %s / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Kész. Nyomd meg a Bezárás gombot az ablak eltüntetéséhez."
+
+msgid "Follow the language being spoken"
+msgstr "Kövesd a beszélt nyelvet"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Kövesd a beszélt nyelvet, és válts modellt, ha változik"
+
+msgid "Hold %s down to talk."
+msgstr "Tartsd nyomva a %s billentyűt a beszédhez."
+
+msgid "Hotkey %s."
+msgstr "Gyorsbillentyű: %s."
+
+msgid "Hotkey heading"
+msgstr "Címsor gyorsbillentyű"
+
+msgid "Hotkey not changed: %s"
+msgstr "A gyorsbillentyű nem változott: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Gyorsbillentyű, például control alt szóköz"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Gyorsbillentyű, például ctrl+alt+szóköz"
+
+msgid "How the hotkey works"
+msgstr "Így működik a gyorsbillentyű"
+
+msgid "How the hotkey works heading"
+msgstr "Címsor így működik a gyorsbillentyű"
+
+msgid "Install the checked models"
+msgstr "A bejelölt modellek telepítése"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Language heading"
+msgstr "Címsor nyelv"
+
+msgid "Language to listen in"
+msgstr "Hallgatás nyelve"
+
+msgid "Loading the %s model…"
+msgstr "%s modell betöltése…"
+
+msgid "Log"
+msgstr "Napló"
+
+msgid "Log heading"
+msgstr "Címsor napló"
+
+msgid "Log, one line per event"
+msgstr "Napló, eseményenként egy sor"
+
+msgid "Models"
+msgstr "Modellek"
+
+msgid "Models heading"
+msgstr "Címsor modellek"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modellek. Nyomd meg a szóközt a letöltendők bejelöléséhez"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Semmi nem hallatszott. Nyomd meg a gyorsbillentyűt és beszélj."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Hang lejátszása a hallgatás kezdetén és végén"
+
+msgid "Press %s to start and stop."
+msgstr "Nyomd meg a %s billentyűt az indításhoz és leállításhoz."
+
+msgid "Progress"
+msgstr "Folyamat"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Kilépés a tinyasr-dictate alkalmazásból"
+
+msgid "Ready. %s"
+msgstr "Kész. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Kész. Tartsd nyomva a %s billentyűt és beszélj."
+
+msgid "Ready. Press %s and speak."
+msgstr "Kész. Nyomd meg a %s billentyűt és beszélj."
+
+msgid "Server port set to %s."
+msgstr "A kiszolgáló portja: %s."
+
+msgid "Server running at %s"
+msgstr "A kiszolgáló fut ezen: %s"
+
+msgid "Server stopped."
+msgstr "A kiszolgáló leállt."
+
+msgid "Start and stop listening"
+msgstr "Hallgatás indítása és leállítása"
+
+msgid "Starting."
+msgstr "Indítás."
+
+msgid "Status"
+msgstr "Állapot"
+
+msgid "Status heading"
+msgstr "Címsor állapot"
+
+msgid "Stopped. %s starts it again."
+msgstr "Leállt. A %s újraindítja."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Ez nem 1024 és 65535 közötti portszám."
+
+msgid "The endpoint is %s"
+msgstr "A cím: %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "A fájl nem lett átírva. %s"
+
+msgid "The server could not start: %s"
+msgstr "A kiszolgáló nem tudott elindulni: %s"
+
+msgid "The server did not start."
+msgstr "A kiszolgáló nem indult el."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "A kiszolgáló nem fut. Indítsd el a Kiszolgáló menüből."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "A szöveget nem lehetett beírni vagy másolni. A naplóban van."
+
+msgid "The text is in %s"
+msgstr "A szöveg itt van: %s"
+
+msgid "Transcribe an audio file"
+msgstr "Hangfájl átírása"
+
+msgid "Transcribe an audio file…"
+msgstr "Hangfájl átírása…"
+
+msgid "Type the text into the focused window"
+msgstr "A szöveg beírása az aktív ablakba"
+
+msgid "What has happened, newest last"
+msgstr "Mi történt, a legújabb legalul"
+
+msgid "What is happening now"
+msgstr "Mi történik most"
+
+msgid "What it hears, as you speak"
+msgstr "Mit hall, miközben beszélsz"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Címsor mit hall, miközben beszélsz"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Mit hall, miközben beszélsz. Diktálás közben lépkedj a nyilakkal."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "letöltve"
+
+msgid "not downloaded"
+msgstr "nincs letöltve"
+
+msgid "Follow the computer"
+msgstr "Kövesd a számítógépet"
+
+msgid "Use the language the computer is set to"
+msgstr "A számítógépen beállított nyelv használata"
+
+msgid "&Interface language"
+msgstr "&Felület nyelve"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Újraindítás után az ablak a számítógép nyelvét követi."
+
+msgid "The window will be in %s after a restart."
+msgstr "Újraindítás után az ablak nyelve ez lesz: %s."
+
+msgid "That language is not in this build."
+msgstr "Ez a nyelv nincs ebben a kiadásban."
+
+msgid "The engine did not start"
+msgstr "A motor nem indult el"
+
+msgid "Ready"
+msgstr "Kész"
+
+msgid "Language: %s"
+msgstr "Nyelv: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s letöltése, %s / %s megabájt"
+
+msgid "Status: %s"
+msgstr "Állapot: %s"
+
+msgid "Error: %s"
+msgstr "Hiba: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Hallgatás leállítása és átírás"
+
+msgid "Start listening"
+msgstr "Hallgatás indítása"
+
+msgid "Stop listening"
+msgstr "Hallgatás leállítása"
+
+msgid "Keep dictation running in the background"
+msgstr "Hagyd futni a diktálást a háttérben"
+
+msgid "Dictate in the background"
+msgstr "Diktálás a háttérben"
+
+msgid "Stop the background dictation"
+msgstr "Háttérbeli diktálás leállítása"
+
+msgid "Stop background dictation"
+msgstr "Háttérbeli diktálás leállítása"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Nyisd meg az akadálymentesítési beállításokat, hogy a szavak más alkalmazásokba íródjanak"
+
+msgid "Allow typing into other apps"
+msgstr "Írás engedélyezése más alkalmazásokba"
+
+msgid "Live text: %s"
+msgstr "Élő szöveg: %s"
+
+msgid "Version %s"
+msgstr "%s verzió"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, telepítve"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, letöltés, %s százalék"
+
+msgid "%s, downloading"
+msgstr "%s, letöltés"
+
+msgid "%s, download failed: %s"
+msgstr "%s, a letöltés nem sikerült: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, nincs telepítve"
+
+msgid "Download"
+msgstr "Letöltés"
+
+msgid "%s megabytes"
+msgstr "%s megabájt"
+
