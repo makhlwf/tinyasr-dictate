@@ -28,6 +28,7 @@ use tinyasr_dictate_core::config;
 // The translations of this crate and of the engine crate, embedded in the binary. Nothing is
 // read from disk and nothing is decompressed at runtime.
 patois::embed_domain!();
+#[cfg(feature = "gui")]
 patois::embed_wx_translations!();
 
 fn main() {

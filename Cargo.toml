@@ -23,16 +23,17 @@ path = "src/main.rs"
 
 [features]
 default = ["gui"]
-gui = ["dep:wxdragon", "dep:live-region", "dep:wx-utils", "dep:ship-shape"]
+gui = ["dep:wxdragon", "dep:live-region", "dep:wx-utils", "dep:ship-shape", "patois/wx"]
 
 [build-dependencies]
 patois-build = "0.1"
 
 [dependencies]
 tinyasr-dictate-core = { path = "crates/core" }
-# Translations: gettext catalogs embedded in the binary, with the wxWidgets stock strings on
-# the same language as ours.
-patois = { version = "0.3", features = ["wx"] }
+# Translations: gettext catalogs embedded in the binary. The wx feature, which puts wxWidgets'
+# own stock strings on the same language as ours, comes with the gui feature below, so a build
+# with no window does not drag wxWidgets and its GTK headers in just to translate strings.
+patois = { version = "0.3" }
 cpal = "0.18"
 wxdragon = { version = "0.9", optional = true }
 live-region = { version = "0.3", optional = true }

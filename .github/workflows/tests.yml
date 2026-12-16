@@ -37,7 +37,9 @@ jobs:
       - name: Install the library the microphone needs
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libasound2-dev
+          # gettext is what turns po/*.po into the catalogs embedded in the binary; without it
+          # the build still succeeds and silently ships English only.
+          sudo apt-get install -y --no-install-recommends libasound2-dev gettext
 
       # No window in these: the engine, the models, the settings, the API server and the
       # file decoder, with the GUI feature off so nothing needs a display.
@@ -59,6 +61,11 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           key: tinyasr-dictate-check-windows
+
+      - name: Install gettext, which compiles the translation catalogs
+        run: |
+          choco install gettext --no-progress -y
+          "C:\Program Files\gettext-utils\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Cache the wxWidgets build
         uses: actions/cache@v6
@@ -84,7 +91,7 @@ jobs:
       - name: Install the libraries wxWidgets and the microphone need
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
+          sudo apt-get install -y --no-install-recommends gettext \
             libgtk-3-dev libasound2-dev cmake ninja-build pkg-config libsecret-1-dev \
             libjpeg-dev libtiff-dev libpng-dev libexpat1-dev \
             libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libxtst-dev
