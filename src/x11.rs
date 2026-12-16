@@ -409,3 +409,41 @@ fn key_is_down(keycode: &u8) -> bool {
         .unwrap_or(false)
 }
 
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The keysym table is the part of this file that can be wrong without a compiler
+    /// noticing: a hotkey that maps to the wrong symbol simply never fires.
+    #[test]
+    fn hotkeys_map_to_the_symbols_people_expect() {
+        assert_eq!(keysym_for_vk(0x41), Some(0x0061)); // 'A' is the 'a' key
+        assert_eq!(keysym_for_vk(0x5A), Some(0x007a)); // 'Z'
+        assert_eq!(keysym_for_vk(0x31), Some(0x0031)); // '1'
+        assert_eq!(keysym_for_vk(0x70), Some(0xffbe)); // F1
+        assert_eq!(keysym_for_vk(0x87), Some(0xffc9)); // F24
+        assert_eq!(keysym_for_vk(0x20), Some(0x0020)); // space
+        assert_eq!(keysym_for_vk(0x0D), Some(0xff0d)); // enter
+        assert_eq!(keysym_for_vk(0x25), Some(0xff51)); // left arrow
+        assert_eq!(keysym_for_vk(0xBA), Some(0x003b)); // semicolon
+        assert_eq!(keysym_for_vk(0x01), None); // a key with no X equivalent
+    }
+
+    #[test]
+    fn characters_map_to_the_unicode_keysym_range() {
+        assert_eq!(keysym_for_char('a'), 0x0061);
+        assert_eq!(keysym_for_char('~'), 0x007e);
+        assert_eq!(keysym_for_char('é'), 0x00e9); // Latin-1 is its own code point
+        assert_eq!(keysym_for_char('م'), 0x0100_0645); // Arabic goes to the Unicode range
+        assert_eq!(keysym_for_char('😀'), 0x0101_f600);
+    }
+
+    #[test]
+    fn the_session_is_read_from_the_environment() {
+        // Whatever this box is, the answer has to be one of the two, never a third state.
+        let session = session();
+        assert!(matches!(session, Session::X11 | Session::Wayland));
+        assert!(!session_note().is_empty());
+    }
+}
