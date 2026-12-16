@@ -151,13 +151,25 @@ fn dictate(
 
     // The language identifier, when following the spoken language is on. Anything wrong with
     // it only turns the feature off for this utterance; dictation carries on as it was.
-    let lid = if config.auto_language {
+    let mut lid = if config.auto_language {
         let loaded = store.lid_path().and_then(|path| {
             std::fs::read(&path).map_err(|e| format!("the language identifier could not be read: {e}"))
         });
         match loaded {
             Ok(bytes) => match tinyasr::lid::Model::from_bytes(&bytes) {
-                Ok(model) => Some(model),
+                Ok(mut model) => {
+                    // The VAD is what says how much of a sentence is actually speech; the
+                    // identifier needs at least two seconds of it to be worth asking.
+                    match std::fs::read(store.dir().join(crate::models::VAD_FILE)) {
+                        Ok(vad) => {
+                            if let Err(e) = model.set_vad(&vad) {
+                                config::log(&format!("language following has no VAD: {e}"));
+                            }
+                        }
+                        Err(e) => config::log(&format!("language following has no VAD: {e}")),
+                    }
+                    Some(model)
+                }
                 Err(e) => {
                     config::log(&format!("language following is off: {e}"));
                     let _ = events.send(Ev::Status(format!("Language following is off: {e}")));
@@ -251,9 +263,10 @@ fn dictate(
                                     next.name
                                 )));
                                 config::log(&format!(
-                                    "language switch: {} ({}) after {} samples",
+                                    "language switch: {} ({}) on {:.1} s of speech, {} samples heard",
                                     next.name,
                                     next.code,
+                                    next.speech_seconds,
                                     sentence.len()
                                 ));
                                 sentence.clear();
@@ -295,29 +308,44 @@ struct Heard {
     code: String,
     name: String,
     model: &'static str,
+    /// Seconds of speech the VAD found in what it was asked about.
+    speech_seconds: f32,
 }
 
 /// What the language identifier makes of `audio`, or nothing when it is not sure enough.
 ///
-/// The rules are deliberately strict, because a wrong switch costs the rest of the sentence:
-/// the best language needs 0.55 of the probability, and needs to beat the language in use by
-/// 0.25. Anything less keeps the current model, so the app does not flip back and forth on a
-/// short or noisy sentence.
+/// Two things keep it honest. It needs at least two seconds of speech, as the VAD counts it:
+/// measured on real audio, one second is a coin toss (Arabic 40% right, English unsure), two
+/// seconds is usable and three is solid. And the best language needs 0.50 of the probability
+/// and a 0.25 lead over the language in use; every wrong prediction measured sat at 0.12-0.29,
+/// far below that. Anything less keeps the current model.
 fn heard_language(identifier: &tinyasr::lid::Model, audio: &[f32], current: &str) -> Option<Heard> {
-    const A_SECOND: usize = 16_000;
     const TEN_SECONDS: usize = 16_000 * 10;
-    if audio.len() < A_SECOND {
-        return None;
-    }
     let window = if audio.len() > TEN_SECONDS {
         &audio[audio.len() - TEN_SECONDS..]
     } else {
         audio
     };
+    // Speech, not wall time: a long pause is not evidence of anything.
+    let speech_seconds = match identifier.speech_ranges(window) {
+        Some(ranges) => {
+            ranges
+                .iter()
+                .map(|(from, to)| to.saturating_sub(*from))
+                .sum::<usize>() as f32
+                / 16_000.0
+        }
+        None => window.len() as f32 / 16_000.0,
+    };
+    if speech_seconds < 2.0 {
+        return None;
+    }
+    // `Mode::Fast` is exact = 0: only the real audio, no padding to 30 s. Padding collapses
+    // the accuracy and costs two seconds a call.
     let probabilities = identifier.predict(window, tinyasr::lid::Mode::Fast);
     let ranked = identifier.top(&probabilities, 3);
     let (best, best_p) = *ranked.first()?;
-    if best_p < 0.55 {
+    if best_p < 0.50 {
         return None;
     }
     let current_p = identifier
@@ -339,6 +367,7 @@ fn heard_language(identifier: &tinyasr::lid::Model, audio: &[f32], current: &str
         code: best.to_string(),
         name,
         model,
+        speech_seconds,
     })
 }
 
