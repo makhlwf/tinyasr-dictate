@@ -28,13 +28,14 @@ pub fn start(sink: Sender<Vec<f32>>) -> Result<Box<dyn CaptureHandle>, String> {
         .map_err(|e| format!("could not open the microphone: {e}"))?;
     let format = supported.sample_format();
     let config: cpal::StreamConfig = supported.into();
-    let rate = config.sample_rate.0;
+    // cpal 0.18 made the sample rate a plain number and takes the configuration by value.
+    let rate = config.sample_rate;
     let channels = config.channels;
 
     let stream = match format {
-        cpal::SampleFormat::F32 => build::<f32>(&device, &config, rate, channels, sink),
-        cpal::SampleFormat::I16 => build::<i16>(&device, &config, rate, channels, sink),
-        cpal::SampleFormat::U16 => build::<u16>(&device, &config, rate, channels, sink),
+        cpal::SampleFormat::F32 => build::<f32>(&device, config, rate, channels, sink),
+        cpal::SampleFormat::I16 => build::<i16>(&device, config, rate, channels, sink),
+        cpal::SampleFormat::U16 => build::<u16>(&device, config, rate, channels, sink),
         other => Err(format!("the microphone uses an unsupported sample format ({other:?})")),
     }?;
     stream
@@ -45,7 +46,7 @@ pub fn start(sink: Sender<Vec<f32>>) -> Result<Box<dyn CaptureHandle>, String> {
 
 fn build<T>(
     device: &cpal::Device,
-    config: &cpal::StreamConfig,
+    config: cpal::StreamConfig,
     rate: u32,
     channels: u16,
     sink: Sender<Vec<f32>>,
