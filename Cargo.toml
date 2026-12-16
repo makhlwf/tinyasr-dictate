@@ -22,7 +22,7 @@ gui = ["dep:wxdragon", "dep:live-region", "dep:wx-utils"]
 
 [dependencies]
 tinyasr-dictate-core = { path = "crates/core" }
-cpal = "0.15"
+cpal = "0.18"
 wxdragon = { version = "0.9", optional = true }
 live-region = { version = "0.3", optional = true }
 wx-utils = { version = "0.5", optional = true, features = ["shortcuts"] }
