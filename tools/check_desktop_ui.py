@@ -47,6 +47,10 @@ REPORTED_ROLES = {"table cell", "text", "list item"}
 # heading, the model section and the button that installs from it.
 ARABIC_REQUIRED = ["الحالة", "النماذج", "نزّل النماذج المحددة"]
 
+# The heading the status line follows, per interface language: the check is on the sentence after
+# the heading, and in the Arabic window that heading is the Arabic word for Status.
+STATUS_HEADING = {"": "Status", "ar": "الحالة"}
+
 ARABIC = re.compile(r"[\u0600-\u06ff]")
 LETTERS = re.compile(r"[^\W\d_]", re.UNICODE)
 
@@ -94,8 +98,9 @@ def main(argv: list[str]) -> int:
     # The status line is the sentence a person hears first. It is the label after the "Status"
     # heading, so the check is on that node rather than on anything numeric anywhere in the window.
     status = ""
+    heading = STATUS_HEADING.get(language, "Status")
     for index, node in enumerate(shown):
-        if words_of(node) == "Status" and index + 1 < len(shown):
+        if words_of(node) == heading and index + 1 < len(shown):
             status = words_of(shown[index + 1])
             break
     if not status:

@@ -104,5 +104,7 @@
   "%s, download failed: %s": "%s، فشل التنزيل: %s",
   "%s, %s, not installed": "%s، %s، غير مُنزّل",
   "Download": "تنزيل",
-  "%s megabytes": "%s ميغابايت"
+  "%s megabytes": "%s ميغابايت",
+  "Press it once to start and once to stop": "اضغطه مرة للبدء ومرة للإيقاف",
+  "Hold it down to talk and let go to stop": "أبقِه مضغوطاً للتحدث وأفلته للإيقاف"
 }
