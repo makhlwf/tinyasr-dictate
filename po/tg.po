@@ -1,0 +1,347 @@
+# Tajik translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: tg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s интихоб шуд. Ҳамагӣ интихоб шуд: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s боргирӣ нашуд. Равзани боргирӣ онҳоро номбар мекунад."
+
+msgid "%s could not be registered: %s"
+msgstr "%s сабт нашуд: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s аз интихоб бароварда шуд. Ҳамагӣ интихоб шуд: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Илова кардани сархатҳо ва шикастани сатр"
+
+msgid "Also copy it to the clipboard"
+msgstr "Инчунин ба буфери мубодила нусха бардор"
+
+msgid "Apply settings"
+msgstr "Танзимотро татбиқ кун"
+
+msgid "Cancel"
+msgstr "Бекор кардан"
+
+msgid "Cancel this, or close this window"
+msgstr "Инро бекор кун ё ин равзанаро пӯш"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Файли садоро барои ба матн табдилдиҳӣ интихоб кун"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Калиди тезро бо пахш кардани он таъин кун"
+
+msgid "Close"
+msgstr "Пӯшидан"
+
+msgid "Close the window and keep listening"
+msgstr "Равзанаро пӯш ва гӯш карданро идома деҳ"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Равзанаро пӯш ва дар табақи система гӯш карданро идома деҳ"
+
+msgid "Copied %s"
+msgstr "%s нусха бардошта шуд"
+
+msgid "Dictation"
+msgstr "Диктант"
+
+msgid "Downloading the %s model…"
+msgstr "Модели %s боргирӣ мешавад…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Модели %s боргирӣ мешавад… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Модели %s боргирӣ мешавад… %s аз %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Тамом шуд. Барои бардоштани ин равзана Пӯшиданро пахш кун."
+
+msgid "Follow the language being spoken"
+msgstr "Забони гуфташударо пайравӣ кун"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Забони гуфташударо пайравӣ кун ва ҳангоми тағйир моделро иваз кун"
+
+msgid "Hold %s down to talk."
+msgstr "Барои гап задан %s-ро нигоҳ дор."
+
+msgid "Hotkey %s."
+msgstr "Калиди тез %s."
+
+msgid "Hotkey heading"
+msgstr "Сарлавҳа калиди тез"
+
+msgid "Hotkey not changed: %s"
+msgstr "Калиди тез тағйир наёфт: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Калиди тез, масалан control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Калиди тез, масалан ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "Калиди тез чӣ тавр кор мекунад"
+
+msgid "How the hotkey works heading"
+msgstr "Сарлавҳа калиди тез чӣ тавр кор мекунад"
+
+msgid "Install the checked models"
+msgstr "Моделҳои интихобшударо насб кун"
+
+msgid "Language"
+msgstr "Забон"
+
+msgid "Language heading"
+msgstr "Сарлавҳа забон"
+
+msgid "Language to listen in"
+msgstr "Забони гӯшкунӣ"
+
+msgid "Loading the %s model…"
+msgstr "Модели %s бор карда мешавад…"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Log heading"
+msgstr "Сарлавҳа журнал"
+
+msgid "Log, one line per event"
+msgstr "Журнал, барои ҳар рӯйдод як сатр"
+
+msgid "Models"
+msgstr "Моделҳо"
+
+msgid "Models heading"
+msgstr "Сарлавҳа моделҳо"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Моделҳо. Барои интихоби боргиришавандаҳо фосиларо пахш кун"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Ҳеҷ чиз шунида нашуд. Калиди тезро пахш кун ва гап зан."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Ҳангоми оғоз ва анҷоми гӯшкунӣ овоз навоз"
+
+msgid "Press %s to start and stop."
+msgstr "Барои оғоз ва қатъ %s-ро пахш кун."
+
+msgid "Progress"
+msgstr "Пешрафт"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Баромад аз tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Омода. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Омода. %s-ро нигоҳ дор ва гап зан."
+
+msgid "Ready. Press %s and speak."
+msgstr "Омода. %s-ро пахш кун ва гап зан."
+
+msgid "Server port set to %s."
+msgstr "Порти сервер ба %s гузошта шуд."
+
+msgid "Server running at %s"
+msgstr "Сервер дар %s кор мекунад"
+
+msgid "Server stopped."
+msgstr "Сервер қатъ шуд."
+
+msgid "Start and stop listening"
+msgstr "Оғоз ва қатъи гӯшкунӣ"
+
+msgid "Starting."
+msgstr "Оғоз мешавад."
+
+msgid "Status"
+msgstr "Ҳолат"
+
+msgid "Status heading"
+msgstr "Сарлавҳа ҳолат"
+
+msgid "Stopped. %s starts it again."
+msgstr "Қатъ шуд. %s онро аз нав оғоз мекунад."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Ин рақами порт байни 1024 ва 65535 нест."
+
+msgid "The endpoint is %s"
+msgstr "Суроға ин аст: %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Файл ба матн табдил наёфт. %s"
+
+msgid "The server could not start: %s"
+msgstr "Сервер оғоз наёфт: %s"
+
+msgid "The server did not start."
+msgstr "Сервер оғоз наёфт."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Сервер кор намекунад. Онро аз менюи Сервер оғоз кун."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Матн навишта ё нусха бардошта нашуд. Он дар журнал аст."
+
+msgid "The text is in %s"
+msgstr "Матн дар ин ҷост: %s"
+
+msgid "Transcribe an audio file"
+msgstr "Файли садоро ба матн табдил деҳ"
+
+msgid "Transcribe an audio file…"
+msgstr "Файли садоро ба матн табдил деҳ…"
+
+msgid "Type the text into the focused window"
+msgstr "Матнро дар равзанаи фаъол нависед"
+
+msgid "What has happened, newest last"
+msgstr "Чӣ шуд, навтарин дар поён"
+
+msgid "What is happening now"
+msgstr "Ҳоло чӣ мешавад"
+
+msgid "What it hears, as you speak"
+msgstr "Чӣ мешунавад, вақте ки гап мезанӣ"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Сарлавҳа чӣ мешунавад, вақте ки гап мезанӣ"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Чӣ мешунавад, вақте ки гап мезанӣ. Ҳангоми диктант бо тирчаҳо ҳаракат кун."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s мегабайт - %s"
+
+msgid "downloaded"
+msgstr "боргирӣ шуд"
+
+msgid "not downloaded"
+msgstr "боргирӣ нашудааст"
+
+msgid "Follow the computer"
+msgstr "Пайравӣ ба компютер"
+
+msgid "Use the language the computer is set to"
+msgstr "Забони дар компютер гузошташударо истифода бар"
+
+msgid "&Interface language"
+msgstr "&Забони интерфейс"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Баъди аз нав оғоз равзана забони компютерро пайравӣ мекунад."
+
+msgid "The window will be in %s after a restart."
+msgstr "Баъди аз нав оғоз равзана ба %s хоҳад буд."
+
+msgid "That language is not in this build."
+msgstr "Он забон дар ин нусха нест."
+
+msgid "The engine did not start"
+msgstr "Муҳаррик оғоз наёфт"
+
+msgid "Ready"
+msgstr "Омода"
+
+msgid "Language: %s"
+msgstr "Забон: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s боргирӣ мешавад, %s аз %s мегабайт"
+
+msgid "Status: %s"
+msgstr "Ҳолат: %s"
+
+msgid "Error: %s"
+msgstr "Хато: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Гӯшкуниро қатъ кун ва ба матн табдил деҳ"
+
+msgid "Start listening"
+msgstr "Гӯшкуниро оғоз кун"
+
+msgid "Stop listening"
+msgstr "Гӯшкуниро қатъ кун"
+
+msgid "Keep dictation running in the background"
+msgstr "Диктантро дар замина идома деҳ"
+
+msgid "Dictate in the background"
+msgstr "Дар замина диктант нависед"
+
+msgid "Stop the background dictation"
+msgstr "Диктанти заминаро қатъ кун"
+
+msgid "Stop background dictation"
+msgstr "Диктанти заминаро қатъ кун"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Танзимоти дастрасиро кушо, то калимаҳо дар барномаҳои дигар навишта шаванд"
+
+msgid "Allow typing into other apps"
+msgstr "Иҷозат деҳ ба барномаҳои дигар навиштан"
+
+msgid "Live text: %s"
+msgstr "Матни зинда: %s"
+
+msgid "Version %s"
+msgstr "Нусха %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, насб шудааст"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, боргирӣ, %s фоиз"
+
+msgid "%s, downloading"
+msgstr "%s, боргирӣ"
+
+msgid "%s, download failed: %s"
+msgstr "%s, боргирӣ нашуд: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, насб нашудааст"
+
+msgid "Download"
+msgstr "Боргирӣ"
+
+msgid "%s megabytes"
+msgstr "%s мегабайт"
+
+msgid "&File"
+msgstr "&Файл"
+
+msgid "&Server"
+msgstr "&Сервер"
+
+msgid "&Help"
+msgstr "&Кӯмак"
+
+msgid "Press it once to start and once to stop"
+msgstr "Як бор барои оғоз ва як бор барои қатъ пахш кун"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Барои гап задан нигоҳ дор ва барои қатъ раҳо кун"
+
