@@ -1,0 +1,347 @@
+# Amharic translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: am\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s ተመርጧል። በአጠቃላይ %s ተመርጧል።"
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s ማውረድ አልተቻለም። የማውረድ መስኮቱ ይዘረዝራቸዋል።"
+
+msgid "%s could not be registered: %s"
+msgstr "%s መመዝገብ አልተቻለም፦ %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s ከምርጫ ተወግዷል። በአጠቃላይ %s ተመርጧል።"
+
+msgid "Add paragraphs and line breaks"
+msgstr "አንቀጾችንና የመስመር ክፍተቶችን ጨምር"
+
+msgid "Also copy it to the clipboard"
+msgstr "ወደ ቅንጥብ ሰሌዳም ገልብጥ"
+
+msgid "Apply settings"
+msgstr "ቅንብሮችን ተግብር"
+
+msgid "Cancel"
+msgstr "ሰርዝ"
+
+msgid "Cancel this, or close this window"
+msgstr "ይህን ሰርዝ ወይም ይህን መስኮት ዝጋ"
+
+msgid "Choose the audio file to transcribe"
+msgstr "ለመጻፍ የድምጽ ፋይሉን ምረጥ"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "በመጫን የቁልፍ አቋራጩን ምረጥ"
+
+msgid "Close"
+msgstr "ዝጋ"
+
+msgid "Close the window and keep listening"
+msgstr "መስኮቱን ዝጋ እና ማዳመጥን ቀጥል"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "መስኮቱን ዝጋ እና በትሪው ውስጥ ማዳመጥን ቀጥል"
+
+msgid "Copied %s"
+msgstr "%s ተገልብጧል"
+
+msgid "Dictation"
+msgstr "ዲክቴሽን"
+
+msgid "Downloading the %s model…"
+msgstr "%s ሞዴል በማውረድ ላይ…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s ሞዴል በማውረድ ላይ… %s ሜጋባይት"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s ሞዴል በማውረድ ላይ… %s ከ %s ሜጋባይት"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "ተጠናቅቋል። ይህን መስኮት ለመዝጋት ዝጋ የሚለውን ተጫን።"
+
+msgid "Follow the language being spoken"
+msgstr "የሚነገረውን ቋንቋ ተከተል"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "የሚነገረውን ቋንቋ ተከተል፣ ሲቀየርም ሞዴሉን ቀይር"
+
+msgid "Hold %s down to talk."
+msgstr "ለመናገር %s ተጭነው ይያዙ።"
+
+msgid "Hotkey %s."
+msgstr "የቁልፍ አቋራጭ %s።"
+
+msgid "Hotkey heading"
+msgstr "የቁልፍ አቋራጭ አርዕስት"
+
+msgid "Hotkey not changed: %s"
+msgstr "የቁልፍ አቋራጩ አልተቀየረም፦ %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "የቁልፍ አቋራጭ፣ ለምሳሌ control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "የቁልፍ አቋራጭ፣ ለምሳሌ ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "የቁልፍ አቋራጩ እንዴት እንደሚሰራ"
+
+msgid "How the hotkey works heading"
+msgstr "የቁልፍ አቋራጩ እንዴት እንደሚሰራ አርዕስት"
+
+msgid "Install the checked models"
+msgstr "የተመረጡትን ሞዴሎች ጫን"
+
+msgid "Language"
+msgstr "ቋንቋ"
+
+msgid "Language heading"
+msgstr "የቋንቋ አርዕስት"
+
+msgid "Language to listen in"
+msgstr "የሚያዳምጡበት ቋንቋ"
+
+msgid "Loading the %s model…"
+msgstr "%s ሞዴል በመጫን ላይ…"
+
+msgid "Log"
+msgstr "መዝገብ"
+
+msgid "Log heading"
+msgstr "የመዝገብ አርዕስት"
+
+msgid "Log, one line per event"
+msgstr "መዝገብ፣ ለእያንዳንዱ ክስተት አንድ መስመር"
+
+msgid "Models"
+msgstr "ሞዴሎች"
+
+msgid "Models heading"
+msgstr "የሞዴሎች አርዕስት"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "ሞዴሎች። ለማውረድ የሚፈልጓቸውን በ Space ምረጡ"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "ምንም አልተሰማም። የቁልፍ አቋራጩን ተጭነው ይናገሩ።"
+
+msgid "Play a tone when listening starts and stops"
+msgstr "ማዳመጥ ሲጀምርና ሲቆም ድምጽ አጫውት"
+
+msgid "Press %s to start and stop."
+msgstr "ለመጀመርና ለማቆም %s ተጫኑ።"
+
+msgid "Progress"
+msgstr "ሂደት"
+
+msgid "Quit tinyasr-dictate"
+msgstr "ከ tinyasr-dictate ውጣ"
+
+msgid "Ready. %s"
+msgstr "ዝግጁ። %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "ዝግጁ። %s ተጭነው ይያዙና ይናገሩ።"
+
+msgid "Ready. Press %s and speak."
+msgstr "ዝግጁ። %s ተጫኑና ይናገሩ።"
+
+msgid "Server port set to %s."
+msgstr "የአገልጋዩ ወደብ ወደ %s ተቀይሯል።"
+
+msgid "Server running at %s"
+msgstr "አገልጋዩ በ %s ላይ እየሰራ ነው"
+
+msgid "Server stopped."
+msgstr "አገልጋዩ ቆሟል።"
+
+msgid "Start and stop listening"
+msgstr "ማዳመጥን ጀምርና አቁም"
+
+msgid "Starting."
+msgstr "በመጀመር ላይ።"
+
+msgid "Status"
+msgstr "ሁኔታ"
+
+msgid "Status heading"
+msgstr "የሁኔታ አርዕስት"
+
+msgid "Stopped. %s starts it again."
+msgstr "ቆመ። %s እንደገና ይጀምረዋል።"
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "ይህ በ1024 እና 65535 መካከል ያለ የወደብ ቁጥር አይደለም።"
+
+msgid "The endpoint is %s"
+msgstr "አድራሻው %s ነው"
+
+msgid "The file was not transcribed. %s"
+msgstr "ፋይሉ አልተጻፈም። %s"
+
+msgid "The server could not start: %s"
+msgstr "አገልጋዩ መጀመር አልቻለም፦ %s"
+
+msgid "The server did not start."
+msgstr "አገልጋዩ አልተጀመረም።"
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "አገልጋዩ እየሰራ አይደለም። ከአገልጋይ ምናሌ ጀምረው።"
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "ጽሑፉ ሊጻፍ ወይም ሊገለበጥ አልቻለም። በመዝገቡ ውስጥ ነው።"
+
+msgid "The text is in %s"
+msgstr "ጽሑፉ በ %s ውስጥ ነው"
+
+msgid "Transcribe an audio file"
+msgstr "የድምጽ ፋይል ጻፍ"
+
+msgid "Transcribe an audio file…"
+msgstr "የድምጽ ፋይል ጻፍ…"
+
+msgid "Type the text into the focused window"
+msgstr "ጽሑፉን በተመረጠው መስኮት ውስጥ ጻፍ"
+
+msgid "What has happened, newest last"
+msgstr "የተከሰተው ነገር፣ አዲሱ በመጨረሻ"
+
+msgid "What is happening now"
+msgstr "አሁን የሚሆነው"
+
+msgid "What it hears, as you speak"
+msgstr "በሚናገሩበት ጊዜ የሚሰማው"
+
+msgid "What it hears, as you speak, heading"
+msgstr "በሚናገሩበት ጊዜ የሚሰማው አርዕስት"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "በሚናገሩበት ጊዜ የሚሰማው። ሲቀርጹ በቀስት ቁልፎች ያስሱት።"
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s ሜጋባይት - %s"
+
+msgid "downloaded"
+msgstr "ተወርዷል"
+
+msgid "not downloaded"
+msgstr "አልተወረደም"
+
+msgid "Follow the computer"
+msgstr "ኮምፒውተሩን ተከተል"
+
+msgid "Use the language the computer is set to"
+msgstr "ኮምፒውተሩ የተዘጋጀበትን ቋንቋ ተጠቀም"
+
+msgid "&Interface language"
+msgstr "የገጽታ &ቋንቋ"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "ከዳግም ጅምር በኋላ መስኮቱ የኮምፒውተሩን ቋንቋ ይከተላል።"
+
+msgid "The window will be in %s after a restart."
+msgstr "ከዳግም ጅምር በኋላ መስኮቱ በ %s ይሆናል።"
+
+msgid "That language is not in this build."
+msgstr "ያ ቋንቋ በዚህ ግንባታ ውስጥ የለም።"
+
+msgid "The engine did not start"
+msgstr "ሞተሩ አልተጀመረም"
+
+msgid "Ready"
+msgstr "ዝግጁ"
+
+msgid "Language: %s"
+msgstr "ቋንቋ፦ %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s በማውረድ ላይ፣ %s ከ %s ሜጋባይት"
+
+msgid "Status: %s"
+msgstr "ሁኔታ፦ %s"
+
+msgid "Error: %s"
+msgstr "ስህተት፦ %s"
+
+msgid "Stop listening and transcribe"
+msgstr "ማዳመጥን አቁምና ጻፍ"
+
+msgid "Start listening"
+msgstr "ማዳመጥን ጀምር"
+
+msgid "Stop listening"
+msgstr "ማዳመጥን አቁም"
+
+msgid "Keep dictation running in the background"
+msgstr "ዲክቴሽኑ በዳራ ውስጥ እንዲሰራ አድርግ"
+
+msgid "Dictate in the background"
+msgstr "በዳራ ውስጥ ቀርጽ"
+
+msgid "Stop the background dictation"
+msgstr "የዳራውን ዲክቴሽን አቁም"
+
+msgid "Stop background dictation"
+msgstr "የዳራ ዲክቴሽን አቁም"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "ቃላቱ በሌሎች መተግበሪያዎች ውስጥ እንዲጻፉ የተደራሽነት ቅንብሮችን ክፈት"
+
+msgid "Allow typing into other apps"
+msgstr "በሌሎች መተግበሪያዎች ውስጥ መጻፍ ፍቀድ"
+
+msgid "Live text: %s"
+msgstr "ቀጥታ ጽሑፍ፦ %s"
+
+msgid "Version %s"
+msgstr "ስሪት %s"
+
+msgid "%s, %s, installed"
+msgstr "%s፣ %s፣ ተጭኗል"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s፣ በማውረድ ላይ፣ %s በመቶ"
+
+msgid "%s, downloading"
+msgstr "%s፣ በማውረድ ላይ"
+
+msgid "%s, download failed: %s"
+msgstr "%s፣ ማውረድ አልተሳካም፦ %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s፣ %s፣ አልተጫነም"
+
+msgid "Download"
+msgstr "አውርድ"
+
+msgid "%s megabytes"
+msgstr "%s ሜጋባይት"
+
+msgid "&File"
+msgstr "&ፋይል"
+
+msgid "&Server"
+msgstr "&አገልጋይ"
+
+msgid "&Help"
+msgstr "&እርዳታ"
+
+msgid "Press it once to start and once to stop"
+msgstr "ለመጀመር አንድ ጊዜ፣ ለማቆም አንድ ጊዜ ተጫኑት"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "ለመናገር ተጭነው ይያዙ፣ ለማቆም ይልቀቁ"
+
