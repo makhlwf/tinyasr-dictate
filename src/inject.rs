@@ -130,6 +130,13 @@ mod platform {
         false
     }
 
+    /// On Linux the focused window's owner is read from the X server, so the transcript is
+    /// not typed into our own window.
+    #[cfg(target_os = "linux")]
+    pub fn foreground_is_ours() -> bool {
+        crate::x11::foreground_is_ours()
+    }
+
     /// wxWidgets owns the clipboard on macOS and Linux, so the same text lands where the
     /// user expects it without a second copy of the platform's clipboard rules.
     #[cfg(feature = "gui")]
@@ -142,6 +149,7 @@ mod platform {
         false
     }
 
+    #[cfg(not(target_os = "linux"))]
     pub fn foreground_is_ours() -> bool {
         false
     }

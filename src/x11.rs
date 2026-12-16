@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use x11rb::connection::Connection;
 use x11rb::protocol::xproto::{
-    ConnectionExt as _, GrabMode, ModMask, KEY_PRESS_EVENT, KEY_RELEASE_EVENT,
+    AtomEnum, ConnectionExt as _, GrabMode, ModMask, KEY_PRESS_EVENT, KEY_RELEASE_EVENT,
 };
 use x11rb::protocol::xtest::ConnectionExt as _;
 
@@ -99,6 +99,61 @@ fn keysym_for_vk(vk: u32) -> Option<u32> {
         _ => return None,
     };
     Some(keysym)
+}
+
+/// The process that owns a window, from the property every window manager sets on the
+/// top-level windows it manages.
+fn window_pid(conn: &x11rb::rust_connection::RustConnection, window: u32) -> Option<u32> {
+    let atom = conn
+        .intern_atom(false, b"_NET_WM_PID")
+        .ok()?
+        .reply()
+        .ok()?
+        .atom;
+    if atom == 0 {
+        return None;
+    }
+    let reply = conn
+        .get_property(false, window, atom, AtomEnum::CARDINAL, 0, 1)
+        .ok()?
+        .reply()
+        .ok()?;
+    reply.value32().and_then(|mut values| values.next())
+}
+
+/// Is the window with the keyboard focus one of ours?
+///
+/// Typing into ourselves is pointless, and the engine asks this so it can put the transcript
+/// on the clipboard instead. The focus is usually a child of the real window, so the answer
+/// is looked for on the way up the tree.
+pub fn foreground_is_ours() -> bool {
+    let Ok((conn, _)) = connect() else {
+        return false;
+    };
+    let focus = match conn.get_input_focus().ok().and_then(|cookie| cookie.reply().ok()) {
+        Some(reply) => reply.focus,
+        None => return false,
+    };
+    let ours = std::process::id();
+    let mut window = focus;
+    for _ in 0..12 {
+        // 0 is None and 0xffffffff is PointerRoot: no window of ours to speak of.
+        if window == 0 || window == u32::MAX {
+            return false;
+        }
+        if let Some(pid) = window_pid(&conn, window) {
+            return pid == ours;
+        }
+        match conn
+            .query_tree(window)
+            .ok()
+            .and_then(|cookie| cookie.reply().ok())
+        {
+            Some(tree) => window = tree.parent,
+            None => return false,
+        }
+    }
+    false
 }
 
 /// A keysym to keycode table for this keyboard layout: which key produces which symbol,
