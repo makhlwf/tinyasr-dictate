@@ -2,46 +2,96 @@
 """Check the accessibility tree the app actually publishes on the emulator.
 
 TalkBack reads what is in this tree, so this is the closest a headless run can get to
-"would a screen reader find the controls". It fails loudly when a control is missing or
-has no description, rather than reporting a green tick for an app nobody can use.
+"would a screen reader find the controls". Two things are checked, and both matter:
+
+  * every control the app needs is in the tree with words a screen reader can read, and
+  * every node that can be clicked or focused has words, because a focusable node with no
+    text is a stop where TalkBack announces nothing.
+
+A control's words can sit on the clickable node itself or on a child that Compose merges into
+it (that is how a Button carries its label here: the clickable View has no text, the label is
+on a child). Both count, and both are checked against the same list.
+
+It fails loudly rather than reporting a green tick for an app nobody can use.
 """
 import sys
 import xml.etree.ElementTree as ET
 
-# What must be reachable: the status line, the listening button, the section headings and
-# the model list. Each entry is a fragment that must appear in a content-desc or a text.
+# What must be reachable: the status line, the listening button, the section headings and a
+# model row with its own button. Each entry is a fragment that must appear in the words of
+# some node, whether as text, as a content description, or as a merged child's words.
 REQUIRED = [
     "Status:",
     "Start listening",
     "What it hears, as you speak",
     "Models",
+    "Download",
 ]
+
+
+def words_of(node, children):
+    """Everything this node would announce: its own words plus the words it merges in."""
+    out = [(node.get("text") or "").strip(), (node.get("content-desc") or "").strip()]
+    for child in children.get(id(node), []):
+        out.extend(words_of(child, children))
+    return [word for word in out if word]
 
 
 def main(path: str) -> int:
     tree = ET.parse(path)
     nodes = list(tree.iter("node"))
-    described = []
+    children = {}
+    for parent in tree.iter("node"):
+        for child in parent.findall("node"):
+            children.setdefault(id(parent), []).append(child)
+
+    announced = []
     for node in nodes:
-        text = (node.get("text") or "").strip()
-        description = (node.get("content-desc") or "").strip()
-        if text or description:
-            described.append(text or description)
-    print(f"{len(nodes)} nodes, {len(described)} with text or a description")
-    for line in described:
+        words = words_of(node, children)
+        if words:
+            announced.append(" ".join(words))
+
+    # For the printout, only the nodes that carry their own words, so the list reads like what
+    # is on the screen instead of repeating every ancestor's whole subtree.
+    leaves = [" ".join(words_of(n, children)) for n in nodes
+              if words_of(n, children) and not any(
+                  words_of(c, children) for c in children.get(id(n), []))]
+
+    clickable = [n for n in nodes if n.get("clickable") == "true"]
+    focusable = [n for n in nodes if n.get("focusable") == "true"]
+
+    print(f"{len(nodes)} nodes, {len(announced)} with words, "
+          f"{len(clickable)} clickable, {len(focusable)} focusable")
+    for line in leaves:
         print(f"  {line}")
+
+    failures = []
 
     missing = [
         wanted
         for wanted in REQUIRED
-        if not any(wanted.lower() in line.lower() for line in described)
+        if not any(wanted.lower() in line.lower() for line in announced)
     ]
     if missing:
         print("\nMISSING from the accessibility tree:")
         for wanted in missing:
             print(f"  {wanted}")
+        failures.append(f"{len(missing)} required control(s) missing")
+
+    silent = [n for n in nodes
+              if (n.get("clickable") == "true" or n.get("focusable") == "true")
+              and not words_of(n, children)]
+    if silent:
+        print(f"\n{len(silent)} clickable or focusable node(s) with nothing to announce:")
+        for node in silent:
+            print(f"  {node.get('class')} {node.get('bounds')}")
+        failures.append(f"{len(silent)} silent focus stop(s)")
+
+    if failures:
+        print("\nFAILED: " + "; ".join(failures))
         return 1
-    print("\nEvery required control is in the accessibility tree with text TalkBack can read.")
+    print("\nEvery required control is in the tree with words TalkBack can read, "
+          "and every focus stop has something to say.")
     return 0
 
 

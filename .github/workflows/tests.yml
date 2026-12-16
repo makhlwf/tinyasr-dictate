@@ -258,20 +258,30 @@ jobs:
             adb exec-out screencap -p > screen.png
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml window.xml
-            python3 tools/check_android_ui.py window.xml
             # Tap the first model and see whether a download actually starts. The engine logs
             # "fetching <url>" to logcat on Android now, so a silent failure cannot hide.
+            # This runs before the tree check on purpose: a missing label must not stop the tap
+            # from being attempted, and both results are reported together at the end.
             python3 tools/tap_model.py window.xml > tap.txt
             cat tap.txt
             set -- $(cat tap.txt)
             adb shell input tap "$1" "$2"
-            sleep 25
+            sleep 30
+            # What the row says after the tap is the evidence that the app reacted at all.
+            adb exec-out screencap -p > screen-after.png
+            adb shell uiautomator dump /sdcard/window-after.xml
+            adb pull /sdcard/window-after.xml window-after.xml
             adb logcat -d -s tinyasr:* > engine-log.txt || true
             echo "--- engine log:"; cat engine-log.txt
             echo "--- files the app has written:"
-            adb shell run-as app.tinyasr.dictate ls -l files/tinyasr-dictate || true
-            grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; exit 1; }
+            adb shell run-as app.tinyasr.dictate ls -lR files/tinyasr-dictate || true
             adb logcat -d > logcat.txt || true
+            status=0
+            grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; status=1; }
+            python3 tools/check_android_ui.py window.xml || status=1
+            echo "--- the tree after the tap:"
+            python3 tools/check_android_ui.py window-after.xml || status=1
+            exit $status
 
       - name: Keep what the run showed
         if: always()
@@ -280,7 +290,9 @@ jobs:
           name: tinyasr-dictate-android-emulator
           path: |
             screen.png
+            screen-after.png
             window.xml
+            window-after.xml
             logcat.txt
             engine-log.txt
             tap.txt
