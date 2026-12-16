@@ -138,14 +138,16 @@ jobs:
       - name: Type-check every module
         run: cargo check --workspace --all-targets
 
+  # The part that can be a merge gate: it builds the app, runs its unit tests and lints it.
+  # Deterministic, no emulator, a couple of minutes.
   android:
-    name: android app, unit tests, lint, emulator
+    name: android app, unit tests, lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
       - name: Set up the JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
@@ -194,6 +196,28 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-x86_64-debug.apk \
              apk/tinyasr-dictate-android-x86_64-debug.apk
           ls -l apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tinyasr-dictate-android-apks
+          path: apk/
+
+  # The proof that it runs and that a screen reader can find its controls. This is NOT a
+  # required check, on purpose: these runners have no hardware acceleration, so the emulator
+  # boots in software and can time out for reasons that have nothing to do with the code. It
+  # still runs on every pull request, every dispatch and every night, and its artifacts are
+  # the evidence. A red result here is a question to answer, not a merge blocker.
+  android-emulator:
+    name: android emulator run (not a merge gate)
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: tinyasr-dictate-android-apks
+          path: apk
 
       - name: Say what this machine can give an emulator
         run: |
@@ -250,9 +274,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: tinyasr-dictate-android-tests
+          name: tinyasr-dictate-android-emulator
           path: |
-            apk/
             screen.png
             window.xml
             logcat.txt
