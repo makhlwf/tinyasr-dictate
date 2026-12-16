@@ -60,6 +60,10 @@ pub fn decode_to_16k(
                     "its sound is in a form I cannot decode ({e}); wav, mp3, m4a, ogg and flac work"
                 )
             })?;
+        crate::config::log(&format!(
+            "file: {channels} channel(s) at {rate} Hz, {} frames expected, decoding",
+            track.num_frames.unwrap_or(0)
+        ));
         (track.id, track.num_frames.unwrap_or(0), channels, rate, decoder)
     };
 
@@ -72,7 +76,10 @@ pub fn decode_to_16k(
         let packet = match format.next_packet() {
             Ok(Some(packet)) => packet,
             Ok(None) => break,
-            Err(_) => break,
+            Err(e) => {
+                crate::config::log(&format!("file: reading stopped: {e}"));
+                break;
+            }
         };
         if packet.track_id != track_id {
             continue;
@@ -92,6 +99,11 @@ pub fn decode_to_16k(
             Err(e) => return Err(format!("it stopped part way through: {e}")),
         }
     }
+    crate::config::log(&format!(
+        "file: decoded {} frames, {} samples of interleaved audio",
+        frames,
+        interleaved.len()
+    ));
     if interleaved.is_empty() {
         return Err("it has no sound in it".to_string());
     }

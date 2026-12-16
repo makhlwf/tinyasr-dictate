@@ -32,6 +32,17 @@ pub fn start(sink: Sender<Vec<f32>>) -> Result<Box<dyn CaptureHandle>, String> {
     let rate = config.sample_rate;
     let channels = config.channels;
 
+    // Written down before anything can go wrong, so a log settles whether the microphone
+    // opened at all and what it opened as.
+    let device_name = device
+        .description()
+        .map(|description| description.name().to_string())
+        .unwrap_or_else(|_| "unnamed device".to_string());
+    tinyasr_dictate_core::config::log(&format!(
+        "microphone: {device_name}, {rate} Hz, {channels} channel(s), {format:?}, block size {:?}",
+        config.buffer_size
+    ));
+
     let stream = match format {
         cpal::SampleFormat::F32 => build::<f32>(&device, config, rate, channels, sink),
         cpal::SampleFormat::I16 => build::<i16>(&device, config, rate, channels, sink),
@@ -40,7 +51,11 @@ pub fn start(sink: Sender<Vec<f32>>) -> Result<Box<dyn CaptureHandle>, String> {
     }?;
     stream
         .play()
-        .map_err(|e| format!("could not start the microphone: {e}"))?;
+        .map_err(|e| {
+            tinyasr_dictate_core::config::log(&format!("microphone: it would not start: {e}"));
+            format!("could not start the microphone: {e}")
+        })?;
+    tinyasr_dictate_core::config::log("microphone: playing, waiting for the first block");
     Ok(Box::new(Open { _stream: stream }))
 }
 
@@ -60,10 +75,20 @@ where
     let mut resampled: Vec<f32> = Vec::new();
     let mut pending: Vec<f32> = Vec::new();
     let frame_count = channels.max(1) as usize;
+    // One line when sound actually starts arriving: silence and a dead device look the same
+    // in every other line of the log.
+    let mut announced = false;
     device
         .build_input_stream(
             config,
             move |data: &[T], _| {
+                if !announced && !data.is_empty() {
+                    announced = true;
+                    tinyasr_dictate_core::config::log(&format!(
+                        "microphone: first block arrived, {} frames",
+                        data.len() / frame_count.max(1)
+                    ));
+                }
                 mono.clear();
                 for frame in data.chunks(frame_count) {
                     let mut sum = 0.0f32;
@@ -82,7 +107,7 @@ where
                     }
                 }
             },
-            |err| tinyasr_dictate_core::config::log(&format!("microphone: {err}")),
+            |err| tinyasr_dictate_core::config::log(&format!("microphone: stream error: {err}")),
             None,
         )
         .map_err(|e| format!("could not open the microphone: {e}"))

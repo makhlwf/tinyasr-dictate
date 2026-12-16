@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">tinyasr dictate</string>
+    <string name="listening">Listening</string>
+    <string name="not_listening">Not listening</string>
+    <string name="start">Start listening</string>
+    <string name="stop">Stop listening</string>
+    <string name="live_caption">What it hears, as you speak</string>
+    <string name="status_caption">Status</string>
+    <string name="models_caption">Models</string>
+    <string name="insert_permission">Turn on tinyasr dictate under Settings, Accessibility, Installed apps, so the words can be typed into other apps. Without it the transcript goes to the clipboard.</string>
+</resources>
