@@ -371,9 +371,9 @@ fn build(app: App) {
     // The platform decides what is possible, so it is said up front rather than discovered
     // when a keystroke goes nowhere.
     #[cfg(target_os = "linux")]
-    let ready = format!("Ready. {}", crate::x11::session_note());
+    let ready = t("Ready. %s").replace("%s", crate::x11::session_note());
     #[cfg(target_os = "macos")]
-    let ready = format!("Ready. {}", crate::macos::permission_note());
+    let ready = t("Ready. %s").replace("%s", crate::macos::permission_note());
     #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     let ready = "Ready. Press the hotkey and speak.".to_string();
 
@@ -617,13 +617,15 @@ fn build(app: App) {
                 Ok(hk) => {
                     say(
                         &status,
-                        &format!("Hotkey {}.", hk.describe()),
+                        &t("Hotkey %s.").replace("%s", &hk.describe()),
                         Priority::Medium,
                     );
                 }
                 Err(e) => say(
                     &status,
-                    &format!("{} could not be registered: {e}", chord.to_display_string()),
+                    &t("%s could not be registered: %s")
+                        .replacen("%s", &chord.to_display_string(), 1)
+                        .replacen("%s", &e.to_string(), 1),
                     Priority::High,
                 ),
             }
@@ -659,12 +661,12 @@ fn build(app: App) {
             match app.apply_hotkey(&saved.hotkey, saved.hotkey_hold) {
                 Ok(hk) => {
                     notes.push(if saved.hotkey_hold {
-                        format!("Hold {} down to talk.", hk.describe())
+                        t("Hold %s down to talk.").replace("%s", &hk.describe())
                     } else {
-                        format!("Press {} to start and stop.", hk.describe())
+                        t("Press %s to start and stop.").replace("%s", &hk.describe())
                     });
                 }
-                Err(e) => notes.push(format!("Hotkey not changed: {e}")),
+                Err(e) => notes.push(t("Hotkey not changed: %s").replace("%s", &e.to_string())),
             }
             let message = notes.join(" ");
             say(&status, &message, Priority::Medium);
@@ -687,9 +689,13 @@ fn build(app: App) {
                 .filter(|index| models_for_toggle.is_checked(*index))
                 .count();
             let note = if checked {
-                format!("{name} checked. {count} checked in all.")
+                t("%s checked. %s checked in all.")
+                    .replacen("%s", &name, 1)
+                    .replacen("%s", &count.to_string(), 1)
             } else {
-                format!("{name} unchecked. {count} checked in all.")
+                t("%s unchecked. %s checked in all.")
+                    .replacen("%s", &name, 1)
+                    .replacen("%s", &count.to_string(), 1)
             };
             say(&status, &note, Priority::Medium);
             log_box.append_text(&format!("{note}\n"));
@@ -831,9 +837,9 @@ fn build(app: App) {
         Ok(hk) => say(
             &status,
             &if settings.hotkey_hold {
-                format!("Ready. Hold {} down and speak.", hk.describe())
+                t("Ready. Hold %s down and speak.").replace("%s", &hk.describe())
             } else {
-                format!("Ready. Press {} and speak.", hk.describe())
+                t("Ready. Press %s and speak.").replace("%s", &hk.describe())
             },
             Priority::Medium,
         ),
@@ -888,9 +894,13 @@ fn build(app: App) {
             MENU_SERVER_START => {
                 app.update(|c| c.server_enabled = true);
                 match app.apply_server() {
-                    Ok(Some(url)) => status.set_label(&format!("Server running at {url}")),
+                    Ok(Some(url)) => {
+                        status.set_label(&t("Server running at %s").replace("%s", &url))
+                    }
                     Ok(None) => status.set_label(&t("The server did not start.")),
-                    Err(e) => status.set_label(&format!("The server could not start: {e}")),
+                    Err(e) => status.set_label(
+                        &t("The server could not start: %s").replace("%s", &e.to_string()),
+                    ),
                 }
             }
             MENU_SERVER_STOP => {
@@ -915,7 +925,9 @@ fn build(app: App) {
                                 if app.settings().server_enabled {
                                     let _ = app.apply_server();
                                 }
-                                status.set_label(&format!("Server port set to {port}."));
+                                status.set_label(
+                                    &t("Server port set to %s.").replace("%s", &port.to_string()),
+                                );
                             }
                             _ => status.set_label(&t("That is not a port number between 1024 and 65535.")),
                         }
@@ -926,9 +938,9 @@ fn build(app: App) {
                 Some(url) => {
                     let copied = crate::inject::copy_to_clipboard(&url);
                     status.set_label(&if copied {
-                        format!("Copied {url}")
+                        t("Copied %s").replace("%s", &url)
                     } else {
-                        format!("The endpoint is {url}")
+                        t("The endpoint is %s").replace("%s", &url)
                     });
                 }
                 None => status.set_label(&t("The server is not running. Start it from the Server menu.")),
@@ -968,7 +980,8 @@ fn build(app: App) {
                     let note = if failed == 0 {
                         "The downloads finished.".to_string()
                     } else {
-                        format!("{failed} could not be downloaded. The download window lists them.")
+                        t("%s could not be downloaded. The download window lists them.")
+                            .replace("%s", &failed.to_string())
                     };
                     let urgency = if failed == 0 {
                         Priority::Medium
@@ -988,8 +1001,11 @@ fn build(app: App) {
                         .find(|line| line.starts_with("Failed"))
                         .cloned();
                     let note = match (&state.outcome, failure) {
-                        (Some(path), _) => format!("The text is in {path}"),
-                        (None, Some(error)) => format!("The file was not transcribed. {error}"),
+                        (Some(path), _) => {
+                            t("The text is in %s").replace("%s", &path.to_string())
+                        }
+                        (None, Some(error)) => t("The file was not transcribed. %s")
+                            .replace("%s", &error.to_string()),
                         (None, None) => "The transcription stopped with no text.".to_string(),
                     };
                     say(&status, &note, Priority::High);
@@ -1039,7 +1055,8 @@ fn build(app: App) {
                         } else {
                             say(
                                 &status,
-                                &format!("Stopped. {hotkey_text} starts it again."),
+                                &t("Stopped. %s starts it again.")
+                                    .replace("%s", &hotkey_text),
                                 Priority::Medium,
                             );
                         }

@@ -11,6 +11,7 @@ use std::sync::mpsc::{channel, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tinyasr::{Event, Session, Word};
+use patois::t;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Cmd {
@@ -133,20 +134,23 @@ fn dictate(
     let model_id = model_for(&config.language).to_string();
 
     if !store.installed(&model_id) {
-        let _ = events.send(Ev::Status(format!("Downloading the {model_id} model…")));
+        let _ = events.send(Ev::Status(
+            t("Downloading the %s model…").replace("%s", &model_id),
+        ));
         let mut last_report = 0u64;
         store
             .install(&model_id, &mut |done, total| {
                 if done.saturating_sub(last_report) >= 2_000_000 {
                     last_report = done;
                     let text = if total > 0 {
-                        format!(
-                            "Downloading the {model_id} model… {} of {} MB",
-                            done / 1_000_000,
-                            total / 1_000_000
-                        )
+                        t("Downloading the %s model… %s of %s MB")
+                            .replacen("%s", &model_id, 1)
+                            .replacen("%s", &(done / 1_000_000).to_string(), 1)
+                            .replacen("%s", &(total / 1_000_000).to_string(), 1)
                     } else {
-                        format!("Downloading the {model_id} model… {} MB", done / 1_000_000)
+                        t("Downloading the %s model… %s MB")
+                            .replacen("%s", &model_id, 1)
+                            .replacen("%s", &(done / 1_000_000).to_string(), 1)
                     };
                     let _ = events.send(Ev::Status(text));
                 }
@@ -154,7 +158,9 @@ fn dictate(
             .map_err(|e| format!("the {model_id} model could not be installed: {e}"))?;
     }
 
-    let _ = events.send(Ev::Status(format!("Loading the {model_id} model…")));
+    let _ = events.send(Ev::Status(
+        t("Loading the %s model…").replace("%s", &model_id),
+    ));
 
     // The language identifier, when following the spoken language is on. Anything wrong with
     // it only turns the feature off for this utterance; dictation carries on as it was.
@@ -438,7 +444,7 @@ fn deliver(
     let config = settings(cfg);
     if text.trim().is_empty() {
         let _ = events.send(Ev::Status(
-            "Nothing was heard. Press the hotkey and speak.".to_string(),
+            t("Nothing was heard. Press the hotkey and speak."),
         ));
         return;
     }
@@ -462,7 +468,7 @@ fn deliver(
     if delivery == Delivery::Nothing {
         platform.tone(Tone::Error);
         let _ = events.send(Ev::Error(
-            "The text could not be typed or copied. It is in the log.".to_string(),
+            t("The text could not be typed or copied. It is in the log."),
         ));
     }
     config::log(&format!("transcript ({} chars, {delivery:?})", text.chars().count()));
