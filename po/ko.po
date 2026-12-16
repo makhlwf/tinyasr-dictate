@@ -330,3 +330,18 @@ msgstr "내려받기"
 msgid "%s megabytes"
 msgstr "%s메가바이트"
 
+msgid "&File"
+msgstr "&파일"
+
+msgid "&Server"
+msgstr "&서버"
+
+msgid "&Help"
+msgstr "&도움말"
+
+msgid "Press it once to start and once to stop"
+msgstr "한 번 누르면 시작하고 다시 누르면 멈춥니다"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "누르고 있는 동안 말하고 놓으면 멈춥니다"
+

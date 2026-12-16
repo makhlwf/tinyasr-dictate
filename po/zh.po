@@ -330,3 +330,18 @@ msgstr "下载"
 msgid "%s megabytes"
 msgstr "%s 兆字节"
 
+msgid "&File"
+msgstr "&文件"
+
+msgid "&Server"
+msgstr "&服务器"
+
+msgid "&Help"
+msgstr "&帮助"
+
+msgid "Press it once to start and once to stop"
+msgstr "按一次开始，再按一次停止"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "按住说话，松开停止"
+

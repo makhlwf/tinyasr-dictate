@@ -330,3 +330,18 @@ msgstr "Herunterladen"
 msgid "%s megabytes"
 msgstr "%s Megabyte"
 
+msgid "&File"
+msgstr "&Datei"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Hilfe"
+
+msgid "Press it once to start and once to stop"
+msgstr "Einmal drücken zum Starten und Stoppen"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Gedrückt halten zum Sprechen, loslassen zum Stoppen"
+

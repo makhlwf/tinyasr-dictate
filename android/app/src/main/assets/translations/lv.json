@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, lejupielāde neizdevās: %s",
   "%s, %s, not installed": "%s, %s, nav instalēts",
   "Download": "Lejupielādēt",
-  "%s megabytes": "%s megabaiti"
+  "%s megabytes": "%s megabaiti",
+  "&File": "&Fails",
+  "&Server": "&Serveris",
+  "&Help": "&Palīdzība",
+  "Press it once to start and once to stop": "Nospiediet vienreiz, lai sāktu, un vienreiz, lai apturētu",
+  "Hold it down to talk and let go to stop": "Turiet nospiestu, lai runātu, atlaidiet, lai apturētu"
 }

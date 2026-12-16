@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, shkarkimi dështoi: %s",
   "%s, %s, not installed": "%s, %s, nuk është i instaluar",
   "Download": "Shkarko",
-  "%s megabytes": "%s megabajt"
+  "%s megabytes": "%s megabajt",
+  "&File": "&Skedar",
+  "&Server": "&Server",
+  "&Help": "&Ndihmë",
+  "Press it once to start and once to stop": "Shtyp një herë për të nisur dhe një herë për të ndalur",
+  "Hold it down to talk and let go to stop": "Mbaje shtypur për të folur, lësho për të ndalur"
 }

@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, descărcarea a eșuat: %s",
   "%s, %s, not installed": "%s, %s, neinstalat",
   "Download": "Descarcă",
-  "%s megabytes": "%s megaocteți"
+  "%s megabytes": "%s megaocteți",
+  "&File": "&Fișier",
+  "&Server": "&Server",
+  "&Help": "&Ajutor",
+  "Press it once to start and once to stop": "Apasă o dată pentru a porni și încă o dată pentru a opri",
+  "Hold it down to talk and let go to stop": "Ține apăsat pentru a vorbi, eliberează pentru a opri"
 }

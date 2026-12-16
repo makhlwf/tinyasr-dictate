@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, indirme başarısız: %s",
   "%s, %s, not installed": "%s, %s, kurulu değil",
   "Download": "İndir",
-  "%s megabytes": "%s megabayt"
+  "%s megabytes": "%s megabayt",
+  "&File": "&Dosya",
+  "&Server": "&Sunucu",
+  "&Help": "&Yardım",
+  "Press it once to start and once to stop": "Başlatmak için bir kez, durdurmak için bir kez bas",
+  "Hold it down to talk and let go to stop": "Konuşmak için basılı tut, durdurmak için bırak"
 }

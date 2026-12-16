@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, muat turun gagal: %s",
   "%s, %s, not installed": "%s, %s, tidak dipasang",
   "Download": "Muat turun",
-  "%s megabytes": "%s megabait"
+  "%s megabytes": "%s megabait",
+  "&File": "&Fail",
+  "&Server": "&Pelayan",
+  "&Help": "&Bantuan",
+  "Press it once to start and once to stop": "Tekan sekali untuk mula dan sekali untuk berhenti",
+  "Hold it down to talk and let go to stop": "Tahan untuk bercakap, lepas untuk berhenti"
 }

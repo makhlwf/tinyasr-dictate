@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, преземањето не успеа: %s",
   "%s, %s, not installed": "%s, %s, не е инсталиран",
   "Download": "Преземи",
-  "%s megabytes": "%s мегабајти"
+  "%s megabytes": "%s мегабајти",
+  "&File": "&Датотека",
+  "&Server": "&Сервер",
+  "&Help": "&Помош",
+  "Press it once to start and once to stop": "Притисни еднаш за почеток и еднаш за запирање",
+  "Hold it down to talk and let go to stop": "Држи за говор, пушти за запирање"
 }

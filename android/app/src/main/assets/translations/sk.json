@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, sťahovanie zlyhalo: %s",
   "%s, %s, not installed": "%s, %s, nie je nainštalované",
   "Download": "Stiahnuť",
-  "%s megabytes": "%s megabajtov"
+  "%s megabytes": "%s megabajtov",
+  "&File": "&Súbor",
+  "&Server": "&Server",
+  "&Help": "&Pomocník",
+  "Press it once to start and once to stop": "Stlačte raz na spustenie a raz na zastavenie",
+  "Hold it down to talk and let go to stop": "Podržte na hovorenie, pustite na zastavenie"
 }

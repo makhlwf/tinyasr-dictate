@@ -330,3 +330,18 @@ msgstr "Преузми"
 msgid "%s megabytes"
 msgstr "%s мегабајта"
 
+msgid "&File"
+msgstr "&Датотека"
+
+msgid "&Server"
+msgstr "&Сервер"
+
+msgid "&Help"
+msgstr "&Помоћ"
+
+msgid "Press it once to start and once to stop"
+msgstr "Притисни једном за почетак и још једном за заустављање"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Држи за говор, пусти за заустављање"
+

@@ -330,3 +330,18 @@ msgstr "Scarica"
 msgid "%s megabytes"
 msgstr "%s megabyte"
 
+msgid "&File"
+msgstr "&File"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Aiuto"
+
+msgid "Press it once to start and once to stop"
+msgstr "Premi una volta per iniziare e una per fermare"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Tieni premuto per parlare e rilascia per fermare"
+

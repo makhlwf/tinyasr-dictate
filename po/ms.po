@@ -330,3 +330,18 @@ msgstr "Muat turun"
 msgid "%s megabytes"
 msgstr "%s megabait"
 
+msgid "&File"
+msgstr "&Fail"
+
+msgid "&Server"
+msgstr "&Pelayan"
+
+msgid "&Help"
+msgstr "&Bantuan"
+
+msgid "Press it once to start and once to stop"
+msgstr "Tekan sekali untuk mula dan sekali untuk berhenti"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Tahan untuk bercakap, lepas untuk berhenti"
+

@@ -330,3 +330,18 @@ msgstr "Sækja"
 msgid "%s megabytes"
 msgstr "%s megabæt"
 
+msgid "&File"
+msgstr "&Skrá"
+
+msgid "&Server"
+msgstr "&Þjónn"
+
+msgid "&Help"
+msgstr "&Hjálp"
+
+msgid "Press it once to start and once to stop"
+msgstr "Ýttu einu sinni til að byrja og einu sinni til að stöðva"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Haltu niðri til að tala, slepptu til að stöðva"
+

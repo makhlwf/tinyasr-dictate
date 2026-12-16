@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, lataus epäonnistui: %s",
   "%s, %s, not installed": "%s, %s, ei asennettu",
   "Download": "Lataa",
-  "%s megabytes": "%s megatavua"
+  "%s megabytes": "%s megatavua",
+  "&File": "&Tiedosto",
+  "&Server": "&Palvelin",
+  "&Help": "&Ohje",
+  "Press it once to start and once to stop": "Paina kerran aloittaaksesi ja kerran lopettaaksesi",
+  "Hold it down to talk and let go to stop": "Pidä painettuna puhuaksesi, vapauta lopettaaksesi"
 }

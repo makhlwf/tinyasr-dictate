@@ -330,3 +330,18 @@ msgstr "Atsisiųsti"
 msgid "%s megabytes"
 msgstr "%s megabaitų"
 
+msgid "&File"
+msgstr "&Failas"
+
+msgid "&Server"
+msgstr "&Serveris"
+
+msgid "&Help"
+msgstr "&Pagalba"
+
+msgid "Press it once to start and once to stop"
+msgstr "Paspauskite kartą, kad pradėtumėte, ir kartą, kad sustabdytumėte"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Laikykite nuspaudę, kad kalbėtumėte, atleiskite, kad sustotumėte"
+

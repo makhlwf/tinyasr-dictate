@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, prenos ni uspel: %s",
   "%s, %s, not installed": "%s, %s, ni nameščeno",
   "Download": "Prenesi",
-  "%s megabytes": "%s megabajtov"
+  "%s megabytes": "%s megabajtov",
+  "&File": "&Datoteka",
+  "&Server": "&Strežnik",
+  "&Help": "&Pomoč",
+  "Press it once to start and once to stop": "Pritisni enkrat za začetek in enkrat za ustavitev",
+  "Hold it down to talk and let go to stop": "Drži za govor, spusti za ustavitev"
 }

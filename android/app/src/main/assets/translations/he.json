@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, ההורדה נכשלה: %s",
   "%s, %s, not installed": "%s, %s, לא מותקן",
   "Download": "הורדה",
-  "%s megabytes": "%s מגה-בייט"
+  "%s megabytes": "%s מגה-בייט",
+  "&File": "&קובץ",
+  "&Server": "&שרת",
+  "&Help": "&עזרה",
+  "Press it once to start and once to stop": "לחץ פעם אחת להתחלה ופעם נוספת לעצירה",
+  "Hold it down to talk and let go to stop": "החזק לחוץ כדי לדבר, שחרר כדי לעצור"
 }

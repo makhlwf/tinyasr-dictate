@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, hämtningen misslyckades: %s",
   "%s, %s, not installed": "%s, %s, inte installerad",
   "Download": "Hämta",
-  "%s megabytes": "%s megabyte"
+  "%s megabytes": "%s megabyte",
+  "&File": "&Arkiv",
+  "&Server": "&Server",
+  "&Help": "&Hjälp",
+  "Press it once to start and once to stop": "Tryck en gång för att starta och en gång för att stoppa",
+  "Hold it down to talk and let go to stop": "Håll ned för att tala och släpp för att stoppa"
 }

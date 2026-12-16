@@ -330,3 +330,18 @@ msgstr "Lataa"
 msgid "%s megabytes"
 msgstr "%s megatavua"
 
+msgid "&File"
+msgstr "&Tiedosto"
+
+msgid "&Server"
+msgstr "&Palvelin"
+
+msgid "&Help"
+msgstr "&Ohje"
+
+msgid "Press it once to start and once to stop"
+msgstr "Paina kerran aloittaaksesi ja kerran lopettaaksesi"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Pidä painettuna puhuaksesi, vapauta lopettaaksesi"
+

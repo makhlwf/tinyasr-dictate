@@ -330,3 +330,18 @@ msgstr "Hämta"
 msgid "%s megabytes"
 msgstr "%s megabyte"
 
+msgid "&File"
+msgstr "&Arkiv"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Hjälp"
+
+msgid "Press it once to start and once to stop"
+msgstr "Tryck en gång för att starta och en gång för att stoppa"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Håll ned för att tala och släpp för att stoppa"
+

@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, download mislukt: %s",
   "%s, %s, not installed": "%s, %s, niet geïnstalleerd",
   "Download": "Downloaden",
-  "%s megabytes": "%s megabyte"
+  "%s megabytes": "%s megabyte",
+  "&File": "&Bestand",
+  "&Server": "&Server",
+  "&Help": "&Help",
+  "Press it once to start and once to stop": "Eén keer drukken om te starten en één keer om te stoppen",
+  "Hold it down to talk and let go to stop": "Houd ingedrukt om te praten, laat los om te stoppen"
 }

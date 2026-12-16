@@ -336,3 +336,12 @@ msgstr "اضغطه مرة للبدء ومرة للإيقاف"
 msgid "Hold it down to talk and let go to stop"
 msgstr "أبقِه مضغوطاً للتحدث وأفلته للإيقاف"
 
+msgid "&File"
+msgstr "&ملف"
+
+msgid "&Server"
+msgstr "&خادم"
+
+msgid "&Help"
+msgstr "&مساعدة"
+

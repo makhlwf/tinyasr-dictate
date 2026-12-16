@@ -330,3 +330,18 @@ msgstr "İndir"
 msgid "%s megabytes"
 msgstr "%s megabayt"
 
+msgid "&File"
+msgstr "&Dosya"
+
+msgid "&Server"
+msgstr "&Sunucu"
+
+msgid "&Help"
+msgstr "&Yardım"
+
+msgid "Press it once to start and once to stop"
+msgstr "Başlatmak için bir kez, durdurmak için bir kez bas"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Konuşmak için basılı tut, durdurmak için bırak"
+

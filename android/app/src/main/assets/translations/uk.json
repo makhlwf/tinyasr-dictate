@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, завантаження не вдалося: %s",
   "%s, %s, not installed": "%s, %s, не встановлено",
   "Download": "Завантажити",
-  "%s megabytes": "%s мегабайтів"
+  "%s megabytes": "%s мегабайтів",
+  "&File": "&Файл",
+  "&Server": "&Сервер",
+  "&Help": "&Довідка",
+  "Press it once to start and once to stop": "Натисніть один раз, щоб почати, і ще раз, щоб зупинити",
+  "Hold it down to talk and let go to stop": "Утримуйте, щоб говорити, відпустіть, щоб зупинити"
 }

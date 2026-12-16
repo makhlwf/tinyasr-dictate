@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, unduhan gagal: %s",
   "%s, %s, not installed": "%s, %s, belum terpasang",
   "Download": "Unduh",
-  "%s megabytes": "%s megabita"
+  "%s megabytes": "%s megabita",
+  "&File": "&Berkas",
+  "&Server": "&Server",
+  "&Help": "&Bantuan",
+  "Press it once to start and once to stop": "Tekan sekali untuk mulai dan sekali untuk berhenti",
+  "Hold it down to talk and let go to stop": "Tahan untuk berbicara, lepas untuk berhenti"
 }

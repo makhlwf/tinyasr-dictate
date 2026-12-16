@@ -330,3 +330,18 @@ msgstr "Descarcă"
 msgid "%s megabytes"
 msgstr "%s megaocteți"
 
+msgid "&File"
+msgstr "&Fișier"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Ajutor"
+
+msgid "Press it once to start and once to stop"
+msgstr "Apasă o dată pentru a porni și încă o dată pentru a opri"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Ține apăsat pentru a vorbi, eliberează pentru a opri"
+

@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s，下载失败：%s",
   "%s, %s, not installed": "%s，%s，未安装",
   "Download": "下载",
-  "%s megabytes": "%s 兆字节"
+  "%s megabytes": "%s 兆字节",
+  "&File": "&文件",
+  "&Server": "&服务器",
+  "&Help": "&帮助",
+  "Press it once to start and once to stop": "按一次开始，再按一次停止",
+  "Hold it down to talk and let go to stop": "按住说话，松开停止"
 }

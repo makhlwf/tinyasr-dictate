@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, sókn mistókst: %s",
   "%s, %s, not installed": "%s, %s, ekki uppsett",
   "Download": "Sækja",
-  "%s megabytes": "%s megabæt"
+  "%s megabytes": "%s megabæt",
+  "&File": "&Skrá",
+  "&Server": "&Þjónn",
+  "&Help": "&Hjálp",
+  "Press it once to start and once to stop": "Ýttu einu sinni til að byrja og einu sinni til að stöðva",
+  "Hold it down to talk and let go to stop": "Haltu niðri til að tala, slepptu til að stöðva"
 }

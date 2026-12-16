@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, η λήψη απέτυχε: %s",
   "%s, %s, not installed": "%s, %s, δεν είναι εγκατεστημένο",
   "Download": "Λήψη",
-  "%s megabytes": "%s megabyte"
+  "%s megabytes": "%s megabyte",
+  "&File": "&Αρχείο",
+  "&Server": "&Διακομιστής",
+  "&Help": "&Βοήθεια",
+  "Press it once to start and once to stop": "Πατήστε μία φορά για έναρξη και μία για διακοπή",
+  "Hold it down to talk and let go to stop": "Κρατήστε πατημένο για ομιλία, αφήστε για διακοπή"
 }

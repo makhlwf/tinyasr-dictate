@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, изтеглянето се провали: %s",
   "%s, %s, not installed": "%s, %s, не е инсталиран",
   "Download": "Изтегли",
-  "%s megabytes": "%s мегабайта"
+  "%s megabytes": "%s мегабайта",
+  "&File": "&Файл",
+  "&Server": "&Сървър",
+  "&Help": "&Помощ",
+  "Press it once to start and once to stop": "Натиснете веднъж за начало и веднъж за спиране",
+  "Hold it down to talk and let go to stop": "Задръжте, за да говорите, пуснете, за да спрете"
 }

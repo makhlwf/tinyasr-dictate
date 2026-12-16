@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, atsisiuntimas nepavyko: %s",
   "%s, %s, not installed": "%s, %s, neįdiegta",
   "Download": "Atsisiųsti",
-  "%s megabytes": "%s megabaitų"
+  "%s megabytes": "%s megabaitų",
+  "&File": "&Failas",
+  "&Server": "&Serveris",
+  "&Help": "&Pagalba",
+  "Press it once to start and once to stop": "Paspauskite kartą, kad pradėtumėte, ir kartą, kad sustabdytumėte",
+  "Hold it down to talk and let go to stop": "Laikykite nuspaudę, kad kalbėtumėte, atleiskite, kad sustotumėte"
 }

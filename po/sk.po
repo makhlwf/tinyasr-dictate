@@ -330,3 +330,18 @@ msgstr "Stiahnuť"
 msgid "%s megabytes"
 msgstr "%s megabajtov"
 
+msgid "&File"
+msgstr "&Súbor"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Pomocník"
+
+msgid "Press it once to start and once to stop"
+msgstr "Stlačte raz na spustenie a raz na zastavenie"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Podržte na hovorenie, pustite na zastavenie"
+

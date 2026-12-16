@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, allalaadimine ebaõnnestus: %s",
   "%s, %s, not installed": "%s, %s, pole paigaldatud",
   "Download": "Laadi alla",
-  "%s megabytes": "%s megabaiti"
+  "%s megabytes": "%s megabaiti",
+  "&File": "&Fail",
+  "&Server": "&Server",
+  "&Help": "&Abi",
+  "Press it once to start and once to stop": "Vajuta korra alustamiseks ja korra peatamiseks",
+  "Hold it down to talk and let go to stop": "Hoia all rääkimiseks, vabasta peatamiseks"
 }

@@ -330,3 +330,18 @@ msgstr "Laai af"
 msgid "%s megabytes"
 msgstr "%s megagrepe"
 
+msgid "&File"
+msgstr "&Lêer"
+
+msgid "&Server"
+msgstr "&Bediener"
+
+msgid "&Help"
+msgstr "&Hulp"
+
+msgid "Press it once to start and once to stop"
+msgstr "Druk een keer om te begin en een keer om te stop"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Hou ingedruk om te praat, los om te stop"
+

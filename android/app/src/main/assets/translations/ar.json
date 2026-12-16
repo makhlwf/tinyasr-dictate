@@ -106,5 +106,8 @@
   "Download": "تنزيل",
   "%s megabytes": "%s ميغابايت",
   "Press it once to start and once to stop": "اضغطه مرة للبدء ومرة للإيقاف",
-  "Hold it down to talk and let go to stop": "أبقِه مضغوطاً للتحدث وأفلته للإيقاف"
+  "Hold it down to talk and let go to stop": "أبقِه مضغوطاً للتحدث وأفلته للإيقاف",
+  "&File": "&ملف",
+  "&Server": "&خادم",
+  "&Help": "&مساعدة"
 }

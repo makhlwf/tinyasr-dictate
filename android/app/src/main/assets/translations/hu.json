@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, a letöltés nem sikerült: %s",
   "%s, %s, not installed": "%s, %s, nincs telepítve",
   "Download": "Letöltés",
-  "%s megabytes": "%s megabájt"
+  "%s megabytes": "%s megabájt",
+  "&File": "&Fájl",
+  "&Server": "&Kiszolgáló",
+  "&Help": "&Súgó",
+  "Press it once to start and once to stop": "Nyomd meg egyszer az indításhoz és egyszer a leállításhoz",
+  "Hold it down to talk and let go to stop": "Tartsd nyomva a beszédhez, engedd el a leállításhoz"
 }

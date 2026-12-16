@@ -330,3 +330,18 @@ msgstr "Shkarko"
 msgid "%s megabytes"
 msgstr "%s megabajt"
 
+msgid "&File"
+msgstr "&Skedar"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Ndihmë"
+
+msgid "Press it once to start and once to stop"
+msgstr "Shtyp një herë për të nisur dhe një herë për të ndalur"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Mbaje shtypur për të folur, lësho për të ndalur"
+

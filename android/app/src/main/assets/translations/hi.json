@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, डाउनलोड विफल: %s",
   "%s, %s, not installed": "%s, %s, इंस्टॉल नहीं है",
   "Download": "डाउनलोड करें",
-  "%s megabytes": "%s मेगाबाइट"
+  "%s megabytes": "%s मेगाबाइट",
+  "&File": "&फ़ाइल",
+  "&Server": "&सर्वर",
+  "&Help": "&सहायता",
+  "Press it once to start and once to stop": "शुरू करने के लिए एक बार दबाएँ, रोकने के लिए फिर दबाएँ",
+  "Hold it down to talk and let go to stop": "बोलने के लिए दबाए रखें, रोकने के लिए छोड़ें"
 }

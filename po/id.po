@@ -330,3 +330,18 @@ msgstr "Unduh"
 msgid "%s megabytes"
 msgstr "%s megabita"
 
+msgid "&File"
+msgstr "&Berkas"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Bantuan"
+
+msgid "Press it once to start and once to stop"
+msgstr "Tekan sekali untuk mulai dan sekali untuk berhenti"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Tahan untuk berbicara, lepas untuk berhenti"
+

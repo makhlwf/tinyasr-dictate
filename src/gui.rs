@@ -584,10 +584,10 @@ fn build(app: App) {
     }
     let language_menu = language_menu_builder.build();
     let menu_bar = MenuBar::builder()
-        .append(file_menu, "&File")
-        .append(server_menu, "&Server")
+        .append(file_menu, &t("&File"))
+        .append(server_menu, &t("&Server"))
         .append(language_menu, &t("&Interface language"))
-        .append(help_menu, "&Help")
+        .append(help_menu, &t("&Help"))
         .build();
     frame.set_menu_bar(menu_bar);
 

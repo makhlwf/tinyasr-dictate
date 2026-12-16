@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, o download falhou: %s",
   "%s, %s, not installed": "%s, %s, não instalado",
   "Download": "Baixar",
-  "%s megabytes": "%s megabytes"
+  "%s megabytes": "%s megabytes",
+  "&File": "&Ficheiro",
+  "&Server": "&Servidor",
+  "&Help": "&Ajuda",
+  "Press it once to start and once to stop": "Carregue uma vez para começar e outra para parar",
+  "Hold it down to talk and let go to stop": "Mantenha carregado para falar e solte para parar"
 }

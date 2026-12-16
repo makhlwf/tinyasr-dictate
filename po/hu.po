@@ -330,3 +330,18 @@ msgstr "Letöltés"
 msgid "%s megabytes"
 msgstr "%s megabájt"
 
+msgid "&File"
+msgstr "&Fájl"
+
+msgid "&Server"
+msgstr "&Kiszolgáló"
+
+msgid "&Help"
+msgstr "&Súgó"
+
+msgid "Press it once to start and once to stop"
+msgstr "Nyomd meg egyszer az indításhoz és egyszer a leállításhoz"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Tartsd nyomva a beszédhez, engedd el a leállításhoz"
+

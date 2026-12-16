@@ -330,3 +330,18 @@ msgstr "Laadi alla"
 msgid "%s megabytes"
 msgstr "%s megabaiti"
 
+msgid "&File"
+msgstr "&Fail"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Abi"
+
+msgid "Press it once to start and once to stop"
+msgstr "Vajuta korra alustamiseks ja korra peatamiseks"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Hoia all rääkimiseks, vabasta peatamiseks"
+

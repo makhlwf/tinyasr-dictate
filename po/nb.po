@@ -330,3 +330,18 @@ msgstr "Last ned"
 msgid "%s megabytes"
 msgstr "%s megabyte"
 
+msgid "&File"
+msgstr "&Fil"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Hjelp"
+
+msgid "Press it once to start and once to stop"
+msgstr "Trykk én gang for å starte og én gang for å stoppe"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Hold nede for å snakke, slipp for å stoppe"
+

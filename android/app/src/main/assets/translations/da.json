@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, hentningen mislykkedes: %s",
   "%s, %s, not installed": "%s, %s, ikke installeret",
   "Download": "Hent",
-  "%s megabytes": "%s megabyte"
+  "%s megabytes": "%s megabyte",
+  "&File": "&Filer",
+  "&Server": "&Server",
+  "&Help": "&Hjælp",
+  "Press it once to start and once to stop": "Tryk én gang for at starte og én gang for at stoppe",
+  "Hold it down to talk and let go to stop": "Hold nede for at tale, slip for at stoppe"
 }

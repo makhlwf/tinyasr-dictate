@@ -104,5 +104,10 @@
   "%s, download failed: %s": "%s, загрузка не удалась: %s",
   "%s, %s, not installed": "%s, %s, не установлено",
   "Download": "Скачать",
-  "%s megabytes": "%s мегабайт"
+  "%s megabytes": "%s мегабайт",
+  "&File": "&Файл",
+  "&Server": "&Сервер",
+  "&Help": "&Справка",
+  "Press it once to start and once to stop": "Нажмите один раз, чтобы начать, и ещё раз, чтобы остановить",
+  "Hold it down to talk and let go to stop": "Удерживайте, чтобы говорить, отпустите, чтобы остановить"
 }

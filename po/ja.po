@@ -330,3 +330,18 @@ msgstr "ダウンロード"
 msgid "%s megabytes"
 msgstr "%s メガバイト"
 
+msgid "&File"
+msgstr "&ファイル"
+
+msgid "&Server"
+msgstr "&サーバー"
+
+msgid "&Help"
+msgstr "&ヘルプ"
+
+msgid "Press it once to start and once to stop"
+msgstr "1回押すと開始、もう1回で停止"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "押したまま話し、離すと停止"
+
