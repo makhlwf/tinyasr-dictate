@@ -1,0 +1,347 @@
+# Azerbaijani translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s seçildi. Ümumilikdə %s seçildi."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s endirilə bilmədi. Endirmə pəncərəsi onları sadalayır."
+
+msgid "%s could not be registered: %s"
+msgstr "%s qeydə alına bilmədi: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s seçimi ləğv edildi. Ümumilikdə %s seçildi."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Paraqraflar və sətir keçidləri əlavə et"
+
+msgid "Also copy it to the clipboard"
+msgstr "Həmçinin mübadilə buferinə kopyala"
+
+msgid "Apply settings"
+msgstr "Tənzimləmələri tətbiq et"
+
+msgid "Cancel"
+msgstr "Ləğv et"
+
+msgid "Cancel this, or close this window"
+msgstr "Bunu ləğv et və ya bu pəncərəni bağla"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Transkripsiya üçün audio fayl seç"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Qısayolu ona basaraq təyin et"
+
+msgid "Close"
+msgstr "Bağla"
+
+msgid "Close the window and keep listening"
+msgstr "Pəncərəni bağla və dinləməyə davam et"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Pəncərəni bağla və sistem tepsisində dinləməyə davam et"
+
+msgid "Copied %s"
+msgstr "%s kopyalandı"
+
+msgid "Dictation"
+msgstr "Diktə"
+
+msgid "Downloading the %s model…"
+msgstr "%s modeli endirilir…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "%s modeli endirilir… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "%s modeli endirilir… %s / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Bitdi. Bu pəncərəni kənara qoymaq üçün Bağla düyməsini bas."
+
+msgid "Follow the language being spoken"
+msgstr "Danışılan dili izlə"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Danışılan dili izlə və dəyişdikdə modeli dəyiş"
+
+msgid "Hold %s down to talk."
+msgstr "Danışmaq üçün %s düyməsini basılı saxla."
+
+msgid "Hotkey %s."
+msgstr "Qısayol %s."
+
+msgid "Hotkey heading"
+msgstr "Başlıq qısayol"
+
+msgid "Hotkey not changed: %s"
+msgstr "Qısayol dəyişdirilmədi: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Qısayol, məsələn control alt boşluq"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Qısayol, məsələn ctrl+alt+boşluq"
+
+msgid "How the hotkey works"
+msgstr "Qısayol necə işləyir"
+
+msgid "How the hotkey works heading"
+msgstr "Başlıq qısayol necə işləyir"
+
+msgid "Install the checked models"
+msgstr "Seçilmiş modelləri quraşdır"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Language heading"
+msgstr "Başlıq dil"
+
+msgid "Language to listen in"
+msgstr "Dinləmə dili"
+
+msgid "Loading the %s model…"
+msgstr "%s modeli yüklənir…"
+
+msgid "Log"
+msgstr "Jurnal"
+
+msgid "Log heading"
+msgstr "Başlıq jurnal"
+
+msgid "Log, one line per event"
+msgstr "Jurnal, hər hadisə üçün bir sətir"
+
+msgid "Models"
+msgstr "Modellər"
+
+msgid "Models heading"
+msgstr "Başlıq modellər"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modellər. Endiriləcəkləri seçmək üçün boşluq düyməsini bas"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Heç nə eşidilmədi. Qısayolu bas və danış."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Dinləmə başlayanda və bitəndə ton çal"
+
+msgid "Press %s to start and stop."
+msgstr "Başlamaq və dayandırmaq üçün %s bas."
+
+msgid "Progress"
+msgstr "Gedişat"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate proqramından çıx"
+
+msgid "Ready. %s"
+msgstr "Hazırdır. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Hazırdır. %s düyməsini basılı saxla və danış."
+
+msgid "Ready. Press %s and speak."
+msgstr "Hazırdır. %s bas və danış."
+
+msgid "Server port set to %s."
+msgstr "Server portu %s olaraq təyin edildi."
+
+msgid "Server running at %s"
+msgstr "Server %s ünvanında işləyir"
+
+msgid "Server stopped."
+msgstr "Server dayandırıldı."
+
+msgid "Start and stop listening"
+msgstr "Dinləməni başlat və dayandır"
+
+msgid "Starting."
+msgstr "Başlayır."
+
+msgid "Status"
+msgstr "Vəziyyət"
+
+msgid "Status heading"
+msgstr "Başlıq vəziyyət"
+
+msgid "Stopped. %s starts it again."
+msgstr "Dayandırıldı. %s onu yenidən başladacaq."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Bu, 1024 ilə 65535 arasında port nömrəsi deyil."
+
+msgid "The endpoint is %s"
+msgstr "Ünvan budur: %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Fayl transkripsiya edilmədi. %s"
+
+msgid "The server could not start: %s"
+msgstr "Server işə düşə bilmədi: %s"
+
+msgid "The server did not start."
+msgstr "Server işə düşmədi."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Server işləmir. Onu Server menyusundan başlat."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Mətni yazmaq və ya kopyalamaq mümkün olmadı. O, jurnaldadır."
+
+msgid "The text is in %s"
+msgstr "Mətn buradadır: %s"
+
+msgid "Transcribe an audio file"
+msgstr "Audio faylı transkripsiya et"
+
+msgid "Transcribe an audio file…"
+msgstr "Audio faylı transkripsiya et…"
+
+msgid "Type the text into the focused window"
+msgstr "Mətni aktiv pəncərəyə yaz"
+
+msgid "What has happened, newest last"
+msgstr "Nə baş verdi, ən yenisi aşağıda"
+
+msgid "What is happening now"
+msgstr "İndi nə baş verir"
+
+msgid "What it hears, as you speak"
+msgstr "Danışarkən nə eşidir"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Başlıq danışarkən nə eşidir"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Danışarkən nə eşidir. Diktə edərkən oxlarla bax."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s meqabayt - %s"
+
+msgid "downloaded"
+msgstr "endirildi"
+
+msgid "not downloaded"
+msgstr "endirilməyib"
+
+msgid "Follow the computer"
+msgstr "Kompüteri izlə"
+
+msgid "Use the language the computer is set to"
+msgstr "Kompüterdə təyin edilmiş dildən istifadə et"
+
+msgid "&Interface language"
+msgstr "&İnterfeys dili"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Yenidən başlatdıqdan sonra pəncərə kompüterin dilini izləyəcək."
+
+msgid "The window will be in %s after a restart."
+msgstr "Yenidən başlatdıqdan sonra pəncərə %s dilində olacaq."
+
+msgid "That language is not in this build."
+msgstr "Bu dil bu versiyada yoxdur."
+
+msgid "The engine did not start"
+msgstr "Mühərrik işə düşmədi"
+
+msgid "Ready"
+msgstr "Hazırdır"
+
+msgid "Language: %s"
+msgstr "Dil: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s endirilir, %s / %s meqabayt"
+
+msgid "Status: %s"
+msgstr "Vəziyyət: %s"
+
+msgid "Error: %s"
+msgstr "Xəta: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Dinləməni dayandır və transkripsiya et"
+
+msgid "Start listening"
+msgstr "Dinləməyə başla"
+
+msgid "Stop listening"
+msgstr "Dinləməni dayandır"
+
+msgid "Keep dictation running in the background"
+msgstr "Diktəni arxa planda işlək saxla"
+
+msgid "Dictate in the background"
+msgstr "Arxa planda diktə et"
+
+msgid "Stop the background dictation"
+msgstr "Arxa planda diktəni dayandır"
+
+msgid "Stop background dictation"
+msgstr "Arxa planda diktəni dayandır"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Əlçatanlıq tənzimləmələrini aç ki, sözlər digər proqramlara yazıla bilsin"
+
+msgid "Allow typing into other apps"
+msgstr "Digər proqramlara yazmağa icazə ver"
+
+msgid "Live text: %s"
+msgstr "Canlı mətn: %s"
+
+msgid "Version %s"
+msgstr "Versiya %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, quraşdırılıb"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, endirilir, %s faiz"
+
+msgid "%s, downloading"
+msgstr "%s, endirilir"
+
+msgid "%s, download failed: %s"
+msgstr "%s, endirmə alınmadı: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, quraşdırılmayıb"
+
+msgid "Download"
+msgstr "Endir"
+
+msgid "%s megabytes"
+msgstr "%s meqabayt"
+
+msgid "&File"
+msgstr "&Fayl"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Kömək"
+
+msgid "Press it once to start and once to stop"
+msgstr "Başlamaq üçün bir dəfə, dayandırmaq üçün bir dəfə bas"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Danışmaq üçün basılı saxla, dayandırmaq üçün burax"
+
