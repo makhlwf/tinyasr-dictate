@@ -245,8 +245,11 @@ jobs:
           disk-size: 2048M
           emulator-boot-timeout: 1800
           disable-animations: true
+          # Each line of this script is run as its own `sh -c`, so a shell variable set on one
+          # line does not exist on the next: `set -- $(cat tap.txt)` left $1 and $2 empty and adb
+          # answered "Argument expected after tap". Everything that needs a value from a previous
+          # command uses command substitution on the same line instead.
           script: |
-            set -e
             adb install -r apk/tinyasr-dictate-android-x86_64-debug.apk
             adb shell pm grant app.tinyasr.dictate android.permission.RECORD_AUDIO || true
             # Without this the system puts its own notification dialog over the app and the
@@ -262,10 +265,8 @@ jobs:
             # "fetching <url>" to logcat on Android now, so a silent failure cannot hide.
             # This runs before the tree check on purpose: a missing label must not stop the tap
             # from being attempted, and both results are reported together at the end.
-            python3 tools/tap_model.py window.xml > tap.txt
-            cat tap.txt
-            set -- $(cat tap.txt)
-            adb shell input tap "$1" "$2"
+            adb shell input tap $(python3 tools/tap_model.py window.xml)
+            # Long enough for a 35 megabyte download to show up in the row and in the log.
             sleep 30
             # What the row says after the tap is the evidence that the app reacted at all.
             adb exec-out screencap -p > screen-after.png
@@ -276,12 +277,12 @@ jobs:
             echo "--- files the app has written:"
             adb shell run-as app.tinyasr.dictate ls -lR files/tinyasr-dictate || true
             adb logcat -d > logcat.txt || true
-            status=0
-            grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; status=1; }
-            python3 tools/check_android_ui.py window.xml || status=1
+            # The tree checks come first: they are the ones that can pass today, and their output
+            # is worth having even when the download assertion below fails.
+            python3 tools/check_android_ui.py window.xml
             echo "--- the tree after the tap:"
-            python3 tools/check_android_ui.py window-after.xml || status=1
-            exit $status
+            python3 tools/check_android_ui.py window-after.xml
+            grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; exit 1; }
 
       - name: Keep what the run showed
         if: always()
@@ -295,4 +296,3 @@ jobs:
             window-after.xml
             logcat.txt
             engine-log.txt
-            tap.txt
