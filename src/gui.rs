@@ -8,7 +8,7 @@ use crate::config::{self, Config};
 use crate::engine::{Cmd, Delivery, Ev};
 use live_region::{announce_with_priority, set_live_region, Priority};
 use wxdragon::prelude::{
-    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ID_OK, ListBox, Menu,
+    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, ID_OK, ListBox, Menu,
     MenuBar, MessageDialog, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
     TaskBarIcon, TaskBarIconType, TextCtrl, TextCtrlStyle, TextEntryDialog, Timer, WindowEventData,
     WindowEvents, WxWidget,
@@ -230,16 +230,10 @@ fn build(app: App) {
         .with_label("Install the marked models")
         .build();
     install_button.set_accessibility_label("Install the marked models");
-    let gauge = Gauge::builder(&panel).with_range(1000).build();
-    gauge.set_accessibility_label("Progress");
-    let download_info = StaticText::builder(&panel).with_label("").build();
-    download_info.set_accessibility_label("Progress text");
     root.add(&models_caption, 0, SizerFlag::All, GAP);
     root.add(&models, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&mark_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&install_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    root.add(&gauge, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    root.add(&download_info, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let log_caption = StaticText::builder(&panel).with_label("Log").build();
     log_caption.set_accessibility_label("Log heading");
@@ -394,13 +388,84 @@ fn build(app: App) {
                 .map(|(_, model)| model.id.to_string())
                 .collect();
             if chosen.is_empty() {
-                status.set_label("Mark one or more models in the list first, with the mark button.");
+                say(
+                    &status,
+                    "Mark one or more models in the list first, with the mark button.",
+                    Priority::Medium,
+                );
                 return;
             }
             let names = chosen.join(", ");
-            say(&status, &format!("Getting {names}."), Priority::Medium);
+            let count = chosen.len();
             log_box.append_text(&format!("installing {names}\n"));
-            app.download_models(chosen);
+            let store = app.store.clone();
+            let app_after = app.clone();
+            let marked_after = marked.clone();
+            wx_utils::progress::run_with_progress(
+                &frame,
+                "Downloading models",
+                &format!("Getting {names}"),
+                move |progress| {
+                    let mut done: Vec<String> = Vec::new();
+                    let mut failed: Vec<String> = Vec::new();
+                    for (index, model) in chosen.iter().enumerate() {
+                        if progress.is_cancelled() {
+                            break;
+                        }
+                        progress.set_message(&format!("Getting {model}, {} of {count}", index + 1));
+                        progress.set(0, None);
+                        let outcome = store.install(model, &mut |written, total| {
+                            progress.set(written, if total > 0 { Some(total) } else { None });
+                        });
+                        match outcome {
+                            Ok(()) => done.push(model.clone()),
+                            Err(e) => failed.push(format!("{model} ({e})")),
+                        }
+                    }
+                    (done, failed)
+                },
+                move |(done, failed), ended| {
+                    {
+                        let mut flags = marked_after.borrow_mut();
+                        for (index, model) in catalog::MODELS.iter().enumerate() {
+                            if let Some(flag) = flags.get_mut(index) {
+                                if app_after.store.installed(model.id) {
+                                    *flag = false;
+                                }
+                            }
+                        }
+                    }
+                    fill_models(&app_after, &models, &marked_after.borrow());
+                    let languages = language_entries(&app_after);
+                    language.clear();
+                    for entry in &languages {
+                        language.append(entry);
+                    }
+                    if !languages.is_empty() {
+                        language.set_selection(0);
+                    }
+                    let mut note = String::new();
+                    if !done.is_empty() {
+                        note.push_str(&format!("Downloaded {}.", done.join(", ")));
+                    }
+                    if !failed.is_empty() {
+                        note.push_str(&format!(" Could not download {}.", failed.join("; ")));
+                    }
+                    if ended == wx_utils::progress::Ended::Cancelled {
+                        note.push_str(" Stopped when you pressed Cancel.");
+                    }
+                    if note.trim().is_empty() {
+                        note = "Nothing was downloaded.".to_string();
+                    }
+                    let urgency = if failed.is_empty() {
+                        Priority::Medium
+                    } else {
+                        Priority::High
+                    };
+                    say(&status, &note, urgency);
+                    log_box.append_text(&format!("{note}\n"));
+                },
+            );
         });
     }
 
@@ -537,11 +602,8 @@ fn build(app: App) {
     }
 
     let timer = Timer::new(&frame);
-    let progress_mark = std::rc::Rc::new(std::cell::Cell::new(-1i32));
     {
         let app = app.clone();
-        let marked = marked.clone();
-        let progress_mark = progress_mark.clone();
         timer.on_tick(move |_| {
             for event in app.engine.poll() {
                 match event {
@@ -579,61 +641,6 @@ fn build(app: App) {
                 }
             }
 
-            if let Some(state) = app.download_state() {
-                gauge.set_value((state.fraction() * 1000.0) as i32);
-                let text = match &state.error {
-                    Some(error) => format!("{} failed: {error}", state.label),
-                    None if state.finished => format!("{} finished.", state.label),
-                    None => format!(
-                        "{}: {} of {} MB",
-                        state.label,
-                        state.done / 1_000_000,
-                        state.total / 1_000_000
-                    ),
-                };
-                download_info.set_label(&text);
-                // A blind user hears nothing from a gauge, so the quarter marks are spoken.
-                let quarter = if state.total > 0 {
-                    ((state.done as f64 / state.total as f64) * 4.0).floor() as i32
-                } else {
-                    -1
-                };
-                if !state.finished && quarter > progress_mark.get() && quarter < 4 {
-                    progress_mark.set(quarter);
-                    say(&status, &format!("{}: {} percent.", state.label, quarter * 25), Priority::Low);
-                }
-                if state.finished {
-                    if let Some(error) = &state.error {
-                        log_box.append_text(&format!("install error: {error}\n"));
-                    }
-                    progress_mark.set(-1);
-                    let finished = app.download_state().map(|state| state.label.clone());
-                    if let Some(label) = finished {
-                        say(&status, &format!("{label} finished."), Priority::Medium);
-                    }
-                    app.clear_download();
-                    gauge.set_value(0);
-                    {
-                        let mut flags = marked.borrow_mut();
-                        for (index, model) in catalog::MODELS.iter().enumerate() {
-                            if let Some(flag) = flags.get_mut(index) {
-                                if app.store.installed(model.id) {
-                                    *flag = false;
-                                }
-                            }
-                        }
-                    }
-                    fill_models(&app, &models, &marked.borrow());
-                    let languages = language_entries(&app);
-                    language.clear();
-                    for entry in &languages {
-                        language.append(entry);
-                    }
-                    if !languages.is_empty() {
-                        language.set_selection(0);
-                    }
-                }
-            }
         });
     }
     timer.start(250, false);

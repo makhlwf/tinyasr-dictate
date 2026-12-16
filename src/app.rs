@@ -11,24 +11,6 @@ use crate::models::Store;
 use crate::server;
 use std::sync::{Arc, Mutex};
 
-#[derive(Debug, Clone)]
-pub struct Download {
-    pub label: String,
-    pub done: u64,
-    pub total: u64,
-    pub finished: bool,
-    pub error: Option<String>,
-}
-
-impl Download {
-    pub fn fraction(&self) -> f32 {
-        if self.total == 0 {
-            0.0
-        } else {
-            (self.done as f32 / self.total as f32).clamp(0.0, 1.0)
-        }
-    }
-}
 
 #[derive(Clone)]
 pub struct App {
@@ -37,7 +19,6 @@ pub struct App {
     pub engine: Arc<engine::Handle>,
     pub server: Arc<Mutex<Option<server::Handle>>>,
     pub hotkey: Arc<Mutex<Option<hotkey::Thread>>>,
-    pub download: Arc<Mutex<Option<Download>>>,
 }
 
 impl App {
@@ -52,7 +33,6 @@ impl App {
             engine,
             server: Arc::new(Mutex::new(None)),
             hotkey: Arc::new(Mutex::new(None)),
-            download: Arc::new(Mutex::new(None)),
         }
     }
 
@@ -137,58 +117,6 @@ impl App {
             .lock()
             .ok()
             .and_then(|slot| slot.as_ref().map(|handle| handle.base_url()))
-    }
-
-    /// Download these model files in the background, one after another.
-    pub fn download_models(&self, models: Vec<String>) {
-        let mut models: Vec<String> = models;
-        models.retain(|m| !m.trim().is_empty());
-        models.dedup();
-        if models.is_empty() {
-            return;
-        }
-        let store = self.store.clone();
-        let slot = self.download.clone();
-        std::thread::spawn(move || {
-            for (index, model) in models.iter().enumerate() {
-                let label = format!("model {model} ({} of {})", index + 1, models.len());
-                if let Ok(mut guard) = slot.lock() {
-                    *guard = Some(Download {
-                        label: label.clone(),
-                        done: 0,
-                        total: 0,
-                        finished: false,
-                        error: None,
-                    });
-                }
-                let result = store.install(model, &mut |done, total| {
-                    if let Ok(mut guard) = slot.lock() {
-                        if let Some(state) = guard.as_mut() {
-                            state.done = done;
-                            state.total = total;
-                        }
-                    }
-                });
-                if let Ok(mut guard) = slot.lock() {
-                    if let Some(state) = guard.as_mut() {
-                        state.finished = true;
-                        if let Err(e) = result {
-                            state.error = Some(e);
-                        }
-                    }
-                }
-            }
-        });
-    }
-
-    pub fn download_state(&self) -> Option<Download> {
-        self.download.lock().ok().and_then(|guard| guard.clone())
-    }
-
-    pub fn clear_download(&self) {
-        if let Ok(mut guard) = self.download.lock() {
-            *guard = None;
-        }
     }
 
     pub fn shutdown(&self) {
