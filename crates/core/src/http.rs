@@ -1,7 +1,8 @@
-//! Fetching a file over HTTPS with Windows' own WinHTTP.
+//! Fetching a file over HTTPS.
 //!
-//! Using WinHTTP keeps the app free of a TLS stack: no ring, no OpenSSL, nothing that
-//! needs a C toolchain, and certificate checking comes from Windows itself.
+//! Windows uses WinHTTP, which keeps that build free of a TLS stack: certificate checking
+//! comes from the system itself. Every other platform uses rustls through `ureq`, which
+//! needs no C toolchain either.
 
 #[cfg(windows)]
 mod imp {
@@ -128,12 +129,38 @@ mod imp {
 
 #[cfg(not(windows))]
 mod imp {
+    use std::io::Read;
+
     pub fn get_bytes(
-        _url: &str,
-        _expected_total: u64,
-        _progress: &mut dyn FnMut(u64, u64),
+        url: &str,
+        expected_total: u64,
+        progress: &mut dyn FnMut(u64, u64),
     ) -> Result<Vec<u8>, String> {
-        Err("model files are fetched on Windows only".to_string())
+        let response = ureq::get(url)
+            .call()
+            .map_err(|e| format!("could not reach {url}: {e}"))?;
+        let total = if expected_total > 0 {
+            expected_total
+        } else {
+            response
+                .header("content-length")
+                .and_then(|value| value.parse().ok())
+                .unwrap_or(0)
+        };
+        let mut reader = response.into_reader();
+        let mut out = Vec::new();
+        let mut buffer = vec![0u8; 64 * 1024];
+        loop {
+            let read = reader
+                .read(&mut buffer)
+                .map_err(|e| format!("the download stopped: {e}"))?;
+            if read == 0 {
+                break;
+            }
+            out.extend_from_slice(&buffer[..read]);
+            progress(out.len() as u64, total);
+        }
+        Ok(out)
     }
 }
 

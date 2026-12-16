@@ -8,20 +8,15 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod app;
-mod audio;
-mod audiofile;
-mod catalog;
-mod config;
+mod capture;
 mod diag;
-mod engine;
 #[cfg(feature = "gui")]
 mod gui;
 mod hotkey;
-mod http;
 mod inject;
-mod models;
-mod server;
-mod wav;
+mod platform;
+
+use tinyasr_dictate_core::config;
 
 fn main() {
     diag::install();

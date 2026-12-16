@@ -1,0 +1,38 @@
+[package]
+name = "tinyasr-dictate-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "The dictation engine, the models, the settings and the API server, with no window in it"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/makhlwf/tinyasr-dictate"
+
+[dependencies]
+tinyasr = { git = "https://github.com/dkaraush/tinyasr", rev = "8b01c3b21473ace649920802c28b4af8032a249e" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+symphonia = { version = "0.5", default-features = false, features = [
+    "aac",
+    "alac",
+    "flac",
+    "isomp4",
+    "mp3",
+    "ogg",
+    "pcm",
+    "vorbis",
+    "wav",
+] }
+hound = "3"
+
+# Downloads use the operating system's own TLS: WinHTTP on Windows, rustls elsewhere,
+# so the build never needs OpenSSL or a C toolchain.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.54", features = [
+    "Win32_Foundation",
+    "Win32_Networking_WinHttp",
+    "Win32_System_Memory",
+] }
+
+[target.'cfg(not(windows))'.dependencies]
+ureq = "2"

@@ -8,13 +8,8 @@
 //! clipboard instead of pretending it typed something.
 
 /// Short tones, so a blind user hears what happened without a screen reader in the
-/// foreground window.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Tone {
-    Start,
-    Stop,
-    Error,
-}
+/// foreground window. The engine names the tones, so this is the engine's enum.
+pub use tinyasr_dictate_core::platform::Tone;
 
 #[cfg(windows)]
 mod platform {
@@ -127,8 +122,10 @@ mod platform {
         false
     }
 
-    pub fn copy_to_clipboard(_text: &str) -> bool {
-        false
+    /// wxWidgets owns the clipboard on macOS and Linux, so the same text lands where the
+    /// user expects it without a second copy of the platform's clipboard rules.
+    pub fn copy_to_clipboard(text: &str) -> bool {
+        wxdragon::clipboard::Clipboard::get().set_text(text)
     }
 
     pub fn foreground_is_ours() -> bool {

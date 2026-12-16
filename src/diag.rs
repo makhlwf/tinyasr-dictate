@@ -20,7 +20,7 @@ thread_local! {
 
 /// Where the diagnostics go.
 pub fn directory() -> std::path::PathBuf {
-    crate::config::data_dir()
+    tinyasr_dictate_core::config::data_dir()
 }
 
 /// The log stops growing at this size so a diagnostic build cannot fill the disk.
@@ -51,7 +51,7 @@ fn append(file: &str, line: &str) {
 /// Say what happened, in the message log and in the ordinary app log.
 pub fn note(text: &str) {
     append("messages.log", &format!("note: {text}"));
-    crate::config::log(text);
+    tinyasr_dictate_core::config::log(text);
 }
 
 /// A crash file, so a process that dies leaves something behind.
@@ -60,7 +60,7 @@ fn write_crash(what: &str, detail: &str) {
         "crash.txt",
         &format!(
             "{} {what}\n{detail}\n",
-            crate::config::stamp()
+            tinyasr_dictate_core::config::stamp()
         ),
     );
 }
@@ -243,7 +243,7 @@ mod watch {
                 "messages.log",
                 &format!(
                     "{} hwnd={:#x} class={} title=\"{}\" msg={} ({}) wparam={:#x} lparam={:#x}",
-                    crate::config::stamp(),
+                    tinyasr_dictate_core::config::stamp(),
                     hwnd.0 as isize,
                     class_of(hwnd),
                     title_of(hwnd),
@@ -299,7 +299,7 @@ mod watch {
             "messages.log",
             &format!(
                 "{} found window {:#x} class={} title=\"{}\" visible={}",
-                crate::config::stamp(),
+                tinyasr_dictate_core::config::stamp(),
                 hwnd.0 as isize,
                 class,
                 title_of(hwnd),

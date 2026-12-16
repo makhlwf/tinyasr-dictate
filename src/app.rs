@@ -4,11 +4,11 @@
 //! and the global hotkey. The window only talks to this, so the pieces can be started,
 //! stopped and swapped without the GUI knowing how any of them work.
 
-use crate::config::{self, Config};
-use crate::engine::{self, Cmd};
+use tinyasr_dictate_core::config::{self, Config};
+use tinyasr_dictate_core::engine::{self, Cmd};
 use crate::hotkey::{self, Hotkey};
-use crate::models::Store;
-use crate::server;
+use tinyasr_dictate_core::models::Store;
+use tinyasr_dictate_core::server;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
@@ -48,7 +48,11 @@ impl App {
         let cfg = Config::load();
         let store = Arc::new(Store::new(config::models_dir()));
         let cfg = Arc::new(Mutex::new(cfg));
-        let engine = Arc::new(engine::Handle::spawn(store.clone(), cfg.clone()));
+        let engine = Arc::new(engine::Handle::spawn(
+            store.clone(),
+            cfg.clone(),
+            crate::platform::desktop(),
+        ));
         App {
             cfg,
             store,
@@ -315,7 +319,7 @@ impl App {
                     set_progress("Reading the file", done, total);
                 }
             };
-            let audio = match crate::audiofile::decode_to_16k(&source, &mut progress, &cancel) {
+            let audio = match tinyasr_dictate_core::audiofile::decode_to_16k(&source, &mut progress, &cancel) {
                 Ok(audio) => audio,
                 Err(e) if e == "cancelled" => {
                     note("Stopped at your request.".to_string());
@@ -330,7 +334,7 @@ impl App {
             let seconds = audio.len() as f64 / 16_000.0;
             note(format!("Read {seconds:.0} seconds of sound"));
 
-            let model_id = crate::catalog::model_for_code(&config.language)
+            let model_id = tinyasr_dictate_core::catalog::model_for_code(&config.language)
                 .unwrap_or(config.language.as_str())
                 .to_string();
             if !store.installed(&model_id) {
@@ -358,22 +362,38 @@ impl App {
             note("Transcribing".to_string());
             let language = config.language.clone();
             let beam = config.beam.max(1) as usize;
-            let mut words: Vec<tinyasr::Word> = Vec::new();
             let mut last_end = 0.0f32;
-            for piece in tinyasr::Transcription::new(&models, &audio, &[language.as_str()], beam) {
-                if cancel.load(Ordering::Relaxed) {
+            let mut stopped = false;
+            let words = match tinyasr_dictate_core::engine::transcribe_file(
+                &models,
+                &audio,
+                &language,
+                beam,
+                |piece| {
+                    if cancel.load(Ordering::Relaxed) {
+                        stopped = true;
+                        return false;
+                    }
+                    if let Some(last) = piece.last() {
+                        last_end = last.end;
+                    }
+                    set_progress("Transcribing", (last_end * 16_000.0) as u64, audio.len() as u64);
+                    true
+                },
+            ) {
+                Ok(words) => words,
+                Err(_) if stopped => {
                     note("Stopped at your request.".to_string());
                     finish(None, None);
                     return;
                 }
-                if let Some(last) = piece.last() {
-                    last_end = last.end;
+                Err(e) => {
+                    finish(None, Some(format!("the file could not be transcribed: {e}")));
+                    return;
                 }
-                words.extend(piece);
-                set_progress("Transcribing", (last_end * 16_000.0) as u64, audio.len() as u64);
-            }
+            };
 
-            let text = crate::engine::join_words(&words);
+            let text = tinyasr_dictate_core::engine::join_words(&words);
             if text.trim().is_empty() {
                 finish(None, Some("nothing was heard in it".to_string()));
                 return;

@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  # Pull requests are built too, which is what gates a dependency update: Dependabot opens
+  # one, this matrix builds it on every platform, and a version that breaks something is
+  # visible before it can reach main.
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -15,10 +19,30 @@ env:
   MINISIGN_PUBLIC_KEY: RWTI6O1pNbNJROWNbPfEOqMjdQZJlK6v6V3zbWVwKi1FL08eXHYoKmnn
 
 jobs:
+  # "Latest" has to be visible to be true. This prints what the build actually resolved:
+  # the toolchain, and the direct dependencies of the engine and the front-end.
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Print the versions this build uses
+        run: |
+          echo "rustc: $(rustc --version)"
+          echo "cargo: $(cargo --version)"
+          echo
+          echo "direct dependencies:"
+          cargo tree --workspace --depth 1 --edges normal 2>/dev/null | sort -u
+          echo
+          echo "the toolchain file says:"
+          cat rust-toolchain.toml
+
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -30,7 +54,7 @@ jobs:
       # wxDragon builds a vendored wxWidgets with CMake, which is the slow part.
       # Keeping the three build trees turns a 30 minute job into a short one.
       - name: Cache the wxWidgets build
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             target/release/wxWidgets
@@ -104,7 +128,7 @@ jobs:
             Remove-Item minisign.pub -ErrorAction SilentlyContinue
           }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: tinyasr-dictate-windows-x64
           path: |
@@ -113,10 +137,157 @@ jobs:
 
       - name: Attach the files to the release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             tinyasr-dictate-windows-x64.zip
+  # macOS and Linux are the same program with a different platform layer behind it. They are
+  # separate jobs rather than a matrix because each one packages differently, and because a
+  # broken macOS build must not stop the Windows release from going out.
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-macos
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/release/wxWidgets
+            target/release/wxwidgets_cmake_build
+            target/release/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Take the version from the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then version="0.0.0"; fi
+          sed -i.bak -E "s/^version = \".*\"/version = \"$version\"/" Cargo.toml
+          echo "building version $version"
+
+      - name: Tests that need no window
+        run: cargo test --no-default-features
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp target/release/tinyasr-dictate dist/
+          cp README.md dist/
+          tar -czf tinyasr-dictate-macos-arm64.tar.gz -C dist .
+          # A plain disk image: the app binary and the README, nothing to install.
+          hdiutil create -volname "tinyasr-dictate" -srcfolder dist -ov -format UDZO \
+            tinyasr-dictate-macos-arm64.dmg
+          ls -l tinyasr-dictate-macos-arm64.*
+
+      - name: Say what the build cannot do yet
+        run: |
+          {
+            echo "This build is unsigned: it has no Apple Developer certificate behind it, so"
+            echo "Gatekeeper will refuse it until the user allows it in System Settings,"
+            echo "Privacy and Security, after the first attempt to open it."
+            echo
+            echo "Typing into other apps and the global hotkey are not implemented on macOS yet."
+            echo "Transcription works, and the transcript goes to the clipboard."
+          } > macos-notes.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tinyasr-dictate-macos-arm64
+          path: |
+            tinyasr-dictate-macos-arm64.tar.gz
+            tinyasr-dictate-macos-arm64.dmg
+            macos-notes.txt
+
+      - name: Attach the files to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            tinyasr-dictate-macos-arm64.tar.gz
+            tinyasr-dictate-macos-arm64.dmg
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # wxWidgets needs GTK3's headers, and the microphone needs ALSA's.
+      - name: Install the libraries wxWidgets and the microphone need
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-3-dev libasound2-dev cmake ninja-build pkg-config libsecret-1-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-linux
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/release/wxWidgets
+            target/release/wxwidgets_cmake_build
+            target/release/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}
+
+      - name: Take the version from the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then version="0.0.0"; fi
+          sed -i.bak -E "s/^version = \".*\"/version = \"$version\"/" Cargo.toml
+          echo "building version $version"
+
+      - name: Tests that need no window
+        run: cargo test --no-default-features
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp target/release/tinyasr-dictate dist/
+          cp README.md dist/
+          tar -czf tinyasr-dictate-linux-x64.tar.gz -C dist .
+          ls -l tinyasr-dictate-linux-x64.tar.gz
+
+      - name: Say what the build cannot do yet
+        run: |
+          {
+            echo "Typing into other apps and the global hotkey are not implemented on Linux yet."
+            echo "Transcription works, and the transcript goes to the clipboard."
+            echo "Wayland has no general way to type into other windows; X11 does, and that work"
+            echo "comes next, with a plain statement of what each session type allows."
+          } > linux-notes.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tinyasr-dictate-linux-x64
+          path: |
+            tinyasr-dictate-linux-x64.tar.gz
+            linux-notes.txt
+
+      - name: Attach the files to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            tinyasr-dictate-linux-x64.tar.gz
+
             tinyasr-dictate-windows-x64.zip.minisig
             tinyasr-dictate-setup.exe
             tinyasr-dictate-setup.exe.minisig

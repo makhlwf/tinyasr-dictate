@@ -5,7 +5,7 @@
 //! freezes the window, and audio capture never waits on the recognizer.
 
 use crate::config::{self, Config};
-use crate::inject::{self, Tone};
+use crate::platform::{Platform, Tone};
 use crate::models::Store;
 use std::sync::mpsc::{channel, Receiver, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex};
@@ -51,12 +51,12 @@ pub struct Handle {
 }
 
 impl Handle {
-    pub fn spawn(store: Arc<Store>, cfg: Arc<Mutex<Config>>) -> Handle {
+    pub fn spawn(store: Arc<Store>, cfg: Arc<Mutex<Config>>, platform: Arc<dyn Platform>) -> Handle {
         let (cmd_tx, cmd_rx) = channel();
         let (ev_tx, ev_rx) = channel();
         std::thread::Builder::new()
             .name("dictation".to_string())
-            .spawn(move || run(store, cfg, cmd_rx, ev_tx))
+            .spawn(move || run(store, cfg, platform, cmd_rx, ev_tx))
             .expect("the dictation thread could not start");
         Handle {
             tx: cmd_tx,
@@ -85,7 +85,13 @@ impl Handle {
     }
 }
 
-fn run(store: Arc<Store>, cfg: Arc<Mutex<Config>>, cmds: Receiver<Cmd>, events: Sender<Ev>) {
+fn run(
+    store: Arc<Store>,
+    cfg: Arc<Mutex<Config>>,
+    platform: Arc<dyn Platform>,
+    cmds: Receiver<Cmd>,
+    events: Sender<Ev>,
+) {
     loop {
         let command = match cmds.recv() {
             Ok(command) => command,
@@ -93,11 +99,11 @@ fn run(store: Arc<Store>, cfg: Arc<Mutex<Config>>, cmds: Receiver<Cmd>, events: 
         };
         match command {
             Cmd::Shutdown => break,
-            Cmd::Start | Cmd::Toggle => match dictate(&store, &cfg, &cmds, &events) {
-                Ok(Some(text)) => deliver(text, &cfg, &events),
+            Cmd::Start | Cmd::Toggle => match dictate(&store, &cfg, &platform, &cmds, &events) {
+                Ok(Some(text)) => deliver(text, &cfg, &platform, &events),
                 Ok(None) => break,
                 Err(message) => {
-                    inject::tone(Tone::Error);
+                    platform.tone(Tone::Error);
                     let _ = events.send(Ev::Listening(false));
                     let _ = events.send(Ev::Error(message));
                 }
@@ -119,6 +125,7 @@ fn model_for(language: &str) -> &str {
 fn dictate(
     store: &Store,
     cfg: &Arc<Mutex<Config>>,
+    platform: &Arc<dyn Platform>,
     cmds: &Receiver<Cmd>,
     events: &Sender<Ev>,
 ) -> Result<Option<String>, String> {
@@ -187,10 +194,12 @@ fn dictate(
     };
 
     let (audio_tx, audio_rx) = channel::<Vec<f32>>();
-    let capture = crate::audio::start(audio_tx).map_err(|e| format!("{e}"))?;
+    let capture = platform
+        .start_capture(audio_tx)
+        .map_err(|e| format!("{e}"))?;
 
     if config.sounds {
-        inject::tone(Tone::Start);
+        platform.tone(Tone::Start);
     }
     let _ = events.send(Ev::Listening(true));
     let _ = events.send(Ev::Status("Listening… press the hotkey again to stop.".to_string()));
@@ -297,7 +306,7 @@ fn dictate(
         let _ = events.send(Ev::Live(final_text));
     }
     if config.sounds {
-        inject::tone(Tone::Stop);
+        platform.tone(Tone::Stop);
     }
     let _ = events.send(Ev::Listening(false));
     Ok(Some(join_words(&words)))
@@ -385,6 +394,26 @@ fn collect(words: &mut Vec<Word>, events: Vec<Event>) {
 }
 
 /// Words carry whether they join the previous one without a space (Chinese, Khmer).
+/// Transcribe a whole decoded file, reporting progress as it goes. The recogniser's words
+/// are handed to `on_words` in the order it produces them, so a caller can show progress
+/// or stop early by returning false from it.
+pub fn transcribe_file(
+    models: &tinyasr::Models,
+    audio: &[f32],
+    language: &str,
+    beam: usize,
+    mut on_words: impl FnMut(&[tinyasr::Word]) -> bool,
+) -> Result<Vec<tinyasr::Word>, String> {
+    let mut words: Vec<tinyasr::Word> = Vec::new();
+    for piece in tinyasr::Transcription::new(models, audio, &[language], beam.max(1)) {
+        if !on_words(&piece) {
+            return Err("stopped".to_string());
+        }
+        words.extend(piece);
+    }
+    Ok(words)
+}
+
 pub fn join_words(words: &[Word]) -> String {
     let mut out = String::new();
     for word in words {
@@ -400,7 +429,12 @@ pub fn join_words(words: &[Word]) -> String {
     out
 }
 
-fn deliver(text: String, cfg: &Arc<Mutex<Config>>, events: &Sender<Ev>) {
+fn deliver(
+    text: String,
+    cfg: &Arc<Mutex<Config>>,
+    platform: &Arc<dyn Platform>,
+    events: &Sender<Ev>,
+) {
     let config = settings(cfg);
     if text.trim().is_empty() {
         let _ = events.send(Ev::Status(
@@ -410,23 +444,23 @@ fn deliver(text: String, cfg: &Arc<Mutex<Config>>, events: &Sender<Ev>) {
     }
 
     let mut delivery = Delivery::Nothing;
-    let focused_is_ours = inject::foreground_is_ours();
+    let focused_is_ours = platform.foreground_is_ours();
 
-    if config.insert_into_focused && !focused_is_ours && inject::type_text(&text) {
+    if config.insert_into_focused && !focused_is_ours && platform.type_text(&text) {
         delivery = Delivery::Typed;
     } else if config.insert_into_focused && !focused_is_ours {
         config::log("typing into the focused window was refused; using the clipboard");
-        inject::tone(Tone::Error);
+        platform.tone(Tone::Error);
     }
 
     if config.copy_also || delivery == Delivery::Nothing {
-        if inject::copy_to_clipboard(&text) && delivery == Delivery::Nothing {
+        if platform.copy_to_clipboard(&text) && delivery == Delivery::Nothing {
             delivery = Delivery::Clipboard;
         }
     }
 
     if delivery == Delivery::Nothing {
-        inject::tone(Tone::Error);
+        platform.tone(Tone::Error);
         let _ = events.send(Ev::Error(
             "The text could not be typed or copied. It is in the log.".to_string(),
         ));

@@ -1,0 +1,6 @@
+# The newest stable Rust, everywhere: the runners, this repository's own builds and anyone
+# building it by hand. Dependabot keeps the rest of the pins current; this one file is what
+# stops a local build from quietly using a toolchain the release never saw.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

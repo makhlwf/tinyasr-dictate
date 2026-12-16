@@ -3,9 +3,9 @@
 //! Native Win32 controls only.
 
 use crate::app::App;
-use crate::catalog;
-use crate::config::{self, Config};
-use crate::engine::{Cmd, Delivery, Ev};
+use tinyasr_dictate_core::catalog;
+use tinyasr_dictate_core::config::{self, Config};
+use tinyasr_dictate_core::engine::{Cmd, Delivery, Ev};
 use live_region::{announce_with_priority, set_live_region, Priority};
 use wxdragon::dialogs::file_dialog::FileDialog;
 use wxdragon::widgets::checklistbox::CheckListBoxEventData;
@@ -152,7 +152,7 @@ fn model_entries(app: &App) -> Vec<String> {
 fn ask_for_audio(parent: &Frame) -> Option<String> {
     let dialog = FileDialog::builder(parent)
         .with_message("Choose the audio file to transcribe")
-        .with_wildcard(crate::audiofile::WILDCARD)
+        .with_wildcard(tinyasr_dictate_core::audiofile::WILDCARD)
         .build();
     if dialog.show_modal() == ID_OK {
         dialog.get_path()
