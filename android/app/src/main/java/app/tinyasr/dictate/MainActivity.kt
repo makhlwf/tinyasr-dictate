@@ -18,6 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,6 +33,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -53,6 +55,24 @@ import org.json.JSONObject
  * region so TalkBack reads the new words without repeating the sentence, and the status is
  * its own focusable line that can be re-read at any time.
  */
+/**
+ * The app is dark, always: not the system scheme, not dynamic colour, no toggle anywhere.
+ * These pairs are chosen for contrast rather than style, and each one clears 7:1 against the
+ * background it sits on, which is what keeps the status line and error text readable.
+ */
+private val DarkColors = darkColorScheme(
+    primary = Color(0xFF9FCBFF),
+    onPrimary = Color(0xFF00325B),
+    background = Color(0xFF121212),
+    onBackground = Color(0xFFE6E6E6),
+    surface = Color(0xFF1A1A1A),
+    onSurface = Color(0xFFE6E6E6),
+    surfaceVariant = Color(0xFF262626),
+    onSurfaceVariant = Color(0xFFC6C6C6),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+)
+
 class MainActivity : ComponentActivity() {
 
     private val askMicrophone =
@@ -75,7 +95,7 @@ class MainActivity : ComponentActivity() {
         }
         Engine.start(this, lifecycleScope)
         setContent {
-            MaterialTheme {
+            MaterialTheme(colorScheme = DarkColors) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     Screen(
                         onStart = { startService(Intent(this, DictationService::class.java)) },
