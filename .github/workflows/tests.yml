@@ -282,6 +282,7 @@ jobs:
             python3 tools/check_android_ui.py window.xml
             echo "--- the tree after the tap:"
             python3 tools/check_android_ui.py window-after.xml
+            grep -q "download failed" window-after.xml && { echo "the app reported a failed download in the row itself"; exit 1; }
             grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; exit 1; }
 
       - name: Keep what the run showed

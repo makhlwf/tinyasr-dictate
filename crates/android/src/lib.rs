@@ -169,6 +169,19 @@ fn respond<'caller>(mut unowned: EnvUnowned<'caller>, value: Value) -> JString<'
     outcome.resolve::<ThrowRuntimeExAndDefault>()
 }
 
+/// Make sure the `jni` crate knows the JavaVM before any argument is read.
+///
+/// `JString` is formatted through the crate's JavaVM singleton, and that singleton is only
+/// registered by the first `with_env` call. Formatting a string before that prints the literal
+/// text "<JNI Not Initialized>" instead of the string, and that is not a harmless typo: it is
+/// what the app's data directory used to become. The engine then tried to create its models
+/// folder at "<JNI Not Initialized>/models", Android said "Read-only file system (os error 30)",
+/// and every model download failed. A single empty `with_env` at the top of each entry point that
+/// reads a string is the fix; it costs nothing and registers the VM.
+fn attach(unowned: &mut EnvUnowned<'_>) {
+    let _ = unowned.with_env(|_env| -> Result<(), jni::errors::Error> { Ok(()) });
+}
+
 /// Start the engine: where its files live, and which language to listen in.
 #[no_mangle]
 pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeStart<'caller>(
@@ -177,6 +190,7 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeStart<'caller>(
     data_dir: JString<'caller>,
     language: JString<'caller>,
 ) -> JString<'caller> {
+    attach(&mut unowned);
     let dir = data_dir.to_string();
     let language = language.to_string();
     let reply = if dir.is_empty() {
@@ -245,10 +259,11 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeSettings<'caller>(
 /// Change settings: only the fields present in the JSON are changed.
 #[no_mangle]
 pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeSetSettings<'caller>(
-    unowned: EnvUnowned<'caller>,
+    mut unowned: EnvUnowned<'caller>,
     _class: JClass<'caller>,
     json_settings: JString<'caller>,
 ) -> JString<'caller> {
+    attach(&mut unowned);
     let text = json_settings.to_string();
     let reply = match STATE.get() {
         None => error("the engine is not started"),
@@ -305,10 +320,11 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeModels<'caller>(
 /// Download and install one model. Blocking: call it from a background thread.
 #[no_mangle]
 pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeDownloadModel<'caller>(
-    unowned: EnvUnowned<'caller>,
+    mut unowned: EnvUnowned<'caller>,
     _class: JClass<'caller>,
     model_id: JString<'caller>,
 ) -> JString<'caller> {
+    attach(&mut unowned);
     let id = model_id.to_string();
     let reply = match STATE.get() {
         None => error("the engine is not started"),
@@ -449,11 +465,12 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativePoll<'caller>(
 /// Transcribe a file and write the text beside it. Blocking: call it from a background thread.
 #[no_mangle]
 pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeTranscribeFile<'caller>(
-    unowned: EnvUnowned<'caller>,
+    mut unowned: EnvUnowned<'caller>,
     _class: JClass<'caller>,
     path: JString<'caller>,
     out_path: JString<'caller>,
 ) -> JString<'caller> {
+    attach(&mut unowned);
     let source = std::path::PathBuf::from(path.to_string());
     let target = std::path::PathBuf::from(out_path.to_string());
     let reply = match STATE.get() {
