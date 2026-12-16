@@ -9,6 +9,7 @@
 
 mod app;
 mod audio;
+mod audiofile;
 mod catalog;
 mod config;
 mod engine;

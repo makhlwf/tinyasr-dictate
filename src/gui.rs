@@ -7,6 +7,7 @@ use crate::catalog;
 use crate::config::{self, Config};
 use crate::engine::{Cmd, Delivery, Ev};
 use live_region::{announce_with_priority, set_live_region, Priority};
+use wxdragon::dialogs::file_dialog::FileDialog;
 use wxdragon::widgets::checklistbox::CheckListBoxEventData;
 use wxdragon::prelude::{
     Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, Frame, Gauge, ID_OK,
@@ -139,6 +140,114 @@ fn model_entries(app: &App) -> Vec<String> {
         .collect()
 }
 
+/// Ask him which recording to transcribe.
+fn ask_for_audio(parent: &Frame) -> Option<String> {
+    let dialog = FileDialog::builder(parent)
+        .with_message("Choose the audio file to transcribe")
+        .with_wildcard(crate::audiofile::WILDCARD)
+        .build();
+    if dialog.show_modal() == ID_OK {
+        dialog.get_path()
+    } else {
+        None
+    }
+}
+
+/// A window that shows one long job: what it is doing, how far along, and a log he can read.
+#[derive(Clone)]
+struct JobWindow {
+    window: Frame,
+    line: StaticText,
+    gauge: Gauge,
+    log: TextCtrl,
+    button: Button,
+    shown: std::rc::Rc<std::cell::Cell<usize>>,
+    done: std::rc::Rc<std::cell::Cell<bool>>,
+}
+
+fn job_window(_parent: &Frame, title: &str) -> JobWindow {
+    let window = Frame::builder()
+        .with_title(title)
+        .with_size(Size::new(620, 420))
+        .build();
+    let panel = Panel::builder(&window).build();
+    let sizer = BoxSizer::builder(Orientation::Vertical).build();
+    let line = StaticText::builder(&panel).with_label("Starting.").build();
+    line.set_accessibility_label("What is happening now");
+    let gauge = Gauge::builder(&panel).with_range(1000).build();
+    gauge.set_accessibility_label("Progress");
+    let caption = StaticText::builder(&panel)
+        .with_label("What has happened, newest last")
+        .build();
+    caption.set_accessibility_label("Log heading");
+    let log = TextCtrl::builder(&panel)
+        .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
+        .with_size(Size::new(-1, 220))
+        .build();
+    log.set_accessibility_label("Log, one line per event");
+    let button = Button::builder(&panel).with_label("Cancel").build();
+    button.set_accessibility_label("Cancel this, or close this window");
+    sizer.add(&line, 0, SizerFlag::Expand | SizerFlag::All, GAP);
+    sizer.add(&gauge, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    sizer.add(&caption, 0, SizerFlag::All, GAP);
+    sizer.add(&log, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    sizer.add(&button, 0, SizerFlag::Expand | SizerFlag::All, GAP);
+    panel.set_sizer(sizer, true);
+    let closing = window;
+    window.on_close(move |event| {
+        closing.show(false);
+        if let WindowEventData::General(inner) = event {
+            inner.veto();
+        }
+    });
+    JobWindow {
+        window,
+        line,
+        gauge,
+        log,
+        button,
+        shown: std::rc::Rc::new(std::cell::Cell::new(0)),
+        done: std::rc::Rc::new(std::cell::Cell::new(false)),
+    }
+}
+
+impl JobWindow {
+    /// Start showing a new job: empty the log and go back to Cancel.
+    fn restart(&self) {
+        self.log.set_value("");
+        self.shown.set(0);
+        self.done.set(false);
+        self.button.set_label("Cancel");
+        self.line.set_label("Starting.");
+        self.gauge.set_value(0);
+        self.window.show(true);
+        self.window.centre();
+    }
+
+    /// Show the state; true when it has just finished.
+    fn pump(&self, state: &crate::app::Job) -> bool {
+        self.line.set_label(&state.label);
+        let fraction = if state.total > 0 {
+            state.done as f64 / state.total as f64
+        } else {
+            0.0
+        };
+        self.gauge.set_value((fraction * 1000.0) as i32);
+        let shown = self.shown.get();
+        for line in state.lines.iter().skip(shown) {
+            self.log.append_text(&format!("{line}\n"));
+        }
+        self.shown.set(state.lines.len());
+        if state.finished && !self.done.get() {
+            self.done.set(true);
+            self.button.set_label("Close");
+            self.line.set_label("Finished. Press Close to put this window away.");
+            return true;
+        }
+        false
+    }
+}
+
 /// Refill the list, keeping the boxes the user has already checked.
 fn fill_models(app: &App, models: &CheckListBox) {
     let checked: Vec<String> = (0..models.get_count())
@@ -177,6 +286,7 @@ const MENU_SERVER_START: i32 = 9010;
 const MENU_SERVER_STOP: i32 = 9011;
 const MENU_SERVER_PORT: i32 = 9012;
 const MENU_SERVER_ADDRESS: i32 = 9013;
+const MENU_TRANSCRIBE: i32 = 9005;
 const MENU_ABOUT: i32 = 9020;
 
 /// A small tray picture drawn here rather than shipped as a file: a filled circle with a
@@ -226,12 +336,6 @@ fn build(app: App) {
     set_live_region(&status);
     root.add(&status_caption, 0, SizerFlag::All, GAP);
     root.add(&status, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let toggle = Button::builder(&panel)
-        .with_label(&format!("Start listening ({})", settings.hotkey))
-        .build();
-    toggle.set_accessibility_label("Start or stop listening");
-    root.add(&toggle, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let live_caption = StaticText::builder(&panel)
         .with_label("What it hears, as you speak")
@@ -346,38 +450,14 @@ fn build(app: App) {
     root.add(&models, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&install_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
-    // The download window: a gauge, the line being worked on, and a text box he can browse.
-    let download_window = Frame::builder()
-        .with_title("Downloading models")
-        .with_size(Size::new(620, 420))
+    let download_ui = job_window(&frame, "Downloading models");
+    let transcribe_ui = job_window(&frame, "Transcribing an audio file");
+
+    let transcribe_button = Button::builder(&panel)
+        .with_label("Transcribe an audio file…")
         .build();
-    let download_panel = Panel::builder(&download_window).build();
-    let download_sizer = BoxSizer::builder(Orientation::Vertical).build();
-    let download_line = StaticText::builder(&download_panel)
-        .with_label("Nothing is downloading.")
-        .build();
-    download_line.set_accessibility_label("What is downloading now");
-    let download_gauge = Gauge::builder(&download_panel).with_range(1000).build();
-    download_gauge.set_accessibility_label("Download progress");
-    let download_caption = StaticText::builder(&download_panel)
-        .with_label("What has happened, newest last")
-        .build();
-    download_caption.set_accessibility_label("Download log heading");
-    let download_log = TextCtrl::builder(&download_panel)
-        .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
-        .with_size(Size::new(-1, 220))
-        .build();
-    download_log.set_accessibility_label("Download log, one line per event");
-    let download_cancel = Button::builder(&download_panel).with_label("Cancel").build();
-    download_cancel.set_accessibility_label("Cancel the download, or close this window");
-    download_sizer.add(&download_line, 0, SizerFlag::Expand | SizerFlag::All, GAP);
-    download_sizer.add(&download_gauge, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    download_sizer.add(&download_caption, 0, SizerFlag::All, GAP);
-    download_sizer.add(&download_log, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    download_sizer.add(&download_cancel, 0, SizerFlag::Expand | SizerFlag::All, GAP);
-    download_panel.set_sizer(download_sizer, true);
-    let download_shown = std::rc::Rc::new(std::cell::Cell::new(0usize));
-    let download_done = std::rc::Rc::new(std::cell::Cell::new(false));
+    transcribe_button.set_accessibility_label("Transcribe an audio file");
+    root.add(&transcribe_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let log_caption = StaticText::builder(&panel).with_label("Log").build();
     log_caption.set_accessibility_label("Log heading");
@@ -390,6 +470,12 @@ fn build(app: App) {
     root.add(&log_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let file_menu = Menu::builder()
+        .append_item(
+            MENU_TRANSCRIBE,
+            "Transcribe an audio file…",
+            "Turn a recording into text and write it beside the file",
+        )
+        .append_separator()
         .append_item(MENU_HIDE, "Hide to the tray icon", "Keep waiting for the hotkey with no window")
         .append_separator()
         .append_item(MENU_QUIT, "Quit tinyasr-dictate", "Stop the app completely")
@@ -412,13 +498,6 @@ fn build(app: App) {
     frame.set_menu_bar(menu_bar);
 
     panel.set_sizer(root, true);
-
-    {
-        let app = app.clone();
-        toggle.on_click(move |_| {
-            app.engine.send(Cmd::Toggle);
-        });
-    }
 
     {
         let app = app.clone();
@@ -463,7 +542,6 @@ fn build(app: App) {
             let saved: Config = app.update(|c| c.hotkey = text);
             match app.apply_hotkey(&saved.hotkey, saved.hotkey_hold) {
                 Ok(hk) => {
-                    toggle.set_label(&format!("Start listening ({})", hk.describe()));
                     say(
                         &status,
                         &format!("Hotkey {}.", hk.describe()),
@@ -510,7 +588,6 @@ fn build(app: App) {
                     } else {
                         format!("Press {} to start and stop.", hk.describe())
                     });
-                    toggle.set_label(&format!("Start listening ({})", hk.describe()));
                 }
                 Err(e) => notes.push(format!("Hotkey not changed: {e}")),
             }
@@ -546,8 +623,7 @@ fn build(app: App) {
 
     {
         let app = app.clone();
-        let download_shown = download_shown.clone();
-        let download_done = download_done.clone();
+        let download_ui = download_ui.clone();
         install_button.on_click(move |_| {
             let chosen: Vec<String> = (0..models.get_count())
                 .filter(|index| models.is_checked(*index))
@@ -563,14 +639,7 @@ fn build(app: App) {
                 );
                 return;
             }
-            download_log.set_value("");
-            download_shown.set(0);
-            download_done.set(false);
-            download_cancel.set_label("Cancel");
-            download_line.set_label("Starting");
-            download_gauge.set_value(0);
-            download_window.show(true);
-            download_window.centre();
+            download_ui.restart();
             say(
                 &status,
                 &format!(
@@ -585,10 +654,10 @@ fn build(app: App) {
 
     {
         let app = app.clone();
-        let download_done = download_done.clone();
-        download_cancel.on_click(move |_| {
-            if download_done.get() {
-                download_window.show(false);
+        let ui = download_ui.clone();
+        ui.button.on_click(move |_| {
+            if ui.done.get() {
+                ui.window.show(false);
                 app.clear_download();
                 return;
             }
@@ -602,12 +671,29 @@ fn build(app: App) {
     }
 
     {
-        let window = download_window;
-        window.on_close(move |event| {
-            window.show(false);
-            if let WindowEventData::General(inner) = event {
-                inner.veto();
+        let app = app.clone();
+        let ui = transcribe_ui.clone();
+        transcribe_button.on_click(move |_| {
+            if let Some(path) = ask_for_audio(&frame) {
+                ui.restart();
+                say(&status, &format!("Transcribing {path}"), Priority::Medium);
+                log_box.append_text(&format!("transcribing {path}\n"));
+                app.transcribe_file(path);
             }
+        });
+    }
+
+    {
+        let app = app.clone();
+        let ui = transcribe_ui.clone();
+        ui.button.on_click(move |_| {
+            if ui.done.get() {
+                ui.window.show(false);
+                app.clear_transcribe();
+                return;
+            }
+            app.cancel_transcribe();
+            say(&status, "Stopping the file transcription.", Priority::Medium);
         });
     }
 
@@ -682,7 +768,16 @@ fn build(app: App) {
 
     {
         let app = app.clone();
+        let transcribe_ui = transcribe_ui.clone();
         frame.on_menu(move |event| match event.get_id() {
+            MENU_TRANSCRIBE => {
+                if let Some(path) = ask_for_audio(&frame) {
+                    transcribe_ui.restart();
+                    say(&status, &format!("Transcribing {path}"), Priority::Medium);
+                    log_box.append_text(&format!("transcribing {path}\n"));
+                    app.transcribe_file(path);
+                }
+            }
             MENU_HIDE => {
                 frame.show(false);
                 status.set_label(&format!(
@@ -759,22 +854,7 @@ fn build(app: App) {
         let app = app.clone();
         timer.on_tick(move |_| {
             if let Some(state) = app.download_state() {
-                download_line.set_label(&state.label);
-                let fraction = if state.total > 0 {
-                    state.done as f64 / state.total as f64
-                } else {
-                    0.0
-                };
-                download_gauge.set_value((fraction * 1000.0) as i32);
-                let shown = download_shown.get();
-                for line in state.lines.iter().skip(shown) {
-                    download_log.append_text(&format!("{line}\n"));
-                }
-                download_shown.set(state.lines.len());
-                if state.finished && !download_done.get() {
-                    download_done.set(true);
-                    download_cancel.set_label("Close");
-                    download_line.set_label("Finished. Press Close to put this window away.");
+                if download_ui.pump(&state) {
                     fill_models(&app, &models);
                     let languages = language_entries(&app);
                     language.clear();
@@ -800,6 +880,23 @@ fn build(app: App) {
                         Priority::High
                     };
                     say(&status, &note, urgency);
+                    log_box.append_text(&format!("{note}\n"));
+                }
+            }
+
+            if let Some(state) = app.transcribe_state() {
+                if transcribe_ui.pump(&state) {
+                    let failure = state
+                        .lines
+                        .iter()
+                        .find(|line| line.starts_with("Failed"))
+                        .cloned();
+                    let note = match (&state.outcome, failure) {
+                        (Some(path), _) => format!("The text is in {path}"),
+                        (None, Some(error)) => format!("The file was not transcribed. {error}"),
+                        (None, None) => "The transcription stopped with no text.".to_string(),
+                    };
+                    say(&status, &note, Priority::High);
                     log_box.append_text(&format!("{note}\n"));
                 }
             }
@@ -834,13 +931,15 @@ fn build(app: App) {
                     Ev::Listening(now) => {
                         let hotkey_text = app.settings().hotkey;
                         if now {
-                            toggle.set_label(&format!("Stop listening ({hotkey_text})"));
                             live_box.set_value("");
                             live_shown.borrow_mut().clear();
                             say(&status, "Listening.", Priority::Medium);
                         } else {
-                            toggle.set_label(&format!("Start listening ({hotkey_text})"));
-                            say(&status, "Stopped.", Priority::Medium);
+                            say(
+                                &status,
+                                &format!("Stopped. {hotkey_text} starts it again."),
+                                Priority::Medium,
+                            );
                         }
                     }
                     Ev::Transcript { text, delivery } => {

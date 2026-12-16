@@ -13,9 +13,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 
-/// One run of model downloads, as the window shows it.
+/// One run of work the window shows progress for: model downloads, or a file being
+/// transcribed.
 #[derive(Debug, Clone)]
-pub struct Download {
+pub struct Job {
     /// What is happening now, for example "llama-3-8b, 2 of 3".
     pub label: String,
     pub done: u64,
@@ -24,6 +25,8 @@ pub struct Download {
     /// Lines for the progress window's text box, oldest first.
     pub lines: Vec<String>,
     pub cancel: Arc<AtomicBool>,
+    /// What the work produced, if anything worth telling him, such as the text file's path.
+    pub outcome: Option<String>,
 }
 
 #[derive(Clone)]
@@ -32,7 +35,8 @@ pub struct App {
     pub store: Arc<Store>,
     pub engine: Arc<engine::Handle>,
     pub server: Arc<Mutex<Option<server::Handle>>>,
-    pub download: Arc<Mutex<Option<Download>>>,
+    pub download: Arc<Mutex<Option<Job>>>,
+    pub transcribe: Arc<Mutex<Option<Job>>>,
     pub hotkey: Arc<Mutex<Option<hotkey::Thread>>>,
     /// The chord and mode the registration in `hotkey` is serving, so a change that does not
     /// touch the chord never has to re-register it.
@@ -51,6 +55,7 @@ impl App {
             engine,
             server: Arc::new(Mutex::new(None)),
             download: Arc::new(Mutex::new(None)),
+            transcribe: Arc::new(Mutex::new(None)),
             hotkey: Arc::new(Mutex::new(None)),
             hotkey_state: Arc::new(Mutex::new(None)),
         }
@@ -157,13 +162,14 @@ impl App {
         let slot = self.download.clone();
         let cancel = Arc::new(AtomicBool::new(false));
         if let Ok(mut guard) = slot.lock() {
-            *guard = Some(Download {
+            *guard = Some(Job {
                 label: "Starting".to_string(),
                 done: 0,
                 total: 0,
                 finished: false,
                 lines: Vec::new(),
                 cancel: cancel.clone(),
+                outcome: None,
             });
         }
         std::thread::spawn(move || {
@@ -210,8 +216,12 @@ impl App {
         });
     }
 
-    pub fn download_state(&self) -> Option<Download> {
+    pub fn download_state(&self) -> Option<Job> {
         self.download.lock().ok().and_then(|guard| guard.clone())
+    }
+
+    pub fn transcribe_state(&self) -> Option<Job> {
+        self.transcribe.lock().ok().and_then(|guard| guard.clone())
     }
 
     pub fn cancel_download(&self) {
@@ -224,6 +234,159 @@ impl App {
         if let Ok(mut guard) = self.download.lock() {
             *guard = None;
         }
+    }
+
+    pub fn cancel_transcribe(&self) {
+        if let Some(state) = self.transcribe.lock().ok().and_then(|guard| guard.clone()) {
+            state.cancel.store(true, Ordering::Relaxed);
+        }
+    }
+
+    pub fn clear_transcribe(&self) {
+        if let Ok(mut guard) = self.transcribe.lock() {
+            *guard = None;
+        }
+    }
+
+    /// Transcribe a recording from disk, on a worker thread, reporting through
+    /// [`transcribe_state`](Self::transcribe_state). The text goes into a `.txt` beside the audio.
+    pub fn transcribe_file(&self, path: String) {
+        let cfg = self.cfg.clone();
+        let store = self.store.clone();
+        let slot = self.transcribe.clone();
+        let cancel = Arc::new(AtomicBool::new(false));
+        if let Ok(mut guard) = slot.lock() {
+            *guard = Some(Job {
+                label: "Opening the file".to_string(),
+                done: 0,
+                total: 0,
+                finished: false,
+                lines: vec![format!("Reading {path}")],
+                cancel: cancel.clone(),
+                outcome: None,
+            });
+        }
+
+        let note = {
+            let slot = slot.clone();
+            move |line: String| {
+                if let Ok(mut guard) = slot.lock() {
+                    if let Some(state) = guard.as_mut() {
+                        state.lines.push(line);
+                    }
+                }
+            }
+        };
+        let set_progress = {
+            let slot = slot.clone();
+            move |label: &str, done: u64, total: u64| {
+                if let Ok(mut guard) = slot.lock() {
+                    if let Some(state) = guard.as_mut() {
+                        state.label = label.to_string();
+                        state.done = done;
+                        state.total = total;
+                    }
+                }
+            }
+        };
+        let finish = {
+            let slot = slot.clone();
+            move |outcome: Option<String>, error: Option<String>| {
+                if let Ok(mut guard) = slot.lock() {
+                    if let Some(state) = guard.as_mut() {
+                        state.finished = true;
+                        state.outcome = outcome;
+                        if let Some(error) = error {
+                            state.lines.push(format!("Failed: {error}"));
+                        }
+                    }
+                }
+            }
+        };
+
+        std::thread::spawn(move || {
+            let config = cfg.lock().map(|c| c.clone()).unwrap_or_default();
+            let source = std::path::PathBuf::from(&path);
+
+            let mut last_report = 0u64;
+            let mut progress = |done: u64, total: u64| {
+                if done.saturating_sub(last_report) >= 8_000 {
+                    last_report = done;
+                    set_progress("Reading the file", done, total);
+                }
+            };
+            let audio = match crate::audiofile::decode_to_16k(&source, &mut progress, &cancel) {
+                Ok(audio) => audio,
+                Err(e) if e == "cancelled" => {
+                    note("Stopped at your request.".to_string());
+                    finish(None, None);
+                    return;
+                }
+                Err(e) => {
+                    finish(None, Some(e));
+                    return;
+                }
+            };
+            let seconds = audio.len() as f64 / 16_000.0;
+            note(format!("Read {seconds:.0} seconds of sound"));
+
+            let model_id = crate::catalog::model_for_code(&config.language)
+                .unwrap_or(config.language.as_str())
+                .to_string();
+            if !store.installed(&model_id) {
+                set_progress("Downloading the model", 0, 0);
+                note(format!("Downloading the {model_id} model"));
+                if let Err(e) = store.install(&model_id, &mut |done, total| {
+                    set_progress("Downloading the model", done, total);
+                }) {
+                    finish(None, Some(format!("the {model_id} model could not be got: {e}")));
+                    return;
+                }
+            }
+
+            set_progress("Loading the model", 0, 0);
+            note(format!("Loading the {model_id} model"));
+            let models = match store.get(&model_id, config.paragraphs) {
+                Ok(models) => models,
+                Err(e) => {
+                    finish(None, Some(e));
+                    return;
+                }
+            };
+
+            set_progress("Transcribing", 0, audio.len() as u64);
+            note("Transcribing".to_string());
+            let language = config.language.clone();
+            let beam = config.beam.max(1) as usize;
+            let mut words: Vec<tinyasr::Word> = Vec::new();
+            let mut last_end = 0.0f32;
+            for piece in tinyasr::Transcription::new(&models, &audio, &[language.as_str()], beam) {
+                if cancel.load(Ordering::Relaxed) {
+                    note("Stopped at your request.".to_string());
+                    finish(None, None);
+                    return;
+                }
+                if let Some(last) = piece.last() {
+                    last_end = last.end;
+                }
+                words.extend(piece);
+                set_progress("Transcribing", (last_end * 16_000.0) as u64, audio.len() as u64);
+            }
+
+            let text = crate::engine::join_words(&words);
+            if text.trim().is_empty() {
+                finish(None, Some("nothing was heard in it".to_string()));
+                return;
+            }
+            let target = text_beside(&source);
+            match std::fs::write(&target, format!("{text}\n")) {
+                Ok(()) => {
+                    note(format!("Wrote {}", target.display()));
+                    finish(Some(target.display().to_string()), None);
+                }
+                Err(e) => finish(None, Some(format!("the text could not be written: {e}"))),
+            }
+        });
     }
 
     pub fn server_url(&self) -> Option<String> {
@@ -246,4 +409,22 @@ impl App {
             }
         }
     }
+}
+
+/// The `.txt` to write beside `audio`, adding a number if that name is taken.
+fn text_beside(audio: &std::path::Path) -> std::path::PathBuf {
+    let mut candidate = audio.with_extension("txt");
+    let mut number = 2;
+    while candidate.exists() {
+        let stem = audio
+            .file_stem()
+            .map(|s| s.to_string_lossy().to_string())
+            .unwrap_or_else(|| "transcript".to_string());
+        candidate = audio.with_file_name(format!("{stem}-{number}.txt"));
+        number += 1;
+        if number > 1000 {
+            break;
+        }
+    }
+    candidate
 }
