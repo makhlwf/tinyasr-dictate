@@ -75,8 +75,8 @@ Where each platform stands right now:
 | Transcription, live text, file transcription, language following | yes | yes | yes | yes |
 | The local OpenAI-compatible server | yes | yes | yes | yes |
 | Clipboard | yes | yes | yes | yes |
-| Typing into the focused window | yes | yes | no, and the app says so | not yet |
-| Global hotkey | yes | yes | not yet | not yet |
+| Typing into the focused window | yes | yes | no, and the app says so | written, needs Accessibility, not yet run on a Mac |
+| Global hotkey | yes | yes | not yet | written, needs Accessibility, not yet run on a Mac |
 
 Wayland deliberately does not let one application type into another or register global
 hotkeys, so on Wayland the app transcribes and puts the text on the clipboard and tells

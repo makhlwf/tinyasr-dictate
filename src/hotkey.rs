@@ -350,25 +350,9 @@ mod platform {
     pub use crate::x11::Thread;
 }
 
-#[cfg(not(any(windows, target_os = "linux")))]
+#[cfg(target_os = "macos")]
 mod platform {
-    use super::Hotkey;
-
-    /// macOS has no implementation yet, and says so rather than failing silently later.
-    pub struct Thread;
-
-    impl Thread {
-        pub fn start(
-            _hk: Hotkey,
-            _mode: super::Mode,
-            _on_press: impl Fn() + Send + 'static,
-            _on_release: impl Fn() + Send + 'static,
-        ) -> Result<Thread, String> {
-            Err("the global hotkey is not implemented on macOS yet".to_string())
-        }
-
-        pub fn stop(&mut self) {}
-    }
+    pub use crate::macos::Thread;
 }
 
 pub use platform::Thread;

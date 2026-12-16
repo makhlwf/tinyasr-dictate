@@ -17,6 +17,8 @@ mod inject;
 mod platform;
 #[cfg(target_os = "linux")]
 mod x11;
+#[cfg(target_os = "macos")]
+mod macos;
 
 use tinyasr_dictate_core::config;
 

@@ -125,7 +125,12 @@ mod platform {
         crate::x11::type_text(text)
     }
 
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "macos")]
+    pub fn type_text(text: &str) -> bool {
+        crate::macos::type_text(text)
+    }
+
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     pub fn type_text(_text: &str) -> bool {
         false
     }
@@ -149,7 +154,12 @@ mod platform {
         false
     }
 
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "macos")]
+    pub fn foreground_is_ours() -> bool {
+        crate::macos::foreground_is_ours()
+    }
+
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     pub fn foreground_is_ours() -> bool {
         false
     }

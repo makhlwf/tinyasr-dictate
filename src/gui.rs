@@ -290,6 +290,9 @@ const TRAY_TOGGLE: i32 = 9101;
 const TRAY_QUIT: i32 = 9102;
 const MENU_QUIT: i32 = 9003;
 const MENU_HIDE: i32 = 9004;
+/// macOS only: opens the Accessibility pane where typing and the hotkey are allowed.
+#[cfg(target_os = "macos")]
+const MENU_PERMISSION: i32 = 9010;
 const MENU_SERVER_START: i32 = 9010;
 const MENU_SERVER_STOP: i32 = 9011;
 const MENU_SERVER_PORT: i32 = 9012;
@@ -337,11 +340,13 @@ fn build(app: App) {
 
     let status_caption = StaticText::builder(&panel).with_label("Status").build();
     status_caption.set_accessibility_label("Status heading");
-    // On Linux the session type decides what is possible, so it is said up front rather
-    // than discovered when a keystroke goes nowhere.
+    // The platform decides what is possible, so it is said up front rather than discovered
+    // when a keystroke goes nowhere.
     #[cfg(target_os = "linux")]
     let ready = format!("Ready. {}", crate::x11::session_note());
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "macos")]
+    let ready = format!("Ready. {}", crate::macos::permission_note());
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     let ready = "Ready. Press the hotkey and speak.".to_string();
 
     let status = StaticText::builder(&panel).with_label(&ready).build();
@@ -489,17 +494,31 @@ fn build(app: App) {
     root.add(&log_caption, 0, SizerFlag::All, GAP);
     root.add(&log_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let file_menu = Menu::builder()
-        .append_item(
-            MENU_TRANSCRIBE,
-            "Transcribe an audio file…",
-            "Turn a recording into text and write it beside the file",
-        )
-        .append_separator()
-        .append_item(MENU_HIDE, "Hide to the tray icon", "Keep waiting for the hotkey with no window")
-        .append_separator()
-        .append_item(MENU_QUIT, "Quit tinyasr-dictate", "Stop the app completely")
-        .build();
+    let file_menu = {
+        let builder = Menu::builder()
+            .append_item(
+                MENU_TRANSCRIBE,
+                "Transcribe an audio file…",
+                "Turn a recording into text and write it beside the file",
+            )
+            .append_separator()
+            .append_item(MENU_HIDE, "Hide to the tray icon", "Keep waiting for the hotkey with no window")
+            .append_separator();
+        // On macOS typing into other apps and the hotkey both need Accessibility, and the
+        // switch lives in System Settings, so the app offers the way there rather than
+        // describing where to look.
+        #[cfg(target_os = "macos")]
+        let builder = builder
+            .append_item(
+                MENU_PERMISSION,
+                "Allow typing into other apps…",
+                "Open the macOS Accessibility settings where this app is allowed",
+            )
+            .append_separator();
+        builder
+            .append_item(MENU_QUIT, "Quit tinyasr-dictate", "Stop the app completely")
+            .build()
+    };
     let server_menu = Menu::builder()
         .append_item(MENU_SERVER_START, "Start the server", "Serve the OpenAI-compatible endpoint on this machine")
         .append_item(MENU_SERVER_STOP, "Stop the server", "Stop serving")
@@ -807,6 +826,15 @@ fn build(app: App) {
                     log_box.append_text(&format!("transcribing {path}\n"));
                     app.transcribe_file(path);
                 }
+            }
+            #[cfg(target_os = "macos")]
+            MENU_PERMISSION => {
+                crate::macos::open_permission_settings();
+                say(
+                    &status,
+                    "System Settings is open at Privacy and Security, Accessibility. Turn this app on there, then restart it.",
+                    Priority::High,
+                );
             }
             MENU_HIDE => {
                 frame.show(false);
