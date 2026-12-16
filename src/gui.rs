@@ -33,16 +33,19 @@ fn code_in(choice: &str) -> Option<String> {
     }
 }
 
-fn model_entries(app: &App) -> Vec<String> {
+fn model_entries(app: &App, marked: &[bool]) -> Vec<String> {
     catalog::MODELS
         .iter()
-        .map(|model| {
+        .enumerate()
+        .map(|(index, model)| {
             let languages: Vec<&str> = catalog::languages_of(model.id)
                 .iter()
                 .map(|l| l.name)
                 .collect();
             let installed = if app.store.installed(model.id) {
                 "downloaded"
+            } else if marked.get(index).copied().unwrap_or(false) {
+                "marked for download"
             } else {
                 "not downloaded"
             };
@@ -55,6 +58,12 @@ fn model_entries(app: &App) -> Vec<String> {
             )
         })
         .collect()
+}
+
+fn fill_models(app: &App, models: &ListBox, marked: &[bool]) {
+    let entries = model_entries(app, marked);
+    let refs: Vec<&str> = entries.iter().map(|s| s.as_str()).collect();
+    models.set_items(&refs);
 }
 
 fn language_entries(app: &App) -> Vec<String> {
@@ -176,27 +185,49 @@ fn build(app: App) {
     root.add(&hotkey_caption, 0, SizerFlag::All, GAP);
     root.add(&hotkey, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
+    let mode_caption = StaticText::builder(&panel)
+        .with_label("How the hotkey works")
+        .build();
+    mode_caption.set_accessibility_label("How the hotkey works heading");
+    let mode = Choice::builder(&panel)
+        .with_choices(vec![
+            "Press it once to start and once to stop".to_string(),
+            "Hold it down to talk and let go to stop".to_string(),
+        ])
+        .with_selection(Some(if settings.hotkey_hold { 1 } else { 0 }))
+        .build();
+    mode.set_accessibility_label("How the hotkey works");
+    root.add(&mode_caption, 0, SizerFlag::All, GAP);
+    root.add(&mode, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
     let apply_button = Button::builder(&panel).with_label("Apply settings").build();
     apply_button.set_accessibility_label("Apply settings");
     root.add(&apply_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let models_caption = StaticText::builder(&panel).with_label("Models").build();
     models_caption.set_accessibility_label("Models heading");
+    let marked: std::rc::Rc<std::cell::RefCell<Vec<bool>>> =
+        std::rc::Rc::new(std::cell::RefCell::new(vec![false; catalog::MODELS.len()]));
     let models = ListBox::builder(&panel)
-        .with_choices(model_entries(&app))
+        .with_choices(model_entries(&app, &marked.borrow()))
         .with_size(Size::new(-1, 190))
         .build();
-    models.set_accessibility_label("Models to download");
-    let install_button = Button::builder(&panel)
-        .with_label("Install the selected model")
+    models.set_accessibility_label("Models. Mark the ones to download, then install them");
+    let mark_button = Button::builder(&panel)
+        .with_label("Mark or unmark the selected model")
         .build();
-    install_button.set_accessibility_label("Install the selected model");
+    mark_button.set_accessibility_label("Mark or unmark the selected model for download");
+    let install_button = Button::builder(&panel)
+        .with_label("Install the marked models")
+        .build();
+    install_button.set_accessibility_label("Install the marked models");
     let gauge = Gauge::builder(&panel).with_range(1000).build();
     gauge.set_accessibility_label("Progress");
     let download_info = StaticText::builder(&panel).with_label("").build();
     download_info.set_accessibility_label("Progress text");
     root.add(&models_caption, 0, SizerFlag::All, GAP);
     root.add(&models, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    root.add(&mark_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&install_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&gauge, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&download_info, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
@@ -274,6 +305,7 @@ fn build(app: App) {
         let app = app.clone();
         apply_button.on_click(move |_| {
             let hotkey_text = hotkey.get_value();
+            let hold = mode.get_selection() == Some(1);
             let code = language.get_string_selection().and_then(|c| code_in(&c));
             let insert_value = insert.get_value();
             let copy_value = copy.get_value();
@@ -282,6 +314,7 @@ fn build(app: App) {
 
             let saved: Config = app.update(|c| {
                 c.hotkey = hotkey_text.clone();
+                c.hotkey_hold = hold;
                 if let Some(code) = code.clone() {
                     c.language = code;
                 }
@@ -292,9 +325,13 @@ fn build(app: App) {
             });
 
             let mut notes: Vec<String> = Vec::new();
-            match app.apply_hotkey(&saved.hotkey) {
+            match app.apply_hotkey(&saved.hotkey, saved.hotkey_hold) {
                 Ok(hk) => {
-                    notes.push(format!("Hotkey {}.", hk.describe()));
+                    notes.push(if saved.hotkey_hold {
+                        format!("Hold {} down to talk.", hk.describe())
+                    } else {
+                        format!("Press {} to start and stop.", hk.describe())
+                    });
                     toggle.set_label(&format!("Start listening ({})", hk.describe()));
                 }
                 Err(e) => notes.push(format!("Hotkey not changed: {e}")),
@@ -307,27 +344,54 @@ fn build(app: App) {
 
     {
         let app = app.clone();
-        install_button.on_click(move |_| {
+        let marked = marked.clone();
+        mark_button.on_click(move |_| {
             let Some(index) = models.get_selection() else {
                 status.set_label("Pick a model in the list first.");
                 return;
             };
-            let Some(entry) = models.get_string(index) else {
-                status.set_label("Pick a model in the list first.");
-                return;
+            let at = index as usize;
+            let (state, count) = {
+                let mut flags = marked.borrow_mut();
+                if at >= flags.len() {
+                    status.set_label("Pick a model in the list first.");
+                    return;
+                }
+                flags[at] = !flags[at];
+                let count = flags.iter().filter(|m| **m).count();
+                (flags[at], count)
             };
-            let Some(id) = entry.split(' ').next() else {
-                status.set_label("That entry does not name a model.");
-                return;
+            fill_models(&app, &models, &marked.borrow());
+            models.set_selection(index, true);
+            let name = catalog::MODELS[at].id;
+            let note = if state {
+                format!("{name} marked for download. {count} marked in all.")
+            } else {
+                format!("{name} unmarked. {count} marked in all.")
             };
-            let id = id.trim().to_string();
-            if id.is_empty() {
-                status.set_label("That entry does not name a model.");
+            status.set_label(&note);
+            log_box.append_text(&format!("{note}\n"));
+        });
+    }
+
+    {
+        let app = app.clone();
+        let marked = marked.clone();
+        install_button.on_click(move |_| {
+            let chosen: Vec<String> = catalog::MODELS
+                .iter()
+                .enumerate()
+                .filter(|(index, _)| marked.borrow().get(*index).copied().unwrap_or(false))
+                .map(|(_, model)| model.id.to_string())
+                .collect();
+            if chosen.is_empty() {
+                status.set_label("Mark one or more models in the list first, with the mark button.");
                 return;
             }
-            status.set_label(&format!("Getting the {id} model…"));
-            log_box.append_text(&format!("installing {id}\n"));
-            app.download_models(vec![id]);
+            let names = chosen.join(", ");
+            status.set_label(&format!("Getting {names}."));
+            log_box.append_text(&format!("installing {names}\n"));
+            app.download_models(chosen);
         });
     }
 
@@ -369,8 +433,12 @@ fn build(app: App) {
         }
     });
 
-    match app.apply_hotkey(&settings.hotkey) {
-        Ok(hk) => status.set_label(&format!("Ready. Press {} and speak.", hk.describe())),
+    match app.apply_hotkey(&settings.hotkey, settings.hotkey_hold) {
+        Ok(hk) => status.set_label(&if settings.hotkey_hold {
+            format!("Ready. Hold {} down and speak.", hk.describe())
+        } else {
+            format!("Ready. Press {} and speak.", hk.describe())
+        }),
         Err(e) => status.set_label(&format!(
             "The hotkey {} could not be registered: {e}. Type another one below and press Apply settings.",
             settings.hotkey
@@ -454,6 +522,7 @@ fn build(app: App) {
     let timer = Timer::new(&frame);
     {
         let app = app.clone();
+        let marked = marked.clone();
         timer.on_tick(move |_| {
             for event in app.engine.poll() {
                 match event {
@@ -501,9 +570,17 @@ fn build(app: App) {
                     }
                     app.clear_download();
                     gauge.set_value(0);
-                    let entries = model_entries(&app);
-                    let refs: Vec<&str> = entries.iter().map(|s| s.as_str()).collect();
-                    models.set_items(&refs);
+                    {
+                        let mut flags = marked.borrow_mut();
+                        for (index, model) in catalog::MODELS.iter().enumerate() {
+                            if let Some(flag) = flags.get_mut(index) {
+                                if app.store.installed(model.id) {
+                                    *flag = false;
+                                }
+                            }
+                        }
+                    }
+                    fill_models(&app, &models, &marked.borrow());
                     let languages = language_entries(&app);
                     language.clear();
                     for entry in &languages {

@@ -6,6 +6,15 @@
 
 use std::fmt;
 
+/// How the hotkey drives listening.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mode {
+    /// Press once to start, press again to stop.
+    Toggle,
+    /// Hold it down to talk, let go to stop.
+    Hold,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Hotkey {
     pub ctrl: bool,
@@ -182,13 +191,32 @@ mod platform {
     use std::sync::mpsc::{channel, Sender};
     use std::thread::JoinHandle;
     use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
+    use super::Mode;
     use windows::Win32::UI::Input::KeyboardAndMouse::{
-        RegisterHotKey, UnregisterHotKey, HOT_KEY_MODIFIERS, MOD_ALT, MOD_CONTROL, MOD_SHIFT,
-        MOD_WIN,
+        GetAsyncKeyState, RegisterHotKey, UnregisterHotKey, HOT_KEY_MODIFIERS, MOD_ALT, MOD_CONTROL,
+        MOD_SHIFT, MOD_WIN,
     };
     use windows::Win32::UI::WindowsAndMessaging::{
-        GetMessageW, PostThreadMessageW, MSG, WM_HOTKEY, WM_QUIT,
+        GetMessageW, PeekMessageW, PostThreadMessageW, MSG, PM_REMOVE, WM_HOTKEY, WM_QUIT,
     };
+
+    /// True while every key of the hotkey is physically down.
+    fn held(hk: &Hotkey) -> bool {
+        let down = |vk: i32| unsafe { (GetAsyncKeyState(vk) as u16 & 0x8000) != 0 };
+        let mut keys: Vec<i32> = Vec::new();
+        if hk.ctrl {
+            keys.push(0x11); // VK_CONTROL
+        }
+        if hk.alt {
+            keys.push(0x12); // VK_MENU
+        }
+        if hk.shift {
+            keys.push(0x10); // VK_SHIFT
+        }
+        let others_held = keys.iter().all(|vk| down(*vk));
+        let win_held = !hk.win || down(0x5B) || down(0x5C);
+        others_held && win_held && down(hk.vk as i32)
+    }
     use windows::Win32::System::Threading::GetCurrentThreadId;
 
     const HOTKEY_ID: i32 = 0x4D41;
@@ -201,7 +229,12 @@ mod platform {
     }
 
     impl Thread {
-        pub fn start(hk: Hotkey, on_press: impl Fn() + Send + 'static) -> Result<Thread, String> {
+        pub fn start(
+            hk: Hotkey,
+            mode: Mode,
+            on_press: impl Fn() + Send + 'static,
+            on_release: impl Fn() + Send + 'static,
+        ) -> Result<Thread, String> {
             let (ready_tx, ready_rx) = channel::<Result<u32, String>>();
             let (stop_tx, stop_rx) = channel::<()>();
             let handle = std::thread::Builder::new()
@@ -244,6 +277,16 @@ mod platform {
                         }
                         if msg.message == WM_HOTKEY && msg.wParam.0 == HOTKEY_ID as usize {
                             on_press();
+                            if mode == Mode::Hold {
+                                while held(&hk) {
+                                    std::thread::sleep(std::time::Duration::from_millis(15));
+                                }
+                                on_release();
+                                // The key auto-repeats while it is held; those presses are
+                                // already served by the hold that just ended.
+                                while unsafe { PeekMessageW(&mut msg, HWND::default(), WM_HOTKEY, WM_HOTKEY, PM_REMOVE) }.as_bool() {
+                                }
+                            }
                         }
                     }
                     unsafe {
@@ -291,7 +334,12 @@ mod platform {
     pub struct Thread;
 
     impl Thread {
-        pub fn start(_hk: Hotkey, _on_press: impl Fn() + Send + 'static) -> Result<Thread, String> {
+        pub fn start(
+            _hk: Hotkey,
+            _mode: super::Mode,
+            _on_press: impl Fn() + Send + 'static,
+            _on_release: impl Fn() + Send + 'static,
+        ) -> Result<Thread, String> {
             Err("global hotkeys are Windows only".to_string())
         }
 

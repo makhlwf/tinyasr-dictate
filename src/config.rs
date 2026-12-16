@@ -18,6 +18,8 @@ pub const APP_NAME: &str = "tinyasr-dictate";
 pub struct Config {
     /// Global hotkey, written as modifiers and a key joined by '+', e.g. "ctrl+alt+space".
     pub hotkey: String,
+    /// Hold the hotkey down to talk instead of pressing it once to start and once to stop.
+    pub hotkey_hold: bool,
     /// Language code the app listens in, e.g. "ar" or "en".
     pub language: String,
     /// Type the transcript into the focused window when it is not ours.
@@ -39,6 +41,7 @@ impl Default for Config {
     fn default() -> Self {
         Config {
             hotkey: "ctrl+alt+space".to_string(),
+            hotkey_hold: false,
             language: "ar".to_string(),
             insert_into_focused: true,
             copy_also: true,

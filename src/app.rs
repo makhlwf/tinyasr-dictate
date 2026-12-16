@@ -73,12 +73,29 @@ impl App {
     }
 
     /// Register the global hotkey, replacing any previous one.
-    pub fn apply_hotkey(&self, text: &str) -> Result<Hotkey, String> {
+    pub fn apply_hotkey(&self, text: &str, hold: bool) -> Result<Hotkey, String> {
         let parsed = hotkey::parse(text)?;
-        let tx = self.engine.sender();
-        let thread = hotkey::Thread::start(parsed, move || {
-            let _ = tx.send(Cmd::Toggle);
-        })?;
+        let mode = if hold {
+            hotkey::Mode::Hold
+        } else {
+            hotkey::Mode::Toggle
+        };
+        let press = self.engine.sender();
+        let release = self.engine.sender();
+        let thread = hotkey::Thread::start(
+            parsed,
+            mode,
+            move || {
+                let _ = press.send(if mode == hotkey::Mode::Hold {
+                    Cmd::Start
+                } else {
+                    Cmd::Toggle
+                });
+            },
+            move || {
+                let _ = release.send(Cmd::Stop);
+            },
+        )?;
         let mut slot = self
             .hotkey
             .lock()
@@ -87,7 +104,11 @@ impl App {
             old.stop();
         }
         *slot = Some(thread);
-        config::log(&format!("hotkey registered: {}", parsed.describe()));
+        config::log(&format!(
+            "hotkey registered: {} ({})",
+            parsed.describe(),
+            if hold { "hold to talk" } else { "press to toggle" }
+        ));
         Ok(parsed)
     }
 
