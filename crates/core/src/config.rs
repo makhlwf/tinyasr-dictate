@@ -122,6 +122,19 @@ pub fn data_dir() -> PathBuf {
     if let Ok(base) = std::env::var("APPDATA") {
         return PathBuf::from(base).join(APP_NAME);
     }
+    // Linux and the other unices: the user's own data directory, never the folder the binary
+    // sits in. That folder is named after the app, so a settings folder beside the binary would
+    // have to be a directory with the binary's own name, and the app could never save anything.
+    if let Ok(base) = std::env::var("XDG_DATA_HOME") {
+        if !base.is_empty() {
+            return PathBuf::from(base).join(APP_NAME);
+        }
+    }
+    if let Ok(home) = std::env::var("HOME") {
+        if !home.is_empty() {
+            return PathBuf::from(home).join(".local").join("share").join(APP_NAME);
+        }
+    }
     std::env::current_exe()
         .ok()
         .and_then(|p| p.parent().map(|p| p.to_path_buf()))

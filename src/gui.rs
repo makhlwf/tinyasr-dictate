@@ -469,9 +469,11 @@ fn build(app: App) {
         .build();
     mode_caption.set_accessibility_label(&t("How the hotkey works heading"));
     let mode = Choice::builder(&panel)
+        // Through t(): these two are the only words on the panel that reached the screen in
+        // English whatever the interface language was, which the accessibility tree caught.
         .with_choices(vec![
-            "Press it once to start and once to stop".to_string(),
-            "Hold it down to talk and let go to stop".to_string(),
+            t("Press it once to start and once to stop"),
+            t("Hold it down to talk and let go to stop"),
         ])
         .with_selection(Some(if settings.hotkey_hold { 1 } else { 0 }))
         .build();

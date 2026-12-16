@@ -330,3 +330,9 @@ msgstr "تنزيل"
 msgid "%s megabytes"
 msgstr "%s ميغابايت"
 
+msgid "Press it once to start and once to stop"
+msgstr "اضغطه مرة للبدء ومرة للإيقاف"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "أبقِه مضغوطاً للتحدث وأفلته للإيقاف"
+
