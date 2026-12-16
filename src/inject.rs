@@ -66,7 +66,7 @@ mod platform {
     pub fn copy_to_clipboard(text: &str) -> bool {
         let wide: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();
         unsafe {
-            if OpenClipboard(HWND::default()).is_err() {
+            if OpenClipboard(None).is_err() {
                 return false;
             }
             let _ = EmptyClipboard();
@@ -82,7 +82,7 @@ mod platform {
             }
             std::ptr::copy_nonoverlapping(wide.as_ptr(), target, wide.len());
             let _ = GlobalUnlock(block);
-            let stored = SetClipboardData(CF_UNICODETEXT, HANDLE(block.0 as isize)).is_ok();
+            let stored = SetClipboardData(CF_UNICODETEXT, Some(HANDLE(block.0))).is_ok();
             let _ = CloseClipboard();
             stored
         }
@@ -92,7 +92,7 @@ mod platform {
     pub fn foreground_is_ours() -> bool {
         unsafe {
             let window = GetForegroundWindow();
-            if window.0 == 0 {
+            if window.is_invalid() {
                 return false;
             }
             let mut pid = 0u32;

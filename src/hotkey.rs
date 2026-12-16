@@ -272,7 +272,7 @@ mod platform {
                         mods |= MOD_WIN.0;
                     }
                     let registered = unsafe {
-                        RegisterHotKey(HWND::default(), HOTKEY_ID, HOT_KEY_MODIFIERS(mods), hk.vk)
+                        RegisterHotKey(None, HOTKEY_ID, HOT_KEY_MODIFIERS(mods), hk.vk)
                     };
                     if registered.is_err() {
                         let _ = ready_tx.send(Err(format!(
@@ -289,7 +289,7 @@ mod platform {
                         if stop_rx.try_recv().is_ok() {
                             break;
                         }
-                        let got = unsafe { GetMessageW(&mut msg, HWND::default(), 0, 0) };
+                        let got = unsafe { GetMessageW(&mut msg, None, 0, 0) };
                         if got.0 <= 0 {
                             break;
                         }
@@ -303,13 +303,13 @@ mod platform {
                                 on_release();
                                 // The key auto-repeats while it is held; those presses are
                                 // already served by the hold that just ended.
-                                while unsafe { PeekMessageW(&mut msg, HWND::default(), WM_HOTKEY, WM_HOTKEY, PM_REMOVE) }.as_bool() {
+                                while unsafe { PeekMessageW(&mut msg, None, WM_HOTKEY, WM_HOTKEY, PM_REMOVE) }.as_bool() {
                                 }
                             }
                         }
                     }
                     unsafe {
-                        let _ = UnregisterHotKey(HWND::default(), HOTKEY_ID);
+                        let _ = UnregisterHotKey(None, HOTKEY_ID);
                     }
                 })
                 .map_err(|e| format!("could not start the hotkey thread: {e}"))?;

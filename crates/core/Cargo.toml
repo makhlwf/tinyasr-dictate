@@ -28,7 +28,7 @@ hound = "3"
 # Downloads use the operating system's own TLS: WinHTTP on Windows, rustls elsewhere,
 # so the build never needs OpenSSL or a C toolchain.
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.54", features = [
+windows = { version = "0.62", features = [
     "Win32_Foundation",
     "Win32_Networking_WinHttp",
     "Win32_System_Memory",

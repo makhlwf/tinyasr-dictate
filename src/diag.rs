@@ -113,7 +113,8 @@ mod watch {
     use super::{append, note, FRAME_HANDLE};
     use std::ffi::c_void;
     use std::sync::Mutex;
-    use windows::Win32::Foundation::{BOOL, HWND, LPARAM, LRESULT, WPARAM};
+    use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+    use windows::core::BOOL;
     use windows::Win32::System::Threading::GetCurrentProcessId;
     use windows::Win32::UI::WindowsAndMessaging::{
         CallWindowProcW, DefWindowProcW, EnumWindows, GetClassNameW, GetWindowThreadProcessId,
