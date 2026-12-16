@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -208,11 +209,10 @@ private fun Models(onDownload: suspend (String) -> JSONObject) {
     LaunchedEffect(reload) {
         models = withContext(Dispatchers.IO) { Engine.models() }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         models.forEach { model ->
             val id = model.optString("id")
-            // The language names, from the same catalogue the desktop list uses, with the
-            // file's code kept in the line underneath.
+            // The language names come from the same catalogue the desktop list uses.
             val name = model.optString("name", id)
             val installed = model.optBoolean("installed")
             val size = model.optInt("sizeMib")
@@ -220,65 +220,68 @@ private fun Models(onDownload: suspend (String) -> JSONObject) {
             val percent = progress[id]?.let { (done, total) ->
                 if (total > 0L) (done * 100L / total).toInt() else null
             }
-            val label = when {
-                installed -> "$name, installed"
+            // One clean sentence per row, and the button says only what it does.
+            val spoken = when {
+                installed -> "$name, ${spokenSize(size)}, installed"
                 state is RowState.Downloading ->
                     "$name, downloading" + (percent?.let { ", $it percent" } ?: "")
-                state is RowState.Failed -> "$name, download failed"
-                else -> "Download $name, $size mebibytes"
+                state is RowState.Failed -> "$name, download failed: ${state.reason}"
+                else -> "$name, ${spokenSize(size)}, not installed"
             }
-            OutlinedButton(
-                onClick = {
-                    if (installed || state is RowState.Downloading) return@OutlinedButton
-                    states[id] = RowState.Downloading(0, 0)
-                    scope.launch {
-                        val reply = onDownload(id)
-                        if (reply.optBoolean("ok")) {
-                            states.remove(id)
-                            reload++
-                        } else {
-                            states[id] = RowState.Failed(reply.optString("error", "unknown error"))
-                        }
-                    }
+            Text(
+                text = spoken,
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (state is RowState.Failed) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurface
                 },
                 modifier = Modifier
                     .fillMaxWidth()
                     .semantics {
-                        contentDescription = when {
-                            installed -> "$name, $id, $size mebibytes, installed"
-                            state is RowState.Downloading -> "$name, downloading"
-                            state is RowState.Failed -> "$name, download failed: ${state.reason}"
-                            else -> "Download $name, $id, $size mebibytes"
+                        // Progress and failures are announced; a quiet row is just read when
+                        // focus reaches it.
+                        if (state is RowState.Failed) {
+                            liveRegion = LiveRegionMode.Assertive
+                        } else if (state is RowState.Downloading) {
+                            liveRegion = LiveRegionMode.Polite
                         }
                     },
-            ) {
-                Text(label)
-            }
-            // The code and, when something went wrong, the reason in plain words. A silent
-            // failure here is what made a tap look like it did nothing.
-            Text(
-                text = if (state is RowState.Failed) {
-                    "$id - $size MiB - ${state.reason}"
-                } else {
-                    "$id - $size MiB"
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = if (state is RowState.Failed) {
-                    MaterialTheme.colorScheme.error
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
-                modifier = Modifier.semantics {
-                    liveRegion = if (state is RowState.Failed) {
-                        LiveRegionMode.Assertive
-                    } else {
-                        LiveRegionMode.Polite
-                    }
-                },
             )
+            // The code, for transparency, kept out of speech so it is not read twice.
+            Text(
+                text = "$id - $size MiB",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.clearAndSetSemantics {},
+            )
+            if (!installed) {
+                OutlinedButton(
+                    onClick = {
+                        if (state is RowState.Downloading) return@OutlinedButton
+                        states[id] = RowState.Downloading(0, 0)
+                        scope.launch {
+                            val reply = onDownload(id)
+                            if (reply.optBoolean("ok")) {
+                                states.remove(id)
+                                reload++
+                            } else {
+                                states[id] =
+                                    RowState.Failed(reply.optString("error", "unknown error"))
+                            }
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text("Download")
+                }
+            }
         }
     }
 }
+
+/// "30 megabytes": the spoken form. The visible detail line keeps the exact MiB.
+private fun spokenSize(mib: Int): String = "$mib megabytes"
 
 /** What one model's row is doing right now. */
 private sealed interface RowState {

@@ -20,7 +20,7 @@ def main(path: str) -> int:
     for node in tree.iter("node"):
         text = (node.get("text") or "").strip()
         description = (node.get("content-desc") or "").strip()
-        if text.startswith("Download ") or description.startswith("Download "):
+        if text == "Download" or description == "Download":
             x, y = centre(node.get("bounds") or "")
             print(f"{x} {y}")
             return 0
