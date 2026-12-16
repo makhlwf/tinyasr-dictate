@@ -422,7 +422,7 @@ mod tests {
         assert_eq!(keysym_for_vk(0x5A), Some(0x007a)); // 'Z'
         assert_eq!(keysym_for_vk(0x31), Some(0x0031)); // '1'
         assert_eq!(keysym_for_vk(0x70), Some(0xffbe)); // F1
-        assert_eq!(keysym_for_vk(0x87), Some(0xffc9)); // F24
+        assert_eq!(keysym_for_vk(0x87), Some(0xffd5)); // F24, the last of F1..F24
         assert_eq!(keysym_for_vk(0x20), Some(0x0020)); // space
         assert_eq!(keysym_for_vk(0x0D), Some(0xff0d)); // enter
         assert_eq!(keysym_for_vk(0x25), Some(0xff51)); // left arrow
