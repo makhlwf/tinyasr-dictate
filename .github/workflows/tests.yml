@@ -43,6 +43,12 @@ jobs:
 
       # No window in these: the engine, the models, the settings, the API server and the
       # file decoder, with the GUI feature off so nothing needs a display.
+      # A catalog whose msgid no longer exists, or whose translation dropped a %s, compiles
+      # without complaint and then shows the wrong thing or nothing. This catches both, and it
+      # needs no gettext.
+      - name: The translation catalogs match the code
+        run: python3 tools/check_translations.py
+
       - name: The tests that need no window
         run: cargo test --workspace --no-default-features
 
