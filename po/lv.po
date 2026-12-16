@@ -1,0 +1,332 @@
+# Latvian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s atzīmēts. Kopā atzīmēti: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s nevarēja lejupielādēt. Lejupielādes logs tos uzskaita."
+
+msgid "%s could not be registered: %s"
+msgstr "%s nevarēja reģistrēt: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s noņemts. Kopā atzīmēti: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Pievienot rindkopas un rindu pārtraukumus"
+
+msgid "Also copy it to the clipboard"
+msgstr "Arī kopēt starpliktuvē"
+
+msgid "Apply settings"
+msgstr "Lietot iestatījumus"
+
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "Cancel this, or close this window"
+msgstr "Atcelt šo vai aizvērt šo logu"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Izvēlieties audio failu pārrakstīšanai"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Iestatiet karsto taustiņu, to nospiežot"
+
+msgid "Close"
+msgstr "Aizvērt"
+
+msgid "Close the window and keep listening"
+msgstr "Aizvērt logu un turpināt klausīties"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Aizvērt logu un turpināt klausīties sistēmas teknē"
+
+msgid "Copied %s"
+msgstr "%s nokopēts"
+
+msgid "Dictation"
+msgstr "Diktēšana"
+
+msgid "Downloading the %s model…"
+msgstr "Lejupielādē %s modeli…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Lejupielādē %s modeli… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Lejupielādē %s modeli… %s no %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Pabeigts. Nospiediet Aizvērt, lai aizvērtu šo logu."
+
+msgid "Follow the language being spoken"
+msgstr "Sekot runātajai valodai"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Sekot runātajai valodai un mainīt modeli, kad tā mainās"
+
+msgid "Hold %s down to talk."
+msgstr "Turiet %s nospiestu, lai runātu."
+
+msgid "Hotkey %s."
+msgstr "Karstais taustiņš %s."
+
+msgid "Hotkey heading"
+msgstr "Virsraksts karstais taustiņš"
+
+msgid "Hotkey not changed: %s"
+msgstr "Karstais taustiņš nav mainīts: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Karstais taustiņš, piemēram, control alt atstarpe"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Karstais taustiņš, piemēram, ctrl+alt+atstarpe"
+
+msgid "How the hotkey works"
+msgstr "Kā darbojas karstais taustiņš"
+
+msgid "How the hotkey works heading"
+msgstr "Virsraksts kā darbojas karstais taustiņš"
+
+msgid "Install the checked models"
+msgstr "Instalēt atzīmētos modeļus"
+
+msgid "Language"
+msgstr "Valoda"
+
+msgid "Language heading"
+msgstr "Virsraksts valoda"
+
+msgid "Language to listen in"
+msgstr "Klausīšanās valoda"
+
+msgid "Loading the %s model…"
+msgstr "Ielādē %s modeli…"
+
+msgid "Log"
+msgstr "Žurnāls"
+
+msgid "Log heading"
+msgstr "Virsraksts žurnāls"
+
+msgid "Log, one line per event"
+msgstr "Žurnāls, viena rinda katram notikumam"
+
+msgid "Models"
+msgstr "Modeļi"
+
+msgid "Models heading"
+msgstr "Virsraksts modeļi"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modeļi. Nospiediet atstarpi, lai atzīmētu lejupielādējamos"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Neko nedzirdēja. Nospiediet karsto taustiņu un runājiet."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Atskaņot signālu klausīšanās sākumā un beigās"
+
+msgid "Press %s to start and stop."
+msgstr "Nospiediet %s, lai sāktu un apturētu."
+
+msgid "Progress"
+msgstr "Gaita"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Aizvērt tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Gatavs. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Gatavs. Turiet %s un runājiet."
+
+msgid "Ready. Press %s and speak."
+msgstr "Gatavs. Nospiediet %s un runājiet."
+
+msgid "Server port set to %s."
+msgstr "Servera ports iestatīts uz %s."
+
+msgid "Server running at %s"
+msgstr "Serveris darbojas %s"
+
+msgid "Server stopped."
+msgstr "Serveris apturēts."
+
+msgid "Start and stop listening"
+msgstr "Sākt un apturēt klausīšanos"
+
+msgid "Starting."
+msgstr "Sāk."
+
+msgid "Status"
+msgstr "Statuss"
+
+msgid "Status heading"
+msgstr "Virsraksts statuss"
+
+msgid "Stopped. %s starts it again."
+msgstr "Apturēts. %s to atsāks."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Tas nav porta numurs starp 1024 un 65535."
+
+msgid "The endpoint is %s"
+msgstr "Adrese ir %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Fails netika pārrakstīts. %s"
+
+msgid "The server could not start: %s"
+msgstr "Serveri nevarēja palaist: %s"
+
+msgid "The server did not start."
+msgstr "Serveris neieslēdzās."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Serveris nedarbojas. Palaidiet to izvēlnē Serveris."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Tekstu nevarēja ievadīt vai nokopēt. Tas ir žurnālā."
+
+msgid "The text is in %s"
+msgstr "Teksts ir %s"
+
+msgid "Transcribe an audio file"
+msgstr "Pārrakstīt audio failu"
+
+msgid "Transcribe an audio file…"
+msgstr "Pārrakstīt audio failu…"
+
+msgid "Type the text into the focused window"
+msgstr "Ievadīt tekstu aktīvajā logā"
+
+msgid "What has happened, newest last"
+msgstr "Kas noticis, jaunākais apakšā"
+
+msgid "What is happening now"
+msgstr "Kas notiek tagad"
+
+msgid "What it hears, as you speak"
+msgstr "Ko tas dzird, kamēr jūs runājat"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Virsraksts ko tas dzird, kamēr jūs runājat"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Ko tas dzird, kamēr jūs runājat. Diktēšanas laikā pārvietojieties ar bultiņām."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "lejupielādēts"
+
+msgid "not downloaded"
+msgstr "nav lejupielādēts"
+
+msgid "Follow the computer"
+msgstr "Sekot datoram"
+
+msgid "Use the language the computer is set to"
+msgstr "Lietot datorā iestatīto valodu"
+
+msgid "&Interface language"
+msgstr "&Saskarnes valoda"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Pēc pārstartēšanas logs sekos datora valodai."
+
+msgid "The window will be in %s after a restart."
+msgstr "Pēc pārstartēšanas logs būs %s valodā."
+
+msgid "That language is not in this build."
+msgstr "Šī valoda nav šajā versijā."
+
+msgid "The engine did not start"
+msgstr "Dzinējs neieslēdzās"
+
+msgid "Ready"
+msgstr "Gatavs"
+
+msgid "Language: %s"
+msgstr "Valoda: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Lejupielādē %s, %s no %s megabaitiem"
+
+msgid "Status: %s"
+msgstr "Statuss: %s"
+
+msgid "Error: %s"
+msgstr "Kļūda: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Apturēt klausīšanos un pārrakstīt"
+
+msgid "Start listening"
+msgstr "Sākt klausīties"
+
+msgid "Stop listening"
+msgstr "Pārtraukt klausīties"
+
+msgid "Keep dictation running in the background"
+msgstr "Atstāt diktēšanu darboties fonā"
+
+msgid "Dictate in the background"
+msgstr "Diktēt fonā"
+
+msgid "Stop the background dictation"
+msgstr "Apturēt diktēšanu fonā"
+
+msgid "Stop background dictation"
+msgstr "Apturēt diktēšanu fonā"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Atvērt pieejamības iestatījumus, lai vārdus varētu ievadīt citās lietotnēs"
+
+msgid "Allow typing into other apps"
+msgstr "Atļaut ievadīšanu citās lietotnēs"
+
+msgid "Live text: %s"
+msgstr "Tiešraides teksts: %s"
+
+msgid "Version %s"
+msgstr "Versija %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, instalēts"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, lejupielāde, %s procenti"
+
+msgid "%s, downloading"
+msgstr "%s, lejupielāde"
+
+msgid "%s, download failed: %s"
+msgstr "%s, lejupielāde neizdevās: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, nav instalēts"
+
+msgid "Download"
+msgstr "Lejupielādēt"
+
+msgid "%s megabytes"
+msgstr "%s megabaiti"
+

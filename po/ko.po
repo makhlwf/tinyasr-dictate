@@ -1,0 +1,332 @@
+# Korean translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s개 선택했습니다. 모두 %s개 선택했습니다."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s을(를) 내려받지 못했습니다. 내려받기 창에 목록이 있습니다."
+
+msgid "%s could not be registered: %s"
+msgstr "%s을(를) 등록하지 못했습니다: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s개 선택을 해제했습니다. 모두 %s개 선택했습니다."
+
+msgid "Add paragraphs and line breaks"
+msgstr "문단과 줄 바꿈 추가"
+
+msgid "Also copy it to the clipboard"
+msgstr "클립보드에도 복사"
+
+msgid "Apply settings"
+msgstr "설정 적용"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Cancel this, or close this window"
+msgstr "이 작업을 취소하거나 이 창을 닫습니다"
+
+msgid "Choose the audio file to transcribe"
+msgstr "변환할 오디오 파일 선택"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "키를 눌러 단축키 지정"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Close the window and keep listening"
+msgstr "창을 닫고 계속 듣기"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "창을 닫고 트레이에서 계속 듣기"
+
+msgid "Copied %s"
+msgstr "%s 복사함"
+
+msgid "Dictation"
+msgstr "받아쓰기"
+
+msgid "Downloading the %s model…"
+msgstr "%s 모델 내려받는 중…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "%s 모델 내려받는 중… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "%s 모델 내려받는 중… %s MB / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "끝났습니다. 닫기를 눌러 이 창을 치우세요."
+
+msgid "Follow the language being spoken"
+msgstr "말하는 언어를 따르기"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "말하는 언어를 따르고 바뀌면 모델 전환"
+
+msgid "Hold %s down to talk."
+msgstr "%s을(를) 누르고 있는 동안 말하세요."
+
+msgid "Hotkey %s."
+msgstr "단축키 %s."
+
+msgid "Hotkey heading"
+msgstr "제목 단축키"
+
+msgid "Hotkey not changed: %s"
+msgstr "단축키를 바꾸지 못했습니다: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "단축키, 예: control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "단축키, 예: ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "단축키 사용 방법"
+
+msgid "How the hotkey works heading"
+msgstr "제목 단축키 사용 방법"
+
+msgid "Install the checked models"
+msgstr "선택한 모델 설치"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Language heading"
+msgstr "제목 언어"
+
+msgid "Language to listen in"
+msgstr "듣는 언어"
+
+msgid "Loading the %s model…"
+msgstr "%s 모델 불러오는 중…"
+
+msgid "Log"
+msgstr "기록"
+
+msgid "Log heading"
+msgstr "제목 기록"
+
+msgid "Log, one line per event"
+msgstr "기록, 이벤트마다 한 줄"
+
+msgid "Models"
+msgstr "모델"
+
+msgid "Models heading"
+msgstr "제목 모델"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "모델. 스페이스를 눌러 내려받을 항목 선택"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "아무 소리도 들리지 않았습니다. 단축키를 누르고 말하세요."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "듣기 시작과 끝에 소리 재생"
+
+msgid "Press %s to start and stop."
+msgstr "%s을(를) 눌러 시작하고 멈추세요."
+
+msgid "Progress"
+msgstr "진행"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate 종료"
+
+msgid "Ready. %s"
+msgstr "준비됨. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "준비됨. %s을(를) 누르고 말하세요."
+
+msgid "Ready. Press %s and speak."
+msgstr "준비됨. %s을(를) 누르고 말하세요."
+
+msgid "Server port set to %s."
+msgstr "서버 포트를 %s(으)로 설정했습니다."
+
+msgid "Server running at %s"
+msgstr "서버가 %s에서 실행 중"
+
+msgid "Server stopped."
+msgstr "서버를 멈췄습니다."
+
+msgid "Start and stop listening"
+msgstr "듣기 시작 및 멈추기"
+
+msgid "Starting."
+msgstr "시작하는 중."
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Status heading"
+msgstr "제목 상태"
+
+msgid "Stopped. %s starts it again."
+msgstr "멈췄습니다. %s을(를) 누르면 다시 시작합니다."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "1024에서 65535 사이의 포트 번호가 아닙니다."
+
+msgid "The endpoint is %s"
+msgstr "주소는 %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "파일을 변환하지 못했습니다. %s"
+
+msgid "The server could not start: %s"
+msgstr "서버를 시작하지 못했습니다: %s"
+
+msgid "The server did not start."
+msgstr "서버가 시작되지 않았습니다."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "서버가 실행 중이 아닙니다. 서버 메뉴에서 시작하세요."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "텍스트를 입력하거나 복사하지 못했습니다. 기록에 있습니다."
+
+msgid "The text is in %s"
+msgstr "텍스트는 %s에 있습니다"
+
+msgid "Transcribe an audio file"
+msgstr "오디오 파일 변환"
+
+msgid "Transcribe an audio file…"
+msgstr "오디오 파일 변환…"
+
+msgid "Type the text into the focused window"
+msgstr "활성 창에 텍스트 입력"
+
+msgid "What has happened, newest last"
+msgstr "무슨 일이 있었는지, 최신이 아래"
+
+msgid "What is happening now"
+msgstr "지금 무슨 일이 일어나는지"
+
+msgid "What it hears, as you speak"
+msgstr "말하는 동안 들리는 내용"
+
+msgid "What it hears, as you speak, heading"
+msgstr "제목 말하는 동안 들리는 내용"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "말하는 동안 들리는 내용. 받아쓰는 동안 화살표로 넘겨 보세요."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "내려받음"
+
+msgid "not downloaded"
+msgstr "내려받지 않음"
+
+msgid "Follow the computer"
+msgstr "컴퓨터 설정 따르기"
+
+msgid "Use the language the computer is set to"
+msgstr "컴퓨터에 설정된 언어 사용"
+
+msgid "&Interface language"
+msgstr "&인터페이스 언어"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "다시 시작하면 창이 컴퓨터 언어를 따릅니다."
+
+msgid "The window will be in %s after a restart."
+msgstr "다시 시작하면 창이 %s로 표시됩니다."
+
+msgid "That language is not in this build."
+msgstr "이 빌드에는 그 언어가 없습니다."
+
+msgid "The engine did not start"
+msgstr "엔진이 시작되지 않았습니다"
+
+msgid "Ready"
+msgstr "준비됨"
+
+msgid "Language: %s"
+msgstr "언어: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s 내려받는 중, %s MB / %s MB"
+
+msgid "Status: %s"
+msgstr "상태: %s"
+
+msgid "Error: %s"
+msgstr "오류: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "듣기를 멈추고 변환"
+
+msgid "Start listening"
+msgstr "듣기 시작"
+
+msgid "Stop listening"
+msgstr "듣기 멈추기"
+
+msgid "Keep dictation running in the background"
+msgstr "받아쓰기를 백그라운드에서 계속 실행"
+
+msgid "Dictate in the background"
+msgstr "백그라운드에서 받아쓰기"
+
+msgid "Stop the background dictation"
+msgstr "백그라운드 받아쓰기 멈추기"
+
+msgid "Stop background dictation"
+msgstr "백그라운드 받아쓰기 멈추기"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "다른 앱에 단어를 입력할 수 있도록 접근성 설정 열기"
+
+msgid "Allow typing into other apps"
+msgstr "다른 앱에 입력 허용"
+
+msgid "Live text: %s"
+msgstr "실시간 텍스트: %s"
+
+msgid "Version %s"
+msgstr "버전 %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, 설치됨"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, 내려받는 중, %s퍼센트"
+
+msgid "%s, downloading"
+msgstr "%s, 내려받는 중"
+
+msgid "%s, download failed: %s"
+msgstr "%s, 내려받기 실패: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, 설치되지 않음"
+
+msgid "Download"
+msgstr "내려받기"
+
+msgid "%s megabytes"
+msgstr "%s메가바이트"
+

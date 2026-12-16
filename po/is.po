@@ -1,0 +1,332 @@
+# Icelandic translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n%10!=1 || n%100==11);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s merkt. Alls merkt: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "Ekki tókst að sækja %s. Sóknargluggin skráir þau."
+
+msgid "%s could not be registered: %s"
+msgstr "Ekki tókst að skrá %s: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s afmerkt. Alls merkt: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Bæta við málsgreinum og línubilum"
+
+msgid "Also copy it to the clipboard"
+msgstr "Afrita einnig á klippiborðið"
+
+msgid "Apply settings"
+msgstr "Beita stillingum"
+
+msgid "Cancel"
+msgstr "Hætta við"
+
+msgid "Cancel this, or close this window"
+msgstr "Hætta við þetta eða loka þessum glugga"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Veldu hljóðskrána sem á að umrita"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Stilltu flýtilykilinn með því að ýta á hann"
+
+msgid "Close"
+msgstr "Loka"
+
+msgid "Close the window and keep listening"
+msgstr "Loka glugganum og halda áfram að hlusta"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Loka glugganum og halda áfram að hlusta í bakkanum"
+
+msgid "Copied %s"
+msgstr "%s afritað"
+
+msgid "Dictation"
+msgstr "Talritun"
+
+msgid "Downloading the %s model…"
+msgstr "Sæki %s líkanið…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Sæki %s líkanið… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Sæki %s líkanið… %s af %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Lokið. Ýttu á Loka til að setja þennan glugga í burtu."
+
+msgid "Follow the language being spoken"
+msgstr "Fylgdu tungumálinu sem talað er"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Fylgdu tungumálinu sem talað er og skiptu um líkan þegar það breytist"
+
+msgid "Hold %s down to talk."
+msgstr "Haltu %s niðri til að tala."
+
+msgid "Hotkey %s."
+msgstr "Flýtilykill %s."
+
+msgid "Hotkey heading"
+msgstr "Fyrirsögn flýtilykill"
+
+msgid "Hotkey not changed: %s"
+msgstr "Flýtilykill ekki breyttur: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Flýtilykill, til dæmis control alt bil"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Flýtilykill, til dæmis ctrl+alt+bil"
+
+msgid "How the hotkey works"
+msgstr "Hvernig flýtilykillinn virkar"
+
+msgid "How the hotkey works heading"
+msgstr "Fyrirsögn hvernig flýtilykillinn virkar"
+
+msgid "Install the checked models"
+msgstr "Setja upp merktu líkönin"
+
+msgid "Language"
+msgstr "Tungumál"
+
+msgid "Language heading"
+msgstr "Fyrirsögn tungumál"
+
+msgid "Language to listen in"
+msgstr "Tungumál til að hlusta á"
+
+msgid "Loading the %s model…"
+msgstr "Hleð %s líkaninu…"
+
+msgid "Log"
+msgstr "Annáll"
+
+msgid "Log heading"
+msgstr "Fyrirsögn annáll"
+
+msgid "Log, one line per event"
+msgstr "Annáll, ein lína fyrir hvern atburð"
+
+msgid "Models"
+msgstr "Líkön"
+
+msgid "Models heading"
+msgstr "Fyrirsögn líkön"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Líkön. Ýttu á bil til að merkja þau sem á að sækja"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Ekkert heyrðist. Ýttu á flýtilykilinn og talaðu."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Spila tón þegar hlustun byrjar og endar"
+
+msgid "Press %s to start and stop."
+msgstr "Ýttu á %s til að byrja og stöðva."
+
+msgid "Progress"
+msgstr "Framvinda"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Loka tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Tilbúið. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Tilbúið. Haltu %s niðri og talaðu."
+
+msgid "Ready. Press %s and speak."
+msgstr "Tilbúið. Ýttu á %s og talaðu."
+
+msgid "Server port set to %s."
+msgstr "Gátt þjónsins er %s."
+
+msgid "Server running at %s"
+msgstr "Þjónninn keyrir á %s"
+
+msgid "Server stopped."
+msgstr "Þjónninn stöðvaður."
+
+msgid "Start and stop listening"
+msgstr "Byrja og stöðva hlustun"
+
+msgid "Starting."
+msgstr "Byrja."
+
+msgid "Status"
+msgstr "Staða"
+
+msgid "Status heading"
+msgstr "Fyrirsögn staða"
+
+msgid "Stopped. %s starts it again."
+msgstr "Stöðvað. %s byrjar það aftur."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Þetta er ekki gáttarnúmer á milli 1024 og 65535."
+
+msgid "The endpoint is %s"
+msgstr "Slóðin er %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Skráin var ekki umrituð. %s"
+
+msgid "The server could not start: %s"
+msgstr "Ekki tókst að ræsa þjóninn: %s"
+
+msgid "The server did not start."
+msgstr "Þjónninn ræstist ekki."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Þjónninn keyrir ekki. Ræstu hann í valmyndinni Þjónn."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Ekki tókst að skrifa eða afrita textann. Hann er í annálnum."
+
+msgid "The text is in %s"
+msgstr "Textinn er í %s"
+
+msgid "Transcribe an audio file"
+msgstr "Umrita hljóðskrá"
+
+msgid "Transcribe an audio file…"
+msgstr "Umrita hljóðskrá…"
+
+msgid "Type the text into the focused window"
+msgstr "Skrifa textann í virka gluggann"
+
+msgid "What has happened, newest last"
+msgstr "Hvað hefur gerst, nýjast neðst"
+
+msgid "What is happening now"
+msgstr "Hvað er að gerast núna"
+
+msgid "What it hears, as you speak"
+msgstr "Hvað það heyrir þegar þú talar"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Fyrirsögn hvað það heyrir þegar þú talar"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Hvað það heyrir þegar þú talar. Farðu með örvum í gegnum það meðan þú ritar."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "sótt"
+
+msgid "not downloaded"
+msgstr "ekki sótt"
+
+msgid "Follow the computer"
+msgstr "Fylgdu tölvunni"
+
+msgid "Use the language the computer is set to"
+msgstr "Nota tungumálið sem tölvan er stillt á"
+
+msgid "&Interface language"
+msgstr "&Tungumál viðmóts"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Eftir endurræsingu fylgir glugginn tungumáli tölvunnar."
+
+msgid "The window will be in %s after a restart."
+msgstr "Eftir endurræsingu verður glugginn á %s."
+
+msgid "That language is not in this build."
+msgstr "Það tungumál er ekki í þessari útgáfu."
+
+msgid "The engine did not start"
+msgstr "Vélin ræstist ekki"
+
+msgid "Ready"
+msgstr "Tilbúið"
+
+msgid "Language: %s"
+msgstr "Tungumál: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Sæki %s, %s af %s megabætum"
+
+msgid "Status: %s"
+msgstr "Staða: %s"
+
+msgid "Error: %s"
+msgstr "Villa: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Stöðva hlustun og umrita"
+
+msgid "Start listening"
+msgstr "Byrja að hlusta"
+
+msgid "Stop listening"
+msgstr "Hætta að hlusta"
+
+msgid "Keep dictation running in the background"
+msgstr "Leyfa talritun að keyra í bakgrunni"
+
+msgid "Dictate in the background"
+msgstr "Rita í bakgrunni"
+
+msgid "Stop the background dictation"
+msgstr "Stöðva talritun í bakgrunni"
+
+msgid "Stop background dictation"
+msgstr "Stöðva talritun í bakgrunni"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Opna aðgengisstillingar svo hægt sé að skrifa orðin í önnur forrit"
+
+msgid "Allow typing into other apps"
+msgstr "Leyfa skrif í önnur forrit"
+
+msgid "Live text: %s"
+msgstr "Texti í beinni: %s"
+
+msgid "Version %s"
+msgstr "Útgáfa %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, uppsett"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, sæki, %s prósent"
+
+msgid "%s, downloading"
+msgstr "%s, sæki"
+
+msgid "%s, download failed: %s"
+msgstr "%s, sókn mistókst: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ekki uppsett"
+
+msgid "Download"
+msgstr "Sækja"
+
+msgid "%s megabytes"
+msgstr "%s megabæt"
+
