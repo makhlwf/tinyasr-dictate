@@ -1,6 +1,7 @@
+// No kotlin-android plugin: AGP 9 compiles Kotlin itself, and applying that plugin is now
+// an error. The Compose plugin is still needed, and its version sets the Kotlin version.
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -50,7 +51,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
 }
 
