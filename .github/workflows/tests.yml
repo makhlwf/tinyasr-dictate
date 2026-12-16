@@ -306,7 +306,8 @@ jobs:
             # inside a left-to-right sentence is the case a screenshot catches and a string test
             # does not, so this scrolls to them and keeps both the picture and the tree. Each
             # swipe is followed by a dump, because the rows are found on the way rather than at a
-            # position anyone can predict.
+            # position anyone can predict. window-after.xml is included: it is the only dump that
+            # still has the Arabic row, which scrolled off the top by the first swipe.
             adb shell input swipe 160 500 160 100 300
             adb shell uiautomator dump /sdcard/rows1.xml
             adb pull /sdcard/rows1.xml window-rows1.xml
@@ -324,7 +325,7 @@ jobs:
             adb shell uiautomator dump /sdcard/rows5.xml
             adb pull /sdcard/rows5.xml window-rows5.xml
             echo "--- the right-to-left rows:"
-            python3 tools/check_rtl_rows.py window-rows1.xml window-rows2.xml window-rows3.xml window-rows4.xml window-rows5.xml
+            python3 tools/check_rtl_rows.py window-after.xml window-rows1.xml window-rows2.xml window-rows3.xml window-rows4.xml window-rows5.xml
 
       - name: Keep what the run showed
         if: always()
