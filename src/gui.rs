@@ -10,6 +10,7 @@ use live_region::{announce_with_priority, set_live_region, Priority};
 use wxdragon::dialogs::file_dialog::FileDialog;
 use wxdragon::widgets::checklistbox::CheckListBoxEventData;
 use wxdragon::prelude::{
+use patois::t;
     Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, Frame, Gauge, ID_OK,
     ID_YES, Menu,
     MenuBar, MessageDialog, MessageDialogStyle, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
@@ -84,7 +85,7 @@ impl wx_utils::shortcuts::ShortcutModel for Keymap {
     type Action = ShortcutAction;
 
     fn tabs(&self) -> Vec<String> {
-        vec!["Dictation".to_string()]
+        vec![t("Dictation")]
     }
 
     fn tab_scope(&self, _tab: usize) -> wx_utils::shortcuts::TabScope {
@@ -96,7 +97,7 @@ impl wx_utils::shortcuts::ShortcutModel for Keymap {
     }
 
     fn action_name(&self, _action: ShortcutAction) -> String {
-        "Start and stop listening".to_string()
+        t("Start and stop listening")
     }
 
     fn chord(&self, _tab: usize, _action: ShortcutAction) -> Option<wx_utils::shortcuts::KeyChord> {
@@ -177,7 +178,7 @@ fn model_entries(app: &App) -> Vec<String> {
 /// Ask him which recording to transcribe.
 fn ask_for_audio(parent: &Frame) -> Option<String> {
     let dialog = FileDialog::builder(parent)
-        .with_message("Choose the audio file to transcribe")
+        .with_message(&t("Choose the audio file to transcribe"))
         .with_wildcard(tinyasr_dictate_core::audiofile::WILDCARD)
         .build();
     if dialog.show_modal() == ID_OK {
@@ -206,21 +207,21 @@ fn job_window(_parent: &Frame, title: &str) -> JobWindow {
         .build();
     let panel = Panel::builder(&window).build();
     let sizer = BoxSizer::builder(Orientation::Vertical).build();
-    let line = StaticText::builder(&panel).with_label("Starting.").build();
-    line.set_accessibility_label("What is happening now");
+    let line = StaticText::builder(&panel).with_label(&t("Starting.")).build();
+    line.set_accessibility_label(&t("What is happening now"));
     let gauge = Gauge::builder(&panel).with_range(1000).build();
-    gauge.set_accessibility_label("Progress");
+    gauge.set_accessibility_label(&t("Progress"));
     let caption = StaticText::builder(&panel)
-        .with_label("What has happened, newest last")
+        .with_label(&t("What has happened, newest last"))
         .build();
-    caption.set_accessibility_label("Log heading");
+    caption.set_accessibility_label(&t("Log heading"));
     let log = TextCtrl::builder(&panel)
         .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
         .with_size(Size::new(-1, 220))
         .build();
-    log.set_accessibility_label("Log, one line per event");
-    let button = Button::builder(&panel).with_label("Cancel").build();
-    button.set_accessibility_label("Cancel this, or close this window");
+    log.set_accessibility_label(&t("Log, one line per event"));
+    let button = Button::builder(&panel).with_label(&t("Cancel")).build();
+    button.set_accessibility_label(&t("Cancel this, or close this window"));
     sizer.add(&line, 0, SizerFlag::Expand | SizerFlag::All, GAP);
     sizer.add(&gauge, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     sizer.add(&caption, 0, SizerFlag::All, GAP);
@@ -251,8 +252,8 @@ impl JobWindow {
         self.log.set_value("");
         self.shown.set(0);
         self.done.set(false);
-        self.button.set_label("Cancel");
-        self.line.set_label("Starting.");
+        self.button.set_label(&t("Cancel"));
+        self.line.set_label(&t("Starting."));
         self.gauge.set_value(0);
         self.window.show(true);
         self.window.centre();
@@ -274,8 +275,8 @@ impl JobWindow {
         self.shown.set(state.lines.len());
         if state.finished && !self.done.get() {
             self.done.set(true);
-            self.button.set_label("Close");
-            self.line.set_label("Finished. Press Close to put this window away.");
+            self.button.set_label(&t("Close"));
+            self.line.set_label(&t("Finished. Press Close to put this window away."));
             return true;
         }
         false
@@ -365,8 +366,8 @@ fn build(app: App) {
     let panel = Panel::builder(&frame).build();
     let root = BoxSizer::builder(Orientation::Vertical).build();
 
-    let status_caption = StaticText::builder(&panel).with_label("Status").build();
-    status_caption.set_accessibility_label("Status heading");
+    let status_caption = StaticText::builder(&panel).with_label(&t("Status")).build();
+    status_caption.set_accessibility_label(&t("Status heading"));
     // The platform decides what is possible, so it is said up front rather than discovered
     // when a keystroke goes nowhere.
     #[cfg(target_os = "linux")]
@@ -377,20 +378,20 @@ fn build(app: App) {
     let ready = "Ready. Press the hotkey and speak.".to_string();
 
     let status = StaticText::builder(&panel).with_label(&ready).build();
-    status.set_accessibility_label("Status");
+    status.set_accessibility_label(&t("Status"));
     set_live_region(&status);
     root.add(&status_caption, 0, SizerFlag::All, GAP);
     root.add(&status, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let live_caption = StaticText::builder(&panel)
-        .with_label("What it hears, as you speak")
+        .with_label(&t("What it hears, as you speak"))
         .build();
-    live_caption.set_accessibility_label("What it hears, as you speak, heading");
+    live_caption.set_accessibility_label(&t("What it hears, as you speak, heading"));
     let live_box = TextCtrl::builder(&panel)
         .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
         .with_size(Size::new(-1, 110))
         .build();
-    live_box.set_accessibility_label("What it hears, as you speak. Arrow through it while you dictate.");
+    live_box.set_accessibility_label(&t("What it hears, as you speak. Arrow through it while you dictate."));
     root.add(&live_caption, 0, SizerFlag::All, GAP);
     root.add(&live_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     let live_shown: std::rc::Rc<std::cell::RefCell<String>> =
@@ -399,73 +400,73 @@ fn build(app: App) {
     // Close and quit sit at the top, where he can find them without scrolling, and Alt+F4
     // does exactly what the first of them does.
     let hide_button = Button::builder(&panel)
-        .with_label("Close the window and keep listening")
+        .with_label(&t("Close the window and keep listening"))
         .build();
-    hide_button.set_accessibility_label("Close the window and keep listening in the tray");
-    let quit_button = Button::builder(&panel).with_label("Quit tinyasr-dictate").build();
-    quit_button.set_accessibility_label("Quit tinyasr-dictate");
+    hide_button.set_accessibility_label(&t("Close the window and keep listening in the tray"));
+    let quit_button = Button::builder(&panel).with_label(&t("Quit tinyasr-dictate")).build();
+    quit_button.set_accessibility_label(&t("Quit tinyasr-dictate"));
     root.add(&hide_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&quit_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let language_caption = StaticText::builder(&panel).with_label("Language").build();
-    language_caption.set_accessibility_label("Language heading");
+    let language_caption = StaticText::builder(&panel).with_label(&t("Language")).build();
+    language_caption.set_accessibility_label(&t("Language heading"));
     let languages = language_entries(&app);
     let language = Choice::builder(&panel)
         .with_choices(languages.clone())
         .with_selection(if languages.is_empty() { None } else { Some(0) })
         .build();
-    language.set_accessibility_label("Language to listen in");
+    language.set_accessibility_label(&t("Language to listen in"));
     root.add(&language_caption, 0, SizerFlag::All, GAP);
     root.add(&language, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let insert = CheckBox::builder(&panel)
-        .with_label("Type the text into the focused window")
+        .with_label(&t("Type the text into the focused window"))
         .with_value(settings.insert_into_focused)
         .build();
-    insert.set_accessibility_label("Type the text into the focused window");
+    insert.set_accessibility_label(&t("Type the text into the focused window"));
     root.add(&insert, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
     let copy = CheckBox::builder(&panel)
-        .with_label("Also copy it to the clipboard")
+        .with_label(&t("Also copy it to the clipboard"))
         .with_value(settings.copy_also)
         .build();
-    copy.set_accessibility_label("Also copy it to the clipboard");
+    copy.set_accessibility_label(&t("Also copy it to the clipboard"));
     root.add(&copy, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
     let paragraphs = CheckBox::builder(&panel)
-        .with_label("Add paragraphs and line breaks")
+        .with_label(&t("Add paragraphs and line breaks"))
         .with_value(settings.paragraphs)
         .build();
-    paragraphs.set_accessibility_label("Add paragraphs and line breaks");
+    paragraphs.set_accessibility_label(&t("Add paragraphs and line breaks"));
     root.add(&paragraphs, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
     let follow = CheckBox::builder(&panel)
-        .with_label("Follow the language being spoken, and switch models when it changes")
+        .with_label(&t("Follow the language being spoken, and switch models when it changes"))
         .with_value(settings.auto_language)
         .build();
-    follow.set_accessibility_label("Follow the language being spoken");
+    follow.set_accessibility_label(&t("Follow the language being spoken"));
     root.add(&follow, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
     let sounds = CheckBox::builder(&panel)
-        .with_label("Play a tone when listening starts and stops")
+        .with_label(&t("Play a tone when listening starts and stops"))
         .with_value(settings.sounds)
         .build();
-    sounds.set_accessibility_label("Play a tone when listening starts and stops");
+    sounds.set_accessibility_label(&t("Play a tone when listening starts and stops"));
     root.add(&sounds, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
     let hotkey_caption = StaticText::builder(&panel)
-        .with_label("Hotkey, for example ctrl+alt+space")
+        .with_label(&t("Hotkey, for example ctrl+alt+space"))
         .build();
-    hotkey_caption.set_accessibility_label("Hotkey heading");
+    hotkey_caption.set_accessibility_label(&t("Hotkey heading"));
     let hotkey = TextCtrl::builder(&panel).with_value(&settings.hotkey).build();
-    hotkey.set_accessibility_label("Hotkey, for example control alt space");
+    hotkey.set_accessibility_label(&t("Hotkey, for example control alt space"));
     root.add(&hotkey_caption, 0, SizerFlag::All, GAP);
     root.add(&hotkey, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let mode_caption = StaticText::builder(&panel)
-        .with_label("How the hotkey works")
+        .with_label(&t("How the hotkey works"))
         .build();
-    mode_caption.set_accessibility_label("How the hotkey works heading");
+    mode_caption.set_accessibility_label(&t("How the hotkey works heading"));
     let mode = Choice::builder(&panel)
         .with_choices(vec![
             "Press it once to start and once to stop".to_string(),
@@ -473,31 +474,31 @@ fn build(app: App) {
         ])
         .with_selection(Some(if settings.hotkey_hold { 1 } else { 0 }))
         .build();
-    mode.set_accessibility_label("How the hotkey works");
+    mode.set_accessibility_label(&t("How the hotkey works"));
     root.add(&mode_caption, 0, SizerFlag::All, GAP);
     root.add(&mode, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
     let shortcut_button = Button::builder(&panel)
-        .with_label("Choose the hotkey by pressing it")
+        .with_label(&t("Choose the hotkey by pressing it"))
         .build();
-    shortcut_button.set_accessibility_label("Choose the hotkey by pressing it");
+    shortcut_button.set_accessibility_label(&t("Choose the hotkey by pressing it"));
     root.add(&shortcut_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let apply_button = Button::builder(&panel).with_label("Apply settings").build();
-    apply_button.set_accessibility_label("Apply settings");
+    let apply_button = Button::builder(&panel).with_label(&t("Apply settings")).build();
+    apply_button.set_accessibility_label(&t("Apply settings"));
     root.add(&apply_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let models_caption = StaticText::builder(&panel).with_label("Models").build();
-    models_caption.set_accessibility_label("Models heading");
+    let models_caption = StaticText::builder(&panel).with_label(&t("Models")).build();
+    models_caption.set_accessibility_label(&t("Models heading"));
     let models = CheckListBox::builder(&panel)
         .with_choices(model_entries(&app))
         .with_size(Size::new(-1, 190))
         .build();
-    models.set_accessibility_label("Models. Press Space to check the ones to download");
+    models.set_accessibility_label(&t("Models. Press Space to check the ones to download"));
     let install_button = Button::builder(&panel)
-        .with_label("Install the checked models")
+        .with_label(&t("Install the checked models"))
         .build();
-    install_button.set_accessibility_label("Install the checked models");
+    install_button.set_accessibility_label(&t("Install the checked models"));
     root.add(&models_caption, 0, SizerFlag::All, GAP);
     root.add(&models, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&install_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
@@ -506,18 +507,18 @@ fn build(app: App) {
     let transcribe_ui = job_window(&frame, "Transcribing an audio file");
 
     let transcribe_button = Button::builder(&panel)
-        .with_label("Transcribe an audio file…")
+        .with_label(&t("Transcribe an audio file…"))
         .build();
-    transcribe_button.set_accessibility_label("Transcribe an audio file");
+    transcribe_button.set_accessibility_label(&t("Transcribe an audio file"));
     root.add(&transcribe_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let log_caption = StaticText::builder(&panel).with_label("Log").build();
-    log_caption.set_accessibility_label("Log heading");
+    let log_caption = StaticText::builder(&panel).with_label(&t("Log")).build();
+    log_caption.set_accessibility_label(&t("Log heading"));
     let log_box = TextCtrl::builder(&panel)
         .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
         .with_size(Size::new(-1, 130))
         .build();
-    log_box.set_accessibility_label("Log");
+    log_box.set_accessibility_label(&t("Log"));
     root.add(&log_caption, 0, SizerFlag::All, GAP);
     root.add(&log_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
@@ -888,14 +889,14 @@ fn build(app: App) {
                 app.update(|c| c.server_enabled = true);
                 match app.apply_server() {
                     Ok(Some(url)) => status.set_label(&format!("Server running at {url}")),
-                    Ok(None) => status.set_label("The server did not start."),
+                    Ok(None) => status.set_label(&t("The server did not start.")),
                     Err(e) => status.set_label(&format!("The server could not start: {e}")),
                 }
             }
             MENU_SERVER_STOP => {
                 app.update(|c| c.server_enabled = false);
                 let _ = app.apply_server();
-                status.set_label("Server stopped.");
+                status.set_label(&t("Server stopped."));
             }
             MENU_SERVER_PORT => {
                 let current = app.settings().server_port.to_string();
@@ -916,7 +917,7 @@ fn build(app: App) {
                                 }
                                 status.set_label(&format!("Server port set to {port}."));
                             }
-                            _ => status.set_label("That is not a port number between 1024 and 65535."),
+                            _ => status.set_label(&t("That is not a port number between 1024 and 65535.")),
                         }
                     }
                 }
@@ -930,7 +931,7 @@ fn build(app: App) {
                         format!("The endpoint is {url}")
                     });
                 }
-                None => status.set_label("The server is not running. Start it from the Server menu."),
+                None => status.set_label(&t("The server is not running. Start it from the Server menu.")),
             },
             MENU_ABOUT => {
                 let text = format!(

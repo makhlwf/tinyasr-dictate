@@ -25,9 +25,24 @@ mod updater;
 
 use tinyasr_dictate_core::config;
 
+// The translations of this crate and of the engine crate, embedded in the binary. Nothing is
+// read from disk and nothing is decompressed at runtime.
+patois::embed_domain!();
+patois::embed_wx_translations!();
+
 fn main() {
     diag::install();
     config::log("tinyasr-dictate starting");
+
+    // Before any window exists, so the first thing on screen is already in his language. A saved
+    // choice wins; with nothing saved, the system's own language is used when a catalog for it
+    // exists, and English otherwise.
+    patois::init_auto(env!("CARGO_PKG_NAME"));
+    let saved = config::Config::load().language_ui;
+    if !saved.is_empty() && !patois::LanguageManager::new(env!("CARGO_PKG_NAME")).set(&saved) {
+        config::log(&format!("no catalog for the saved interface language {saved}"));
+    }
+    config::log(&format!("interface language: {}", patois::locale()));
     diag::note(&format!(
         "diagnostics go to {}",
         diag::directory().display()
