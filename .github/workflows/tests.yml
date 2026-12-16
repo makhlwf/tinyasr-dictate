@@ -1,0 +1,237 @@
+name: tests
+
+# Everything that verifies. build.yml only ships, so a release stays fast; this file is the
+# gate. It runs on every pull request (which is what makes a dependency-bot update safe to
+# merge or not), on demand, and nightly so a break shows up even in a quiet week. It does not
+# run on a tag push: a tag can only ship code that already passed here.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: "Type-check the macOS modules too (needs macOS runner minutes on the account)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: rust tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-tests
+
+      # No window in these: the engine, the models, the settings, the API server and the
+      # file decoder, with the GUI feature off so nothing needs a display.
+      - name: The tests that need no window
+        run: cargo test --workspace --no-default-features
+
+  # Type-checking is the part of the GUI that a headless runner can honestly do: every module,
+  # including the ones behind cfg(windows) and cfg(linux), compiled against the real wxDragon
+  # and the real platform crates. Running the window itself is what the user's machine is for.
+  check-windows:
+    name: type-check on Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-check-windows
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/debug/wxWidgets
+            target/debug/wxwidgets_cmake_build
+            target/debug/wxdragon_sys_cmake_build
+            target/release/wxWidgets
+            target/release/wxwidgets_cmake_build
+            target/release/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}
+
+      - name: Type-check every module
+        run: cargo check --workspace --all-targets
+
+  check-linux:
+    name: type-check on Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the libraries wxWidgets and the microphone need
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-3-dev libasound2-dev cmake ninja-build pkg-config libsecret-1-dev \
+            libjpeg-dev libtiff-dev libpng-dev libexpat1-dev \
+            libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libxtst-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-check-linux
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/debug/wxWidgets
+            target/debug/wxwidgets_cmake_build
+            target/debug/wxdragon_sys_cmake_build
+            target/release/wxWidgets
+            target/release/wxwidgets_cmake_build
+            target/release/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}
+
+      - name: Type-check every module
+        run: cargo check --workspace --all-targets
+
+  # Off by default for the same reason the macOS build is: on a private repository these
+  # minutes come out of a separate allowance.
+  check-macos:
+    name: type-check on macOS
+    if: vars.BUILD_MACOS == 'true' || inputs.macos == true
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-check-macos
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/debug/wxWidgets
+            target/debug/wxwidgets_cmake_build
+            target/debug/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Type-check every module
+        run: cargo check --workspace --all-targets
+
+  android:
+    name: android app, unit tests, lint, emulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up the JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-android-tests
+
+      - name: Find the NDK the runner already has
+        run: |
+          ndk="$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)"
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+          echo "using $ndk"
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Build the engine for the phone ABI and the emulator ABI
+        # The emulator here is x86_64, so that ABI is built in this job only. It is never
+        # attached to a release.
+        run: |
+          cargo ndk -t arm64-v8a -t x86_64 \
+            -o android/app/src/main/jniLibs \
+            build --release -p tinyasr-dictate-android
+
+      - name: Build the app, run its unit tests, lint it
+        # -PincludeEmulatorAbi is what makes Gradle produce the x86_64 APK as well as the
+        # arm64-v8a one; a release build does not pass it and so carries the phone ABI only.
+        run: gradle -p android --no-daemon -PincludeEmulatorAbi testDebugUnitTest lintDebug assembleDebug
+
+      - name: Name the APKs
+        run: |
+          find android/app/build/outputs/apk -name '*.apk' -print | sort
+          mkdir -p apk
+          cp android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk \
+             apk/tinyasr-dictate-android-arm64-v8a-debug.apk
+          cp android/app/build/outputs/apk/debug/app-x86_64-debug.apk \
+             apk/tinyasr-dictate-android-x86_64-debug.apk
+          ls -l apk
+
+      - name: Say what this machine can give an emulator
+        run: |
+          echo "kvm device: $(ls -l /dev/kvm 2>&1 || true)"
+          echo "virtualization flags in /proc/cpuinfo: $(grep -cE '(vmx|svm)' /proc/cpuinfo || true)"
+          echo "cpus: $(nproc)"
+          free -m || true
+          df -h /home/runner / | cat
+          # The emulator needs the kvm device to be open to this user, and the runner image
+          # sometimes leaves it root-only.
+          sudo chmod 666 /dev/kvm 2>/dev/null || echo "no /dev/kvm to open"
+
+      - name: Make room on the disk for the emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost || true
+          df -h / | cat
+
+      - name: Run it on an emulator and read its accessibility tree
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 2048M
+          disk-size: 2048M
+          emulator-boot-timeout: 1800
+          disable-animations: true
+          script: |
+            set -e
+            adb install -r apk/tinyasr-dictate-android-x86_64-debug.apk
+            adb shell pm grant app.tinyasr.dictate android.permission.RECORD_AUDIO || true
+            adb shell am start -n app.tinyasr.dictate/.MainActivity
+            sleep 10
+            adb shell uiautomator dump /sdcard/window.xml
+            adb pull /sdcard/window.xml window.xml
+            python3 tools/check_android_ui.py window.xml
+            adb logcat -d > logcat.txt || true
+
+      - name: Keep what the run showed
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tinyasr-dictate-android-tests
+          path: |
+            apk/
+            window.xml
+            logcat.txt

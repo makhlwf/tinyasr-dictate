@@ -24,14 +24,17 @@ android {
         // ABIs end up in which APK is decided by the splits block below, not here.
     }
 
-    // Two APKs, each with one ABI, and no fat universal APK. The published asset is the
-    // arm64-v8a one, which is what every phone this is for runs. x86_64 is built only so
-    // the CI emulator can install the app and dump its accessibility tree.
+    // One APK per ABI, never a fat universal one. A release build carries arm64-v8a only,
+    // which is what every phone this is for runs. The emulator ABI is added only when a
+    // test build asks for it with -PincludeEmulatorAbi, so a release never carries a second
+    // APK nobody ships.
     splits {
         abi {
             isEnable = true
             reset()
-            include("arm64-v8a", "x86_64")
+            val abis = mutableListOf("arm64-v8a")
+            if (project.hasProperty("includeEmulatorAbi")) abis += "x86_64"
+            include(*abis.toTypedArray())
             isUniversalApk = false
         }
     }
