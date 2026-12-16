@@ -18,14 +18,8 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            // A release build is only signed when the keystore is provided by CI.
-            signingConfig = signingConfigs.findByName("ci") ?: signingConfigs.getByName("debug")
-        }
-    }
-
+    // Declared before buildTypes, because the release type below picks one of these
+    // and this block runs in order.
     signingConfigs {
         create("ci") {
             val store = System.getenv("ANDROID_KEYSTORE_PATH")
@@ -35,6 +29,20 @@ android {
                 keyAlias = System.getenv("ANDROID_KEY_ALIAS")
                 keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
             }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            // The CI keystore when the repository has one, the debug key otherwise so
+            // the APK still installs for testing.
+            signingConfig =
+                if (System.getenv("ANDROID_KEYSTORE_PATH") != null) {
+                    signingConfigs.getByName("ci")
+                } else {
+                    signingConfigs.getByName("debug")
+                }
         }
     }
 

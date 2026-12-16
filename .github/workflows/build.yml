@@ -390,6 +390,11 @@ jobs:
           echo "building version $version"
 
       - name: Build the engine for the three ABIs
+        env:
+          # tinyasr's 32-bit ARM kernels are hand-written NEON, and the NDK builds
+          # armeabi-v7a with NEON on by default. Rust's own armv7 target leaves the
+          # feature off, so the assembler rejects the kernel unless we ask for it.
+          CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS: "-C target-feature=+neon"
         run: |
           cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 \
             -o android/app/src/main/jniLibs \
