@@ -32,6 +32,13 @@ jobs:
         with:
           key: tinyasr-dictate-tests
 
+      # The microphone crate is not behind the GUI feature, so cpal still has to find
+      # ALSA's headers even for a test that opens no window.
+      - name: Install the library the microphone needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libasound2-dev
+
       # No window in these: the engine, the models, the settings, the API server and the
       # file decoder, with the GUI feature off so nothing needs a display.
       - name: The tests that need no window
