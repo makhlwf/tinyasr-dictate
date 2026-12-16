@@ -1,13 +1,13 @@
 name: build
 
+# This file only ships. It compiles, packages, signs and attaches, and nothing else: no
+# cargo test, no Gradle tests, no emulator. Everything that verifies lives in tests.yml,
+# which runs on pull requests (the merge gate), on demand, and nightly. A tag is allowed to
+# be fast because it can only ship code that already passed tests.yml.
 on:
   push:
     branches: [main]
     tags: ["v*"]
-  # Pull requests are built too, which is what gates a dependency update: Dependabot opens
-  # one, this matrix builds it on every platform, and a version that breaks something is
-  # visible before it can reach main.
-  pull_request:
   workflow_dispatch:
     inputs:
       macos:
@@ -77,9 +77,6 @@ jobs:
           $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0' }
           (Get-Content Cargo.toml) -replace '^version = ".*"', "version = `"$version`"" | Set-Content Cargo.toml
           Write-Output "building version $version"
-
-      - name: Tests that need no window
-        run: cargo test --no-default-features
 
       - name: Build
         run: cargo build --release
@@ -158,12 +155,11 @@ jobs:
   # separate jobs rather than a matrix because each one packages differently, and because a
   # broken macOS build must not stop the Windows release from going out.
   #
-  # The macOS job only runs when it is asked for: on a private repository macOS runners come
-  # out of a separate paid allowance, so a push must not spend it by accident. Turn it on
-  # either with the repository variable BUILD_MACOS=true, or for a single run with the
-  # "Build the macOS app as well" box in the workflow dispatch form. See the README.
+  # The repository is public, so the macOS runner is free like the others and this job runs
+  # on every tag. The repository variable BUILD_MACOS=false is the off switch if that ever
+  # needs to stop, and the dispatch form can still ask for it by hand.
   macos:
-    if: vars.BUILD_MACOS == 'true' || inputs.macos == true
+    if: vars.BUILD_MACOS != 'false'
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v7
@@ -191,9 +187,6 @@ jobs:
           sed -i.bak -E "s/^version = \".*\"/version = \"$version\"/" Cargo.toml
           echo "building version $version"
 
-      - name: Tests that need no window
-        run: cargo test --no-default-features
-
       - name: Build
         run: cargo build --release
 
@@ -219,6 +212,27 @@ jobs:
             echo "Transcription works, and the transcript goes to the clipboard."
           } > macos-notes.txt
 
+      # The updater refuses a file whose signature does not verify, on macOS as everywhere
+      # else, so the disk image needs its .minisig even though the bundle inside is unsigned.
+      - name: Sign the release files
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+        run: |
+          if [ -z "$MINISIGN_SECRET_KEY" ]; then
+            echo "the signing key is missing from the repository secrets"
+            exit 1
+          fi
+          brew install minisign
+          printf '%s' "$MINISIGN_SECRET_KEY" > minisign.key
+          printf 'untrusted comment: tinyasr-dictate release key\n%s' "$MINISIGN_PUBLIC_KEY" > minisign.pub
+          trap 'rm -f minisign.key minisign.pub' EXIT
+          for file in tinyasr-dictate-macos-arm64.dmg tinyasr-dictate-macos-arm64.tar.gz; do
+            minisign -S -s minisign.key -m "$file"
+            if [ ! -f "$file.minisig" ]; then echo "no signature was made for $file"; exit 1; fi
+            minisign -V -p minisign.pub -m "$file"
+          done
+
       - uses: actions/upload-artifact@v7
         with:
           name: tinyasr-dictate-macos-arm64
@@ -233,7 +247,9 @@ jobs:
         with:
           files: |
             tinyasr-dictate-macos-arm64.tar.gz
+            tinyasr-dictate-macos-arm64.tar.gz.minisig
             tinyasr-dictate-macos-arm64.dmg
+            tinyasr-dictate-macos-arm64.dmg.minisig
 
   linux:
     runs-on: ubuntu-latest
@@ -273,9 +289,6 @@ jobs:
           if [ "$GITHUB_REF_TYPE" != "tag" ]; then version="0.0.0"; fi
           sed -i.bak -E "s/^version = \".*\"/version = \"$version\"/" Cargo.toml
           echo "building version $version"
-
-      - name: Tests that need no window
-        run: cargo test --no-default-features
 
       - name: Build
         run: cargo build --release
@@ -346,16 +359,16 @@ jobs:
             tinyasr-dictate-linux-x64.tar.gz
             tinyasr-dictate-linux-x64.tar.gz.minisig
 
-  # The Android app: the same engine crate, compiled for the three ABIs the app ships, wrapped
-  # in a Kotlin app that is built, run on an emulator and then checked against the
-  # accessibility tree the app actually publishes.
+  # The Android app: the same engine crate, compiled for the one ABI the app ships, wrapped in
+  # a Kotlin app that is built and attached. Running it, and reading the accessibility tree it
+  # publishes, happens in tests.yml, which is the only place the emulator ABI is built.
   android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
       - name: Set up the JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
@@ -389,9 +402,10 @@ jobs:
           echo "TINYASR_VERSION=$version" >> "$GITHUB_ENV"
           echo "building version $version"
 
-      - name: Build the engine for the three ABIs
+      - name: Build the engine for the ABI we ship
+        # arm64-v8a only. The emulator ABI is built in tests.yml, where the emulator is.
         run: |
-          cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 \
+          cargo ndk -t arm64-v8a \
             -o android/app/src/main/jniLibs \
             build --release -p tinyasr-dictate-android
 
@@ -416,32 +430,15 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Build the app
-        run: gradle -p android --no-daemon assembleDebug assembleRelease
+        run: gradle -p android --no-daemon assembleRelease
 
-      - name: Name the APKs
+      - name: Name the APK
         run: |
+          find android/app/build/outputs/apk -name '*.apk' -print | sort
           mkdir -p apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk apk/tinyasr-dictate-android-debug.apk
-          cp android/app/build/outputs/apk/release/app-release.apk apk/tinyasr-dictate-android.apk
+          cp android/app/build/outputs/apk/release/app-arm64-v8a-release.apk \
+             apk/tinyasr-dictate-android-arm64-v8a.apk
           ls -l apk
-
-      - name: Run it on an emulator and read its accessibility tree
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: google_apis
-          disable-animations: true
-          script: |
-            set -e
-            adb install -r apk/tinyasr-dictate-android-debug.apk
-            adb shell pm grant app.tinyasr.dictate android.permission.RECORD_AUDIO || true
-            adb shell am start -n app.tinyasr.dictate/.MainActivity
-            sleep 10
-            adb shell uiautomator dump /sdcard/window.xml
-            adb pull /sdcard/window.xml window.xml
-            python3 tools/check_android_ui.py window.xml
-            adb logcat -d > logcat.txt || true
 
       - name: Keep what the run showed
         if: always()
@@ -458,4 +455,4 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            apk/tinyasr-dictate-android.apk
+            apk/tinyasr-dictate-android-arm64-v8a.apk

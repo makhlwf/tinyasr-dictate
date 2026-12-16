@@ -1,31 +1,46 @@
+// No kotlin-android plugin: AGP 9 compiles Kotlin itself, and applying that plugin is now
+// an error. The Compose plugin is still needed, and its version sets the Kotlin version.
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
     namespace = "app.tinyasr.dictate"
-    compileSdk = 36
+    // The Compose BOM this build uses needs API 37.1 to compile against: material3 1.5.0
+    // asks for 37, and foundation and ui 1.13 ask for the 37.1 minor release.
+    compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "app.tinyasr.dictate"
         minSdk = 26
+        // Deliberately behind the compile SDK: raising this opts the app in to new runtime
+        // behavior on devices nobody has tested yet.
         targetSdk = 36
         versionCode = 1
         versionName = System.getenv("TINYASR_VERSION") ?: "0.1.0"
-        // The engine is compiled by cargo-ndk and dropped in as shared libraries.
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+        // The engine is compiled by cargo-ndk and dropped in as shared libraries. Which
+        // ABIs end up in which APK is decided by the splits block below, not here.
     }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            // A release build is only signed when the keystore is provided by CI.
-            signingConfig = signingConfigs.findByName("ci") ?: signingConfigs.getByName("debug")
+    // One APK per ABI, never a fat universal one. A release build carries arm64-v8a only,
+    // which is what every phone this is for runs. The emulator ABI is added only when a
+    // test build asks for it with -PincludeEmulatorAbi, so a release never carries a second
+    // APK nobody ships.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            val abis = mutableListOf("arm64-v8a")
+            if (project.hasProperty("includeEmulatorAbi")) abis += "x86_64"
+            include(*abis.toTypedArray())
+            isUniversalApk = false
         }
     }
 
+    // Declared before buildTypes, because the release type below picks one of these
+    // and this block runs in order.
     signingConfigs {
         create("ci") {
             val store = System.getenv("ANDROID_KEYSTORE_PATH")
@@ -38,11 +53,24 @@ android {
         }
     }
 
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            // The CI keystore when the repository has one, the debug key otherwise so
+            // the APK still installs for testing.
+            signingConfig =
+                if (System.getenv("ANDROID_KEYSTORE_PATH") != null) {
+                    signingConfigs.getByName("ci")
+                } else {
+                    signingConfigs.getByName("debug")
+                }
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
 }
 

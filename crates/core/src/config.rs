@@ -174,6 +174,26 @@ pub fn log(message: &str) {
     }
     #[cfg(debug_assertions)]
     eprintln!("{message}");
+    // An Android app has no visible stderr: the lines have to go to logcat, where
+    // `adb logcat -s tinyasr` shows them, or a failure in the engine is invisible.
+    #[cfg(target_os = "android")]
+    logcat(message);
+}
+
+#[cfg(target_os = "android")]
+fn logcat(message: &str) {
+    use std::ffi::CString;
+    unsafe extern "C" {
+        fn __android_log_write(priority: i32, tag: *const std::ffi::c_char, text: *const std::ffi::c_char) -> i32;
+    }
+    const ANDROID_LOG_INFO: i32 = 4;
+    let Ok(text) = CString::new(message.replace('\0', " ")) else {
+        return;
+    };
+    let tag = CString::new("tinyasr").unwrap_or_default();
+    unsafe {
+        let _ = __android_log_write(ANDROID_LOG_INFO, tag.as_ptr(), text.as_ptr());
+    }
 }
 
 #[cfg(test)]

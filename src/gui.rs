@@ -22,6 +22,22 @@ const GAP: i32 = 6;
 pub fn run(app: App) {
     SystemOptions::set_option_by_int("msw.no-manifest-check", 1);
     let result = wxdragon::main(move |wx_app| {
+        // Dark only, never following the system. This has to happen before any window exists:
+        // wxWidgets answers CannotChange once one does. One call covers Windows, macOS and
+        // GTK, since wxWidgets 3.3 carries it on all three; the result is logged, not assumed.
+        {
+            use wxdragon::appearance::{Appearance, AppearanceResult};
+            match wxdragon::app::set_appearance(Appearance::Dark) {
+                AppearanceResult::Ok => config::log("appearance: dark, as asked"),
+                AppearanceResult::Failure => config::log(
+                    "appearance: this platform refused dark, so the window follows the system",
+                ),
+                AppearanceResult::CannotChange => config::log(
+                    "appearance: dark was asked for too late, so the window follows the system",
+                ),
+            }
+        }
+
         // Nothing but the Quit item may end the process: deleting the last frame must not.
         wx_app.set_exit_on_frame_delete(false);
         crate::diag::note(&format!(
@@ -124,6 +140,14 @@ fn chord_text(chord: &wx_utils::shortcuts::KeyChord) -> String {
     parts.join("+")
 }
 
+/// The model id out of a list row, which reads "Arabic (ar) - 30 MB - not downloaded".
+fn model_id_of(row: &str) -> String {
+    row.split_once('(')
+        .and_then(|(_, rest)| rest.split_once(')'))
+        .map(|(id, _)| id.to_string())
+        .unwrap_or_default()
+}
+
 fn model_entries(app: &App) -> Vec<String> {
     catalog::MODELS
         .iter()
@@ -137,10 +161,12 @@ fn model_entries(app: &App) -> Vec<String> {
             } else {
                 "not downloaded"
             };
+            // The language names lead, because that is what a person is looking for; the
+            // code stays in brackets so the row still says which file it is.
             format!(
-                "{} - {} - {} MB - {}",
+                "{} ({}) - {} MB - {}",
+                catalog::display_name(model.id),
                 model.id,
-                languages.join(", "),
                 model.size_mib,
                 installed
             )
@@ -261,7 +287,7 @@ fn fill_models(app: &App, models: &CheckListBox) {
     let checked: Vec<String> = (0..models.get_count())
         .filter(|index| models.is_checked(*index))
         .filter_map(|index| models.get_string(index as usize))
-        .map(|row| row.split(' ').next().unwrap_or_default().to_string())
+        .map(|row| model_id_of(&row))
         .collect();
     models.clear();
     for entry in model_entries(app) {
@@ -269,7 +295,7 @@ fn fill_models(app: &App, models: &CheckListBox) {
     }
     for index in 0..models.get_count() {
         if let Some(row) = models.get_string(index as usize) {
-            let id = row.split(' ').next().unwrap_or_default().to_string();
+            let id = model_id_of(&row);
             if checked.iter().any(|c| c == &id) {
                 models.check(index, true);
             }
@@ -299,6 +325,7 @@ const MENU_SERVER_PORT: i32 = 9012;
 const MENU_SERVER_ADDRESS: i32 = 9013;
 const MENU_TRANSCRIBE: i32 = 9005;
 const MENU_ABOUT: i32 = 9020;
+const MENU_CHECK_UPDATES: i32 = 9030;
 
 /// A small tray picture drawn here rather than shipped as a file: a filled circle with a
 /// white stem, legible at 16 by 16.
@@ -527,6 +554,12 @@ fn build(app: App) {
         .append_item(MENU_SERVER_ADDRESS, "Copy the endpoint address", "Put the endpoint on the clipboard")
         .build();
     let help_menu = Menu::builder()
+        .append_item(
+            MENU_CHECK_UPDATES,
+            "Check for updates",
+            "Ask the releases page whether a newer version exists, and say so either way",
+        )
+        .append_separator()
         .append_item(MENU_ABOUT, "About tinyasr-dictate", "Version and licence")
         .build();
     let menu_bar = MenuBar::builder()
@@ -669,7 +702,7 @@ fn build(app: App) {
             let chosen: Vec<String> = (0..models.get_count())
                 .filter(|index| models.is_checked(*index))
                 .filter_map(|index| models.get_string(index as usize))
-                .map(|row| row.split(' ').next().unwrap_or_default().to_string())
+                .map(|row| model_id_of(&row))
                 .filter(|id| !id.is_empty())
                 .collect();
             if chosen.is_empty() {
@@ -842,6 +875,10 @@ fn build(app: App) {
                     "Hidden in the tray icon. {} still starts and stops listening.",
                     app.settings().hotkey
                 ));
+            }
+            MENU_CHECK_UPDATES => {
+                say(&status, "Checking for updates", Priority::Medium);
+                crate::updater::check(&frame, ship_shape::ui::CheckTrigger::Manual);
             }
             MENU_QUIT => {
                 app.shutdown();
@@ -1039,4 +1076,6 @@ fn build(app: App) {
 
     frame.show(true);
     frame.centre();
+    // Quiet check on startup, and the window comes forward if an update just relaunched us.
+    crate::updater::after_start(&frame);
 }

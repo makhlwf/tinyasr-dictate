@@ -1,5 +1,6 @@
 package app.tinyasr.dictate
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,11 +8,13 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.IBinder
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -53,6 +56,14 @@ class DictationService : Service() {
 
     private fun startRecording() {
         if (recording != null) return
+        // Lint is right to ask for this: without the permission the microphone throws, and a
+        // background service that dies on start is worse than one that says what is wrong.
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            notify("Microphone permission is off. Open the app and allow it, then start again.")
+            return
+        }
         recording = scope.launch {
             val rate = RATE
             val minimum = AudioRecord.getMinBufferSize(
@@ -61,13 +72,18 @@ class DictationService : Service() {
                 AudioFormat.ENCODING_PCM_FLOAT,
             )
             val bufferSize = maxOf(minimum, rate * 4)
-            val recorder = AudioRecord(
-                MediaRecorder.AudioSource.VOICE_RECOGNITION,
-                rate,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_FLOAT,
-                bufferSize,
-            )
+            val recorder = try {
+                AudioRecord(
+                    MediaRecorder.AudioSource.VOICE_RECOGNITION,
+                    rate,
+                    AudioFormat.CHANNEL_IN_MONO,
+                    AudioFormat.ENCODING_PCM_FLOAT,
+                    bufferSize,
+                )
+            } catch (error: SecurityException) {
+                notify("The microphone could not be opened: ${error.message}")
+                return@launch
+            }
             record = recorder
             if (recorder.state != AudioRecord.STATE_INITIALIZED) {
                 notify("The microphone could not be opened")

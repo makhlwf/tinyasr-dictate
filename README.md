@@ -100,24 +100,30 @@ cargo build -p tinyasr-dictate-core
 cargo test  -p tinyasr-dictate-core
 ```
 
-GitHub Actions builds Windows and Linux on every push, and attaches the built files to
-a release when a `v*` tag is pushed.
+GitHub Actions does two different jobs, on purpose:
 
-### Turning the macOS build on
+- `build.yml` only ships. On a `v*` tag it compiles, packages, signs and attaches the
+  Windows, Linux and Android files. No tests run there, so a release is as short as the
+  compilers allow.
+- `tests.yml` is the gate. It runs the engine tests, type-checks every module on Windows
+  and Linux against the real wxDragon, runs the Android unit tests and lint, and boots an
+  emulator to install the app and read the accessibility tree it publishes. It runs on
+  every pull request, on demand, and nightly, never on a tag, because a tag can only ship
+  code that already passed it.
 
-The macOS job is in the workflow, complete, but it does not run on its own. macOS
-runners on a private repository are billed separately from the Linux and Windows
-allowance, so a push must not spend them by accident. To enable it:
+The Android APK in a release is arm64-v8a only. The emulator's x86_64 build exists only
+inside the test job and is never attached to a release.
 
-1. Make sure the account has macOS runner minutes available (Settings, Billing, or an
-   Actions spending limit that covers them).
-2. Either set the repository variable `BUILD_MACOS` to `true` (Settings, Secrets and
-   variables, Actions, Variables), or tick "Build the macOS app as well" when starting
-   the workflow by hand from the Actions tab.
+### The macOS build
 
-Until then the job is skipped, not cancelled, and Windows and Linux carry on. The macOS
-build is unsigned: without an Apple Developer certificate Gatekeeper will refuse it
-until the user allows it once in System Settings, Privacy and Security.
+The repository is public, so GitHub does not charge for the macOS runner and the macOS job
+runs on every tag and in every test run. It is unsigned: without an Apple Developer
+certificate Gatekeeper refuses it until the user allows it once in System Settings, Privacy
+and Security, and the job writes that into `macos-notes.txt` beside the download.
+
+If it ever needs to stop, set the repository variable `BUILD_MACOS` to `false`
+(Settings, Secrets and variables, Actions, Variables); the job is skipped, not cancelled,
+and Windows, Linux and Android carry on.
 
 ## Licence
 

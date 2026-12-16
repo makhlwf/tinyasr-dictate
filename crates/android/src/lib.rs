@@ -289,6 +289,7 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeModels<'caller>(
                         .collect();
                     json!({
                         "id": model.id,
+                        "name": tinyasr_dictate_core::catalog::display_name(model.id),
                         "languages": languages,
                         "installed": state.store.installed(model.id),
                         "sizeMib": model.size_mib,

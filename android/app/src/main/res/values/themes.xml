@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window behind Compose is dark in every case: the app has one appearance and does
+         not follow the system, so there is no light variant to switch to. -->
+    <style name="Theme.TinyasrDictate" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/background_dark</item>
+    </style>
+</resources>

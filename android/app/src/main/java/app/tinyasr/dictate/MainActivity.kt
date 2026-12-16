@@ -18,21 +18,31 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -45,6 +55,24 @@ import org.json.JSONObject
  * region so TalkBack reads the new words without repeating the sentence, and the status is
  * its own focusable line that can be re-read at any time.
  */
+/**
+ * The app is dark, always: not the system scheme, not dynamic colour, no toggle anywhere.
+ * These pairs are chosen for contrast rather than style, and each one clears 7:1 against the
+ * background it sits on, which is what keeps the status line and error text readable.
+ */
+private val DarkColors = darkColorScheme(
+    primary = Color(0xFF9FCBFF),
+    onPrimary = Color(0xFF00325B),
+    background = Color(0xFF121212),
+    onBackground = Color(0xFFE6E6E6),
+    surface = Color(0xFF1A1A1A),
+    onSurface = Color(0xFFE6E6E6),
+    surfaceVariant = Color(0xFF262626),
+    onSurfaceVariant = Color(0xFFC6C6C6),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+)
+
 class MainActivity : ComponentActivity() {
 
     private val askMicrophone =
@@ -65,9 +93,9 @@ class MainActivity : ComponentActivity() {
         ) {
             askMicrophone.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
-        Engine.start(this, androidx.lifecycle.lifecycleScope)
+        Engine.start(this, lifecycleScope)
         setContent {
-            MaterialTheme {
+            MaterialTheme(colorScheme = DarkColors) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     Screen(
                         onStart = { startService(Intent(this, DictationService::class.java)) },
@@ -180,7 +208,7 @@ private fun Screen(
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
-        Models(onDownload = { id -> scope.launch { download(id) } })
+        Models(onDownload = { id -> Engine.download(id) })
 
         Text(
             text = "Version ${Engine.version()}",
@@ -191,43 +219,92 @@ private fun Screen(
 }
 
 @Composable
-private fun Models(onDownload: (String) -> Unit) {
-    val models = rememberModels()
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+private fun Models(onDownload: suspend (String) -> JSONObject) {
+    val scope = rememberCoroutineScope()
+    var models by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
+    val states = remember { mutableStateMapOf<String, RowState>() }
+    var reload by remember { mutableIntStateOf(0) }
+    val progress by Engine.progress.collectAsStateWithLifecycle()
+    LaunchedEffect(reload) {
+        models = withContext(Dispatchers.IO) { Engine.models() }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         models.forEach { model ->
             val id = model.optString("id")
+            // The language names come from the same catalogue the desktop list uses.
+            val name = model.optString("name", id)
             val installed = model.optBoolean("installed")
             val size = model.optInt("sizeMib")
-            val languages = model.optJSONArray("languages")?.let { array ->
-                (0 until array.length()).joinToString(", ") { array.optString(it) }
-            } ?: ""
-            OutlinedButton(
-                onClick = { if (!installed) onDownload(id) },
+            val state = states[id]
+            val percent = progress[id]?.let { (done, total) ->
+                if (total > 0L) (done * 100L / total).toInt() else null
+            }
+            // One clean sentence per row, and the button says only what it does.
+            val spoken = when {
+                installed -> "$name, ${spokenSize(size)}, installed"
+                state is RowState.Downloading ->
+                    "$name, downloading" + (percent?.let { ", $it percent" } ?: "")
+                state is RowState.Failed -> "$name, download failed: ${state.reason}"
+                else -> "$name, ${spokenSize(size)}, not installed"
+            }
+            Text(
+                text = spoken,
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (state is RowState.Failed) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .semantics {
-                        contentDescription = if (installed) {
-                            "$id model, $size mebibytes, installed"
-                        } else {
-                            "$id model, $size mebibytes, for $languages, not installed, download"
+                        // Progress and failures are announced; a quiet row is just read when
+                        // focus reaches it.
+                        if (state is RowState.Failed) {
+                            liveRegion = LiveRegionMode.Assertive
+                        } else if (state is RowState.Downloading) {
+                            liveRegion = LiveRegionMode.Polite
                         }
                     },
-            ) {
-                Text(if (installed) "$id (installed)" else "Download $id ($size MiB)")
+            )
+            // The code, for transparency, kept out of speech so it is not read twice.
+            Text(
+                text = "$id - $size MiB",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.clearAndSetSemantics {},
+            )
+            if (!installed) {
+                OutlinedButton(
+                    onClick = {
+                        if (state is RowState.Downloading) return@OutlinedButton
+                        states[id] = RowState.Downloading(0, 0)
+                        scope.launch {
+                            val reply = onDownload(id)
+                            if (reply.optBoolean("ok")) {
+                                states.remove(id)
+                                reload++
+                            } else {
+                                states[id] =
+                                    RowState.Failed(reply.optString("error", "unknown error"))
+                            }
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text("Download")
+                }
             }
         }
     }
 }
 
-@Composable
-private fun rememberModels(): List<JSONObject> {
-    val state = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(emptyList<JSONObject>()) }
-    androidx.compose.runtime.LaunchedEffect(Unit) {
-        state.value = withContext(Dispatchers.IO) { Engine.models() }
-    }
-    return state.value
-}
+/// "30 megabytes": the spoken form. The visible detail line keeps the exact MiB.
+private fun spokenSize(mib: Int): String = "$mib megabytes"
 
-private suspend fun download(id: String) {
-    withContext(Dispatchers.IO) { Engine.download(id) }
+/** What one model's row is doing right now. */
+private sealed interface RowState {
+    data object Idle : RowState
+    data class Downloading(val done: Long, val total: Long) : RowState
+    data class Failed(val reason: String) : RowState
 }
