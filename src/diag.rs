@@ -26,9 +26,21 @@ pub fn directory() -> std::path::PathBuf {
     crate::config::data_dir()
 }
 
+/// The log stops growing at this size so a diagnostic build cannot fill the disk.
+const MAX_LOG_BYTES: u64 = 16 * 1024 * 1024;
+
 fn append(file: &str, line: &str) {
     let dir = directory();
     let _ = std::fs::create_dir_all(&dir);
+    let path = dir.join(file);
+    if file == "messages.log" {
+        let too_big = std::fs::metadata(&path)
+            .map(|meta| meta.len() > MAX_LOG_BYTES)
+            .unwrap_or(false);
+        if too_big {
+            return;
+        }
+    }
     if let Ok(mut handle) = std::fs::OpenOptions::new()
         .create(true)
         .append(true)
@@ -166,7 +178,30 @@ mod watch {
 
     /// The frame gets a short list, because it sees thousands of messages a second. The
     /// icon's window gets everything: it is idle until the keyboard touches it.
+    /// Messages Windows sends in endless streams: paint, cursor and mouse movement. Logging
+    /// them would turn the log into gigabytes of noise and bury the ones that matter.
+    fn noise(message: u32) -> bool {
+        matches!(
+            message,
+            0x000F // WM_PAINT
+            | 0x0014 // WM_ERASEBKGND
+            | 0x0020 // WM_SETCURSOR
+            | 0x0024 // WM_GETMINMAXINFO
+            | 0x0084 // WM_NCHITTEST
+            | 0x0113 // WM_TIMER
+            | 0x0121 // WM_ENTERIDLE
+            | 0x0200 // WM_MOUSEMOVE
+            | 0x00A0 // WM_NCMOUSEMOVE
+            | 0x02A2 // WM_NCMOUSELEAVE
+            | 0x02A3 // WM_MOUSELEAVE
+            | 0x0318 // WM_SYSTIMER
+        )
+    }
+
     fn worth_logging(is_frame: bool, message: u32) -> bool {
+        if noise(message) {
+            return false;
+        }
         if !is_frame {
             return true;
         }
