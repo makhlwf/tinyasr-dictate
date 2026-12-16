@@ -1,0 +1,332 @@
+# Romanian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s bifat. %s bifate în total."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s nu a putut fi descărcat. Fereastra de descărcare le listează."
+
+msgid "%s could not be registered: %s"
+msgstr "%s nu a putut fi înregistrat: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s debifat. %s bifate în total."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Adaugă paragrafe și treceri la rând nou"
+
+msgid "Also copy it to the clipboard"
+msgstr "Copiază și în clipboard"
+
+msgid "Apply settings"
+msgstr "Aplică setările"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Cancel this, or close this window"
+msgstr "Anulează asta sau închide această fereastră"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Alege fișierul audio de transcris"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Alege combinația apăsând-o"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Close the window and keep listening"
+msgstr "Închide fereastra și continuă să asculți"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Închide fereastra și continuă să asculți în bara de sistem"
+
+msgid "Copied %s"
+msgstr "%s copiat"
+
+msgid "Dictation"
+msgstr "Dictare"
+
+msgid "Downloading the %s model…"
+msgstr "Se descarcă modelul %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Se descarcă modelul %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Se descarcă modelul %s… %s din %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Gata. Apasă Închide pentru a ascunde această fereastră."
+
+msgid "Follow the language being spoken"
+msgstr "Urmează limba vorbită"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Urmează limba vorbită și schimbă modelul când se schimbă"
+
+msgid "Hold %s down to talk."
+msgstr "Ține %s apăsat ca să vorbești."
+
+msgid "Hotkey %s."
+msgstr "Combinație %s."
+
+msgid "Hotkey heading"
+msgstr "Titlu combinație"
+
+msgid "Hotkey not changed: %s"
+msgstr "Combinația nu s-a schimbat: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Combinație, de exemplu control alt spațiu"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Combinație, de exemplu ctrl+alt+spațiu"
+
+msgid "How the hotkey works"
+msgstr "Cum funcționează combinația"
+
+msgid "How the hotkey works heading"
+msgstr "Titlu cum funcționează combinația"
+
+msgid "Install the checked models"
+msgstr "Instalează modelele bifate"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Language heading"
+msgstr "Titlu limbă"
+
+msgid "Language to listen in"
+msgstr "Limba de ascultare"
+
+msgid "Loading the %s model…"
+msgstr "Se încarcă modelul %s…"
+
+msgid "Log"
+msgstr "Jurnal"
+
+msgid "Log heading"
+msgstr "Titlu jurnal"
+
+msgid "Log, one line per event"
+msgstr "Jurnal, o linie pe eveniment"
+
+msgid "Models"
+msgstr "Modele"
+
+msgid "Models heading"
+msgstr "Titlu modele"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modele. Apasă spațiu pentru a le bifa pe cele de descărcat"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Nu s-a auzit nimic. Apasă combinația și vorbește."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Redă un sunet când ascultarea începe și se termină"
+
+msgid "Press %s to start and stop."
+msgstr "Apasă %s pentru a porni și a opri."
+
+msgid "Progress"
+msgstr "Progres"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Închide tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Gata. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Gata. Ține %s apăsat și vorbește."
+
+msgid "Ready. Press %s and speak."
+msgstr "Gata. Apasă %s și vorbește."
+
+msgid "Server port set to %s."
+msgstr "Portul serverului este %s."
+
+msgid "Server running at %s"
+msgstr "Serverul rulează la %s"
+
+msgid "Server stopped."
+msgstr "Serverul s-a oprit."
+
+msgid "Start and stop listening"
+msgstr "Pornește și oprește ascultarea"
+
+msgid "Starting."
+msgstr "Se pornește."
+
+msgid "Status"
+msgstr "Stare"
+
+msgid "Status heading"
+msgstr "Titlu stare"
+
+msgid "Stopped. %s starts it again."
+msgstr "Oprit. %s îl pornește din nou."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Acesta nu este un număr de port între 1024 și 65535."
+
+msgid "The endpoint is %s"
+msgstr "Adresa este %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Fișierul nu a fost transcris. %s"
+
+msgid "The server could not start: %s"
+msgstr "Serverul nu a putut porni: %s"
+
+msgid "The server did not start."
+msgstr "Serverul nu a pornit."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Serverul nu rulează. Pornește-l din meniul Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Textul nu a putut fi scris sau copiat. Este în jurnal."
+
+msgid "The text is in %s"
+msgstr "Textul este în %s"
+
+msgid "Transcribe an audio file"
+msgstr "Transcrie un fișier audio"
+
+msgid "Transcribe an audio file…"
+msgstr "Transcrie un fișier audio…"
+
+msgid "Type the text into the focused window"
+msgstr "Scrie textul în fereastra activă"
+
+msgid "What has happened, newest last"
+msgstr "Ce s-a întâmplat, cel mai nou la sfârșit"
+
+msgid "What is happening now"
+msgstr "Ce se întâmplă acum"
+
+msgid "What it hears, as you speak"
+msgstr "Ce aude în timp ce vorbești"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Titlu ce aude în timp ce vorbești"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Ce aude în timp ce vorbești. Parcurge cu săgețile în timp ce dictezi."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "descărcat"
+
+msgid "not downloaded"
+msgstr "nedescărcat"
+
+msgid "Follow the computer"
+msgstr "Urmează computerul"
+
+msgid "Use the language the computer is set to"
+msgstr "Folosește limba setată pe computer"
+
+msgid "&Interface language"
+msgstr "&Limba interfeței"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "După o repornire, fereastra va urma limba computerului."
+
+msgid "The window will be in %s after a restart."
+msgstr "După o repornire, fereastra va fi în %s."
+
+msgid "That language is not in this build."
+msgstr "Limba aceasta nu există în această versiune."
+
+msgid "The engine did not start"
+msgstr "Motorul nu a pornit"
+
+msgid "Ready"
+msgstr "Gata"
+
+msgid "Language: %s"
+msgstr "Limbă: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Se descarcă %s, %s din %s megaocteți"
+
+msgid "Status: %s"
+msgstr "Stare: %s"
+
+msgid "Error: %s"
+msgstr "Eroare: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Oprește ascultarea și transcrie"
+
+msgid "Start listening"
+msgstr "Începe să asculți"
+
+msgid "Stop listening"
+msgstr "Oprește ascultarea"
+
+msgid "Keep dictation running in the background"
+msgstr "Lasă dictarea să ruleze în fundal"
+
+msgid "Dictate in the background"
+msgstr "Dictează în fundal"
+
+msgid "Stop the background dictation"
+msgstr "Oprește dictarea din fundal"
+
+msgid "Stop background dictation"
+msgstr "Oprește dictarea din fundal"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Deschide setările de accesibilitate ca să se poată scrie cuvintele în alte aplicații"
+
+msgid "Allow typing into other apps"
+msgstr "Permite scrierea în alte aplicații"
+
+msgid "Live text: %s"
+msgstr "Text live: %s"
+
+msgid "Version %s"
+msgstr "Versiunea %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, instalat"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, se descarcă, %s la sută"
+
+msgid "%s, downloading"
+msgstr "%s, se descarcă"
+
+msgid "%s, download failed: %s"
+msgstr "%s, descărcarea a eșuat: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, neinstalat"
+
+msgid "Download"
+msgstr "Descarcă"
+
+msgid "%s megabytes"
+msgstr "%s megaocteți"
+

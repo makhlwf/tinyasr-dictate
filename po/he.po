@@ -1,0 +1,332 @@
+# Hebrew translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : (n>10 && n%10==0) ? 2 : 3);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s נבחר. %s נבחרו בסך הכול."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "לא ניתן היה להוריד את %s. חלון ההורדה מפרט אותם."
+
+msgid "%s could not be registered: %s"
+msgstr "לא ניתן היה לרשום את %s: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s בוטל הסימון. %s נבחרו בסך הכול."
+
+msgid "Add paragraphs and line breaks"
+msgstr "להוסיף פסקאות ומעברי שורה"
+
+msgid "Also copy it to the clipboard"
+msgstr "להעתיק גם ללוח"
+
+msgid "Apply settings"
+msgstr "להחיל הגדרות"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Cancel this, or close this window"
+msgstr "לבטל זאת, או לסגור את החלון"
+
+msgid "Choose the audio file to transcribe"
+msgstr "לבחור את קובץ השמע לתמלול"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "לקבוע קיצור דרך על ידי לחיצה עליו"
+
+msgid "Close"
+msgstr "סגירה"
+
+msgid "Close the window and keep listening"
+msgstr "לסגור את החלון ולהמשיך להאזין"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "לסגור את החלון ולהמשיך להאזין במגש המערכת"
+
+msgid "Copied %s"
+msgstr "%s הועתק"
+
+msgid "Dictation"
+msgstr "הכתבה"
+
+msgid "Downloading the %s model…"
+msgstr "מוריד את המודל %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "מוריד את המודל %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "מוריד את המודל %s… %s מתוך %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "סיום. יש ללחוץ סגירה כדי להעלים את החלון."
+
+msgid "Follow the language being spoken"
+msgstr "לעקוב אחרי השפה המדוברת"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "לעקוב אחרי השפה המדוברת ולהחליף מודל כשהיא משתנה"
+
+msgid "Hold %s down to talk."
+msgstr "יש להחזיק את %s כדי לדבר."
+
+msgid "Hotkey %s."
+msgstr "קיצור דרך %s."
+
+msgid "Hotkey heading"
+msgstr "כותרת קיצור דרך"
+
+msgid "Hotkey not changed: %s"
+msgstr "קיצור הדרך לא השתנה: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "קיצור דרך, למשל control alt רווח"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "קיצור דרך, למשל ctrl+alt+רווח"
+
+msgid "How the hotkey works"
+msgstr "איך קיצור הדרך עובד"
+
+msgid "How the hotkey works heading"
+msgstr "כותרת איך קיצור הדרך עובד"
+
+msgid "Install the checked models"
+msgstr "להתקין את המודלים המסומנים"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Language heading"
+msgstr "כותרת שפה"
+
+msgid "Language to listen in"
+msgstr "שפת האזנה"
+
+msgid "Loading the %s model…"
+msgstr "טוען את המודל %s…"
+
+msgid "Log"
+msgstr "יומן"
+
+msgid "Log heading"
+msgstr "כותרת יומן"
+
+msgid "Log, one line per event"
+msgstr "יומן, שורה לכל אירוע"
+
+msgid "Models"
+msgstr "מודלים"
+
+msgid "Models heading"
+msgstr "כותרת מודלים"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "מודלים. יש ללחוץ רווח כדי לסמן את אלה להורדה"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "לא נשמע דבר. יש ללחוץ על קיצור הדרך ולדבר."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "להשמיע צליל כשההאזנה מתחילה ומסתיימת"
+
+msgid "Press %s to start and stop."
+msgstr "יש ללחוץ %s כדי להתחיל ולעצור."
+
+msgid "Progress"
+msgstr "התקדמות"
+
+msgid "Quit tinyasr-dictate"
+msgstr "לצאת מ-tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "מוכן. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "מוכן. יש להחזיק את %s ולדבר."
+
+msgid "Ready. Press %s and speak."
+msgstr "מוכן. יש ללחוץ %s ולדבר."
+
+msgid "Server port set to %s."
+msgstr "פורט השרת הוגדר ל-%s."
+
+msgid "Server running at %s"
+msgstr "השרת פועל ב-%s"
+
+msgid "Server stopped."
+msgstr "השרת נעצר."
+
+msgid "Start and stop listening"
+msgstr "להתחיל ולעצור את ההאזנה"
+
+msgid "Starting."
+msgstr "מתחיל."
+
+msgid "Status"
+msgstr "מצב"
+
+msgid "Status heading"
+msgstr "כותרת מצב"
+
+msgid "Stopped. %s starts it again."
+msgstr "נעצר. %s יתחיל שוב."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "זה אינו מספר פורט בין 1024 ל-65535."
+
+msgid "The endpoint is %s"
+msgstr "הכתובת היא %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "הקובץ לא תומלל. %s"
+
+msgid "The server could not start: %s"
+msgstr "השרת לא הצליח לעלות: %s"
+
+msgid "The server did not start."
+msgstr "השרת לא עלה."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "השרת לא פועל. יש להפעיל אותו מתפריט השרת."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "לא ניתן היה להקליד או להעתיק את הטקסט. הוא ביומן."
+
+msgid "The text is in %s"
+msgstr "הטקסט נמצא ב-%s"
+
+msgid "Transcribe an audio file"
+msgstr "לתמלל קובץ שמע"
+
+msgid "Transcribe an audio file…"
+msgstr "לתמלל קובץ שמע…"
+
+msgid "Type the text into the focused window"
+msgstr "להקליד את הטקסט בחלון הפעיל"
+
+msgid "What has happened, newest last"
+msgstr "מה קרה, החדש בסוף"
+
+msgid "What is happening now"
+msgstr "מה קורה עכשיו"
+
+msgid "What it hears, as you speak"
+msgstr "מה הוא שומע בזמן שאתם מדברים"
+
+msgid "What it hears, as you speak, heading"
+msgstr "כותרת מה הוא שומע בזמן שאתם מדברים"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "מה הוא שומע בזמן שאתם מדברים. אפשר לעבור עם החצים בזמן ההכתבה."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "הורד"
+
+msgid "not downloaded"
+msgstr "לא הורד"
+
+msgid "Follow the computer"
+msgstr "לעקוב אחרי המחשב"
+
+msgid "Use the language the computer is set to"
+msgstr "להשתמש בשפה שהמחשב מוגדר אליה"
+
+msgid "&Interface language"
+msgstr "&שפת הממשק"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "לאחר הפעלה מחדש החלון יעקוב אחרי שפת המחשב."
+
+msgid "The window will be in %s after a restart."
+msgstr "לאחר הפעלה מחדש החלון יהיה ב-%s."
+
+msgid "That language is not in this build."
+msgstr "השפה הזו לא נכללת בגרסה הזו."
+
+msgid "The engine did not start"
+msgstr "המנוע לא עלה"
+
+msgid "Ready"
+msgstr "מוכן"
+
+msgid "Language: %s"
+msgstr "שפה: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "מוריד את %s, %s מתוך %s מגה-בייט"
+
+msgid "Status: %s"
+msgstr "מצב: %s"
+
+msgid "Error: %s"
+msgstr "שגיאה: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "לעצור את ההאזנה ולתמלל"
+
+msgid "Start listening"
+msgstr "להתחיל להאזין"
+
+msgid "Stop listening"
+msgstr "להפסיק להאזין"
+
+msgid "Keep dictation running in the background"
+msgstr "להשאיר את ההכתבה פועלת ברקע"
+
+msgid "Dictate in the background"
+msgstr "להכתיב ברקע"
+
+msgid "Stop the background dictation"
+msgstr "לעצור את ההכתבה ברקע"
+
+msgid "Stop background dictation"
+msgstr "לעצור את ההכתבה ברקע"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "לפתוח את הגדרות הנגישות כדי שאפשר יהיה להקליד את המילים באפליקציות אחרות"
+
+msgid "Allow typing into other apps"
+msgstr "לאפשר הקלדה באפליקציות אחרות"
+
+msgid "Live text: %s"
+msgstr "טקסט חי: %s"
+
+msgid "Version %s"
+msgstr "גרסה %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, מותקן"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, מוריד, %s אחוז"
+
+msgid "%s, downloading"
+msgstr "%s, מוריד"
+
+msgid "%s, download failed: %s"
+msgstr "%s, ההורדה נכשלה: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, לא מותקן"
+
+msgid "Download"
+msgstr "הורדה"
+
+msgid "%s megabytes"
+msgstr "%s מגה-בייט"
+
