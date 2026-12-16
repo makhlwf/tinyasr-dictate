@@ -9,7 +9,7 @@ use crate::engine::{Cmd, Delivery, Ev};
 use wxdragon::prelude::{
     Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ListBox, Menu,
     Orientation, Panel, Size, SizerFlag, SpinCtrl, StaticText, SystemOptions, TaskBarIcon,
-    TaskBarIconType, TextCtrl, TextCtrlStyle, Timer, WindowEvents, WxWidget,
+    TaskBarIconType, TextCtrl, TextCtrlStyle, Timer, WindowEventData, WindowEvents, WxWidget,
 };
 
 const GAP: i32 = 6;
@@ -379,7 +379,9 @@ fn build(app: App) {
             "Hidden in the tray icon. {} still starts and stops listening; open the window from the tray.",
             app_for_close.settings().hotkey
         ));
-        event.veto();
+        if let WindowEventData::General(inner) = event {
+            inner.veto();
+        }
     });
 
     match app.apply_hotkey(&settings.hotkey) {
