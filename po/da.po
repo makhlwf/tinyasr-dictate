@@ -1,0 +1,332 @@
+# Danish translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s markeret. %s markeret i alt."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s kunne ikke hentes. Hentningsvinduet viser dem."
+
+msgid "%s could not be registered: %s"
+msgstr "%s kunne ikke registreres: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s fravalgt. %s markeret i alt."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Tilføj afsnit og linjeskift"
+
+msgid "Also copy it to the clipboard"
+msgstr "Kopiér også til udklipsholderen"
+
+msgid "Apply settings"
+msgstr "Anvend indstillingerne"
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "Cancel this, or close this window"
+msgstr "Annuller dette, eller luk dette vindue"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Vælg lydfilen, der skal skrives ud"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Vælg genvejen ved at trykke på den"
+
+msgid "Close"
+msgstr "Luk"
+
+msgid "Close the window and keep listening"
+msgstr "Luk vinduet, og fortsæt med at lytte"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Luk vinduet, og fortsæt med at lytte i proceslinjen"
+
+msgid "Copied %s"
+msgstr "%s kopieret"
+
+msgid "Dictation"
+msgstr "Diktering"
+
+msgid "Downloading the %s model…"
+msgstr "Henter modellen %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Henter modellen %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Henter modellen %s… %s af %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Færdig. Tryk på Luk for at fjerne dette vindue."
+
+msgid "Follow the language being spoken"
+msgstr "Følg sproget, der tales"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Følg sproget, der tales, og skift model, når det ændres"
+
+msgid "Hold %s down to talk."
+msgstr "Hold %s nede for at tale."
+
+msgid "Hotkey %s."
+msgstr "Genvej %s."
+
+msgid "Hotkey heading"
+msgstr "Overskrift genvej"
+
+msgid "Hotkey not changed: %s"
+msgstr "Genvejen blev ikke ændret: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Genvej, for eksempel control alt mellemrum"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Genvej, for eksempel ctrl+alt+mellemrum"
+
+msgid "How the hotkey works"
+msgstr "Sådan virker genvejen"
+
+msgid "How the hotkey works heading"
+msgstr "Overskrift sådan virker genvejen"
+
+msgid "Install the checked models"
+msgstr "Installér de markerede modeller"
+
+msgid "Language"
+msgstr "Sprog"
+
+msgid "Language heading"
+msgstr "Overskrift sprog"
+
+msgid "Language to listen in"
+msgstr "Sprog at lytte på"
+
+msgid "Loading the %s model…"
+msgstr "Indlæser modellen %s…"
+
+msgid "Log"
+msgstr "Log"
+
+msgid "Log heading"
+msgstr "Overskrift log"
+
+msgid "Log, one line per event"
+msgstr "Log, én linje pr. hændelse"
+
+msgid "Models"
+msgstr "Modeller"
+
+msgid "Models heading"
+msgstr "Overskrift modeller"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modeller. Tryk på mellemrum for at markere dem, der skal hentes"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Der blev intet hørt. Tryk på genvejen, og tal."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Afspil en tone, når lytningen starter og stopper"
+
+msgid "Press %s to start and stop."
+msgstr "Tryk på %s for at starte og stoppe."
+
+msgid "Progress"
+msgstr "Fremgang"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Afslut tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Klar. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Klar. Hold %s nede, og tal."
+
+msgid "Ready. Press %s and speak."
+msgstr "Klar. Tryk på %s, og tal."
+
+msgid "Server port set to %s."
+msgstr "Serverporten er sat til %s."
+
+msgid "Server running at %s"
+msgstr "Serveren kører på %s"
+
+msgid "Server stopped."
+msgstr "Serveren er stoppet."
+
+msgid "Start and stop listening"
+msgstr "Start og stop lytning"
+
+msgid "Starting."
+msgstr "Starter."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status heading"
+msgstr "Overskrift status"
+
+msgid "Stopped. %s starts it again."
+msgstr "Stoppet. %s starter det igen."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Det er ikke et portnummer mellem 1024 og 65535."
+
+msgid "The endpoint is %s"
+msgstr "Adressen er %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Filen blev ikke skrevet ud. %s"
+
+msgid "The server could not start: %s"
+msgstr "Serveren kunne ikke starte: %s"
+
+msgid "The server did not start."
+msgstr "Serveren startede ikke."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Serveren kører ikke. Start den i menuen Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Teksten kunne ikke skrives eller kopieres. Den står i loggen."
+
+msgid "The text is in %s"
+msgstr "Teksten er i %s"
+
+msgid "Transcribe an audio file"
+msgstr "Skriv en lydfil ud"
+
+msgid "Transcribe an audio file…"
+msgstr "Skriv en lydfil ud…"
+
+msgid "Type the text into the focused window"
+msgstr "Skriv teksten i det aktive vindue"
+
+msgid "What has happened, newest last"
+msgstr "Hvad der er sket, nyeste sidst"
+
+msgid "What is happening now"
+msgstr "Hvad der sker nu"
+
+msgid "What it hears, as you speak"
+msgstr "Hvad den hører, mens du taler"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Overskrift hvad den hører, mens du taler"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Hvad den hører, mens du taler. Bladr med piletasterne, mens du dikterer."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "hentet"
+
+msgid "not downloaded"
+msgstr "ikke hentet"
+
+msgid "Follow the computer"
+msgstr "Følg computeren"
+
+msgid "Use the language the computer is set to"
+msgstr "Brug det sprog, computeren er indstillet til"
+
+msgid "&Interface language"
+msgstr "&Grænsefladesprog"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Efter en genstart følger vinduet computerens sprog."
+
+msgid "The window will be in %s after a restart."
+msgstr "Efter en genstart er vinduet på %s."
+
+msgid "That language is not in this build."
+msgstr "Det sprog findes ikke i denne version."
+
+msgid "The engine did not start"
+msgstr "Motoren startede ikke"
+
+msgid "Ready"
+msgstr "Klar"
+
+msgid "Language: %s"
+msgstr "Sprog: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Henter %s, %s af %s megabyte"
+
+msgid "Status: %s"
+msgstr "Status: %s"
+
+msgid "Error: %s"
+msgstr "Fejl: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Stop lytningen, og skriv ud"
+
+msgid "Start listening"
+msgstr "Begynd at lytte"
+
+msgid "Stop listening"
+msgstr "Stop lytningen"
+
+msgid "Keep dictation running in the background"
+msgstr "Lad dikteringen køre i baggrunden"
+
+msgid "Dictate in the background"
+msgstr "Diktér i baggrunden"
+
+msgid "Stop the background dictation"
+msgstr "Stop baggrundsdikteringen"
+
+msgid "Stop background dictation"
+msgstr "Stop baggrundsdikteringen"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Åbn tilgængelighedsindstillingerne, så ordene kan skrives i andre apps"
+
+msgid "Allow typing into other apps"
+msgstr "Tillad at skrive i andre apps"
+
+msgid "Live text: %s"
+msgstr "Livstekst: %s"
+
+msgid "Version %s"
+msgstr "Version %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, installeret"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, henter, %s procent"
+
+msgid "%s, downloading"
+msgstr "%s, henter"
+
+msgid "%s, download failed: %s"
+msgstr "%s, hentningen mislykkedes: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ikke installeret"
+
+msgid "Download"
+msgstr "Hent"
+
+msgid "%s megabytes"
+msgstr "%s megabyte"
+
