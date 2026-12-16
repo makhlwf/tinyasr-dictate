@@ -10,13 +10,13 @@ use live_region::{announce_with_priority, set_live_region, Priority};
 use wxdragon::dialogs::file_dialog::FileDialog;
 use wxdragon::widgets::checklistbox::CheckListBoxEventData;
 use wxdragon::prelude::{
-use patois::t;
     Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, Frame, Gauge, ID_OK,
     ID_YES, Menu,
     MenuBar, MessageDialog, MessageDialogStyle, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
     TaskBarIcon, TaskBarIconType, TextCtrl, TextCtrlStyle, TextEntryDialog, Timer, Window,
     WindowEventData, WindowEvents, WxWidget,
 };
+use patois::t;
 
 const GAP: i32 = 6;
 
@@ -153,24 +153,20 @@ fn model_entries(app: &App) -> Vec<String> {
     catalog::MODELS
         .iter()
         .map(|model| {
-            let languages: Vec<&str> = catalog::languages_of(model.id)
-                .iter()
-                .map(|l| l.name)
-                .collect();
-            let installed = if app.store.installed(model.id) {
-                "downloaded"
+            let state = if app.store.installed(model.id) {
+                t("downloaded")
             } else {
-                "not downloaded"
+                t("not downloaded")
             };
-            // The language names lead, because that is what a person is looking for; the
-            // code stays in brackets so the row still says which file it is.
-            format!(
-                "{} ({}) - {} MB - {}",
-                catalog::display_name(model.id),
-                model.id,
-                model.size_mib,
-                installed
-            )
+            // The language names lead, because that is what a person is looking for; the code
+            // stays in brackets so the row still says which file it is. The whole row is one
+            // translatable sentence, because a language that puts the size first would otherwise
+            // get the fragments in the wrong order.
+            t("%s (%s) - %s MB - %s")
+                .replacen("%s", &catalog::display_name(model.id), 1)
+                .replacen("%s", model.id, 1)
+                .replacen("%s", &model.size_mib.to_string(), 1)
+                .replacen("%s", &state, 1)
         })
         .collect()
 }
