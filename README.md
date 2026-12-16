@@ -100,8 +100,19 @@ cargo build -p tinyasr-dictate-core
 cargo test  -p tinyasr-dictate-core
 ```
 
-GitHub Actions builds Windows and Linux on every push, and attaches the built files to
-a release when a `v*` tag is pushed.
+GitHub Actions does two different jobs, on purpose:
+
+- `build.yml` only ships. On a `v*` tag it compiles, packages, signs and attaches the
+  Windows, Linux and Android files. No tests run there, so a release is as short as the
+  compilers allow.
+- `tests.yml` is the gate. It runs the engine tests, type-checks every module on Windows
+  and Linux against the real wxDragon, runs the Android unit tests and lint, and boots an
+  emulator to install the app and read the accessibility tree it publishes. It runs on
+  every pull request, on demand, and nightly, never on a tag, because a tag can only ship
+  code that already passed it.
+
+The Android APK in a release is arm64-v8a only. The emulator's x86_64 build exists only
+inside the test job and is never attached to a release.
 
 ### Turning the macOS build on
 
