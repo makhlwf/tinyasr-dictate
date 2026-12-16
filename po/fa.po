@@ -1,0 +1,347 @@
+# Persian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s انتخاب شد. در مجموع %s انتخاب شد."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s دانلود نشد. پنجره دانلود آنها را فهرست می‌کند."
+
+msgid "%s could not be registered: %s"
+msgstr "%s ثبت نشد: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s از حالت انتخاب خارج شد. در مجموع %s انتخاب شد."
+
+msgid "Add paragraphs and line breaks"
+msgstr "افزودن پاراگراف و شکست خط"
+
+msgid "Also copy it to the clipboard"
+msgstr "همچنین در حافظه موقت کپی شود"
+
+msgid "Apply settings"
+msgstr "اعمال تنظیمات"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Cancel this, or close this window"
+msgstr "این را لغو کن یا این پنجره را ببند"
+
+msgid "Choose the audio file to transcribe"
+msgstr "فایل صوتی را برای تبدیل به متن انتخاب کن"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "کلید میانبر را با فشردن آن تعیین کن"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "Close the window and keep listening"
+msgstr "پنجره را ببند و به شنیدن ادامه بده"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "پنجره را ببند و در سینی سیستم به شنیدن ادامه بده"
+
+msgid "Copied %s"
+msgstr "%s کپی شد"
+
+msgid "Dictation"
+msgstr "دیکته"
+
+msgid "Downloading the %s model…"
+msgstr "در حال دانلود مدل %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "در حال دانلود مدل %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "در حال دانلود مدل %s… %s از %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "تمام شد. برای کنار گذاشتن این پنجره بستن را بفشار."
+
+msgid "Follow the language being spoken"
+msgstr "زبان گفته‌شده را دنبال کن"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "زبان گفته‌شده را دنبال کن و وقتی تغییر کرد مدل را عوض کن"
+
+msgid "Hold %s down to talk."
+msgstr "برای صحبت %s را نگه دار."
+
+msgid "Hotkey %s."
+msgstr "کلید میانبر %s."
+
+msgid "Hotkey heading"
+msgstr "عنوان کلید میانبر"
+
+msgid "Hotkey not changed: %s"
+msgstr "کلید میانبر تغییر نکرد: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "کلید میانبر، مثلاً control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "کلید میانبر، مثلاً ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "کلید میانبر چگونه کار می‌کند"
+
+msgid "How the hotkey works heading"
+msgstr "عنوان کلید میانبر چگونه کار می‌کند"
+
+msgid "Install the checked models"
+msgstr "نصب مدل‌های انتخاب‌شده"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Language heading"
+msgstr "عنوان زبان"
+
+msgid "Language to listen in"
+msgstr "زبان شنیدن"
+
+msgid "Loading the %s model…"
+msgstr "در حال بارگذاری مدل %s…"
+
+msgid "Log"
+msgstr "گزارش"
+
+msgid "Log heading"
+msgstr "عنوان گزارش"
+
+msgid "Log, one line per event"
+msgstr "گزارش، یک خط برای هر رویداد"
+
+msgid "Models"
+msgstr "مدل‌ها"
+
+msgid "Models heading"
+msgstr "عنوان مدل‌ها"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "مدل‌ها. برای انتخاب موارد قابل دانلود فاصله را بفشار"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "چیزی شنیده نشد. کلید میانبر را بفشار و صحبت کن."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "پخش صدا هنگام شروع و پایان شنیدن"
+
+msgid "Press %s to start and stop."
+msgstr "برای شروع و توقف %s را بفشار."
+
+msgid "Progress"
+msgstr "پیشرفت"
+
+msgid "Quit tinyasr-dictate"
+msgstr "بستن tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "آماده. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "آماده. %s را نگه دار و صحبت کن."
+
+msgid "Ready. Press %s and speak."
+msgstr "آماده. %s را بفشار و صحبت کن."
+
+msgid "Server port set to %s."
+msgstr "درگاه سرور روی %s تنظیم شد."
+
+msgid "Server running at %s"
+msgstr "سرور روی %s کار می‌کند"
+
+msgid "Server stopped."
+msgstr "سرور متوقف شد."
+
+msgid "Start and stop listening"
+msgstr "شروع و توقف شنیدن"
+
+msgid "Starting."
+msgstr "در حال شروع."
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Status heading"
+msgstr "عنوان وضعیت"
+
+msgid "Stopped. %s starts it again."
+msgstr "متوقف شد. %s دوباره آن را شروع می‌کند."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "این شماره درگاهی بین 1024 و 65535 نیست."
+
+msgid "The endpoint is %s"
+msgstr "نشانی این است: %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "فایل به متن تبدیل نشد. %s"
+
+msgid "The server could not start: %s"
+msgstr "سرور شروع نشد: %s"
+
+msgid "The server did not start."
+msgstr "سرور شروع نشد."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "سرور اجرا نمی‌شود. آن را از منوی سرور شروع کن."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "متن تایپ یا کپی نشد. در گزارش است."
+
+msgid "The text is in %s"
+msgstr "متن اینجاست: %s"
+
+msgid "Transcribe an audio file"
+msgstr "تبدیل فایل صوتی به متن"
+
+msgid "Transcribe an audio file…"
+msgstr "تبدیل فایل صوتی به متن…"
+
+msgid "Type the text into the focused window"
+msgstr "نوشتن متن در پنجره فعال"
+
+msgid "What has happened, newest last"
+msgstr "چه اتفاقی افتاده، تازه‌ترین در پایین"
+
+msgid "What is happening now"
+msgstr "الان چه اتفاقی می‌افتد"
+
+msgid "What it hears, as you speak"
+msgstr "چه می‌شنود، همان‌طور که صحبت می‌کنی"
+
+msgid "What it hears, as you speak, heading"
+msgstr "عنوان چه می‌شنود، همان‌طور که صحبت می‌کنی"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "چه می‌شنود، همان‌طور که صحبت می‌کنی. هنگام دیکته با کلیدهای جهت جابه‌جا شو."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s مگابایت - %s"
+
+msgid "downloaded"
+msgstr "دانلود شده"
+
+msgid "not downloaded"
+msgstr "دانلود نشده"
+
+msgid "Follow the computer"
+msgstr "دنبال کردن رایانه"
+
+msgid "Use the language the computer is set to"
+msgstr "از زبان تنظیم‌شده در رایانه استفاده کن"
+
+msgid "&Interface language"
+msgstr "&زبان رابط"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "پس از راه‌اندازی دوباره، پنجره زبان رایانه را دنبال می‌کند."
+
+msgid "The window will be in %s after a restart."
+msgstr "پس از راه‌اندازی دوباره، پنجره به %s خواهد بود."
+
+msgid "That language is not in this build."
+msgstr "آن زبان در این نسخه نیست."
+
+msgid "The engine did not start"
+msgstr "موتور شروع نشد"
+
+msgid "Ready"
+msgstr "آماده"
+
+msgid "Language: %s"
+msgstr "زبان: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "در حال دانلود %s، %s از %s مگابایت"
+
+msgid "Status: %s"
+msgstr "وضعیت: %s"
+
+msgid "Error: %s"
+msgstr "خطا: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "توقف شنیدن و تبدیل به متن"
+
+msgid "Start listening"
+msgstr "شروع شنیدن"
+
+msgid "Stop listening"
+msgstr "توقف شنیدن"
+
+msgid "Keep dictation running in the background"
+msgstr "دیکته در پس‌زمینه اجرا شود"
+
+msgid "Dictate in the background"
+msgstr "دیکته در پس‌زمینه"
+
+msgid "Stop the background dictation"
+msgstr "توقف دیکته پس‌زمینه"
+
+msgid "Stop background dictation"
+msgstr "توقف دیکته پس‌زمینه"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "تنظیمات دسترس‌پذیری را باز کن تا واژه‌ها در برنامه‌های دیگر تایپ شوند"
+
+msgid "Allow typing into other apps"
+msgstr "اجازه تایپ در برنامه‌های دیگر"
+
+msgid "Live text: %s"
+msgstr "متن زنده: %s"
+
+msgid "Version %s"
+msgstr "نسخه %s"
+
+msgid "%s, %s, installed"
+msgstr "%s، %s، نصب شده"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s، در حال دانلود، %s درصد"
+
+msgid "%s, downloading"
+msgstr "%s، در حال دانلود"
+
+msgid "%s, download failed: %s"
+msgstr "%s، دانلود نشد: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s، %s، نصب نشده"
+
+msgid "Download"
+msgstr "دانلود"
+
+msgid "%s megabytes"
+msgstr "%s مگابایت"
+
+msgid "&File"
+msgstr "&پرونده"
+
+msgid "&Server"
+msgstr "&سرور"
+
+msgid "&Help"
+msgstr "&راهنما"
+
+msgid "Press it once to start and once to stop"
+msgstr "یک بار برای شروع و یک بار برای توقف بفشار"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "برای صحبت نگه دار و برای توقف رها کن"
+
