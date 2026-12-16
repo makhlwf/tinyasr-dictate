@@ -430,12 +430,31 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk apk/tinyasr-dictate-android.apk
           ls -l apk
 
+      - name: Say what this machine can give an emulator
+        run: |
+          echo "kvm device: $(ls -l /dev/kvm 2>&1 || true)"
+          echo "virtualization flags in /proc/cpuinfo: $(grep -cE '(vmx|svm)' /proc/cpuinfo || true)"
+          echo "cpus: $(nproc)"
+          free -m || true
+          df -h /home/runner / | cat
+          # The emulator needs the kvm device to be open to this user, and the runner image
+          # sometimes leaves it root-only.
+          sudo chmod 666 /dev/kvm 2>/dev/null || echo "no /dev/kvm to open"
+
+      - name: Make room on the disk for the emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost || true
+          df -h / | cat
+
       - name: Run it on an emulator and read its accessibility tree
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           arch: x86_64
           target: google_apis
+          ram-size: 2048M
+          disk-size: 2048M
+          emulator-boot-timeout: 1800
           disable-animations: true
           script: |
             set -e
