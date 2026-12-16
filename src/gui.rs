@@ -7,9 +7,10 @@ use crate::catalog;
 use crate::config::{self, Config};
 use crate::engine::{Cmd, Delivery, Ev};
 use wxdragon::prelude::{
-    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ListBox, Menu,
-    Orientation, Panel, Size, SizerFlag, SpinCtrl, StaticText, SystemOptions, TaskBarIcon,
-    TaskBarIconType, TextCtrl, TextCtrlStyle, Timer, WindowEventData, WindowEvents, WxWidget,
+    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ID_OK, ListBox, Menu,
+    MenuBar, MessageDialog, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
+    TaskBarIcon, TaskBarIconType, TextCtrl, TextCtrlStyle, TextEntryDialog, Timer, WindowEventData,
+    WindowEvents, WxWidget,
 };
 
 const GAP: i32 = 6;
@@ -67,6 +68,12 @@ fn language_entries(app: &App) -> Vec<String> {
 const MENU_SHOW: i32 = 9001;
 const MENU_TOGGLE: i32 = 9002;
 const MENU_QUIT: i32 = 9003;
+const MENU_HIDE: i32 = 9004;
+const MENU_SERVER_START: i32 = 9010;
+const MENU_SERVER_STOP: i32 = 9011;
+const MENU_SERVER_PORT: i32 = 9012;
+const MENU_SERVER_ADDRESS: i32 = 9013;
+const MENU_ABOUT: i32 = 9020;
 
 /// A small tray picture drawn here rather than shipped as a file: a filled circle with a
 /// white stem, legible at 16 by 16.
@@ -194,32 +201,6 @@ fn build(app: App) {
     root.add(&gauge, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&download_info, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let server_check = CheckBox::builder(&panel)
-        .with_label("Run the OpenAI-compatible server on this machine")
-        .with_value(settings.server_enabled)
-        .build();
-    server_check.set_accessibility_label("Run the OpenAI-compatible server on this machine");
-    let port_caption = StaticText::builder(&panel).with_label("Server port").build();
-    port_caption.set_accessibility_label("Server port heading");
-    let port = SpinCtrl::builder(&panel)
-        .with_min_value(1024)
-        .with_max_value(65535)
-        .with_initial_value(settings.server_port as i32)
-        .build();
-    port.set_accessibility_label("Server port");
-    let server_text = match app.server_url() {
-        Some(url) => format!("Server running at {url}"),
-        None => "Server not running.".to_string(),
-    };
-    let server_info = StaticText::builder(&panel)
-        .with_label(&server_text)
-        .build();
-    server_info.set_accessibility_label("Server status");
-    root.add(&server_check, 0, SizerFlag::Left | SizerFlag::Right, GAP);
-    root.add(&port_caption, 0, SizerFlag::All, GAP);
-    root.add(&port, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    root.add(&server_info, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-
     let log_caption = StaticText::builder(&panel).with_label("Log").build();
     log_caption.set_accessibility_label("Log heading");
     let log_box = TextCtrl::builder(&panel)
@@ -238,6 +219,28 @@ fn build(app: App) {
     quit_button.set_accessibility_label("Quit tinyasr-dictate");
     root.add(&hide_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
     root.add(&quit_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let file_menu = Menu::builder()
+        .append_item(MENU_HIDE, "Hide to the tray icon", "Keep waiting for the hotkey with no window")
+        .append_separator()
+        .append_item(MENU_QUIT, "Quit tinyasr-dictate", "Stop the app completely")
+        .build();
+    let server_menu = Menu::builder()
+        .append_item(MENU_SERVER_START, "Start the server", "Serve the OpenAI-compatible endpoint on this machine")
+        .append_item(MENU_SERVER_STOP, "Stop the server", "Stop serving")
+        .append_separator()
+        .append_item(MENU_SERVER_PORT, "Change the port", "Choose the port the server listens on")
+        .append_item(MENU_SERVER_ADDRESS, "Copy the endpoint address", "Put the endpoint on the clipboard")
+        .build();
+    let help_menu = Menu::builder()
+        .append_item(MENU_ABOUT, "About tinyasr-dictate", "Version and licence")
+        .build();
+    let menu_bar = MenuBar::builder()
+        .append(file_menu, "&File")
+        .append(server_menu, "&Server")
+        .append(help_menu, "&Help")
+        .build();
+    frame.set_menu_bar(menu_bar);
 
     panel.set_sizer(root, true);
 
@@ -276,8 +279,6 @@ fn build(app: App) {
             let copy_value = copy.get_value();
             let sounds_value = sounds.get_value();
             let paragraphs_value = paragraphs.get_value();
-            let server_value = server_check.get_value();
-            let port_value = port.value().clamp(1024, 65535) as u16;
 
             let saved: Config = app.update(|c| {
                 c.hotkey = hotkey_text.clone();
@@ -288,8 +289,6 @@ fn build(app: App) {
                 c.copy_also = copy_value;
                 c.sounds = sounds_value;
                 c.paragraphs = paragraphs_value;
-                c.server_enabled = server_value;
-                c.server_port = port_value;
             });
 
             let mut notes: Vec<String> = Vec::new();
@@ -299,20 +298,6 @@ fn build(app: App) {
                     toggle.set_label(&format!("Start listening ({})", hk.describe()));
                 }
                 Err(e) => notes.push(format!("Hotkey not changed: {e}")),
-            }
-            match app.apply_server() {
-                Ok(Some(url)) => {
-                    notes.push(format!("Server running at {url}"));
-                    server_info.set_label(&format!("Server running at {url}"));
-                }
-                Ok(None) => {
-                    notes.push("Server stopped.".to_string());
-                    server_info.set_label("Server not running.");
-                }
-                Err(e) => {
-                    notes.push(format!("Server not started: {e}"));
-                    server_info.set_label(&format!("Server not running: {e}"));
-                }
             }
             let message = notes.join(" ");
             status.set_label(&message);
@@ -390,6 +375,80 @@ fn build(app: App) {
             "The hotkey {} could not be registered: {e}. Type another one below and press Apply settings.",
             settings.hotkey
         )),
+    }
+
+    {
+        let app = app.clone();
+        frame.on_menu(move |event| match event.get_id() {
+            MENU_HIDE => {
+                frame.show(false);
+                status.set_label(&format!(
+                    "Hidden in the tray icon. {} still starts and stops listening.",
+                    app.settings().hotkey
+                ));
+            }
+            MENU_QUIT => {
+                app.shutdown();
+                std::process::exit(0);
+            }
+            MENU_SERVER_START => {
+                app.update(|c| c.server_enabled = true);
+                match app.apply_server() {
+                    Ok(Some(url)) => status.set_label(&format!("Server running at {url}")),
+                    Ok(None) => status.set_label("The server did not start."),
+                    Err(e) => status.set_label(&format!("The server could not start: {e}")),
+                }
+            }
+            MENU_SERVER_STOP => {
+                app.update(|c| c.server_enabled = false);
+                let _ = app.apply_server();
+                status.set_label("Server stopped.");
+            }
+            MENU_SERVER_PORT => {
+                let current = app.settings().server_port.to_string();
+                let dialog = TextEntryDialog::builder(
+                    &frame,
+                    "Port for the OpenAI-compatible server, between 1024 and 65535",
+                    "Server port",
+                )
+                .with_default_value(&current)
+                .build();
+                if dialog.show_modal() == ID_OK {
+                    if let Some(text) = dialog.get_value() {
+                        match text.trim().parse::<u16>() {
+                            Ok(port) if port >= 1024 => {
+                                app.update(|c| c.server_port = port);
+                                if app.settings().server_enabled {
+                                    let _ = app.apply_server();
+                                }
+                                status.set_label(&format!("Server port set to {port}."));
+                            }
+                            _ => status.set_label("That is not a port number between 1024 and 65535."),
+                        }
+                    }
+                }
+            }
+            MENU_SERVER_ADDRESS => match app.server_url() {
+                Some(url) => {
+                    let copied = crate::inject::copy_to_clipboard(&url);
+                    status.set_label(&if copied {
+                        format!("Copied {url}")
+                    } else {
+                        format!("The endpoint is {url}")
+                    });
+                }
+                None => status.set_label("The server is not running. Start it from the Server menu."),
+            },
+            MENU_ABOUT => {
+                let text = format!(
+                    "tinyasr-dictate {}\n\nDictation on your own machine with tinyasr.\nWindow by wxDragon. GPL-3.0-or-later.",
+                    env!("CARGO_PKG_VERSION")
+                );
+                let dialog = MessageDialog::builder(&frame, &text, "About tinyasr-dictate").build();
+                dialog.show_modal();
+            }
+            _ => {}
+        });
     }
 
     let timer = Timer::new(&frame);
