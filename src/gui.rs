@@ -324,6 +324,10 @@ const MENU_TRANSCRIBE: i32 = 9005;
 const MENU_ABOUT: i32 = 9020;
 const MENU_CHECK_UPDATES: i32 = 9030;
 
+/// Menu ids for the interface languages. The entry at the base is "follow the computer", and each
+/// catalog the app ships takes the next number, in the order the translation manager lists them.
+const MENU_LANGUAGE_BASE: i32 = 9040;
+
 /// A small tray picture drawn here rather than shipped as a file: a filled circle with a
 /// white stem, legible at 16 by 16.
 fn tray_bitmap() -> Bitmap {
@@ -559,9 +563,27 @@ fn build(app: App) {
         .append_separator()
         .append_item(MENU_ABOUT, "About tinyasr-dictate", "Version and licence")
         .build();
+    // The interface language, which is a different thing from the language being dictated: a
+    // person can read the window in Arabic and dictate in English. Each language is listed in its
+    // own words, so it can be found whatever the window is currently showing.
+    let mut language_menu_builder = Menu::builder().append_item(
+        MENU_LANGUAGE_BASE,
+        &t("Follow the computer"),
+        &t("Use the language the computer is set to"),
+    );
+    let interface_languages = patois::LanguageManager::new(env!("CARGO_PKG_NAME")).available();
+    for (index, language) in interface_languages.iter().enumerate() {
+        language_menu_builder = language_menu_builder.append_item(
+            MENU_LANGUAGE_BASE + 1 + index as i32,
+            &language.name,
+            &language.code,
+        );
+    }
+    let language_menu = language_menu_builder.build();
     let menu_bar = MenuBar::builder()
         .append(file_menu, "&File")
         .append(server_menu, "&Server")
+        .append(language_menu, &t("&Interface language"))
         .append(help_menu, "&Help")
         .build();
     frame.set_menu_bar(menu_bar);
@@ -855,6 +877,38 @@ fn build(app: App) {
         let app = app.clone();
         let transcribe_ui = transcribe_ui.clone();
         frame.on_menu(move |event| match event.get_id() {
+            // The interface languages take a range of ids, so they are matched before the single
+            // ones below.
+            id if id >= MENU_LANGUAGE_BASE => {
+                let choice = id - MENU_LANGUAGE_BASE;
+                if choice == 0 {
+                    app.update(|c| c.language_ui = String::new());
+                    say(
+                        &status,
+                        &t("The window will follow the computer's language after a restart."),
+                        Priority::Medium,
+                    );
+                } else {
+                    let languages =
+                        patois::LanguageManager::new(env!("CARGO_PKG_NAME")).available();
+                    match languages.get((choice - 1) as usize) {
+                        Some(language) => {
+                            app.update(|c| c.language_ui = language.code.clone());
+                            say(
+                                &status,
+                                &t("The window will be in %s after a restart.")
+                                    .replace("%s", &language.name),
+                                Priority::Medium,
+                            );
+                        }
+                        None => say(
+                            &status,
+                            &t("That language is not in this build."),
+                            Priority::Medium,
+                        ),
+                    }
+                }
+            }
             MENU_TRANSCRIBE => {
                 if let Some(path) = ask_for_audio(&frame) {
                     transcribe_ui.restart();

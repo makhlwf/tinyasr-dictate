@@ -240,3 +240,21 @@ msgstr "مُنزّل"
 msgid "not downloaded"
 msgstr "غير مُنزّل"
 
+msgid "Follow the computer"
+msgstr "اتبع لغة الحاسوب"
+
+msgid "Use the language the computer is set to"
+msgstr "استخدم اللغة التي عليها الحاسوب"
+
+msgid "&Interface language"
+msgstr "&لغة الواجهة"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "ستتبع النافذة لغة الحاسوب بعد إعادة التشغيل."
+
+msgid "The window will be in %s after a restart."
+msgstr "ستكون النافذة بـ%s بعد إعادة التشغيل."
+
+msgid "That language is not in this build."
+msgstr "هذه اللغة غير موجودة في هذا الإصدار."
+
