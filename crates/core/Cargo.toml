@@ -35,4 +35,4 @@ windows = { version = "0.62", features = [
 ] }
 
 [target.'cfg(not(windows))'.dependencies]
-ureq = "2"
+ureq = "3"
