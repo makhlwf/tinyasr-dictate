@@ -63,11 +63,11 @@ msgstr "Диктант"
 msgid "Downloading the %s model…"
 msgstr "Модели %s боргирӣ мешавад…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Модели %s боргирӣ мешавад… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Модели %s боргирӣ мешавад… %s мегабайт"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Модели %s боргирӣ мешавад… %s аз %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Модели %s боргирӣ мешавад… %s аз %s мегабайт"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Тамом шуд. Барои бардоштани ин равзана Пӯшиданро пахш кун."

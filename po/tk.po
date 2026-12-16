@@ -63,11 +63,11 @@ msgstr "Diktant"
 msgid "Downloading the %s model…"
 msgstr "%s modeli ýüklenýär…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s modeli ýüklenýär… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s modeli ýüklenýär… %s megabaýt"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s modeli ýüklenýär… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s modeli ýüklenýär… %s / %s megabaýt"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Gutardy. Bu penjiräni aýyrmak üçin Ýap düwmesine bas."

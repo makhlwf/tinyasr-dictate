@@ -63,11 +63,11 @@ msgstr "Dikte"
 msgid "Downloading the %s model…"
 msgstr "Memuat turun model %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Memuat turun model %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Memuat turun model %s… %s megabait"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Memuat turun model %s… %s daripada %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Memuat turun model %s… %s daripada %s megabait"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Selesai. Tekan Tutup untuk menyimpan tetingkap ini."

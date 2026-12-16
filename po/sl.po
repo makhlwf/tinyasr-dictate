@@ -63,11 +63,11 @@ msgstr "Narekovanje"
 msgid "Downloading the %s model…"
 msgstr "Prenašanje modela %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Prenašanje modela %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Prenašanje modela %s… %s megabajtov"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Prenašanje modela %s… %s od %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Prenašanje modela %s… %s od %s megabajtov"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Končano. Pritisni Zapri, da odstraniš to okno."

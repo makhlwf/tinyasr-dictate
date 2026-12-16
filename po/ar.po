@@ -63,10 +63,10 @@ msgstr "الإملاء"
 msgid "Downloading the %s model…"
 msgstr "جارٍ تنزيل نموذج %s…"
 
-msgid "Downloading the %s model… %s MB"
+msgid "Downloading the %s model… %s megabytes"
 msgstr "جارٍ تنزيل نموذج %s… %s ميغابايت"
 
-msgid "Downloading the %s model… %s of %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
 msgstr "جارٍ تنزيل نموذج %s… %s من %s ميغابايت"
 
 msgid "Finished. Press Close to put this window away."

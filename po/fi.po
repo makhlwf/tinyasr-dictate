@@ -63,11 +63,11 @@ msgstr "Sanelu"
 msgid "Downloading the %s model…"
 msgstr "Ladataan mallia %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Ladataan mallia %s… %s Mt"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Ladataan mallia %s… %s megatavua"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Ladataan mallia %s… %s / %s Mt"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Ladataan mallia %s… %s / %s megatavua"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Valmis. Paina Sulje, niin tämä ikkuna poistuu."

@@ -143,12 +143,12 @@ fn dictate(
                 if done.saturating_sub(last_report) >= 2_000_000 {
                     last_report = done;
                     let text = if total > 0 {
-                        t("Downloading the %s model… %s of %s MB")
+                        t("Downloading the %s model… %s of %s megabytes")
                             .replacen("%s", &model_id, 1)
                             .replacen("%s", &(done / 1_000_000).to_string(), 1)
                             .replacen("%s", &(total / 1_000_000).to_string(), 1)
                     } else {
-                        t("Downloading the %s model… %s MB")
+                        t("Downloading the %s model… %s megabytes")
                             .replacen("%s", &model_id, 1)
                             .replacen("%s", &(done / 1_000_000).to_string(), 1)
                     };

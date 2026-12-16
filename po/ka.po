@@ -63,11 +63,11 @@ msgstr "კარნახი"
 msgid "Downloading the %s model…"
 msgstr "%s მოდელი იტვირთება…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s მოდელი იტვირთება… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s მოდელი იტვირთება… %s მეგაბაიტი"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s მოდელი იტვირთება… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s მოდელი იტვირთება… %s / %s მეგაბაიტი"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "დასრულდა. დახურვის ღილაკს დააჭირე, რომ ეს ფანჯარა მოშორდეს."

@@ -63,11 +63,11 @@ msgstr "Dikteer"
 msgid "Downloading the %s model…"
 msgstr "Laai tans die %s-model af…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Laai tans die %s-model af… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Laai tans die %s-model af… %s megagrepe"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Laai tans die %s-model af… %s van %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Laai tans die %s-model af… %s van %s megagrepe"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Klaar. Druk Maak toe om hierdie venster weg te sit."

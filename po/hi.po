@@ -63,11 +63,11 @@ msgstr "श्रुतलेख"
 msgid "Downloading the %s model…"
 msgstr "%s मॉडल डाउनलोड हो रहा है…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s मॉडल डाउनलोड हो रहा है… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s मॉडल डाउनलोड हो रहा है… %s मेगाबाइट"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s मॉडल डाउनलोड हो रहा है… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s मॉडल डाउनलोड हो रहा है… %s / %s मेगाबाइट"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "पूरा हुआ। यह विंडो हटाने के लिए बंद करें दबाएँ।"

@@ -63,11 +63,11 @@ msgstr "Diktering"
 msgid "Downloading the %s model…"
 msgstr "Hämtar modellen %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Hämtar modellen %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Hämtar modellen %s… %s megabyte"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Hämtar modellen %s… %s av %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Hämtar modellen %s… %s av %s megabyte"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Klart. Tryck på Stäng för att ta bort det här fönstret."

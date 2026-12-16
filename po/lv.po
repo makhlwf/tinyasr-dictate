@@ -63,11 +63,11 @@ msgstr "Diktēšana"
 msgid "Downloading the %s model…"
 msgstr "Lejupielādē %s modeli…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Lejupielādē %s modeli… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Lejupielādē %s modeli… %s megabaitu"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Lejupielādē %s modeli… %s no %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Lejupielādē %s modeli… %s no %s megabaitu"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Pabeigts. Nospiediet Aizvērt, lai aizvērtu šo logu."

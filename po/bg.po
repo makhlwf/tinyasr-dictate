@@ -63,11 +63,11 @@ msgstr "Диктовка"
 msgid "Downloading the %s model…"
 msgstr "Изтегля се моделът %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Изтегля се моделът %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Изтегля се моделът %s… %s мегабайта"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Изтегля се моделът %s… %s от %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Изтегля се моделът %s… %s от %s мегабайта"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Готово. Натиснете Затвори, за да скриете този прозорец."
