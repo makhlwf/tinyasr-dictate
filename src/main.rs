@@ -35,6 +35,11 @@ fn main() {
     #[cfg(target_os = "linux")]
     config::log(x11::session_note());
 
+    // GTK reads this before wxWidgets initialises, and it is the only way to force the dark
+    // variant on a desktop whose own theme is light. set_appearance then asks wxWidgets.
+    #[cfg(target_os = "linux")]
+    std::env::set_var("GTK_THEME", "Adwaita:dark");
+
     let app = app::App::new();
 
     #[cfg(feature = "gui")]

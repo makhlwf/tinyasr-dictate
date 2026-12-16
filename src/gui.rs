@@ -22,6 +22,22 @@ const GAP: i32 = 6;
 pub fn run(app: App) {
     SystemOptions::set_option_by_int("msw.no-manifest-check", 1);
     let result = wxdragon::main(move |wx_app| {
+        // Dark only, never following the system. This has to happen before any window exists:
+        // wxWidgets answers CannotChange once one does. One call covers Windows, macOS and
+        // GTK, since wxWidgets 3.3 carries it on all three; the result is logged, not assumed.
+        {
+            use wxdragon::appearance::{Appearance, AppearanceResult};
+            match wxdragon::app::set_appearance(Appearance::Dark) {
+                AppearanceResult::Ok => config::log("appearance: dark, as asked"),
+                AppearanceResult::Failure => config::log(
+                    "appearance: this platform refused dark, so the window follows the system",
+                ),
+                AppearanceResult::CannotChange => config::log(
+                    "appearance: dark was asked for too late, so the window follows the system",
+                ),
+            }
+        }
+
         // Nothing but the Quit item may end the process: deleting the last frame must not.
         wx_app.set_exit_on_frame_delete(false);
         crate::diag::note(&format!(
