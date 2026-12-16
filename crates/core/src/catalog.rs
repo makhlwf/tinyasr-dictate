@@ -78,7 +78,34 @@ pub fn display_name(model: &str) -> String {
             seen.push(name);
         }
     }
-    seen.join(", ")
+    // Every name is isolated, not just the right-to-left ones: this function does not know which
+    // script a name is in, and the isolate costs nothing when the direction already matches.
+    seen.iter()
+        .map(|name| isolate(name))
+        .collect::<Vec<String>>()
+        .join(", ")
+}
+
+/// The isolate characters that keep a name from reordering the sentence it sits in.
+///
+/// FIRST STRONG ISOLATE … POP DIRECTIONAL ISOLATE. Without them "العربية, 30 megabytes, not
+/// installed" renders with the number in front of the name and the comma on the wrong side,
+/// because a right-to-left word flips the direction of everything that follows it. The isolate
+/// takes its direction from the name itself, so an Arabic name keeps its own word order and an
+/// English name stays left to right. Screen readers ignore both characters.
+pub const ISOLATE_START: char = '\u{2068}';
+pub const ISOLATE_END: char = '\u{2069}';
+
+/// A name wrapped so it cannot reorder the sentence around it.
+pub fn isolate(name: &str) -> String {
+    format!("{ISOLATE_START}{name}{ISOLATE_END}")
+}
+
+/// The text with every isolate character taken out, for comparing against a plain name.
+pub fn without_isolates(text: &str) -> String {
+    text.chars()
+        .filter(|c| *c != ISOLATE_START && *c != ISOLATE_END && *c != '\u{2066}' && *c != '\u{2067}')
+        .collect()
 }
 
 pub const LANGUAGES: &[Language] = &[
@@ -187,9 +214,32 @@ mod tests {
     /// The row for a model names its languages the way those languages are written.
     #[test]
     fn a_model_row_uses_endonyms() {
-        assert!(display_name("ar").starts_with("العربية"));
-        assert!(display_name("fr-de").contains("Deutsch"));
-        assert!(display_name("ja").contains("日本語"));
+        assert!(without_isolates(&display_name("ar")).starts_with("العربية"));
+        assert!(without_isolates(&display_name("fr-de")).contains("Deutsch"));
+        assert!(without_isolates(&display_name("ja")).contains("日本語"));
+    }
+
+    /// A name that reads right to left must not drag the size and the commas of the row with it.
+    /// This is a rendering property, so the test asserts the characters that carry it: every name
+    /// in a row is wrapped, and the isolate is popped again afterwards.
+    #[test]
+    fn a_name_cannot_reorder_its_sentence() {
+        for model in ["ar", "he", "hi-mr-ur", "fr-de", "ja"] {
+            let row = display_name(model);
+            assert!(
+                row.starts_with(ISOLATE_START),
+                "{model} does not start with an isolate: {row:?}"
+            );
+            assert!(row.ends_with(ISOLATE_END), "{model} does not close its isolate: {row:?}");
+            let opened = row.matches(ISOLATE_START).count();
+            let closed = row.matches(ISOLATE_END).count();
+            assert_eq!(opened, closed, "{model} has unbalanced isolates: {row:?}");
+            assert_eq!(
+                opened,
+                without_isolates(&row).split(", ").count(),
+                "{model} has a name outside an isolate: {row:?}"
+            );
+        }
     }
 }
 

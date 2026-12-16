@@ -304,7 +304,8 @@ fn language_entries(app: &App) -> Vec<String> {
     app.store
         .installed_languages()
         .iter()
-        .map(|l| format!("{} ({})", l.name, l.code))
+        // The name is isolated: the list mixes right-to-left names with a code in brackets.
+        .map(|l| format!("{} ({})", catalog::isolate(&l.name), l.code))
         .collect()
 }
 
@@ -1093,7 +1094,7 @@ fn build(app: App) {
                     Ev::Language(name) => {
                         // A marker line, so he can tell where the language changed without it
                         // ever reaching the transcript.
-                        live_box.append_text(&format!("\n[{name}]\n"));
+                        live_box.append_text(&format!("\n[{}]\n", catalog::isolate(&name)));
                         log_box.append_text(&format!("language: {name}\n"));
                     }
                     Ev::Listening(now) => {

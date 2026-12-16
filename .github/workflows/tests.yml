@@ -302,6 +302,29 @@ jobs:
             # file unexpected (expecting fi)" on a healthy run.
             if grep -q "download failed" window-after.xml; then echo "the app reported a failed download in the row itself"; exit 1; fi
             grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; exit 1; }
+            # The Arabic, Hebrew and Urdu rows are further down the list. A right-to-left name
+            # inside a left-to-right sentence is the case a screenshot catches and a string test
+            # does not, so this scrolls to them and keeps both the picture and the tree. Each
+            # swipe is followed by a dump, because the rows are found on the way rather than at a
+            # position anyone can predict.
+            adb shell input swipe 160 500 160 100 300
+            adb shell uiautomator dump /sdcard/rows1.xml
+            adb pull /sdcard/rows1.xml window-rows1.xml
+            adb shell input swipe 160 500 160 100 300
+            adb shell uiautomator dump /sdcard/rows2.xml
+            adb pull /sdcard/rows2.xml window-rows2.xml
+            adb shell input swipe 160 500 160 100 300
+            adb shell uiautomator dump /sdcard/rows3.xml
+            adb pull /sdcard/rows3.xml window-rows3.xml
+            adb shell input swipe 160 500 160 100 300
+            adb shell uiautomator dump /sdcard/rows4.xml
+            adb pull /sdcard/rows4.xml window-rows4.xml
+            adb shell input swipe 160 500 160 100 300
+            adb exec-out screencap -p > screen-rows.png
+            adb shell uiautomator dump /sdcard/rows5.xml
+            adb pull /sdcard/rows5.xml window-rows5.xml
+            echo "--- the right-to-left rows:"
+            python3 tools/check_rtl_rows.py window-rows1.xml window-rows2.xml window-rows3.xml window-rows4.xml window-rows5.xml
 
       - name: Keep what the run showed
         if: always()
@@ -313,5 +336,11 @@ jobs:
             screen-after.png
             window.xml
             window-after.xml
+            window-rows1.xml
+            window-rows2.xml
+            window-rows3.xml
+            window-rows4.xml
+            window-rows5.xml
+            screen-rows.png
             logcat.txt
             engine-log.txt
