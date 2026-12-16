@@ -124,6 +124,60 @@ jobs:
       - name: Type-check every module
         run: cargo check --workspace --all-targets
 
+  # The desktop window's own accessibility tree, read through AT-SPI the way Orca reads it.
+  # Not a merge gate: it is evidence, and its job is to fail loudly when a control loses its name
+  # or a label goes back to being a raw number.
+  desktop-tree:
+    name: desktop accessibility tree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the window, the bridge and a virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext xvfb dbus-x11 at-spi2-core python3-pyatspi gir1.2-atspi-2.0 libatk-bridge2.0-0 libgtk-3-dev libasound2-dev cmake ninja-build pkg-config libsecret-1-dev libjpeg-dev libtiff-dev libpng-dev libexpat1-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libxtst-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-desktop-tree
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/debug/wxWidgets
+            target/debug/wxwidgets_cmake_build
+            target/debug/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}
+
+      - name: Build the window
+        run: cargo build -p tinyasr-dictate
+
+      - name: Read the tree in English
+        run: |
+          xvfb-run -a dbus-run-session -- python3 tools/dump_desktop_tree.py target/debug/tinyasr-dictate tree.xml 120
+          python3 tools/check_desktop_ui.py tree.xml
+
+      - name: Read the tree in Arabic
+        run: |
+          mkdir -p target/debug/tinyasr-dictate
+          printf '{"language_ui":"ar"}' > target/debug/tinyasr-dictate/config.json
+          xvfb-run -a dbus-run-session -- python3 tools/dump_desktop_tree.py target/debug/tinyasr-dictate tree-ar.xml 120
+          python3 tools/check_desktop_ui.py tree-ar.xml --language ar
+
+      - name: Keep what the window showed
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tinyasr-dictate-desktop-tree
+          path: |
+            tree.xml
+            tree-ar.xml
+
   # Free on a public repository, so it runs with the rest. BUILD_MACOS=false turns it off.
   check-macos:
     name: type-check on macOS
