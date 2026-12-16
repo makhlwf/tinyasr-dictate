@@ -1,6 +1,7 @@
 package app.tinyasr.dictate
 
 import android.content.Context
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -17,6 +18,8 @@ import java.io.File
  * asks for handed to whoever can carry them out.
  */
 object Engine {
+    private const val TAG = "tinyasr"
+
     data class State(
         val ready: Boolean = false,
         val listening: Boolean = false,
@@ -35,6 +38,10 @@ object Engine {
     var copyText: (String) -> Unit = { }
     /** Set by the service: a short tone or vibration. */
     var tone: (String) -> Unit = { }
+
+    /** How far each model's download has got, in bytes: 0 of 0 means "not known yet". */
+    private val _progress = MutableStateFlow<Map<String, Pair<Long, Long>>>(emptyMap())
+    val progress: StateFlow<Map<String, Pair<Long, Long>>> = _progress
 
     private var pollJob: Job? = null
 
@@ -89,7 +96,19 @@ object Engine {
                 }
                 "clipboard" -> copyText(action.optString("text"))
                 "tone" -> tone(action.optString("tone"))
-                "note" -> state = state.copy(status = action.optString("text"))
+                "note" -> {
+                    val text = action.optString("text")
+                    state = state.copy(status = text)
+                    // "download <id> <done>/<total>": the engine says how far a download has
+                    // got, and the screen shows it on the model's own row.
+                    val parts = text.split(' ')
+                    if (parts.size == 3 && parts[0] == "download") {
+                        val pair = parts[2].split('/')
+                        val done = pair.getOrNull(0)?.toLongOrNull() ?: 0L
+                        val total = pair.getOrNull(1)?.toLongOrNull() ?: 0L
+                        _progress.value = _progress.value + (parts[1] to (done to total))
+                    }
+                }
             }
         }
         _state.value = state
@@ -117,7 +136,28 @@ object Engine {
         return (0 until list.length()).map { list.getJSONObject(it) }
     }
 
-    fun download(id: String): String = Native.nativeDownloadModel(id)
+    /**
+     * Download and install one model. Blocking, so call it off the main thread.
+     *
+     * The reply is returned rather than thrown away: a failure here used to be silent, which
+     * looked exactly like a tap that did nothing.
+     */
+    fun download(id: String): JSONObject {
+        Log.i(TAG, "downloading model $id")
+        val reply = try {
+            JSONObject(Native.nativeDownloadModel(id))
+        } catch (error: Throwable) {
+            Log.e(TAG, "downloading $id threw", error)
+            return JSONObject().put("ok", false).put("error", error.message ?: error.toString())
+        }
+        if (reply.optBoolean("ok")) {
+            Log.i(TAG, "model $id is installed")
+            _progress.value = _progress.value - id
+        } else {
+            Log.e(TAG, "model $id did not download: ${reply.optString("error")}")
+        }
+        return reply
+    }
 
     fun settings(): JSONObject = JSONObject(Native.nativeSettings()).optJSONObject("settings") ?: JSONObject()
 

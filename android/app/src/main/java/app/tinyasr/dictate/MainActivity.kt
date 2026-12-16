@@ -22,6 +22,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -180,7 +187,7 @@ private fun Screen(
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
-        Models(onDownload = { id -> scope.launch { download(id) } })
+        Models(onDownload = { id -> Engine.download(id) })
 
         Text(
             text = "Version ${Engine.version()}",
@@ -191,43 +198,91 @@ private fun Screen(
 }
 
 @Composable
-private fun Models(onDownload: (String) -> Unit) {
-    val models = rememberModels()
+@Composable
+private fun Models(onDownload: suspend (String) -> JSONObject) {
+    val scope = rememberCoroutineScope()
+    var models by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
+    val states = remember { mutableStateMapOf<String, RowState>() }
+    var reload by remember { mutableIntStateOf(0) }
+    val progress by Engine.progress.collectAsStateWithLifecycle()
+    LaunchedEffect(reload) {
+        models = withContext(Dispatchers.IO) { Engine.models() }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         models.forEach { model ->
             val id = model.optString("id")
+            // The language names, from the same catalogue the desktop list uses, with the
+            // file's code kept in the line underneath.
+            val name = model.optString("name", id)
             val installed = model.optBoolean("installed")
             val size = model.optInt("sizeMib")
-            val languages = model.optJSONArray("languages")?.let { array ->
-                (0 until array.length()).joinToString(", ") { array.optString(it) }
-            } ?: ""
+            val state = states[id]
+            val percent = progress[id]?.let { (done, total) ->
+                if (total > 0L) (done * 100L / total).toInt() else null
+            }
+            val label = when {
+                installed -> "$name, installed"
+                state is RowState.Downloading ->
+                    "$name, downloading" + (percent?.let { ", $it percent" } ?: "")
+                state is RowState.Failed -> "$name, download failed"
+                else -> "Download $name, $size mebibytes"
+            }
             OutlinedButton(
-                onClick = { if (!installed) onDownload(id) },
+                onClick = {
+                    if (installed || state is RowState.Downloading) return@OutlinedButton
+                    states[id] = RowState.Downloading(0, 0)
+                    scope.launch {
+                        val reply = onDownload(id)
+                        if (reply.optBoolean("ok")) {
+                            states.remove(id)
+                            reload++
+                        } else {
+                            states[id] = RowState.Failed(reply.optString("error", "unknown error"))
+                        }
+                    }
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .semantics {
-                        contentDescription = if (installed) {
-                            "$id model, $size mebibytes, installed"
-                        } else {
-                            "$id model, $size mebibytes, for $languages, not installed, download"
+                        contentDescription = when {
+                            installed -> "$name, $id, $size mebibytes, installed"
+                            state is RowState.Downloading -> "$name, downloading"
+                            state is RowState.Failed -> "$name, download failed: ${state.reason}"
+                            else -> "Download $name, $id, $size mebibytes"
                         }
                     },
             ) {
-                Text(if (installed) "$id (installed)" else "Download $id ($size MiB)")
+                Text(label)
             }
+            // The code and, when something went wrong, the reason in plain words. A silent
+            // failure here is what made a tap look like it did nothing.
+            Text(
+                text = if (state is RowState.Failed) {
+                    "$id - $size MiB - ${state.reason}"
+                } else {
+                    "$id - $size MiB"
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = if (state is RowState.Failed) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                modifier = Modifier.semantics {
+                    liveRegion = if (state is RowState.Failed) {
+                        LiveRegionMode.Assertive
+                    } else {
+                        LiveRegionMode.Polite
+                    }
+                },
+            )
         }
     }
 }
 
-@Composable
-private fun rememberModels(): List<JSONObject> {
-    val state = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(emptyList<JSONObject>()) }
-    androidx.compose.runtime.LaunchedEffect(Unit) {
-        state.value = withContext(Dispatchers.IO) { Engine.models() }
-    }
-    return state.value
-}
-
-private suspend fun download(id: String) {
-    withContext(Dispatchers.IO) { Engine.download(id) }
+/** What one model's row is doing right now. */
+private sealed interface RowState {
+    data object Idle : RowState
+    data class Downloading(val done: Long, val total: Long) : RowState
+    data class Failed(val reason: String) : RowState
 }

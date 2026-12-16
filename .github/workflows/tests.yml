@@ -230,6 +230,18 @@ jobs:
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml window.xml
             python3 tools/check_android_ui.py window.xml
+            # Tap the first model and see whether a download actually starts. The engine logs
+            # "fetching <url>" to logcat on Android now, so a silent failure cannot hide.
+            python3 tools/tap_model.py window.xml > tap.txt
+            cat tap.txt
+            set -- $(cat tap.txt)
+            adb shell input tap "$1" "$2"
+            sleep 25
+            adb logcat -d -s tinyasr:* > engine-log.txt || true
+            echo "--- engine log:"; cat engine-log.txt
+            echo "--- files the app has written:"
+            adb shell run-as app.tinyasr.dictate ls -l files/tinyasr-dictate || true
+            grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; exit 1; }
             adb logcat -d > logcat.txt || true
 
       - name: Keep what the run showed
@@ -241,3 +253,5 @@ jobs:
             apk/
             window.xml
             logcat.txt
+            engine-log.txt
+            tap.txt

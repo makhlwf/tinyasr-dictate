@@ -124,6 +124,14 @@ fn chord_text(chord: &wx_utils::shortcuts::KeyChord) -> String {
     parts.join("+")
 }
 
+/// The model id out of a list row, which reads "Arabic (ar) - 30 MB - not downloaded".
+fn model_id_of(row: &str) -> String {
+    row.split_once('(')
+        .and_then(|(_, rest)| rest.split_once(')'))
+        .map(|(id, _)| id.to_string())
+        .unwrap_or_default()
+}
+
 fn model_entries(app: &App) -> Vec<String> {
     catalog::MODELS
         .iter()
@@ -137,10 +145,12 @@ fn model_entries(app: &App) -> Vec<String> {
             } else {
                 "not downloaded"
             };
+            // The language names lead, because that is what a person is looking for; the
+            // code stays in brackets so the row still says which file it is.
             format!(
-                "{} - {} - {} MB - {}",
+                "{} ({}) - {} MB - {}",
+                catalog::display_name(model.id),
                 model.id,
-                languages.join(", "),
                 model.size_mib,
                 installed
             )
@@ -261,7 +271,7 @@ fn fill_models(app: &App, models: &CheckListBox) {
     let checked: Vec<String> = (0..models.get_count())
         .filter(|index| models.is_checked(*index))
         .filter_map(|index| models.get_string(index as usize))
-        .map(|row| row.split(' ').next().unwrap_or_default().to_string())
+        .map(|row| model_id_of(&row))
         .collect();
     models.clear();
     for entry in model_entries(app) {
@@ -269,7 +279,7 @@ fn fill_models(app: &App, models: &CheckListBox) {
     }
     for index in 0..models.get_count() {
         if let Some(row) = models.get_string(index as usize) {
-            let id = row.split(' ').next().unwrap_or_default().to_string();
+            let id = model_id_of(&row);
             if checked.iter().any(|c| c == &id) {
                 models.check(index, true);
             }
@@ -669,7 +679,7 @@ fn build(app: App) {
             let chosen: Vec<String> = (0..models.get_count())
                 .filter(|index| models.is_checked(*index))
                 .filter_map(|index| models.get_string(index as usize))
-                .map(|row| row.split(' ').next().unwrap_or_default().to_string())
+                .map(|row| model_id_of(&row))
                 .filter(|id| !id.is_empty())
                 .collect();
             if chosen.is_empty() {

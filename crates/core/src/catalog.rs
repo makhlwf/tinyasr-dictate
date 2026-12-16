@@ -57,6 +57,25 @@ pub const MODELS: &[ModelInfo] = &[
     ModelInfo { id: "zh", size_mib: 36 },
 ];
 
+/// The languages a model file covers, as names: "Arabic", or "English, Russian, Ukrainian".
+///
+/// The id is a set of codes, which is fine for a file name and useless in a menu, so every
+/// front-end asks this instead of showing the id. An unknown id comes back as itself rather
+/// than as an empty string, so a model added upstream still shows something.
+pub fn display_name(model: &str) -> String {
+    let names: Vec<&str> = languages_of(model).iter().map(|l| l.name).collect();
+    if names.is_empty() {
+        return model.to_string();
+    }
+    let mut seen: Vec<&str> = Vec::new();
+    for name in names {
+        if !seen.contains(&name) {
+            seen.push(name);
+        }
+    }
+    seen.join(", ")
+}
+
 pub const LANGUAGES: &[Language] = &[
     Language { code: "am", name: "Amharic", model: "am" },
     Language { code: "ar", name: "Arabic", model: "ar" },
