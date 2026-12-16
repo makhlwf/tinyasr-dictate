@@ -7,13 +7,17 @@ plugins {
 
 android {
     namespace = "app.tinyasr.dictate"
-    // The Compose BOM this build uses needs API 37 to compile against.
+    // The Compose BOM this build uses needs API 37.1 to compile against: material3 1.5.0
+    // asks for 37, and foundation and ui 1.13 ask for the 37.1 minor release.
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "app.tinyasr.dictate"
         minSdk = 26
-        targetSdk = 37
+        // Deliberately behind the compile SDK: raising this opts the app in to new runtime
+        // behavior on devices nobody has tested yet.
+        targetSdk = 36
         versionCode = 1
         versionName = System.getenv("TINYASR_VERSION") ?: "0.1.0"
         // The engine is compiled by cargo-ndk and dropped in as shared libraries.
