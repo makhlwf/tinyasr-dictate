@@ -227,6 +227,8 @@ jobs:
             adb shell pm grant app.tinyasr.dictate android.permission.RECORD_AUDIO || true
             adb shell am start -n app.tinyasr.dictate/.MainActivity
             sleep 10
+            # A real screenshot, so the dark theme is checked in pixels and not by assumption.
+            adb exec-out screencap -p > screen.png
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml window.xml
             python3 tools/check_android_ui.py window.xml
@@ -251,6 +253,7 @@ jobs:
           name: tinyasr-dictate-android-tests
           path: |
             apk/
+            screen.png
             window.xml
             logcat.txt
             engine-log.txt
