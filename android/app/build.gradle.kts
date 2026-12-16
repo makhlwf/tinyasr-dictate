@@ -20,8 +20,20 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = System.getenv("TINYASR_VERSION") ?: "0.1.0"
-        // The engine is compiled by cargo-ndk and dropped in as shared libraries.
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+        // The engine is compiled by cargo-ndk and dropped in as shared libraries. Which
+        // ABIs end up in which APK is decided by the splits block below, not here.
+    }
+
+    // Two APKs, each with one ABI, and no fat universal APK. The published asset is the
+    // arm64-v8a one, which is what every phone this is for runs. x86_64 is built only so
+    // the CI emulator can install the app and dump its accessibility tree.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "x86_64")
+            isUniversalApk = false
+        }
     }
 
     // Declared before buildTypes, because the release type below picks one of these
