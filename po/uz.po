@@ -1,0 +1,347 @@
+# Uzbek translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s belgilandi. Jami belgilandi: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s yuklab olinmadi. Yuklash oynasi ularni sanab beradi."
+
+msgid "%s could not be registered: %s"
+msgstr "%s roʻyxatga olinmadi: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s belgisi olib tashlandi. Jami belgilandi: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Paragraflar va satr uzilishlarini qoʻshish"
+
+msgid "Also copy it to the clipboard"
+msgstr "Shuningdek almashuv buferiga nusxalash"
+
+msgid "Apply settings"
+msgstr "Sozlamalarni qoʻllash"
+
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+msgid "Cancel this, or close this window"
+msgstr "Buni bekor qil yoki bu oynani yop"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Matnga aylantiriladigan audio faylni tanla"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Tezkor tugmani bosib belgila"
+
+msgid "Close"
+msgstr "Yopish"
+
+msgid "Close the window and keep listening"
+msgstr "Oynani yopib, tinglashni davom ettir"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Oynani yopib, tizim patnisida tinglashni davom ettir"
+
+msgid "Copied %s"
+msgstr "%s nusxalandi"
+
+msgid "Dictation"
+msgstr "Diktovka"
+
+msgid "Downloading the %s model…"
+msgstr "%s modeli yuklanmoqda…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "%s modeli yuklanmoqda… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "%s modeli yuklanmoqda… %s / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Tayyor. Bu oynani olib qoʻyish uchun Yopish tugmasini bos."
+
+msgid "Follow the language being spoken"
+msgstr "Gapirilayotgan tilga ergash"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Gapirilayotgan tilga ergash va u oʻzgarsa modelni almashtir"
+
+msgid "Hold %s down to talk."
+msgstr "Gapirish uchun %s ni bosib tur."
+
+msgid "Hotkey %s."
+msgstr "Tezkor tugma %s."
+
+msgid "Hotkey heading"
+msgstr "Sarlavha tezkor tugma"
+
+msgid "Hotkey not changed: %s"
+msgstr "Tezkor tugma oʻzgarmadi: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Tezkor tugma, masalan control alt probel"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Tezkor tugma, masalan ctrl+alt+probel"
+
+msgid "How the hotkey works"
+msgstr "Tezkor tugma qanday ishlaydi"
+
+msgid "How the hotkey works heading"
+msgstr "Sarlavha tezkor tugma qanday ishlaydi"
+
+msgid "Install the checked models"
+msgstr "Belgilangan modellarni oʻrnatish"
+
+msgid "Language"
+msgstr "Til"
+
+msgid "Language heading"
+msgstr "Sarlavha til"
+
+msgid "Language to listen in"
+msgstr "Tinglash tili"
+
+msgid "Loading the %s model…"
+msgstr "%s modeli ochilmoqda…"
+
+msgid "Log"
+msgstr "Jurnal"
+
+msgid "Log heading"
+msgstr "Sarlavha jurnal"
+
+msgid "Log, one line per event"
+msgstr "Jurnal, har bir hodisaga bir satr"
+
+msgid "Models"
+msgstr "Modellar"
+
+msgid "Models heading"
+msgstr "Sarlavha modellar"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modellar. Yuklanadiganlarini belgilash uchun probelni bos"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Hech narsa eshitilmadi. Tezkor tugmani bos va gapir."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Tinglash boshlanganda va tugaganda ohang chalinadi"
+
+msgid "Press %s to start and stop."
+msgstr "Boshlash va toʻxtatish uchun %s ni bos."
+
+msgid "Progress"
+msgstr "Jarayon"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate dasturidan chiqish"
+
+msgid "Ready. %s"
+msgstr "Tayyor. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Tayyor. %s ni bosib turib gapir."
+
+msgid "Ready. Press %s and speak."
+msgstr "Tayyor. %s ni bos va gapir."
+
+msgid "Server port set to %s."
+msgstr "Server porti %s ga oʻrnatildi."
+
+msgid "Server running at %s"
+msgstr "Server %s manzilida ishlayapti"
+
+msgid "Server stopped."
+msgstr "Server toʻxtatildi."
+
+msgid "Start and stop listening"
+msgstr "Tinglashni boshlash va toʻxtatish"
+
+msgid "Starting."
+msgstr "Boshlanmoqda."
+
+msgid "Status"
+msgstr "Holat"
+
+msgid "Status heading"
+msgstr "Sarlavha holat"
+
+msgid "Stopped. %s starts it again."
+msgstr "Toʻxtatildi. %s uni yana boshlaydi."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Bu 1024 va 65535 orasidagi port raqami emas."
+
+msgid "The endpoint is %s"
+msgstr "Manzil: %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Fayl matnga aylantirilmadi. %s"
+
+msgid "The server could not start: %s"
+msgstr "Serverni ishga tushirib boʻlmadi: %s"
+
+msgid "The server did not start."
+msgstr "Server ishga tushmadi."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Server ishlamayapti. Uni Server menyusidan ishga tushir."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Matnni yozib yoki nusxalab boʻlmadi. U jurnalda."
+
+msgid "The text is in %s"
+msgstr "Matn shu yerda: %s"
+
+msgid "Transcribe an audio file"
+msgstr "Audio faylni matnga aylantirish"
+
+msgid "Transcribe an audio file…"
+msgstr "Audio faylni matnga aylantirish…"
+
+msgid "Type the text into the focused window"
+msgstr "Matnni faol oynaga yoz"
+
+msgid "What has happened, newest last"
+msgstr "Nima boʻldi, eng yangisi pastda"
+
+msgid "What is happening now"
+msgstr "Hozir nima boʻlyapti"
+
+msgid "What it hears, as you speak"
+msgstr "Gapirayotganingizda nima eshitadi"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Sarlavha gapirayotganingizda nima eshitadi"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Gapirayotganingizda nima eshitadi. Diktovka paytida strelkalar bilan yuring."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabayt - %s"
+
+msgid "downloaded"
+msgstr "yuklandi"
+
+msgid "not downloaded"
+msgstr "yuklanmagan"
+
+msgid "Follow the computer"
+msgstr "Kompyuterga ergash"
+
+msgid "Use the language the computer is set to"
+msgstr "Kompyuterda oʻrnatilgan tildan foydalan"
+
+msgid "&Interface language"
+msgstr "&Interfeys tili"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Qayta ishga tushirilgandan keyin oyna kompyuter tiliga ergashadi."
+
+msgid "The window will be in %s after a restart."
+msgstr "Qayta ishga tushirilgandan keyin oyna %s tilida boʻladi."
+
+msgid "That language is not in this build."
+msgstr "Bu versiyada bunday til yoʻq."
+
+msgid "The engine did not start"
+msgstr "Dvigatel ishga tushmadi"
+
+msgid "Ready"
+msgstr "Tayyor"
+
+msgid "Language: %s"
+msgstr "Til: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s yuklanmoqda, %s / %s megabayt"
+
+msgid "Status: %s"
+msgstr "Holat: %s"
+
+msgid "Error: %s"
+msgstr "Xato: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Tinglashni toʻxtatib, matnga aylantir"
+
+msgid "Start listening"
+msgstr "Tinglashni boshlash"
+
+msgid "Stop listening"
+msgstr "Tinglashni toʻxtatish"
+
+msgid "Keep dictation running in the background"
+msgstr "Diktovka fonda ishlashda davom etsin"
+
+msgid "Dictate in the background"
+msgstr "Fonda diktovka qil"
+
+msgid "Stop the background dictation"
+msgstr "Fondagi diktovkani toʻxtat"
+
+msgid "Stop background dictation"
+msgstr "Fondagi diktovkani toʻxtat"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Soʻzlar boshqa dasturlarga yozilishi uchun foydalanish imkoniyati sozlamalarini och"
+
+msgid "Allow typing into other apps"
+msgstr "Boshqa dasturlarga yozishga ruxsat ber"
+
+msgid "Live text: %s"
+msgstr "Jonli matn: %s"
+
+msgid "Version %s"
+msgstr "Versiya %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, oʻrnatilgan"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, yuklanmoqda, %s foiz"
+
+msgid "%s, downloading"
+msgstr "%s, yuklanmoqda"
+
+msgid "%s, download failed: %s"
+msgstr "%s, yuklab olish amalga oshmadi: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, oʻrnatilmagan"
+
+msgid "Download"
+msgstr "Yuklab olish"
+
+msgid "%s megabytes"
+msgstr "%s megabayt"
+
+msgid "&File"
+msgstr "&Fayl"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Yordam"
+
+msgid "Press it once to start and once to stop"
+msgstr "Boshlash uchun bir marta, toʻxtatish uchun yana bir marta bos"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Gapirish uchun bosib tur, toʻxtatish uchun qoʻyib yubor"
+
