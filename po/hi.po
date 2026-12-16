@@ -231,8 +231,8 @@ msgstr "शीर्षक जब आप बोलते हैं तब यह
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "जब आप बोलते हैं तब यह क्या सुनता है। श्रुतलेख के समय तीर कुंजियों से देखें।"
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s मेगाबाइट - %s"
 
 msgid "downloaded"
 msgstr "डाउनलोड हुआ"

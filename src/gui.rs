@@ -162,7 +162,9 @@ fn model_entries(app: &App) -> Vec<String> {
             // stays in brackets so the row still says which file it is. The whole row is one
             // translatable sentence, because a language that puts the size first would otherwise
             // get the fragments in the wrong order.
-            t("%s (%s) - %s MB - %s")
+            // "megabytes", not "MB": the row is one sentence a person hears, and a screen reader
+            // reads "MB" as two letters.
+            t("%s (%s) - %s megabytes - %s")
                 .replacen("%s", &catalog::display_name(model.id), 1)
                 .replacen("%s", model.id, 1)
                 .replacen("%s", &model.size_mib.to_string(), 1)

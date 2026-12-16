@@ -231,8 +231,8 @@ msgstr "Fyrirsögn hvað það heyrir þegar þú talar"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Hvað það heyrir þegar þú talar. Farðu með örvum í gegnum það meðan þú ritar."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabæt - %s"
 
 msgid "downloaded"
 msgstr "sótt"

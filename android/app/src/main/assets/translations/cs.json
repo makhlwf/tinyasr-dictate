@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Co slyší, když mluvíte",
   "What it hears, as you speak, heading": "Nadpis co slyší, když mluvíte",
   "What it hears, as you speak. Arrow through it while you dictate.": "Co slyší, když mluvíte. Při diktování procházejte šipkami.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "staženo",
   "not downloaded": "nestaženo",
   "Follow the computer": "Sledovat počítač",
@@ -109,5 +108,6 @@
   "&Server": "&Server",
   "&Help": "&Nápověda",
   "Press it once to start and once to stop": "Stiskněte jednou pro spuštění a jednou pro zastavení",
-  "Hold it down to talk and let go to stop": "Podržte pro mluvení, pusťte pro zastavení"
+  "Hold it down to talk and let go to stop": "Podržte pro mluvení, pusťte pro zastavení",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s megabajtů - %s"
 }

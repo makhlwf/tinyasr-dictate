@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Wat het hoort terwijl je spreekt",
   "What it hears, as you speak, heading": "Kop wat het hoort terwijl je spreekt",
   "What it hears, as you speak. Arrow through it while you dictate.": "Wat het hoort terwijl je spreekt. Blader er met de pijltjes door tijdens het dicteren.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "gedownload",
   "not downloaded": "niet gedownload",
   "Follow the computer": "Volg de computer",
@@ -109,5 +108,6 @@
   "&Server": "&Server",
   "&Help": "&Help",
   "Press it once to start and once to stop": "Eén keer drukken om te starten en één keer om te stoppen",
-  "Hold it down to talk and let go to stop": "Houd ingedrukt om te praten, laat los om te stoppen"
+  "Hold it down to talk and let go to stop": "Houd ingedrukt om te praten, laat los om te stoppen",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s megabyte - %s"
 }

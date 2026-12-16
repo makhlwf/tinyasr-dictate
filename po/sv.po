@@ -231,8 +231,8 @@ msgstr "Rubrik vad den hör medan du talar"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Vad den hör medan du talar. Bläddra med piltangenterna när du dikterar."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabyte - %s"
 
 msgid "downloaded"
 msgstr "hämtad"

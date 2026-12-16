@@ -231,8 +231,8 @@ msgstr "Címsor mit hall, miközben beszélsz"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Mit hall, miközben beszélsz. Diktálás közben lépkedj a nyilakkal."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabájt - %s"
 
 msgid "downloaded"
 msgstr "letöltve"

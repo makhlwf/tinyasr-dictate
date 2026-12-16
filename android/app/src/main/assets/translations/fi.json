@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Mitä se kuulee, kun puhut",
   "What it hears, as you speak, heading": "Otsikko mitä se kuulee, kun puhut",
   "What it hears, as you speak. Arrow through it while you dictate.": "Mitä se kuulee, kun puhut. Selaa nuolilla sanellessasi.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s Mt - %s",
   "downloaded": "ladattu",
   "not downloaded": "ei ladattu",
   "Follow the computer": "Seuraa tietokonetta",
@@ -109,5 +108,6 @@
   "&Server": "&Palvelin",
   "&Help": "&Ohje",
   "Press it once to start and once to stop": "Paina kerran aloittaaksesi ja kerran lopettaaksesi",
-  "Hold it down to talk and let go to stop": "Pidä painettuna puhuaksesi, vapauta lopettaaksesi"
+  "Hold it down to talk and let go to stop": "Pidä painettuna puhuaksesi, vapauta lopettaaksesi",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s megatavua - %s"
 }

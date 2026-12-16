@@ -72,7 +72,6 @@
   "What it hears, as you speak": "ما يسمعه أثناء حديثك",
   "What it hears, as you speak, heading": "عنوان: ما يسمعه أثناء حديثك",
   "What it hears, as you speak. Arrow through it while you dictate.": "ما يسمعه أثناء حديثك. تنقّل بالأسهم أثناء الإملاء.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s ميغابايت - %s",
   "downloaded": "مُنزّل",
   "not downloaded": "غير مُنزّل",
   "Follow the computer": "اتبع لغة الحاسوب",
@@ -109,5 +108,6 @@
   "Hold it down to talk and let go to stop": "أبقِه مضغوطاً للتحدث وأفلته للإيقاف",
   "&File": "&ملف",
   "&Server": "&خادم",
-  "&Help": "&مساعدة"
+  "&Help": "&مساعدة",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s ميغابايت - %s"
 }

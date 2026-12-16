@@ -231,8 +231,8 @@ msgstr "見出し 話している間に聞き取った内容"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "話している間に聞き取った内容。ディクテーション中は矢印キーでたどれます。"
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s（%s）- %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s（%s）- %s メガバイト - %s"
 
 msgid "downloaded"
 msgstr "ダウンロード済み"

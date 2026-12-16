@@ -72,7 +72,6 @@
   "What it hears, as you speak": "話している間に聞き取った内容",
   "What it hears, as you speak, heading": "見出し 話している間に聞き取った内容",
   "What it hears, as you speak. Arrow through it while you dictate.": "話している間に聞き取った内容。ディクテーション中は矢印キーでたどれます。",
-  "%s (%s) - %s MB - %s": "%s（%s）- %s MB - %s",
   "downloaded": "ダウンロード済み",
   "not downloaded": "未ダウンロード",
   "Follow the computer": "コンピューターに合わせる",
@@ -109,5 +108,6 @@
   "&Server": "&サーバー",
   "&Help": "&ヘルプ",
   "Press it once to start and once to stop": "1回押すと開始、もう1回で停止",
-  "Hold it down to talk and let go to stop": "押したまま話し、離すと停止"
+  "Hold it down to talk and let go to stop": "押したまま話し、離すと停止",
+  "%s (%s) - %s megabytes - %s": "%s（%s）- %s メガバイト - %s"
 }

@@ -72,7 +72,6 @@
   "What it hears, as you speak": "Шта чује док говориш",
   "What it hears, as you speak, heading": "Наслов шта чује док говориш",
   "What it hears, as you speak. Arrow through it while you dictate.": "Шта чује док говориш. Листај стрелицама током диктирања.",
-  "%s (%s) - %s MB - %s": "%s (%s) - %s MB - %s",
   "downloaded": "преузето",
   "not downloaded": "није преузето",
   "Follow the computer": "Прати рачунар",
@@ -109,5 +108,6 @@
   "&Server": "&Сервер",
   "&Help": "&Помоћ",
   "Press it once to start and once to stop": "Притисни једном за почетак и још једном за заустављање",
-  "Hold it down to talk and let go to stop": "Држи за говор, пусти за заустављање"
+  "Hold it down to talk and let go to stop": "Држи за говор, пусти за заустављање",
+  "%s (%s) - %s megabytes - %s": "%s (%s) - %s мегабајта - %s"
 }

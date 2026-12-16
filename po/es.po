@@ -231,8 +231,8 @@ msgstr "Encabezado lo que oye mientras hablas"
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Lo que oye mientras hablas. Recórrelo con las flechas mientras dictas."
 
-msgid "%s (%s) - %s MB - %s"
-msgstr "%s (%s) - %s MB - %s"
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabytes - %s"
 
 msgid "downloaded"
 msgstr "descargado"
