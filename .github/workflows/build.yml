@@ -4,9 +4,14 @@ name: build
 # cargo test, no Gradle tests, no emulator. Everything that verifies lives in tests.yml,
 # which runs on pull requests (the merge gate), on demand, and nightly. A tag is allowed to
 # be fast because it can only ship code that already passed tests.yml.
+#
+# It runs on a tag and on request only. It used to run on every push to main as well, and
+# those runs compiled four platforms (including wxWidgets from source) and then attached
+# nothing, because every packaging and release step is gated on a tag. That was the largest
+# single consumer of the account's Actions minutes, and the account's included minutes are
+# spent. A commit on main is covered by tests.yml; a release is a tag.
 on:
   push:
-    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
@@ -373,7 +378,7 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: current
 
