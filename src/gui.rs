@@ -309,6 +309,7 @@ const MENU_SERVER_PORT: i32 = 9012;
 const MENU_SERVER_ADDRESS: i32 = 9013;
 const MENU_TRANSCRIBE: i32 = 9005;
 const MENU_ABOUT: i32 = 9020;
+const MENU_CHECK_UPDATES: i32 = 9030;
 
 /// A small tray picture drawn here rather than shipped as a file: a filled circle with a
 /// white stem, legible at 16 by 16.
@@ -537,6 +538,12 @@ fn build(app: App) {
         .append_item(MENU_SERVER_ADDRESS, "Copy the endpoint address", "Put the endpoint on the clipboard")
         .build();
     let help_menu = Menu::builder()
+        .append_item(
+            MENU_CHECK_UPDATES,
+            "Check for updates",
+            "Ask the releases page whether a newer version exists, and say so either way",
+        )
+        .append_separator()
         .append_item(MENU_ABOUT, "About tinyasr-dictate", "Version and licence")
         .build();
     let menu_bar = MenuBar::builder()
@@ -853,6 +860,10 @@ fn build(app: App) {
                     app.settings().hotkey
                 ));
             }
+            MENU_CHECK_UPDATES => {
+                say(&status, "Checking for updates", Priority::Medium);
+                crate::updater::check(&frame, ship_shape::ui::CheckTrigger::Manual);
+            }
             MENU_QUIT => {
                 app.shutdown();
                 std::process::exit(0);
@@ -1049,4 +1060,6 @@ fn build(app: App) {
 
     frame.show(true);
     frame.centre();
+    // Quiet check on startup, and the window comes forward if an update just relaunched us.
+    crate::updater::after_start(&frame);
 }

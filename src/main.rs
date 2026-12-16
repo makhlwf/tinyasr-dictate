@@ -20,6 +20,9 @@ mod x11;
 #[cfg(target_os = "macos")]
 mod macos;
 
+#[cfg(feature = "gui")]
+mod updater;
+
 use tinyasr_dictate_core::config;
 
 fn main() {

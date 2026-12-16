@@ -212,6 +212,27 @@ jobs:
             echo "Transcription works, and the transcript goes to the clipboard."
           } > macos-notes.txt
 
+      # The updater refuses a file whose signature does not verify, on macOS as everywhere
+      # else, so the disk image needs its .minisig even though the bundle inside is unsigned.
+      - name: Sign the release files
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+        run: |
+          if [ -z "$MINISIGN_SECRET_KEY" ]; then
+            echo "the signing key is missing from the repository secrets"
+            exit 1
+          fi
+          brew install minisign
+          printf '%s' "$MINISIGN_SECRET_KEY" > minisign.key
+          printf 'untrusted comment: tinyasr-dictate release key\n%s' "$MINISIGN_PUBLIC_KEY" > minisign.pub
+          trap 'rm -f minisign.key minisign.pub' EXIT
+          for file in tinyasr-dictate-macos-arm64.dmg tinyasr-dictate-macos-arm64.tar.gz; do
+            minisign -S -s minisign.key -m "$file"
+            if [ ! -f "$file.minisig" ]; then echo "no signature was made for $file"; exit 1; fi
+            minisign -V -p minisign.pub -m "$file"
+          done
+
       - uses: actions/upload-artifact@v7
         with:
           name: tinyasr-dictate-macos-arm64
@@ -226,7 +247,9 @@ jobs:
         with:
           files: |
             tinyasr-dictate-macos-arm64.tar.gz
+            tinyasr-dictate-macos-arm64.tar.gz.minisig
             tinyasr-dictate-macos-arm64.dmg
+            tinyasr-dictate-macos-arm64.dmg.minisig
 
   linux:
     runs-on: ubuntu-latest

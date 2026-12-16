@@ -18,7 +18,7 @@ path = "src/main.rs"
 
 [features]
 default = ["gui"]
-gui = ["dep:wxdragon", "dep:live-region", "dep:wx-utils"]
+gui = ["dep:wxdragon", "dep:live-region", "dep:wx-utils", "dep:ship-shape"]
 
 [dependencies]
 tinyasr-dictate-core = { path = "crates/core" }
@@ -26,6 +26,9 @@ cpal = "0.18"
 wxdragon = { version = "0.9", optional = true }
 live-region = { version = "0.3", optional = true }
 wx-utils = { version = "0.5", optional = true, features = ["shortcuts"] }
+# The updater: GitHub Releases, verified against the project's minisign key before anything
+# is installed. Public releases, so no token is involved.
+ship-shape = { version = "0.6", optional = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 x11rb = { version = "0.13", features = ["xtest"] }
