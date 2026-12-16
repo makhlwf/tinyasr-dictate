@@ -6,6 +6,7 @@ use crate::app::App;
 use crate::catalog;
 use crate::config::{self, Config};
 use crate::engine::{Cmd, Delivery, Ev};
+use live_region::{announce_with_priority, set_live_region, Priority};
 use wxdragon::prelude::{
     Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, Choice, Frame, Gauge, ID_OK, ListBox, Menu,
     MenuBar, MessageDialog, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
@@ -31,6 +32,13 @@ fn code_in(choice: &str) -> Option<String> {
     } else {
         None
     }
+}
+
+/// Put text in the status line and have the screen reader say it. Silence would leave a
+/// blind user guessing whether the hotkey took, so the tone and the speech go together.
+fn say(status: &StaticText, text: &str, priority: Priority) {
+    status.set_label(text);
+    announce_with_priority(*status, text, priority);
 }
 
 fn model_entries(app: &App, marked: &[bool]) -> Vec<String> {
@@ -128,6 +136,7 @@ fn build(app: App) {
         .with_label("Ready. Press the hotkey and speak.")
         .build();
     status.set_accessibility_label("Status");
+    set_live_region(&status);
     root.add(&status_caption, 0, SizerFlag::All, GAP);
     root.add(&status, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
@@ -337,7 +346,7 @@ fn build(app: App) {
                 Err(e) => notes.push(format!("Hotkey not changed: {e}")),
             }
             let message = notes.join(" ");
-            status.set_label(&message);
+            say(&status, &message, Priority::Medium);
             log_box.append_text(&format!("{message}\n"));
         });
     }
@@ -369,7 +378,7 @@ fn build(app: App) {
             } else {
                 format!("{name} unmarked. {count} marked in all.")
             };
-            status.set_label(&note);
+            say(&status, &note, Priority::Medium);
             log_box.append_text(&format!("{note}\n"));
         });
     }
@@ -389,7 +398,7 @@ fn build(app: App) {
                 return;
             }
             let names = chosen.join(", ");
-            status.set_label(&format!("Getting {names}."));
+            say(&status, &format!("Getting {names}."), Priority::Medium);
             log_box.append_text(&format!("installing {names}\n"));
             app.download_models(chosen);
         });
@@ -434,15 +443,23 @@ fn build(app: App) {
     });
 
     match app.apply_hotkey(&settings.hotkey, settings.hotkey_hold) {
-        Ok(hk) => status.set_label(&if settings.hotkey_hold {
-            format!("Ready. Hold {} down and speak.", hk.describe())
-        } else {
-            format!("Ready. Press {} and speak.", hk.describe())
-        }),
-        Err(e) => status.set_label(&format!(
-            "The hotkey {} could not be registered: {e}. Type another one below and press Apply settings.",
-            settings.hotkey
-        )),
+        Ok(hk) => say(
+            &status,
+            &if settings.hotkey_hold {
+                format!("Ready. Hold {} down and speak.", hk.describe())
+            } else {
+                format!("Ready. Press {} and speak.", hk.describe())
+            },
+            Priority::Medium,
+        ),
+        Err(e) => say(
+            &status,
+            &format!(
+                "The hotkey {} could not be registered: {e}. Type another one below and press Apply settings.",
+                settings.hotkey
+            ),
+            Priority::High,
+        ),
     }
 
     {
@@ -520,19 +537,23 @@ fn build(app: App) {
     }
 
     let timer = Timer::new(&frame);
+    let progress_mark = std::rc::Rc::new(std::cell::Cell::new(-1i32));
     {
         let app = app.clone();
         let marked = marked.clone();
+        let progress_mark = progress_mark.clone();
         timer.on_tick(move |_| {
             for event in app.engine.poll() {
                 match event {
-                    Ev::Status(text) => status.set_label(&text),
+                    Ev::Status(text) => say(&status, &text, Priority::Medium),
                     Ev::Listening(now) => {
                         let hotkey_text = app.settings().hotkey;
                         if now {
                             toggle.set_label(&format!("Stop listening ({hotkey_text})"));
+                            say(&status, "Listening.", Priority::Medium);
                         } else {
                             toggle.set_label(&format!("Start listening ({hotkey_text})"));
+                            say(&status, "Stopped.", Priority::Medium);
                         }
                     }
                     Ev::Transcript { text, delivery } => {
@@ -543,9 +564,16 @@ fn build(app: App) {
                         };
                         status.set_label(&format!("{text} ({where_it_went})"));
                         log_box.append_text(&format!("{text}\n"));
+                        // The words are already typed where the user is working, so only
+                        // say something when they went somewhere else or nowhere.
+                        match delivery {
+                            Delivery::Typed => {}
+                            Delivery::Clipboard => say(&status, "Copied to the clipboard.", Priority::High),
+                            Delivery::Nothing => say(&status, "The text was not delivered.", Priority::High),
+                        }
                     }
                     Ev::Error(message) => {
-                        status.set_label(&message);
+                        say(&status, &message, Priority::High);
                         log_box.append_text(&format!("error: {message}\n"));
                     }
                 }
@@ -564,9 +592,24 @@ fn build(app: App) {
                     ),
                 };
                 download_info.set_label(&text);
+                // A blind user hears nothing from a gauge, so the quarter marks are spoken.
+                let quarter = if state.total > 0 {
+                    ((state.done as f64 / state.total as f64) * 4.0).floor() as i32
+                } else {
+                    -1
+                };
+                if !state.finished && quarter > progress_mark.get() && quarter < 4 {
+                    progress_mark.set(quarter);
+                    say(&status, &format!("{}: {} percent.", state.label, quarter * 25), Priority::Low);
+                }
                 if state.finished {
                     if let Some(error) = &state.error {
                         log_box.append_text(&format!("install error: {error}\n"));
+                    }
+                    progress_mark.set(-1);
+                    let finished = app.download_state().map(|state| state.label.clone());
+                    if let Some(label) = finished {
+                        say(&status, &format!("{label} finished."), Priority::Medium);
                     }
                     app.clear_download();
                     gauge.set_value(0);
