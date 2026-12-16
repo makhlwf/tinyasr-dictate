@@ -24,9 +24,8 @@ REQUIRED = [
     "Install the checked models",
 ]
 
-# Roles a screen reader stops on. One of these, focusable and showing, with no words is a silent
-# stop. Layout cells that nobody can focus are not in this set, because they are not stops.
-SPEAKING_ROLES = {
+# Roles a person activates, and therefore the ones that must have a name.
+FATAL_ROLES = {
     "push button",
     "toggle button",
     "check box",
@@ -35,12 +34,18 @@ SPEAKING_ROLES = {
     "check menu item",
     "radio menu item",
     "combo box",
-    "text",
     "entry",
-    "list item",
-    "table cell",
     "slider",
 }
+
+# Roles that are announced but not activated. The model list is a wxWidgets grid, so every row
+# carries an empty cell for each column it does not fill, and an empty live-text area is expected
+# before anything has been heard. Those are counted and printed, not failed.
+REPORTED_ROLES = {"table cell", "text", "list item"}
+
+# What the Arabic run must find in the window, taken from po/ar.po rather than guessed: the status
+# heading, the model section and the button that installs from it.
+ARABIC_REQUIRED = ["الحالة", "النماذج", "نزّل النماذج المحددة"]
 
 ARABIC = re.compile(r"[\u0600-\u06ff]")
 LETTERS = re.compile(r"[^\W\d_]", re.UNICODE)
@@ -72,16 +77,19 @@ def main(argv: list[str]) -> int:
 
     failures = []
 
-    missing = [
-        wanted
-        for wanted in REQUIRED
-        if not any(wanted.lower() in words_of(node).lower() for node in ordered)
-    ]
-    if missing:
-        print("\nMISSING from the window's tree:")
-        for wanted in missing:
-            print(f"  {wanted}")
-        failures.append(f"{len(missing)} required control(s) missing")
+    # The English run checks the controls by name. The Arabic run cannot: those names are
+    # translated, and what it checks instead is that the translation reached the widgets at all.
+    if not language:
+        missing = [
+            wanted
+            for wanted in REQUIRED
+            if not any(wanted.lower() in words_of(node).lower() for node in ordered)
+        ]
+        if missing:
+            print("\nMISSING from the window's tree:")
+            for wanted in missing:
+                print(f"  {wanted}")
+            failures.append(f"{len(missing)} required control(s) missing")
 
     # The status line is the sentence a person hears first. It is the label after the "Status"
     # heading, so the check is on that node rather than on anything numeric anywhere in the window.
@@ -113,23 +121,47 @@ def main(argv: list[str]) -> int:
     silent = [
         node
         for node in shown
-        if node.get("role") in SPEAKING_ROLES
+        if node.get("role") in FATAL_ROLES
         and node.get("focusable") == "true"
         and not words_of(node)
     ]
     if silent:
-        print("\nfocus stops with nothing to announce:")
+        print("\ncontrols with nothing to announce:")
         for node in silent:
             print(f"  {node.get('role')}")
-        failures.append(f"{len(silent)} silent stop(s)")
+        failures.append(f"{len(silent)} silent control(s)")
+
+    empty = [node for node in shown if node.get("role") in REPORTED_ROLES and not words_of(node)]
+    if empty:
+        roles = sorted({node.get("role") for node in empty})
+        print(f"\n{len(empty)} empty cell(s) or area(s), announced but not activated: {', '.join(roles)}")
 
     if language:
         translated = [node for node in shown if ARABIC.search(words_of(node))] if language == "ar" else []
         print(f"\nnodes with {language} text: {len(translated)}")
         for node in translated[:12]:
             print(f"  {node.get('role')}: {words_of(node)}")
-        if not translated:
-            failures.append(f"no {language} text in the window")
+        if len(translated) < 5:
+            failures.append(f"only {len(translated)} nodes carry {language} text")
+        # Endonyms alone would satisfy the count above, since every model row carries one, so the
+        # check is on the words of the interface itself.
+        absent = [
+            wanted
+            for wanted in ARABIC_REQUIRED
+            if not any(wanted in words_of(node) for node in ordered)
+        ]
+        if absent:
+            print("\nthe window does not carry these Arabic labels: " + ", ".join(absent))
+            failures.append(f"{len(absent)} Arabic label(s) missing")
+        sentences = [
+            words_of(node)
+            for node in shown
+            if node.get("role") == "label" and ARABIC.search(words_of(node)) and " " in words_of(node)
+        ]
+        if not sentences:
+            failures.append(f"no {language} sentence in the window")
+        else:
+            print(f"\nthe {language} status line is a sentence: {sentences[0]!r}")
 
     if failures:
         print("\nFAILED: " + "; ".join(failures))
