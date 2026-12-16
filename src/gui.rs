@@ -508,7 +508,7 @@ fn build(app: App) {
 
     {
         let models_for_toggle = models;
-        models.toggled(move |event: CheckListBoxEventData| {
+        models.on_toggled(move |event: CheckListBoxEventData| {
             let Some(index) = event.get_selection() else {
                 return;
             };
