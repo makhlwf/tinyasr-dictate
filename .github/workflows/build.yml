@@ -84,16 +84,19 @@ jobs:
           Expand-Archive minisign.zip -DestinationPath minisign -Force
           $minisign = (Get-ChildItem -Path minisign -Filter minisign.exe -Recurse | Select-Object -First 1).FullName
           $env:MINISIGN_SECRET_KEY | Set-Content -NoNewline -Path minisign.key
+          # minisign wants the public key as a file, not on the command line.
+          "untrusted comment: tinyasr-dictate release key`n$env:MINISIGN_PUBLIC_KEY" | Set-Content -NoNewline -Path minisign.pub
           try {
             foreach ($file in @("tinyasr-dictate_setup.exe", "tinyasr-dictate.zip", "tinyasr-dictate-setup.exe", "tinyasr-dictate-windows-x64.zip")) {
               & $minisign -S -s minisign.key -m $file
               if (-not (Test-Path "$file.minisig")) { throw "no signature was made for $file" }
-              & $minisign -V -p $env:MINISIGN_PUBLIC_KEY -m $file
+              & $minisign -V -p minisign.pub -m $file
               if ($LASTEXITCODE -ne 0) { throw "$file did not verify against the public key" }
             }
           }
           finally {
             Remove-Item minisign.key -ErrorAction SilentlyContinue
+            Remove-Item minisign.pub -ErrorAction SilentlyContinue
           }
 
       - uses: actions/upload-artifact@v4
