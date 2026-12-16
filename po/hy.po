@@ -1,0 +1,347 @@
+# Armenian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s նշված է։ Ընդամենը նշված է՝ %s։"
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s չհաջողվեց ներբեռնել։ Ներբեռնման պատուհանը թվարկում է դրանք։"
+
+msgid "%s could not be registered: %s"
+msgstr "%s չհաջողվեց գրանցել՝ %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s նշումը հանված է։ Ընդամենը նշված է՝ %s։"
+
+msgid "Add paragraphs and line breaks"
+msgstr "Ավելացնել պարբերություններ և տողադարձեր"
+
+msgid "Also copy it to the clipboard"
+msgstr "Նաև պատճենել փոխանակման բուֆեր"
+
+msgid "Apply settings"
+msgstr "Կիրառել կարգավորումները"
+
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+msgid "Cancel this, or close this window"
+msgstr "Չեղարկել սա կամ փակել այս պատուհանը"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Ընտրել աուդիո ֆայլը՝ տեքստի վերածելու համար"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Սահմանել արագ ստեղնը՝ սեղմելով այն"
+
+msgid "Close"
+msgstr "Փակել"
+
+msgid "Close the window and keep listening"
+msgstr "Փակել պատուհանը և շարունակել լսել"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Փակել պատուհանը և շարունակել լսել սիստեմային սկուտեղում"
+
+msgid "Copied %s"
+msgstr "%s-ը պատճենված է"
+
+msgid "Dictation"
+msgstr "Թելադրում"
+
+msgid "Downloading the %s model…"
+msgstr "Ներբեռնվում է %s մոդելը…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Ներբեռնվում է %s մոդելը… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Ներբեռնվում է %s մոդելը… %s / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Ավարտված է։ Սեղմեք Փակել՝ այս պատուհանը հեռացնելու համար։"
+
+msgid "Follow the language being spoken"
+msgstr "Հետևել խոսվող լեզվին"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Հետևել խոսվող լեզվին և փոխել մոդելը, երբ այն փոխվում է"
+
+msgid "Hold %s down to talk."
+msgstr "Խոսելու համար պահեք %s-ը սեղմած։"
+
+msgid "Hotkey %s."
+msgstr "Արագ ստեղն՝ %s։"
+
+msgid "Hotkey heading"
+msgstr "Վերնագիր արագ ստեղն"
+
+msgid "Hotkey not changed: %s"
+msgstr "Արագ ստեղնը չփոխվեց՝ %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Արագ ստեղն, օրինակ՝ control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Արագ ստեղն, օրինակ՝ ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "Ինչպես է աշխատում արագ ստեղնը"
+
+msgid "How the hotkey works heading"
+msgstr "Վերնագիր ինչպես է աշխատում արագ ստեղնը"
+
+msgid "Install the checked models"
+msgstr "Տեղադրել նշված մոդելները"
+
+msgid "Language"
+msgstr "Լեզու"
+
+msgid "Language heading"
+msgstr "Վերնագիր լեզու"
+
+msgid "Language to listen in"
+msgstr "Լսելու լեզու"
+
+msgid "Loading the %s model…"
+msgstr "Բացվում է %s մոդելը…"
+
+msgid "Log"
+msgstr "Մատյան"
+
+msgid "Log heading"
+msgstr "Վերնագիր մատյան"
+
+msgid "Log, one line per event"
+msgstr "Մատյան՝ մեկ տող յուրաքանչյուր իրադարձության համար"
+
+msgid "Models"
+msgstr "Մոդելներ"
+
+msgid "Models heading"
+msgstr "Վերնագիր մոդելներ"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Մոդելներ։ Սեղմեք բացատը՝ ներբեռնվողները նշելու համար"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Ոչինչ չլսվեց։ Սեղմեք արագ ստեղնը և խոսեք։"
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Հնչեցնել ազդանշան լսելու սկզբում և վերջում"
+
+msgid "Press %s to start and stop."
+msgstr "Սկսելու և կանգնեցնելու համար սեղմեք %s։"
+
+msgid "Progress"
+msgstr "Ընթացք"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Փակել tinyasr-dictate-ը"
+
+msgid "Ready. %s"
+msgstr "Պատրաստ է։ %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Պատրաստ է։ Պահեք %s-ը և խոսեք։"
+
+msgid "Ready. Press %s and speak."
+msgstr "Պատրաստ է։ Սեղմեք %s-ը և խոսեք։"
+
+msgid "Server port set to %s."
+msgstr "Սերվերի պորտը սահմանված է %s։"
+
+msgid "Server running at %s"
+msgstr "Սերվերն աշխատում է %s հասցեով"
+
+msgid "Server stopped."
+msgstr "Սերվերը կանգնեցված է։"
+
+msgid "Start and stop listening"
+msgstr "Սկսել և կանգնեցնել լսելը"
+
+msgid "Starting."
+msgstr "Սկսվում է։"
+
+msgid "Status"
+msgstr "Կարգավիճակ"
+
+msgid "Status heading"
+msgstr "Վերնագիր կարգավիճակ"
+
+msgid "Stopped. %s starts it again."
+msgstr "Կանգնեցված է։ %s-ը նորից կսկսի։"
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Սա 1024-ից 65535 միջակայքի պորտի համար չէ։"
+
+msgid "The endpoint is %s"
+msgstr "Հասցեն է՝ %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Ֆայլը չվերածվեց տեքստի։ %s"
+
+msgid "The server could not start: %s"
+msgstr "Սերվերը չհաջողվեց սկսել՝ %s"
+
+msgid "The server did not start."
+msgstr "Սերվերը չսկսվեց։"
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Սերվերը չի աշխատում։ Սկսեք այն Սերվեր ընտրացանկից։"
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Տեքստը չհաջողվեց մուտքագրել կամ պատճենել։ Այն մատյանում է։"
+
+msgid "The text is in %s"
+msgstr "Տեքստը այստեղ է՝ %s"
+
+msgid "Transcribe an audio file"
+msgstr "Աուդիո ֆայլը վերածել տեքստի"
+
+msgid "Transcribe an audio file…"
+msgstr "Աուդիո ֆայլը վերածել տեքստի…"
+
+msgid "Type the text into the focused window"
+msgstr "Մուտքագրել տեքստը ակտիվ պատուհանում"
+
+msgid "What has happened, newest last"
+msgstr "Ինչ է պատահել, ամենանորը ներքևում"
+
+msgid "What is happening now"
+msgstr "Ինչ է կատարվում հիմա"
+
+msgid "What it hears, as you speak"
+msgstr "Ինչ է լսում, մինչ դուք խոսում եք"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Վերնագիր ինչ է լսում, մինչ դուք խոսում եք"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Ինչ է լսում, մինչ դուք խոսում եք։ Թելադրելիս շարժվեք սլաքներով։"
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s մեգաբայթ - %s"
+
+msgid "downloaded"
+msgstr "ներբեռնված է"
+
+msgid "not downloaded"
+msgstr "ներբեռնված չէ"
+
+msgid "Follow the computer"
+msgstr "Հետևել համակարգչին"
+
+msgid "Use the language the computer is set to"
+msgstr "Օգտագործել համակարգչում սահմանված լեզուն"
+
+msgid "&Interface language"
+msgstr "&Միջերեսի լեզու"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Վերագործարկումից հետո պատուհանը կհետևի համակարգչի լեզվին։"
+
+msgid "The window will be in %s after a restart."
+msgstr "Վերագործարկումից հետո պատուհանը կլինի %s լեզվով։"
+
+msgid "That language is not in this build."
+msgstr "Այդ լեզուն այս տարբերակում չկա։"
+
+msgid "The engine did not start"
+msgstr "Շարժիչը չսկսվեց"
+
+msgid "Ready"
+msgstr "Պատրաստ է"
+
+msgid "Language: %s"
+msgstr "Լեզու՝ %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Ներբեռնվում է %s, %s / %s մեգաբայթ"
+
+msgid "Status: %s"
+msgstr "Կարգավիճակ՝ %s"
+
+msgid "Error: %s"
+msgstr "Սխալ՝ %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Կանգնեցնել լսելը և վերածել տեքստի"
+
+msgid "Start listening"
+msgstr "Սկսել լսել"
+
+msgid "Stop listening"
+msgstr "Դադարեցնել լսելը"
+
+msgid "Keep dictation running in the background"
+msgstr "Թողնել թելադրումը աշխատի ֆոնում"
+
+msgid "Dictate in the background"
+msgstr "Թելադրել ֆոնում"
+
+msgid "Stop the background dictation"
+msgstr "Կանգնեցնել ֆոնային թելադրումը"
+
+msgid "Stop background dictation"
+msgstr "Կանգնեցնել ֆոնային թելադրումը"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Բացել հասանելիության կարգավորումները, որ բառերը մուտքագրվեն այլ ծրագրերում"
+
+msgid "Allow typing into other apps"
+msgstr "Թույլատրել մուտքագրել այլ ծրագրերում"
+
+msgid "Live text: %s"
+msgstr "Ուղիղ տեքստ՝ %s"
+
+msgid "Version %s"
+msgstr "Տարբերակ %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, տեղադրված է"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, ներբեռնվում է, %s տոկոս"
+
+msgid "%s, downloading"
+msgstr "%s, ներբեռնվում է"
+
+msgid "%s, download failed: %s"
+msgstr "%s, ներբեռնումը ձախողվեց՝ %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, տեղադրված չէ"
+
+msgid "Download"
+msgstr "Ներբեռնել"
+
+msgid "%s megabytes"
+msgstr "%s մեգաբայթ"
+
+msgid "&File"
+msgstr "&Ֆայլ"
+
+msgid "&Server"
+msgstr "&Սերվեր"
+
+msgid "&Help"
+msgstr "&Օգնություն"
+
+msgid "Press it once to start and once to stop"
+msgstr "Սկսելու համար սեղմեք մեկ անգամ, կանգնեցնելու համար՝ ևս մեկ անգամ"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Խոսելու համար պահեք սեղմած, կանգնեցնելու համար բաց թողեք"
+
