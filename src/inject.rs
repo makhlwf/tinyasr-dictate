@@ -118,6 +118,14 @@ mod platform {
 mod platform {
     use super::Tone;
 
+    /// On Linux the keystrokes go through X11's test extension; macOS has no implementation
+    /// yet, so it answers false and the transcript goes to the clipboard.
+    #[cfg(target_os = "linux")]
+    pub fn type_text(text: &str) -> bool {
+        crate::x11::type_text(text)
+    }
+
+    #[cfg(not(target_os = "linux"))]
     pub fn type_text(_text: &str) -> bool {
         false
     }

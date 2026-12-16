@@ -15,6 +15,8 @@ mod gui;
 mod hotkey;
 mod inject;
 mod platform;
+#[cfg(target_os = "linux")]
+mod x11;
 
 use tinyasr_dictate_core::config;
 
@@ -25,6 +27,9 @@ fn main() {
         "diagnostics go to {}",
         diag::directory().display()
     ));
+    #[cfg(target_os = "linux")]
+    config::log(x11::session_note());
+
     let app = app::App::new();
 
     #[cfg(feature = "gui")]

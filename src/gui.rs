@@ -337,9 +337,14 @@ fn build(app: App) {
 
     let status_caption = StaticText::builder(&panel).with_label("Status").build();
     status_caption.set_accessibility_label("Status heading");
-    let status = StaticText::builder(&panel)
-        .with_label("Ready. Press the hotkey and speak.")
-        .build();
+    // On Linux the session type decides what is possible, so it is said up front rather
+    // than discovered when a keystroke goes nowhere.
+    #[cfg(target_os = "linux")]
+    let ready = format!("Ready. {}", crate::x11::session_note());
+    #[cfg(not(target_os = "linux"))]
+    let ready = "Ready. Press the hotkey and speak.".to_string();
+
+    let status = StaticText::builder(&panel).with_label(&ready).build();
     status.set_accessibility_label("Status");
     set_live_region(&status);
     root.add(&status_caption, 0, SizerFlag::All, GAP);
