@@ -155,12 +155,11 @@ jobs:
   # separate jobs rather than a matrix because each one packages differently, and because a
   # broken macOS build must not stop the Windows release from going out.
   #
-  # The macOS job only runs when it is asked for: on a private repository macOS runners come
-  # out of a separate paid allowance, so a push must not spend it by accident. Turn it on
-  # either with the repository variable BUILD_MACOS=true, or for a single run with the
-  # "Build the macOS app as well" box in the workflow dispatch form. See the README.
+  # The repository is public, so the macOS runner is free like the others and this job runs
+  # on every tag. The repository variable BUILD_MACOS=false is the off switch if that ever
+  # needs to stop, and the dispatch form can still ask for it by hand.
   macos:
-    if: vars.BUILD_MACOS == 'true' || inputs.macos == true
+    if: vars.BUILD_MACOS != 'false'
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v7

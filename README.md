@@ -114,21 +114,16 @@ GitHub Actions does two different jobs, on purpose:
 The Android APK in a release is arm64-v8a only. The emulator's x86_64 build exists only
 inside the test job and is never attached to a release.
 
-### Turning the macOS build on
+### The macOS build
 
-The macOS job is in the workflow, complete, but it does not run on its own. macOS
-runners on a private repository are billed separately from the Linux and Windows
-allowance, so a push must not spend them by accident. To enable it:
+The repository is public, so GitHub does not charge for the macOS runner and the macOS job
+runs on every tag and in every test run. It is unsigned: without an Apple Developer
+certificate Gatekeeper refuses it until the user allows it once in System Settings, Privacy
+and Security, and the job writes that into `macos-notes.txt` beside the download.
 
-1. Make sure the account has macOS runner minutes available (Settings, Billing, or an
-   Actions spending limit that covers them).
-2. Either set the repository variable `BUILD_MACOS` to `true` (Settings, Secrets and
-   variables, Actions, Variables), or tick "Build the macOS app as well" when starting
-   the workflow by hand from the Actions tab.
-
-Until then the job is skipped, not cancelled, and Windows and Linux carry on. The macOS
-build is unsigned: without an Apple Developer certificate Gatekeeper will refuse it
-until the user allows it once in System Settings, Privacy and Security.
+If it ever needs to stop, set the repository variable `BUILD_MACOS` to `false`
+(Settings, Secrets and variables, Actions, Variables); the job is skipped, not cancelled,
+and Windows, Linux and Android carry on.
 
 ## Licence
 

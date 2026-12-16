@@ -111,11 +111,10 @@ jobs:
       - name: Type-check every module
         run: cargo check --workspace --all-targets
 
-  # Off by default for the same reason the macOS build is: on a private repository these
-  # minutes come out of a separate allowance.
+  # Free on a public repository, so it runs with the rest. BUILD_MACOS=false turns it off.
   check-macos:
     name: type-check on macOS
-    if: vars.BUILD_MACOS == 'true' || inputs.macos == true
+    if: vars.BUILD_MACOS != 'false'
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v7
