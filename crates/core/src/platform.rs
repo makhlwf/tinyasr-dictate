@@ -15,8 +15,10 @@ pub enum Tone {
     Error,
 }
 
-/// An open microphone. Dropping it stops the recording.
-pub trait Capture: Send {}
+/// An open microphone. Dropping it stops the recording. Not `Send`: a platform's audio
+/// stream is not necessarily safe to move between threads, and it never has to be, because
+/// the engine opens it, uses it and drops it on its own thread.
+pub trait Capture {}
 
 /// The machine, as the engine needs it.
 pub trait Platform: Send + Sync {

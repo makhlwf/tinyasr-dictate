@@ -124,8 +124,14 @@ mod platform {
 
     /// wxWidgets owns the clipboard on macOS and Linux, so the same text lands where the
     /// user expects it without a second copy of the platform's clipboard rules.
+    #[cfg(feature = "gui")]
     pub fn copy_to_clipboard(text: &str) -> bool {
         wxdragon::clipboard::Clipboard::get().set_text(text)
+    }
+
+    #[cfg(not(feature = "gui"))]
+    pub fn copy_to_clipboard(_text: &str) -> bool {
+        false
     }
 
     pub fn foreground_is_ours() -> bool {
