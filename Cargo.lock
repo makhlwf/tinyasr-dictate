@@ -1838,6 +1838,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "tinyasr-dictate-android"
+version = "0.1.0"
+dependencies = [
+ "jni",
+ "serde_json",
+ "tinyasr-dictate-core",
+]
+
+[[package]]
 name = "tinyasr-dictate-core"
 version = "0.1.0"
 dependencies = [

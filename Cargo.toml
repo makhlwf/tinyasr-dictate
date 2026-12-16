@@ -10,7 +10,7 @@ repository = "https://github.com/makhlwf/tinyasr-dictate"
 # The desktop front-end lives here; everything that is not a window is in crates/core,
 # so a phone app can use the same engine without wxWidgets or Win32 anywhere near it.
 [workspace]
-members = ["crates/core"]
+members = ["crates/core", "crates/android"]
 
 [[bin]]
 name = "tinyasr-dictate"

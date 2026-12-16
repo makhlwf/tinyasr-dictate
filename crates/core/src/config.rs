@@ -69,6 +69,17 @@ impl Config {
         }
     }
 
+    /// Change only the fields the given JSON mentions, so a phone or a window can send one
+    /// switch without having to send the whole settings object back.
+    pub fn apply_json(&mut self, patch: &serde_json::Value) -> Result<(), String> {
+        let mut merged = serde_json::to_value(&*self)
+            .map_err(|e| format!("the settings could not be read: {e}"))?;
+        merge_json(&mut merged, patch);
+        *self = serde_json::from_value(merged)
+            .map_err(|e| format!("that change does not fit the settings: {e}"))?;
+        Ok(())
+    }
+
     pub fn save(&self) {
         let path = Self::path();
         if let Some(dir) = path.parent() {
@@ -86,7 +97,20 @@ impl Config {
 }
 
 /// `%LOCALAPPDATA%\tinyasr-dictate`, or a folder beside the executable if that is unset.
+static DATA_DIR: Mutex<Option<PathBuf>> = Mutex::new(None);
+
+/// Where this app keeps its files. A front-end that knows better than the environment (a
+/// phone, where there is no LOCALAPPDATA) says so once, before anything else asks.
+pub fn set_data_dir(dir: PathBuf) {
+    if let Ok(mut slot) = DATA_DIR.lock() {
+        *slot = Some(dir);
+    }
+}
+
 pub fn data_dir() -> PathBuf {
+    if let Some(dir) = DATA_DIR.lock().ok().and_then(|slot| slot.clone()) {
+        return dir;
+    }
     if let Ok(base) = std::env::var("LOCALAPPDATA") {
         return PathBuf::from(base).join(APP_NAME);
     }
@@ -98,6 +122,22 @@ pub fn data_dir() -> PathBuf {
         .and_then(|p| p.parent().map(|p| p.to_path_buf()))
         .unwrap_or_else(|| PathBuf::from("."))
         .join(APP_NAME)
+}
+
+fn merge_json(base: &mut serde_json::Value, patch: &serde_json::Value) {
+    match (base, patch) {
+        (serde_json::Value::Object(base), serde_json::Value::Object(patch)) => {
+            for (key, value) in patch {
+                match base.get_mut(key) {
+                    Some(existing) => merge_json(existing, value),
+                    None => {
+                        base.insert(key.clone(), value.clone());
+                    }
+                }
+            }
+        }
+        (base, patch) => *base = patch.clone(),
+    }
 }
 
 pub fn models_dir() -> PathBuf {
