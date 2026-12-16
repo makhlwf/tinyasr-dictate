@@ -1,0 +1,332 @@
+# Indonesian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s dicentang. %s dicentang seluruhnya."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s tidak dapat diunduh. Jendela unduhan mencantumkannya."
+
+msgid "%s could not be registered: %s"
+msgstr "%s tidak dapat didaftarkan: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s tidak dicentang. %s dicentang seluruhnya."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Tambahkan paragraf dan pemisah baris"
+
+msgid "Also copy it to the clipboard"
+msgstr "Salin juga ke papan klip"
+
+msgid "Apply settings"
+msgstr "Terapkan pengaturan"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Cancel this, or close this window"
+msgstr "Batalkan ini, atau tutup jendela ini"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Pilih berkas audio untuk ditranskripsikan"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Pilih pintasan dengan menekannya"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Close the window and keep listening"
+msgstr "Tutup jendela dan terus mendengarkan"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Tutup jendela dan terus mendengarkan di baki sistem"
+
+msgid "Copied %s"
+msgstr "%s disalin"
+
+msgid "Dictation"
+msgstr "Dikte"
+
+msgid "Downloading the %s model…"
+msgstr "Mengunduh model %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Mengunduh model %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Mengunduh model %s… %s dari %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Selesai. Tekan Tutup untuk menyingkirkan jendela ini."
+
+msgid "Follow the language being spoken"
+msgstr "Ikuti bahasa yang sedang diucapkan"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Ikuti bahasa yang sedang diucapkan, dan ganti model saat bahasanya berubah"
+
+msgid "Hold %s down to talk."
+msgstr "Tahan %s untuk berbicara."
+
+msgid "Hotkey %s."
+msgstr "Pintasan %s."
+
+msgid "Hotkey heading"
+msgstr "Judul pintasan"
+
+msgid "Hotkey not changed: %s"
+msgstr "Pintasan tidak berubah: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Pintasan, misalnya control alt spasi"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Pintasan, misalnya ctrl+alt+spasi"
+
+msgid "How the hotkey works"
+msgstr "Cara kerja pintasan"
+
+msgid "How the hotkey works heading"
+msgstr "Judul cara kerja pintasan"
+
+msgid "Install the checked models"
+msgstr "Pasang model yang dicentang"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Language heading"
+msgstr "Judul bahasa"
+
+msgid "Language to listen in"
+msgstr "Bahasa untuk mendengarkan"
+
+msgid "Loading the %s model…"
+msgstr "Memuat model %s…"
+
+msgid "Log"
+msgstr "Log"
+
+msgid "Log heading"
+msgstr "Judul log"
+
+msgid "Log, one line per event"
+msgstr "Log, satu baris per peristiwa"
+
+msgid "Models"
+msgstr "Model"
+
+msgid "Models heading"
+msgstr "Judul model"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Model. Tekan spasi untuk mencentang yang akan diunduh"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Tidak ada yang terdengar. Tekan pintasan dan bicara."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Mainkan nada saat mendengarkan mulai dan berhenti"
+
+msgid "Press %s to start and stop."
+msgstr "Tekan %s untuk mulai dan berhenti."
+
+msgid "Progress"
+msgstr "Kemajuan"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Keluar dari tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Siap. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Siap. Tahan %s dan bicara."
+
+msgid "Ready. Press %s and speak."
+msgstr "Siap. Tekan %s dan bicara."
+
+msgid "Server port set to %s."
+msgstr "Port server diatur ke %s."
+
+msgid "Server running at %s"
+msgstr "Server berjalan di %s"
+
+msgid "Server stopped."
+msgstr "Server dihentikan."
+
+msgid "Start and stop listening"
+msgstr "Mulai dan hentikan mendengarkan"
+
+msgid "Starting."
+msgstr "Memulai."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status heading"
+msgstr "Judul status"
+
+msgid "Stopped. %s starts it again."
+msgstr "Berhenti. %s memulainya lagi."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Itu bukan nomor port antara 1024 dan 65535."
+
+msgid "The endpoint is %s"
+msgstr "Alamatnya %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Berkas tidak ditranskripsikan. %s"
+
+msgid "The server could not start: %s"
+msgstr "Server tidak dapat dimulai: %s"
+
+msgid "The server did not start."
+msgstr "Server tidak mulai."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Server tidak berjalan. Mulai dari menu Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Teks tidak dapat diketik atau disalin. Ada di log."
+
+msgid "The text is in %s"
+msgstr "Teks ada di %s"
+
+msgid "Transcribe an audio file"
+msgstr "Transkripsikan berkas audio"
+
+msgid "Transcribe an audio file…"
+msgstr "Transkripsikan berkas audio…"
+
+msgid "Type the text into the focused window"
+msgstr "Ketik teks ke jendela aktif"
+
+msgid "What has happened, newest last"
+msgstr "Apa yang terjadi, terbaru di bawah"
+
+msgid "What is happening now"
+msgstr "Apa yang terjadi sekarang"
+
+msgid "What it hears, as you speak"
+msgstr "Apa yang didengarnya saat Anda berbicara"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Judul apa yang didengarnya saat Anda berbicara"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Apa yang didengarnya saat Anda berbicara. Telusuri dengan tombol panah saat mendikte."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "terunduh"
+
+msgid "not downloaded"
+msgstr "belum diunduh"
+
+msgid "Follow the computer"
+msgstr "Ikuti komputer"
+
+msgid "Use the language the computer is set to"
+msgstr "Gunakan bahasa yang diatur di komputer"
+
+msgid "&Interface language"
+msgstr "&Bahasa antarmuka"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Setelah dimulai ulang, jendela mengikuti bahasa komputer."
+
+msgid "The window will be in %s after a restart."
+msgstr "Setelah dimulai ulang, jendela memakai %s."
+
+msgid "That language is not in this build."
+msgstr "Bahasa itu tidak ada di versi ini."
+
+msgid "The engine did not start"
+msgstr "Mesin tidak mulai"
+
+msgid "Ready"
+msgstr "Siap"
+
+msgid "Language: %s"
+msgstr "Bahasa: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Mengunduh %s, %s dari %s megabita"
+
+msgid "Status: %s"
+msgstr "Status: %s"
+
+msgid "Error: %s"
+msgstr "Kesalahan: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Hentikan mendengarkan dan transkripsikan"
+
+msgid "Start listening"
+msgstr "Mulai mendengarkan"
+
+msgid "Stop listening"
+msgstr "Berhenti mendengarkan"
+
+msgid "Keep dictation running in the background"
+msgstr "Biarkan dikte berjalan di latar belakang"
+
+msgid "Dictate in the background"
+msgstr "Dikte di latar belakang"
+
+msgid "Stop the background dictation"
+msgstr "Hentikan dikte latar belakang"
+
+msgid "Stop background dictation"
+msgstr "Hentikan dikte latar belakang"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Buka pengaturan aksesibilitas agar kata-kata dapat diketik ke aplikasi lain"
+
+msgid "Allow typing into other apps"
+msgstr "Izinkan mengetik ke aplikasi lain"
+
+msgid "Live text: %s"
+msgstr "Teks langsung: %s"
+
+msgid "Version %s"
+msgstr "Versi %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, terpasang"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, mengunduh, %s persen"
+
+msgid "%s, downloading"
+msgstr "%s, mengunduh"
+
+msgid "%s, download failed: %s"
+msgstr "%s, unduhan gagal: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, belum terpasang"
+
+msgid "Download"
+msgstr "Unduh"
+
+msgid "%s megabytes"
+msgstr "%s megabita"
+
