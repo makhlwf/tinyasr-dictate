@@ -9,16 +9,29 @@ This runs without gettext installed, which matters because the sandbox that writ
 has no xgettext: the msgids are read straight out of the source.
 """
 import glob
+import json
+import os
 import re
 import sys
 
 
 def source_strings() -> dict[str, str]:
+    """Every string the app asks for, desktop and phone.
+
+    The desktop calls t(), the phone calls Strings.t(); both read the same catalogs, so both
+    have to be in the same check.
+    """
     found: dict[str, str] = {}
-    for path in sorted(glob.glob("src/*.rs") + glob.glob("crates/core/src/*.rs")):
-        text = open(path, encoding="utf-8").read()
-        for match in re.finditer(r'\bt\(\s*"((?:[^"\\]|\\.)*)"\s*\)', text):
-            found.setdefault(match.group(1), path)
+    patterns = [
+        (r'\bt\(\s*"((?:[^"\\]|\\.)*)"', "src/*.rs"),
+        (r'\bt\(\s*"((?:[^"\\]|\\.)*)"', "crates/core/src/*.rs"),
+        (r'Strings\.t\(\s*"((?:[^"\\]|\\.)*)"', "android/app/src/main/java/app/tinyasr/dictate/*.kt"),
+    ]
+    for pattern, glob_pattern in patterns:
+        for path in sorted(glob.glob(glob_pattern)):
+            text = open(path, encoding="utf-8").read()
+            for match in re.finditer(pattern, text):
+                found.setdefault(match.group(1), path)
     return found
 
 
@@ -65,6 +78,21 @@ def main() -> int:
         missing = [msgid for msgid in strings if msgid not in {m for m, _ in entries}]
         if missing:
             print(f"  {len(missing)} string(s) in the source with no entry here")
+            for msgid in missing:
+                print(f"    {msgid!r}")
+
+        # The phone reads the catalogs as JSON from its assets. Those files are generated from
+        # these catalogs, so a mismatch means the phone and the window disagree.
+        language = os.path.basename(path)[:-3]
+        asset = f"android/app/src/main/assets/translations/{language}.json"
+        if os.path.exists(asset):
+            phone = json.load(open(asset, encoding="utf-8"))
+            window = {m: t for m, t in entries if t}
+            if phone != window:
+                print(f"  {asset} does not match this catalog")
+                problems += 1
+        else:
+            print(f"  no phone asset at {asset}")
     if problems:
         print(f"\n{problems} problem(s)")
         return 1

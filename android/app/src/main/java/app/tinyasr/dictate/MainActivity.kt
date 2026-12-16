@@ -137,7 +137,7 @@ private fun Screen(
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics {
                 heading()
-                contentDescription = "Status: ${state.status}"
+                contentDescription = Strings.t("Status: %s", state.status)
             },
         )
 
@@ -147,7 +147,7 @@ private fun Screen(
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.semantics {
                     liveRegion = LiveRegionMode.Assertive
-                    contentDescription = "Error: $message"
+                    contentDescription = Strings.t("Error: %s", message)
                 },
             )
         }
@@ -158,25 +158,29 @@ private fun Screen(
                 .fillMaxWidth()
                 .semantics {
                     contentDescription =
-                        if (state.listening) "Stop listening and transcribe" else "Start listening"
+                        if (state.listening) {
+                            Strings.t("Stop listening and transcribe")
+                        } else {
+                            Strings.t("Start listening")
+                        }
                 },
         ) {
-            Text(if (state.listening) "Stop listening" else "Start listening")
+            Text(if (state.listening) Strings.t("Stop listening") else Strings.t("Start listening"))
         }
 
         Button(
             onClick = onStart,
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { contentDescription = "Keep dictation running in the background" },
-        ) { Text("Dictate in the background") }
+                .semantics { contentDescription = Strings.t("Keep dictation running in the background") },
+        ) { Text(Strings.t("Dictate in the background")) }
 
         OutlinedButton(
             onClick = onStop,
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { contentDescription = "Stop the background dictation" },
-        ) { Text("Stop background dictation") }
+                .semantics { contentDescription = Strings.t("Stop the background dictation") },
+        ) { Text(Strings.t("Stop background dictation")) }
 
         OutlinedButton(
             onClick = onAccessibility,
@@ -184,12 +188,12 @@ private fun Screen(
                 .fillMaxWidth()
                 .semantics {
                     contentDescription =
-                        "Open Accessibility settings so the words can be typed into other apps"
+                        Strings.t("Open Accessibility settings so the words can be typed into other apps")
                 },
-        ) { Text("Allow typing into other apps") }
+        ) { Text(Strings.t("Allow typing into other apps")) }
 
         Text(
-            text = "What it hears, as you speak",
+            text = Strings.t("What it hears, as you speak"),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
@@ -199,21 +203,21 @@ private fun Screen(
                 .fillMaxWidth()
                 .semantics {
                     liveRegion = LiveRegionMode.Polite
-                    contentDescription = "Live text: ${state.live}"
+                    contentDescription = Strings.t("Live text: %s", state.live)
                 },
         )
 
         Text(
-            text = "Models",
+            text = Strings.t("Models"),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
         Models(onDownload = { id -> Engine.download(id) })
 
         Text(
-            text = "Version ${Engine.version()}",
+            text = Strings.t("Version %s", Engine.version()),
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.semantics { contentDescription = "Version ${Engine.version()}" },
+            modifier = Modifier.semantics { contentDescription = Strings.t("Version %s", Engine.version()) },
         )
     }
 }
@@ -241,11 +245,13 @@ private fun Models(onDownload: suspend (String) -> JSONObject) {
             }
             // One clean sentence per row, and the button says only what it does.
             val spoken = when {
-                installed -> "$name, ${spokenSize(size)}, installed"
-                state is RowState.Downloading ->
-                    "$name, downloading" + (percent?.let { ", $it percent" } ?: "")
-                state is RowState.Failed -> "$name, download failed: ${state.reason}"
-                else -> "$name, ${spokenSize(size)}, not installed"
+                installed -> Strings.t("%s, %s, installed", name, spokenSize(size))
+                state is RowState.Downloading -> percent?.let {
+                    Strings.t("%s, downloading, %s percent", name, it.toString())
+                } ?: Strings.t("%s, downloading", name)
+                state is RowState.Failed ->
+                    Strings.t("%s, download failed: %s", name, state.reason)
+                else -> Strings.t("%s, %s, not installed", name, spokenSize(size))
             }
             Text(
                 text = spoken,
@@ -292,7 +298,7 @@ private fun Models(onDownload: suspend (String) -> JSONObject) {
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Download")
+                    Text(Strings.t("Download"))
                 }
             }
         }
@@ -300,7 +306,7 @@ private fun Models(onDownload: suspend (String) -> JSONObject) {
 }
 
 /// "30 megabytes": the spoken form. The visible detail line keeps the exact MiB.
-private fun spokenSize(mib: Int): String = "$mib megabytes"
+private fun spokenSize(mib: Int): String = Strings.t("%s megabytes", mib.toString())
 
 /** What one model's row is doing right now. */
 private sealed interface RowState {
