@@ -293,8 +293,10 @@ jobs:
             # The tree checks come first: they are the ones that can pass today, and their output
             # is worth having even when the download assertion below fails.
             python3 tools/check_android_ui.py window.xml
+            # --settled also requires the status line to have stopped saying it is downloading
+            # and a row to say installed, so the line a screen reader hears first cannot regress.
             echo "--- the tree after the tap:"
-            python3 tools/check_android_ui.py window-after.xml
+            python3 tools/check_android_ui.py window-after.xml --settled
             # One line, not a multi-line if: each line here is its own sh -c, so the `then` body
             # and the `fi` arrived as separate shells and the job died with "Syntax error: end of
             # file unexpected (expecting fi)" on a healthy run.

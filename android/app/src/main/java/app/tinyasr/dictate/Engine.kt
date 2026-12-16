@@ -111,13 +111,25 @@ object Engine {
                         val done = pair.getOrNull(0)?.toLongOrNull() ?: 0L
                         val total = pair.getOrNull(1)?.toLongOrNull() ?: 0L
                         _progress.value = _progress.value + (parts[1] to (done to total))
+                        // The last note means the model is in place. The line must stop saying
+                        // it is downloading then: TalkBack reads it first, and a line left on
+                        // "Downloading" sounds like the download never finished.
+                        val settled = total > 0 && done >= total
                         state = state.copy(
-                            status = Strings.t(
-                                "Downloading %s, %s of %s megabytes",
-                                languageName(parts[1]),
-                                (done / 1_000_000).toString(),
-                                (total / 1_000_000).toString(),
-                            ),
+                            status = if (settled) {
+                                Strings.t(
+                                    "%s, %s, installed",
+                                    languageName(parts[1]),
+                                    spokenSize(total / 1_000_000),
+                                )
+                            } else {
+                                Strings.t(
+                                    "Downloading %s, %s of %s megabytes",
+                                    languageName(parts[1]),
+                                    (done / 1_000_000).toString(),
+                                    (total / 1_000_000).toString(),
+                                )
+                            },
                         )
                     } else {
                         state = state.copy(status = text)
@@ -190,3 +202,6 @@ object Engine {
 
     fun version(): String = JSONObject(Native.nativeVersion()).optString("version", "?")
 }
+
+/// "35 megabytes": the spoken form of a size, the same words the model row uses.
+private fun spokenSize(mib: Long): String = Strings.t("%s megabytes", mib.toString())
