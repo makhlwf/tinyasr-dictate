@@ -151,7 +151,7 @@ fn dictate(
 
     // The language identifier, when following the spoken language is on. Anything wrong with
     // it only turns the feature off for this utterance; dictation carries on as it was.
-    let mut lid = if config.auto_language {
+    let lid = if config.auto_language {
         let loaded = store.lid_path().and_then(|path| {
             std::fs::read(&path).map_err(|e| format!("the language identifier could not be read: {e}"))
         });

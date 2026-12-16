@@ -12,6 +12,7 @@ mod audio;
 mod audiofile;
 mod catalog;
 mod config;
+mod diag;
 mod engine;
 #[cfg(feature = "gui")]
 mod gui;
@@ -23,11 +24,20 @@ mod server;
 mod wav;
 
 fn main() {
+    diag::install();
     config::log("tinyasr-dictate starting");
+    diag::note(&format!(
+        "diagnostics go to {}",
+        diag::directory().display()
+    ));
     let app = app::App::new();
 
     #[cfg(feature = "gui")]
-    gui::run(app);
+    {
+        gui::run(app);
+        // Reaching here means the event loop ended, which is worth knowing about.
+        diag::note("the window loop returned; the process is ending");
+    }
 
     #[cfg(not(feature = "gui"))]
     {

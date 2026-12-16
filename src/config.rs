@@ -107,6 +107,15 @@ pub fn models_dir() -> PathBuf {
 static LOG_LOCK: Mutex<()> = Mutex::new(());
 
 /// Append one line to the log file. Never panics: logging must not take the app down.
+/// The time as a fixed-width stamp, for log lines that must line up in a file.
+pub fn stamp() -> String {
+    let seconds = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    format!("{seconds}.{:03}", SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.subsec_millis()).unwrap_or(0))
+}
+
 pub fn log(message: &str) {
     let stamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)

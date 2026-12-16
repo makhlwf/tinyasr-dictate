@@ -294,6 +294,7 @@ mod platform {
                             break;
                         }
                         if msg.message == WM_HOTKEY && msg.wParam.0 == HOTKEY_ID as usize {
+                            crate::config::log("hotkey pressed");
                             on_press();
                             if mode == Mode::Hold {
                                 while held(&hk) {

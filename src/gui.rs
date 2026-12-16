@@ -13,15 +13,23 @@ use wxdragon::prelude::{
     Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, Frame, Gauge, ID_OK,
     ID_YES, Menu,
     MenuBar, MessageDialog, MessageDialogStyle, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
-    TaskBarIcon, TaskBarIconType, TextCtrl, TextCtrlStyle, TextEntryDialog, Timer, WindowEventData,
-    WindowEvents, WxWidget,
+    TaskBarIcon, TaskBarIconType, TextCtrl, TextCtrlStyle, TextEntryDialog, Timer, Window,
+    WindowEventData, WindowEvents, WxWidget,
 };
 
 const GAP: i32 = 6;
 
 pub fn run(app: App) {
     SystemOptions::set_option_by_int("msw.no-manifest-check", 1);
-    let result = wxdragon::main(move |_| build(app));
+    let result = wxdragon::main(move |wx_app| {
+        // Nothing but the Quit item may end the process: deleting the last frame must not.
+        wx_app.set_exit_on_frame_delete(false);
+        crate::diag::note(&format!(
+            "exit on frame delete is now {}",
+            wx_app.get_exit_on_frame_delete()
+        ));
+        build(app)
+    });
     if let Err(e) = result {
         config::log(&format!("the window could not start: {e}"));
     }
@@ -774,6 +782,35 @@ fn build(app: App) {
             Priority::High,
         ),
     }
+
+    // The same actions serve the wx menu and our own menu, so the two cannot drift.
+    let tray_actions = {
+        let app = app.clone();
+        let window = frame;
+        move |id: i32| match id {
+            TRAY_SHOW => window.show(true),
+            TRAY_TOGGLE => app.engine.send(Cmd::Toggle),
+            TRAY_QUIT => {
+                let ask = MessageDialog::builder(
+                    &window,
+                    "Quit tinyasr-dictate? It stops listening until you start it again.",
+                    "Quit",
+                )
+                .with_style(MessageDialogStyle::YesNo)
+                .build();
+                if ask.show_modal() == ID_YES {
+                    app.shutdown();
+                    std::process::exit(0);
+                }
+            }
+            _ => {}
+        }
+    };
+    {
+        let tray_actions = tray_actions.clone();
+        crate::diag::on_tray_action(move |id| tray_actions(id));
+    }
+    crate::diag::windows_of_this_process(frame.get_handle() as isize);
 
     {
         let app = app.clone();
