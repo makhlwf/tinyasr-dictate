@@ -272,10 +272,12 @@ fn dictate(
                     if let Some(identifier) = lid.as_ref() {
                         match heard_language(identifier, &sentence, &language) {
                             Some(next) if next.code != language && next.model != current_model => {
-                                let _ = events.send(Ev::Language(next.name.clone()));
+                                // The name is isolated so a right-to-left name cannot drag the
+                                // rest of the sentence to the wrong side of the line.
+                                let _ = events.send(Ev::Language(crate::catalog::isolate(&next.name)));
                                 let _ = events.send(Ev::Status(format!(
                                     "Heard {}; switching to it.",
-                                    next.name
+                                    crate::catalog::isolate(&next.name)
                                 )));
                                 config::log(&format!(
                                     "language switch: {} ({}) on {:.1} s of speech, {} samples heard",
