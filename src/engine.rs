@@ -38,6 +38,8 @@ pub enum Ev {
         text: String,
         delivery: Delivery,
     },
+    /// The text so far, as it is being recognized, for the window to show live.
+    Live(String),
     Error(String),
 }
 
@@ -162,6 +164,8 @@ fn dictate(
     let _ = events.send(Ev::Status("Listening… press the hotkey again to stop.".to_string()));
 
     let mut words: Vec<Word> = Vec::new();
+    let mut last_live = String::new();
+    let mut last_live_at = std::time::Instant::now();
     let mut stopping = false;
     while !stopping {
         match cmds.recv_timeout(Duration::from_millis(20)) {
@@ -178,6 +182,16 @@ fn dictate(
         }
         while let Ok(block) = audio_rx.try_recv() {
             collect(&mut words, session.push(&block));
+            // The window shows the words as they arrive, but not on every chunk: a screen
+            // reader cannot keep up with that, and neither can a reader.
+            if last_live_at.elapsed() >= Duration::from_millis(150) {
+                let text = join_words(&words);
+                if text != last_live {
+                    last_live = text.clone();
+                    last_live_at = std::time::Instant::now();
+                    let _ = events.send(Ev::Live(text));
+                }
+            }
         }
     }
 
@@ -187,6 +201,10 @@ fn dictate(
     }
     let _ = events.send(Ev::Status("Finishing…".to_string()));
     collect(&mut words, session.finish());
+    let final_text = join_words(&words);
+    if final_text != last_live {
+        let _ = events.send(Ev::Live(final_text));
+    }
     if config.sounds {
         inject::tone(Tone::Stop);
     }

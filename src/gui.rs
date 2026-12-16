@@ -233,6 +233,20 @@ fn build(app: App) {
     toggle.set_accessibility_label("Start or stop listening");
     root.add(&toggle, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
 
+    let live_caption = StaticText::builder(&panel)
+        .with_label("What it hears, as you speak")
+        .build();
+    live_caption.set_accessibility_label("What it hears, as you speak, heading");
+    let live_box = TextCtrl::builder(&panel)
+        .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
+        .with_size(Size::new(-1, 110))
+        .build();
+    live_box.set_accessibility_label("What it hears, as you speak. Arrow through it while you dictate.");
+    root.add(&live_caption, 0, SizerFlag::All, GAP);
+    root.add(&live_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    let live_shown: std::rc::Rc<std::cell::RefCell<String>> =
+        std::rc::Rc::new(std::cell::RefCell::new(String::new()));
+
     // Close and quit sit at the top, where he can find them without scrolling, and Alt+F4
     // does exactly what the first of them does.
     let hide_button = Button::builder(&panel)
@@ -790,13 +804,39 @@ fn build(app: App) {
                 }
             }
 
+            let mut spoken = String::new();
             for event in app.engine.poll() {
                 match event {
                     Ev::Status(text) => say(&status, &text, Priority::Medium),
+                    Ev::Live(text) => {
+                        let mut shown = live_shown.borrow_mut();
+                        if text.starts_with(shown.as_str()) {
+                            let fresh = text[shown.len()..].to_string();
+                            if !fresh.is_empty() {
+                                live_box.append_text(&fresh);
+                                // Only whole new words are spoken, so the screen reader does
+                                // not read a half-written word and then read it again.
+                                if let Some(cut) = fresh.rfind(' ') {
+                                    let words = fresh[..cut].trim();
+                                    if !words.is_empty() {
+                                        spoken.push_str(words);
+                                        spoken.push(' ');
+                                    }
+                                }
+                            }
+                        } else {
+                            // The recognizer re-decided earlier words; show the new text
+                            // without reading it out again.
+                            live_box.set_value(&text);
+                        }
+                        *shown = text;
+                    }
                     Ev::Listening(now) => {
                         let hotkey_text = app.settings().hotkey;
                         if now {
                             toggle.set_label(&format!("Stop listening ({hotkey_text})"));
+                            live_box.set_value("");
+                            live_shown.borrow_mut().clear();
                             say(&status, "Listening.", Priority::Medium);
                         } else {
                             toggle.set_label(&format!("Start listening ({hotkey_text})"));
@@ -824,6 +864,9 @@ fn build(app: App) {
                         log_box.append_text(&format!("error: {message}\n"));
                     }
                 }
+            }
+            if !spoken.trim().is_empty() {
+                announce_with_priority(status, spoken.trim(), Priority::Low);
             }
 
         });
