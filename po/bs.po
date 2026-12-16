@@ -1,0 +1,332 @@
+# Bosnian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: bs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s označeno. Ukupno označeno: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s nije bilo moguće preuzeti. Prozor za preuzimanje ih navodi."
+
+msgid "%s could not be registered: %s"
+msgstr "%s nije bilo moguće registrovati: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s odznačeno. Ukupno označeno: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Dodaj pasuse i prelome redova"
+
+msgid "Also copy it to the clipboard"
+msgstr "Kopiraj i u međuspremnik"
+
+msgid "Apply settings"
+msgstr "Primijeni postavke"
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Cancel this, or close this window"
+msgstr "Otkaži ovo ili zatvori ovaj prozor"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Izaberi zvučnu datoteku za prepisivanje"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Postavi prečicu pritiskom na nju"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Close the window and keep listening"
+msgstr "Zatvori prozor i nastavi slušati"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Zatvori prozor i nastavi slušati u sistemskoj traci"
+
+msgid "Copied %s"
+msgstr "%s kopirano"
+
+msgid "Dictation"
+msgstr "Diktiranje"
+
+msgid "Downloading the %s model…"
+msgstr "Preuzima se model %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Preuzima se model %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Preuzima se model %s… %s od %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Gotovo. Pritisni Zatvori da ukloniš ovaj prozor."
+
+msgid "Follow the language being spoken"
+msgstr "Prati jezik koji se govori"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Prati jezik koji se govori i promijeni model kad se promijeni"
+
+msgid "Hold %s down to talk."
+msgstr "Drži %s da bi govorio."
+
+msgid "Hotkey %s."
+msgstr "Prečica %s."
+
+msgid "Hotkey heading"
+msgstr "Naslov prečica"
+
+msgid "Hotkey not changed: %s"
+msgstr "Prečica nije promijenjena: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Prečica, na primjer control alt razmaknica"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Prečica, na primjer ctrl+alt+razmaknica"
+
+msgid "How the hotkey works"
+msgstr "Kako prečica radi"
+
+msgid "How the hotkey works heading"
+msgstr "Naslov kako prečica radi"
+
+msgid "Install the checked models"
+msgstr "Instaliraj označene modele"
+
+msgid "Language"
+msgstr "Jezik"
+
+msgid "Language heading"
+msgstr "Naslov jezik"
+
+msgid "Language to listen in"
+msgstr "Jezik slušanja"
+
+msgid "Loading the %s model…"
+msgstr "Učitava se model %s…"
+
+msgid "Log"
+msgstr "Dnevnik"
+
+msgid "Log heading"
+msgstr "Naslov dnevnik"
+
+msgid "Log, one line per event"
+msgstr "Dnevnik, jedan red po događaju"
+
+msgid "Models"
+msgstr "Modeli"
+
+msgid "Models heading"
+msgstr "Naslov modeli"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modeli. Pritisni razmaknicu za označavanje onih za preuzimanje"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Ništa se nije čulo. Pritisni prečicu i govori."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Sviraj ton kad slušanje počne i završi"
+
+msgid "Press %s to start and stop."
+msgstr "Pritisni %s za početak i zaustavljanje."
+
+msgid "Progress"
+msgstr "Napredak"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Zatvori tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Gotovo. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Gotovo. Drži %s i govori."
+
+msgid "Ready. Press %s and speak."
+msgstr "Gotovo. Pritisni %s i govori."
+
+msgid "Server port set to %s."
+msgstr "Port servera je postavljen na %s."
+
+msgid "Server running at %s"
+msgstr "Server radi na %s"
+
+msgid "Server stopped."
+msgstr "Server je zaustavljen."
+
+msgid "Start and stop listening"
+msgstr "Počni i zaustavi slušanje"
+
+msgid "Starting."
+msgstr "Pokreće se."
+
+msgid "Status"
+msgstr "Stanje"
+
+msgid "Status heading"
+msgstr "Naslov stanje"
+
+msgid "Stopped. %s starts it again."
+msgstr "Zaustavljeno. %s će ga ponovo pokrenuti."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "To nije broj porta između 1024 i 65535."
+
+msgid "The endpoint is %s"
+msgstr "Adresa je %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Datoteka nije prepisana. %s"
+
+msgid "The server could not start: %s"
+msgstr "Server se nije mogao pokrenuti: %s"
+
+msgid "The server did not start."
+msgstr "Server se nije pokrenuo."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Server ne radi. Pokreni ga iz menija Server."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Tekst nije bilo moguće upisati ni kopirati. Nalazi se u dnevniku."
+
+msgid "The text is in %s"
+msgstr "Tekst je u %s"
+
+msgid "Transcribe an audio file"
+msgstr "Prepiši zvučnu datoteku"
+
+msgid "Transcribe an audio file…"
+msgstr "Prepiši zvučnu datoteku…"
+
+msgid "Type the text into the focused window"
+msgstr "Upiši tekst u aktivni prozor"
+
+msgid "What has happened, newest last"
+msgstr "Šta se dogodilo, najnovije na dnu"
+
+msgid "What is happening now"
+msgstr "Šta se sada događa"
+
+msgid "What it hears, as you speak"
+msgstr "Šta čuje dok govoriš"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Naslov šta čuje dok govoriš"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Šta čuje dok govoriš. Listaj strelicama tokom diktiranja."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "preuzeto"
+
+msgid "not downloaded"
+msgstr "nije preuzeto"
+
+msgid "Follow the computer"
+msgstr "Prati računar"
+
+msgid "Use the language the computer is set to"
+msgstr "Koristi jezik postavljen na računaru"
+
+msgid "&Interface language"
+msgstr "&Jezik interfejsa"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Nakon ponovnog pokretanja prozor će pratiti jezik računara."
+
+msgid "The window will be in %s after a restart."
+msgstr "Nakon ponovnog pokretanja prozor će biti na jeziku %s."
+
+msgid "That language is not in this build."
+msgstr "Taj jezik nije u ovoj verziji."
+
+msgid "The engine did not start"
+msgstr "Motor se nije pokrenuo"
+
+msgid "Ready"
+msgstr "Gotovo"
+
+msgid "Language: %s"
+msgstr "Jezik: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Preuzima se %s, %s od %s megabajta"
+
+msgid "Status: %s"
+msgstr "Stanje: %s"
+
+msgid "Error: %s"
+msgstr "Greška: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Zaustavi slušanje i prepiši"
+
+msgid "Start listening"
+msgstr "Počni slušati"
+
+msgid "Stop listening"
+msgstr "Prestani slušati"
+
+msgid "Keep dictation running in the background"
+msgstr "Pusti diktiranje da radi u pozadini"
+
+msgid "Dictate in the background"
+msgstr "Diktiraj u pozadini"
+
+msgid "Stop the background dictation"
+msgstr "Zaustavi diktiranje u pozadini"
+
+msgid "Stop background dictation"
+msgstr "Zaustavi diktiranje u pozadini"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Otvori postavke pristupačnosti da se riječi mogu upisivati u druge aplikacije"
+
+msgid "Allow typing into other apps"
+msgstr "Dozvoli upisivanje u druge aplikacije"
+
+msgid "Live text: %s"
+msgstr "Tekst uživo: %s"
+
+msgid "Version %s"
+msgstr "Verzija %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, instalirano"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, preuzimanje, %s posto"
+
+msgid "%s, downloading"
+msgstr "%s, preuzimanje"
+
+msgid "%s, download failed: %s"
+msgstr "%s, preuzimanje nije uspjelo: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, nije instalirano"
+
+msgid "Download"
+msgstr "Preuzmi"
+
+msgid "%s megabytes"
+msgstr "%s megabajta"
+
