@@ -315,6 +315,7 @@ jobs:
             adb shell uiautomator dump /sdcard/rows2.xml
             adb pull /sdcard/rows2.xml window-rows2.xml
             adb shell input swipe 160 500 160 100 300
+            adb exec-out screencap -p > screen-rows3.png
             adb shell uiautomator dump /sdcard/rows3.xml
             adb pull /sdcard/rows3.xml window-rows3.xml
             adb shell input swipe 160 500 160 100 300
@@ -343,5 +344,6 @@ jobs:
             window-rows4.xml
             window-rows5.xml
             screen-rows.png
+            screen-rows3.png
             logcat.txt
             engine-log.txt
