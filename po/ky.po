@@ -1,0 +1,347 @@
+# Kyrgyz translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ky\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s тандалды. Баары тандалды: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s жүктөлбөдү. Жүктөө терезеси аларды тизмелейт."
+
+msgid "%s could not be registered: %s"
+msgstr "%s катталбады: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s тандалбай калды. Баары тандалды: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Абзацтарды жана сап үзүлүштөрүн кошуу"
+
+msgid "Also copy it to the clipboard"
+msgstr "Ошондой эле алмашуу буферине көчүрүү"
+
+msgid "Apply settings"
+msgstr "Жөндөөлөрдү колдонуу"
+
+msgid "Cancel"
+msgstr "Жокко чыгаруу"
+
+msgid "Cancel this, or close this window"
+msgstr "Муну жокко чыгар же бул терезени жап"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Текстке айландыруучу аудио файлды танда"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Ыкчам ачкычты басуу менен белгиле"
+
+msgid "Close"
+msgstr "Жабуу"
+
+msgid "Close the window and keep listening"
+msgstr "Терезени жаап, угууну улант"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Терезени жаап, системалык научада угууну улант"
+
+msgid "Copied %s"
+msgstr "%s көчүрүлдү"
+
+msgid "Dictation"
+msgstr "Диктант"
+
+msgid "Downloading the %s model…"
+msgstr "%s модели жүктөлүүдө…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "%s модели жүктөлүүдө… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "%s модели жүктөлүүдө… %s / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Бүттү. Бул терезени четтетүү үчүн Жабуу баскычын бас."
+
+msgid "Follow the language being spoken"
+msgstr "Сүйлөнүп жаткан тилди ээрчи"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Сүйлөнүп жаткан тилди ээрчип, ал өзгөрсө моделди алмаштыр"
+
+msgid "Hold %s down to talk."
+msgstr "Сүйлөө үчүн %s баскычын басып тур."
+
+msgid "Hotkey %s."
+msgstr "Ыкчам ачкыч %s."
+
+msgid "Hotkey heading"
+msgstr "Аталыш ыкчам ачкыч"
+
+msgid "Hotkey not changed: %s"
+msgstr "Ыкчам ачкыч өзгөргөн жок: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Ыкчам ачкыч, мисалы control alt боштук"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Ыкчам ачкыч, мисалы ctrl+alt+боштук"
+
+msgid "How the hotkey works"
+msgstr "Ыкчам ачкыч кантип иштейт"
+
+msgid "How the hotkey works heading"
+msgstr "Аталыш ыкчам ачкыч кантип иштейт"
+
+msgid "Install the checked models"
+msgstr "Тандалган моделдерди орнотуу"
+
+msgid "Language"
+msgstr "Тил"
+
+msgid "Language heading"
+msgstr "Аталыш тил"
+
+msgid "Language to listen in"
+msgstr "Угуу тили"
+
+msgid "Loading the %s model…"
+msgstr "%s модели ачылууда…"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Log heading"
+msgstr "Аталыш журнал"
+
+msgid "Log, one line per event"
+msgstr "Журнал, ар бир окуяга бир сап"
+
+msgid "Models"
+msgstr "Моделдер"
+
+msgid "Models heading"
+msgstr "Аталыш моделдер"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Моделдер. Жүктөлө тургандарды тандоо үчүн боштукту бас"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Эч нерсе угулган жок. Ыкчам ачкычты басып, сүйлө."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Угуу башталганда жана бүткөндө үн чыгар"
+
+msgid "Press %s to start and stop."
+msgstr "Баштоо жана токтотуу үчүн %s бас."
+
+msgid "Progress"
+msgstr "Жүрүшү"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate программасынан чыгуу"
+
+msgid "Ready. %s"
+msgstr "Даяр. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Даяр. %s баскычын басып туруп сүйлө."
+
+msgid "Ready. Press %s and speak."
+msgstr "Даяр. %s басып, сүйлө."
+
+msgid "Server port set to %s."
+msgstr "Сервер порту %s болуп коюлду."
+
+msgid "Server running at %s"
+msgstr "Сервер %s дарегинде иштеп жатат"
+
+msgid "Server stopped."
+msgstr "Сервер токтотулду."
+
+msgid "Start and stop listening"
+msgstr "Угууну баштоо жана токтотуу"
+
+msgid "Starting."
+msgstr "Башталууда."
+
+msgid "Status"
+msgstr "Абал"
+
+msgid "Status heading"
+msgstr "Аталыш абал"
+
+msgid "Stopped. %s starts it again."
+msgstr "Токтотулду. %s аны кайра баштайт."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Бул 1024 менен 65535 ортосундагы порт номери эмес."
+
+msgid "The endpoint is %s"
+msgstr "Дареги: %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Файл текстке айландырылган жок. %s"
+
+msgid "The server could not start: %s"
+msgstr "Серверди иштетүү мүмкүн болбоду: %s"
+
+msgid "The server did not start."
+msgstr "Сервер иштеген жок."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Сервер иштебей жатат. Аны Сервер менюсунан башта."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Текстти жазуу же көчүрүү мүмкүн болбоду. Ал журналда."
+
+msgid "The text is in %s"
+msgstr "Текст ушунда: %s"
+
+msgid "Transcribe an audio file"
+msgstr "Аудио файлды текстке айландыруу"
+
+msgid "Transcribe an audio file…"
+msgstr "Аудио файлды текстке айландыруу…"
+
+msgid "Type the text into the focused window"
+msgstr "Текстти активдүү терезеге жаз"
+
+msgid "What has happened, newest last"
+msgstr "Эмне болду, эң жаңысы төмөндө"
+
+msgid "What is happening now"
+msgstr "Азыр эмне болуп жатат"
+
+msgid "What it hears, as you speak"
+msgstr "Сүйлөп жатканда эмнени угат"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Аталыш сүйлөп жатканда эмнени угат"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Сүйлөп жатканда эмнени угат. Диктант учурунда жебелер менен жыл."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s мегабайт - %s"
+
+msgid "downloaded"
+msgstr "жүктөлдү"
+
+msgid "not downloaded"
+msgstr "жүктөлгөн жок"
+
+msgid "Follow the computer"
+msgstr "Компьютерди ээрчи"
+
+msgid "Use the language the computer is set to"
+msgstr "Компьютерде коюлган тилди колдон"
+
+msgid "&Interface language"
+msgstr "&Интерфейс тили"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Кайра иштеткенден кийин терезе компьютердин тилин ээрчийт."
+
+msgid "The window will be in %s after a restart."
+msgstr "Кайра иштеткенден кийин терезе %s тилинде болот."
+
+msgid "That language is not in this build."
+msgstr "Бул версияда ал тил жок."
+
+msgid "The engine did not start"
+msgstr "Кыймылдаткыч иштеген жок"
+
+msgid "Ready"
+msgstr "Даяр"
+
+msgid "Language: %s"
+msgstr "Тил: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s жүктөлүүдө, %s / %s мегабайт"
+
+msgid "Status: %s"
+msgstr "Абал: %s"
+
+msgid "Error: %s"
+msgstr "Ката: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Угууну токтотуп, текстке айландыр"
+
+msgid "Start listening"
+msgstr "Угууну башта"
+
+msgid "Stop listening"
+msgstr "Угууну токтот"
+
+msgid "Keep dictation running in the background"
+msgstr "Диктантты фондо иштеп турсун"
+
+msgid "Dictate in the background"
+msgstr "Фондо диктант жаз"
+
+msgid "Stop the background dictation"
+msgstr "Фондогу диктантты токтот"
+
+msgid "Stop background dictation"
+msgstr "Фондогу диктантты токтот"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Сөздөр башка колдонмолорго жазылышы үчүн жеткиликтүүлүк жөндөөлөрүн ач"
+
+msgid "Allow typing into other apps"
+msgstr "Башка колдонмолорго жазууга уруксат бер"
+
+msgid "Live text: %s"
+msgstr "Түз текст: %s"
+
+msgid "Version %s"
+msgstr "Версия %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, орнотулду"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, жүктөлүүдө, %s пайыз"
+
+msgid "%s, downloading"
+msgstr "%s, жүктөлүүдө"
+
+msgid "%s, download failed: %s"
+msgstr "%s, жүктөө ишке ашкан жок: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, орнотулган жок"
+
+msgid "Download"
+msgstr "Жүктөө"
+
+msgid "%s megabytes"
+msgstr "%s мегабайт"
+
+msgid "&File"
+msgstr "&Файл"
+
+msgid "&Server"
+msgstr "&Сервер"
+
+msgid "&Help"
+msgstr "&Жардам"
+
+msgid "Press it once to start and once to stop"
+msgstr "Баштоо үчүн бир жолу, токтотуу үчүн дагы бир жолу бас"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Сүйлөө үчүн басып тур, токтотуу үчүн коё бер"
+

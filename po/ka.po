@@ -1,0 +1,347 @@
+# Georgian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s მონიშნულია. სულ მონიშნულია: %s."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s ვერ ჩამოიტვირთა. ჩამოტვირთვის ფანჯარა მათ ჩამოთვლის."
+
+msgid "%s could not be registered: %s"
+msgstr "%s ვერ დარეგისტრირდა: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s მოხსნილია. სულ მონიშნულია: %s."
+
+msgid "Add paragraphs and line breaks"
+msgstr "აბზაცებისა და სტრიქონის გადატანის დამატება"
+
+msgid "Also copy it to the clipboard"
+msgstr "ასევე დააკოპირე გაცვლის ბუფერში"
+
+msgid "Apply settings"
+msgstr "პარამეტრების გამოყენება"
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "Cancel this, or close this window"
+msgstr "გააუქმე ეს ან დახურე ეს ფანჯარა"
+
+msgid "Choose the audio file to transcribe"
+msgstr "აირჩიე აუდიო ფაილი ტექსტად გადასაქცევად"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "დააყენე მალსახმობი მისი დაჭერით"
+
+msgid "Close"
+msgstr "დახურვა"
+
+msgid "Close the window and keep listening"
+msgstr "დახურე ფანჯარა და გააგრძელე მოსმენა"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "დახურე ფანჯარა და გააგრძელე მოსმენა სისტემურ უჯრაში"
+
+msgid "Copied %s"
+msgstr "%s დაკოპირებულია"
+
+msgid "Dictation"
+msgstr "კარნახი"
+
+msgid "Downloading the %s model…"
+msgstr "%s მოდელი იტვირთება…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "%s მოდელი იტვირთება… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "%s მოდელი იტვირთება… %s / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "დასრულდა. დახურვის ღილაკს დააჭირე, რომ ეს ფანჯარა მოშორდეს."
+
+msgid "Follow the language being spoken"
+msgstr "მიჰყევი მოლაპარაკე ენას"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "მიჰყევი მოლაპარაკე ენას და შეიცვალე მოდელი, როცა ის იცვლება"
+
+msgid "Hold %s down to talk."
+msgstr "სალაპარაკოდ %s დააჭირე და გეჭიროს."
+
+msgid "Hotkey %s."
+msgstr "მალსახმობი %s."
+
+msgid "Hotkey heading"
+msgstr "სათაური მალსახმობი"
+
+msgid "Hotkey not changed: %s"
+msgstr "მალსახმობი არ შეიცვალა: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "მალსახმობი, მაგალითად control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "მალსახმობი, მაგალითად ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "როგორ მუშაობს მალსახმობი"
+
+msgid "How the hotkey works heading"
+msgstr "სათაური როგორ მუშაობს მალსახმობი"
+
+msgid "Install the checked models"
+msgstr "მონიშნული მოდელების დაყენება"
+
+msgid "Language"
+msgstr "ენა"
+
+msgid "Language heading"
+msgstr "სათაური ენა"
+
+msgid "Language to listen in"
+msgstr "მოსმენის ენა"
+
+msgid "Loading the %s model…"
+msgstr "%s მოდელი იხსნება…"
+
+msgid "Log"
+msgstr "ჟურნალი"
+
+msgid "Log heading"
+msgstr "სათაური ჟურნალი"
+
+msgid "Log, one line per event"
+msgstr "ჟურნალი, ერთი სტრიქონი თითო მოვლენაზე"
+
+msgid "Models"
+msgstr "მოდელები"
+
+msgid "Models heading"
+msgstr "სათაური მოდელები"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "მოდელები. ჩამოსატვირთების მოსანიშნად დააჭირე space-ს"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "არაფერი გაისმა. დააჭირე მალსახმობს და ილაპარაკე."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "დაუკარი ტონი მოსმენის დაწყებისა და დასრულებისას"
+
+msgid "Press %s to start and stop."
+msgstr "დასაწყებად და შესაჩერებლად დააჭირე %s-ს."
+
+msgid "Progress"
+msgstr "მიმდინარეობა"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate-ის დახურვა"
+
+msgid "Ready. %s"
+msgstr "მზადაა. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "მზადაა. დააჭირე %s-ს და ილაპარაკე."
+
+msgid "Ready. Press %s and speak."
+msgstr "მზადაა. დააჭირე %s-ს და ილაპარაკე."
+
+msgid "Server port set to %s."
+msgstr "სერვერის პორტი დაყენდა %s-ზე."
+
+msgid "Server running at %s"
+msgstr "სერვერი მუშაობს %s-ზე"
+
+msgid "Server stopped."
+msgstr "სერვერი გაჩერდა."
+
+msgid "Start and stop listening"
+msgstr "მოსმენის დაწყება და შეჩერება"
+
+msgid "Starting."
+msgstr "იწყება."
+
+msgid "Status"
+msgstr "მდგომარეობა"
+
+msgid "Status heading"
+msgstr "სათაური მდგომარეობა"
+
+msgid "Stopped. %s starts it again."
+msgstr "შეჩერდა. %s ხელახლა ჩართავს."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "ეს არ არის პორტის ნომერი 1024-სა და 65535-ს შორის."
+
+msgid "The endpoint is %s"
+msgstr "მისამართია %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "ფაილი არ გადაკეთდა ტექსტად. %s"
+
+msgid "The server could not start: %s"
+msgstr "სერვერი ვერ ჩაირთო: %s"
+
+msgid "The server did not start."
+msgstr "სერვერი არ ჩაირთო."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "სერვერი არ მუშაობს. ჩართე ის მენიუდან სერვერი."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "ტექსტი ვერ ჩაიწერა და ვერც დაკოპირდა. ის ჟურნალშია."
+
+msgid "The text is in %s"
+msgstr "ტექსტი აქ არის: %s"
+
+msgid "Transcribe an audio file"
+msgstr "აუდიო ფაილის ტექსტად გადაქცევა"
+
+msgid "Transcribe an audio file…"
+msgstr "აუდიო ფაილის ტექსტად გადაქცევა…"
+
+msgid "Type the text into the focused window"
+msgstr "ტექსტის ჩაწერა აქტიურ ფანჯარაში"
+
+msgid "What has happened, newest last"
+msgstr "რა მოხდა, უახლესი ბოლოში"
+
+msgid "What is happening now"
+msgstr "რა ხდება ახლა"
+
+msgid "What it hears, as you speak"
+msgstr "რას ისმენს, სანამ ლაპარაკობ"
+
+msgid "What it hears, as you speak, heading"
+msgstr "სათაური რას ისმენს, სანამ ლაპარაკობ"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "რას ისმენს, სანამ ლაპარაკობ. კარნახის დროს ისრებით გადაადგილდი."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s მეგაბაიტი - %s"
+
+msgid "downloaded"
+msgstr "ჩამოტვირთულია"
+
+msgid "not downloaded"
+msgstr "არ არის ჩამოტვირთული"
+
+msgid "Follow the computer"
+msgstr "კომპიუტერს მიჰყევი"
+
+msgid "Use the language the computer is set to"
+msgstr "გამოიყენე კომპიუტერზე დაყენებული ენა"
+
+msgid "&Interface language"
+msgstr "&ინტერფეისის ენა"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "გადატვირთვის შემდეგ ფანჯარა კომპიუტერის ენას მიჰყვება."
+
+msgid "The window will be in %s after a restart."
+msgstr "გადატვირთვის შემდეგ ფანჯარა იქნება %s ენაზე."
+
+msgid "That language is not in this build."
+msgstr "ეს ენა ამ ვერსიაში არ არის."
+
+msgid "The engine did not start"
+msgstr "ძრავა არ ჩაირთო"
+
+msgid "Ready"
+msgstr "მზადაა"
+
+msgid "Language: %s"
+msgstr "ენა: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "იტვირთება %s, %s / %s მეგაბაიტი"
+
+msgid "Status: %s"
+msgstr "მდგომარეობა: %s"
+
+msgid "Error: %s"
+msgstr "შეცდომა: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "შეაჩერე მოსმენა და გადააკეთე ტექსტად"
+
+msgid "Start listening"
+msgstr "დაიწყე მოსმენა"
+
+msgid "Stop listening"
+msgstr "შეაჩერე მოსმენა"
+
+msgid "Keep dictation running in the background"
+msgstr "დატოვე კარნახი ფონზე მომუშავე"
+
+msgid "Dictate in the background"
+msgstr "იკარნახე ფონზე"
+
+msgid "Stop the background dictation"
+msgstr "შეაჩერე ფონური კარნახი"
+
+msgid "Stop background dictation"
+msgstr "შეაჩერე ფონური კარნახი"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "გახსენი ხელმისაწვდომობის პარამეტრები, რომ სიტყვები სხვა პროგრამებში ჩაიწეროს"
+
+msgid "Allow typing into other apps"
+msgstr "დაუშვი ჩაწერა სხვა პროგრამებში"
+
+msgid "Live text: %s"
+msgstr "ცოცხალი ტექსტი: %s"
+
+msgid "Version %s"
+msgstr "ვერსია %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, დაყენებულია"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, იტვირთება, %s პროცენტი"
+
+msgid "%s, downloading"
+msgstr "%s, იტვირთება"
+
+msgid "%s, download failed: %s"
+msgstr "%s, ჩამოტვირთვა ვერ მოხდა: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, არ არის დაყენებული"
+
+msgid "Download"
+msgstr "ჩამოტვირთვა"
+
+msgid "%s megabytes"
+msgstr "%s მეგაბაიტი"
+
+msgid "&File"
+msgstr "&ფაილი"
+
+msgid "&Server"
+msgstr "&სერვერი"
+
+msgid "&Help"
+msgstr "&დახმარება"
+
+msgid "Press it once to start and once to stop"
+msgstr "დასაწყებად ერთხელ დააჭირე, შესაჩერებლად კიდევ ერთხელ"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "სალაპარაკოდ დააჭირე და გეჭიროს, შესაჩერებლად გაუშვი"
+
