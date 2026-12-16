@@ -1,0 +1,332 @@
+# Japanese translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s を選択しました。合計 %s 件選択中です。"
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s をダウンロードできませんでした。ダウンロード画面に一覧があります。"
+
+msgid "%s could not be registered: %s"
+msgstr "%s を登録できませんでした: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s の選択を解除しました。合計 %s 件選択中です。"
+
+msgid "Add paragraphs and line breaks"
+msgstr "段落と改行を入れる"
+
+msgid "Also copy it to the clipboard"
+msgstr "クリップボードにもコピーする"
+
+msgid "Apply settings"
+msgstr "設定を適用"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cancel this, or close this window"
+msgstr "キャンセル、またはこの画面を閉じる"
+
+msgid "Choose the audio file to transcribe"
+msgstr "文字起こしする音声ファイルを選ぶ"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "キーを押してショートカットを決める"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close the window and keep listening"
+msgstr "画面を閉じて聞き続ける"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "画面を閉じて通知領域で聞き続ける"
+
+msgid "Copied %s"
+msgstr "%s をコピーしました"
+
+msgid "Dictation"
+msgstr "ディクテーション"
+
+msgid "Downloading the %s model…"
+msgstr "%s モデルをダウンロードしています…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "%s モデルをダウンロードしています… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "%s モデルをダウンロードしています… %s / %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "完了しました。「閉じる」を押すとこの画面が消えます。"
+
+msgid "Follow the language being spoken"
+msgstr "話されている言語に合わせる"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "話されている言語に合わせ、変わったらモデルを切り替える"
+
+msgid "Hold %s down to talk."
+msgstr "%s を押したまま話してください。"
+
+msgid "Hotkey %s."
+msgstr "ショートカット %s。"
+
+msgid "Hotkey heading"
+msgstr "見出し ショートカット"
+
+msgid "Hotkey not changed: %s"
+msgstr "ショートカットは変わりませんでした: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "ショートカット、例: control alt スペース"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "ショートカット、例: ctrl+alt+スペース"
+
+msgid "How the hotkey works"
+msgstr "ショートカットの仕組み"
+
+msgid "How the hotkey works heading"
+msgstr "見出し ショートカットの仕組み"
+
+msgid "Install the checked models"
+msgstr "選択したモデルをインストール"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Language heading"
+msgstr "見出し 言語"
+
+msgid "Language to listen in"
+msgstr "聞き取りの言語"
+
+msgid "Loading the %s model…"
+msgstr "%s モデルを読み込んでいます…"
+
+msgid "Log"
+msgstr "ログ"
+
+msgid "Log heading"
+msgstr "見出し ログ"
+
+msgid "Log, one line per event"
+msgstr "ログ、1 行 1 出来事"
+
+msgid "Models"
+msgstr "モデル"
+
+msgid "Models heading"
+msgstr "見出し モデル"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "モデル。スペースキーでダウンロードするものを選びます"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "何も聞こえませんでした。ショートカットを押して話してください。"
+
+msgid "Play a tone when listening starts and stops"
+msgstr "聞き取りの開始と終了で音を鳴らす"
+
+msgid "Press %s to start and stop."
+msgstr "%s を押すと開始と停止。"
+
+msgid "Progress"
+msgstr "進捗"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate を終了"
+
+msgid "Ready. %s"
+msgstr "準備完了。%s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "準備完了。%s を押したまま話してください。"
+
+msgid "Ready. Press %s and speak."
+msgstr "準備完了。%s を押して話してください。"
+
+msgid "Server port set to %s."
+msgstr "サーバーのポートを %s に設定しました。"
+
+msgid "Server running at %s"
+msgstr "サーバーは %s で動作中"
+
+msgid "Server stopped."
+msgstr "サーバーを停止しました。"
+
+msgid "Start and stop listening"
+msgstr "聞き取りの開始と停止"
+
+msgid "Starting."
+msgstr "起動しています。"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Status heading"
+msgstr "見出し 状態"
+
+msgid "Stopped. %s starts it again."
+msgstr "停止しました。%s で再開します。"
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "1024 から 65535 のポート番号ではありません。"
+
+msgid "The endpoint is %s"
+msgstr "アドレスは %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "ファイルは文字起こしされませんでした。%s"
+
+msgid "The server could not start: %s"
+msgstr "サーバーを起動できませんでした: %s"
+
+msgid "The server did not start."
+msgstr "サーバーは起動しませんでした。"
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "サーバーは動作していません。「サーバー」メニューから起動してください。"
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "テキストを入力もコピーもできませんでした。ログにあります。"
+
+msgid "The text is in %s"
+msgstr "テキストは %s にあります"
+
+msgid "Transcribe an audio file"
+msgstr "音声ファイルを文字起こし"
+
+msgid "Transcribe an audio file…"
+msgstr "音声ファイルを文字起こし…"
+
+msgid "Type the text into the focused window"
+msgstr "テキストを最前面の画面に入力する"
+
+msgid "What has happened, newest last"
+msgstr "起きたこと、新しいものが下"
+
+msgid "What is happening now"
+msgstr "今起きていること"
+
+msgid "What it hears, as you speak"
+msgstr "話している間に聞き取った内容"
+
+msgid "What it hears, as you speak, heading"
+msgstr "見出し 話している間に聞き取った内容"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "話している間に聞き取った内容。ディクテーション中は矢印キーでたどれます。"
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s（%s）- %s MB - %s"
+
+msgid "downloaded"
+msgstr "ダウンロード済み"
+
+msgid "not downloaded"
+msgstr "未ダウンロード"
+
+msgid "Follow the computer"
+msgstr "コンピューターに合わせる"
+
+msgid "Use the language the computer is set to"
+msgstr "コンピューターに設定された言語を使う"
+
+msgid "&Interface language"
+msgstr "&画面の言語"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "再起動後、画面はコンピューターの言語に合わせます。"
+
+msgid "The window will be in %s after a restart."
+msgstr "再起動後、画面は %s になります。"
+
+msgid "That language is not in this build."
+msgstr "このビルドにその言語はありません。"
+
+msgid "The engine did not start"
+msgstr "エンジンが起動しませんでした"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "Language: %s"
+msgstr "言語: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s をダウンロード中、%s / %s メガバイト"
+
+msgid "Status: %s"
+msgstr "状態: %s"
+
+msgid "Error: %s"
+msgstr "エラー: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "聞き取りを止めて文字起こし"
+
+msgid "Start listening"
+msgstr "聞き取りを開始"
+
+msgid "Stop listening"
+msgstr "聞き取りを停止"
+
+msgid "Keep dictation running in the background"
+msgstr "ディクテーションをバックグラウンドで続ける"
+
+msgid "Dictate in the background"
+msgstr "バックグラウンドでディクテーション"
+
+msgid "Stop the background dictation"
+msgstr "バックグラウンドのディクテーションを停止"
+
+msgid "Stop background dictation"
+msgstr "バックグラウンドのディクテーションを停止"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "他のアプリに文字を入力できるよう、アクセシビリティ設定を開く"
+
+msgid "Allow typing into other apps"
+msgstr "他のアプリへの入力を許可する"
+
+msgid "Live text: %s"
+msgstr "リアルタイムのテキスト: %s"
+
+msgid "Version %s"
+msgstr "バージョン %s"
+
+msgid "%s, %s, installed"
+msgstr "%s、%s、インストール済み"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s、ダウンロード中、%s パーセント"
+
+msgid "%s, downloading"
+msgstr "%s、ダウンロード中"
+
+msgid "%s, download failed: %s"
+msgstr "%s、ダウンロードに失敗しました: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s、%s、未インストール"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "%s megabytes"
+msgstr "%s メガバイト"
+

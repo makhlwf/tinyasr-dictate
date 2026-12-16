@@ -1,0 +1,332 @@
+# Portuguese translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s marcado. %s marcados no total."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "Não foi possível baixar %s. A janela de download os lista."
+
+msgid "%s could not be registered: %s"
+msgstr "Não foi possível registrar %s: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s desmarcado. %s marcados no total."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Adicionar parágrafos e quebras de linha"
+
+msgid "Also copy it to the clipboard"
+msgstr "Copiar também para a área de transferência"
+
+msgid "Apply settings"
+msgstr "Aplicar as configurações"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cancel this, or close this window"
+msgstr "Cancelar isto ou fechar esta janela"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Escolher o arquivo de áudio para transcrever"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Escolher a tecla de atalho pressionando-a"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Close the window and keep listening"
+msgstr "Fechar a janela e continuar escutando"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Fechar a janela e continuar escutando na bandeja"
+
+msgid "Copied %s"
+msgstr "%s copiado"
+
+msgid "Dictation"
+msgstr "Ditado"
+
+msgid "Downloading the %s model…"
+msgstr "Baixando o modelo %s…"
+
+msgid "Downloading the %s model… %s MB"
+msgstr "Baixando o modelo %s… %s MB"
+
+msgid "Downloading the %s model… %s of %s MB"
+msgstr "Baixando o modelo %s… %s de %s MB"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Concluído. Pressione Fechar para esconder esta janela."
+
+msgid "Follow the language being spoken"
+msgstr "Seguir o idioma falado"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Seguir o idioma falado e trocar de modelo quando ele mudar"
+
+msgid "Hold %s down to talk."
+msgstr "Mantenha %s pressionado para falar."
+
+msgid "Hotkey %s."
+msgstr "Tecla de atalho %s."
+
+msgid "Hotkey heading"
+msgstr "Cabeçalho tecla de atalho"
+
+msgid "Hotkey not changed: %s"
+msgstr "A tecla de atalho não mudou: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Tecla de atalho, por exemplo control alt espaço"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Tecla de atalho, por exemplo ctrl+alt+espaço"
+
+msgid "How the hotkey works"
+msgstr "Como a tecla de atalho funciona"
+
+msgid "How the hotkey works heading"
+msgstr "Cabeçalho como a tecla de atalho funciona"
+
+msgid "Install the checked models"
+msgstr "Instalar os modelos marcados"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Language heading"
+msgstr "Cabeçalho idioma"
+
+msgid "Language to listen in"
+msgstr "Idioma para escutar"
+
+msgid "Loading the %s model…"
+msgstr "Carregando o modelo %s…"
+
+msgid "Log"
+msgstr "Registro"
+
+msgid "Log heading"
+msgstr "Cabeçalho registro"
+
+msgid "Log, one line per event"
+msgstr "Registro, uma linha por evento"
+
+msgid "Models"
+msgstr "Modelos"
+
+msgid "Models heading"
+msgstr "Cabeçalho modelos"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Modelos. Pressione espaço para marcar os que baixar"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Nada foi ouvido. Pressione a tecla de atalho e fale."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Tocar um som quando a escuta começa e termina"
+
+msgid "Press %s to start and stop."
+msgstr "Pressione %s para começar e parar."
+
+msgid "Progress"
+msgstr "Progresso"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Sair do tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "Pronto. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Pronto. Mantenha %s pressionado e fale."
+
+msgid "Ready. Press %s and speak."
+msgstr "Pronto. Pressione %s e fale."
+
+msgid "Server port set to %s."
+msgstr "Porta do servidor definida em %s."
+
+msgid "Server running at %s"
+msgstr "Servidor ativo em %s"
+
+msgid "Server stopped."
+msgstr "Servidor parado."
+
+msgid "Start and stop listening"
+msgstr "Começar e parar a escuta"
+
+msgid "Starting."
+msgstr "Começando."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status heading"
+msgstr "Cabeçalho status"
+
+msgid "Stopped. %s starts it again."
+msgstr "Parado. %s inicia de novo."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Esse não é um número de porta entre 1024 e 65535."
+
+msgid "The endpoint is %s"
+msgstr "O endereço é %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "O arquivo não foi transcrito. %s"
+
+msgid "The server could not start: %s"
+msgstr "O servidor não pôde iniciar: %s"
+
+msgid "The server did not start."
+msgstr "O servidor não iniciou."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "O servidor não está ativo. Inicie-o no menu Servidor."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "O texto não pôde ser digitado nem copiado. Está no registro."
+
+msgid "The text is in %s"
+msgstr "O texto está em %s"
+
+msgid "Transcribe an audio file"
+msgstr "Transcrever um arquivo de áudio"
+
+msgid "Transcribe an audio file…"
+msgstr "Transcrever um arquivo de áudio…"
+
+msgid "Type the text into the focused window"
+msgstr "Digitar o texto na janela ativa"
+
+msgid "What has happened, newest last"
+msgstr "O que aconteceu, o mais recente no fim"
+
+msgid "What is happening now"
+msgstr "O que está acontecendo agora"
+
+msgid "What it hears, as you speak"
+msgstr "O que ele ouve enquanto você fala"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Cabeçalho o que ele ouve enquanto você fala"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "O que ele ouve enquanto você fala. Percorra com as setas enquanto dita."
+
+msgid "%s (%s) - %s MB - %s"
+msgstr "%s (%s) - %s MB - %s"
+
+msgid "downloaded"
+msgstr "baixado"
+
+msgid "not downloaded"
+msgstr "não baixado"
+
+msgid "Follow the computer"
+msgstr "Seguir o computador"
+
+msgid "Use the language the computer is set to"
+msgstr "Usar o idioma configurado no computador"
+
+msgid "&Interface language"
+msgstr "&Idioma da interface"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Depois de reiniciar, a janela seguirá o idioma do computador."
+
+msgid "The window will be in %s after a restart."
+msgstr "Depois de reiniciar, a janela estará em %s."
+
+msgid "That language is not in this build."
+msgstr "Esse idioma não está nesta versão."
+
+msgid "The engine did not start"
+msgstr "O motor não iniciou"
+
+msgid "Ready"
+msgstr "Pronto"
+
+msgid "Language: %s"
+msgstr "Idioma: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "Baixando %s, %s de %s megabytes"
+
+msgid "Status: %s"
+msgstr "Status: %s"
+
+msgid "Error: %s"
+msgstr "Erro: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Parar a escuta e transcrever"
+
+msgid "Start listening"
+msgstr "Começar a escutar"
+
+msgid "Stop listening"
+msgstr "Parar de escutar"
+
+msgid "Keep dictation running in the background"
+msgstr "Manter o ditado em segundo plano"
+
+msgid "Dictate in the background"
+msgstr "Ditar em segundo plano"
+
+msgid "Stop the background dictation"
+msgstr "Parar o ditado em segundo plano"
+
+msgid "Stop background dictation"
+msgstr "Parar o ditado em segundo plano"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Abrir as configurações de acessibilidade para que as palavras sejam digitadas em outros aplicativos"
+
+msgid "Allow typing into other apps"
+msgstr "Permitir digitar em outros aplicativos"
+
+msgid "Live text: %s"
+msgstr "Texto ao vivo: %s"
+
+msgid "Version %s"
+msgstr "Versão %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, instalado"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, baixando, %s por cento"
+
+msgid "%s, downloading"
+msgstr "%s, baixando"
+
+msgid "%s, download failed: %s"
+msgstr "%s, o download falhou: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, não instalado"
+
+msgid "Download"
+msgstr "Baixar"
+
+msgid "%s megabytes"
+msgstr "%s megabytes"
+
