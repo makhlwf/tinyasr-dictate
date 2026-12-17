@@ -1,0 +1,26 @@
+# Formatting checks that need no toolchain and finish in seconds: whitespace, final newlines,
+# line endings, and that the YAML and TOML files in the tree still parse. pre-commit.ci runs
+# them on every pull request. It is not a required check, so a red mark here never blocks a
+# merge, and it never edits a branch: autofix_prs is off, so a violation comes back as a log
+# line to fix by hand instead of a commit pushed into someone else's pull request.
+ci:
+  autofix_prs: false
+  autoupdate_schedule: quarterly
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # A markdown line that ends in two spaces is a deliberate line break, not stray
+      # whitespace, so it is left alone.
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      # The catalogs in po/ are written by the tool that fills them in, and gettext reads a
+      # trailing blank line there as nothing at all, so this hook leaves them alone rather
+      # than making every regenerated catalog a formatting change.
+      - id: end-of-file-fixer
+        exclude: ^po/
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: mixed-line-ending
