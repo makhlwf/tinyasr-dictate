@@ -457,6 +457,12 @@ jobs:
           sleep 3
           echo "playing the clip into virtualmic from pid $(cat /tmp/mic-writer.pid)"
           pactl list sink-inputs short || true
+          # The emulator's own log said "Could not init `pa' audio driver": QEMU could not reach the
+          # pulseaudio daemon, so it fell back to a null device and the guest's microphone returned
+          # zeros. A socket at a fixed path, and PULSE_SERVER pointing at it, is how the emulator
+          # process finds the daemon whatever environment the action gives it.
+          pactl load-module module-native-protocol-unix socket=/tmp/pulse-native auth-anonymous=1
+          ls -l /tmp/pulse-native
 
       - name: Run it on an emulator, read its accessibility tree, and speak into it
         uses: reactivecircus/android-emulator-runner@v2
@@ -540,6 +546,11 @@ jobs:
 
       - name: Record a known clip and read what the engine made of it
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          # Where the emulator's audio driver looks for the daemon. Without it the emulator logs
+          # "Could not init `pa' audio driver", falls back to a null device, and the guest records
+          # seconds of zeros.
+          PULSE_SERVER: unix:/tmp/pulse-native
         with:
           api-level: 34
           arch: x86_64
