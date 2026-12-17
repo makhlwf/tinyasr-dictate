@@ -1,0 +1,347 @@
+# Burmese translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: my\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s ရွေးချယ်ပြီးပါပြီ။ စုစုပေါင်း %s ရွေးချယ်ပြီးပါပြီ။"
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s ကို ဒေါင်းလုဒ်လုပ်၍ မရပါ။ ဒေါင်းလုဒ်ဝင်းဒိုးတွင် ၎င်းတို့ကို စာရင်းပြထားသည်။"
+
+msgid "%s could not be registered: %s"
+msgstr "%s ကို မှတ်ပုံတင်၍ မရပါ: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s ရွေးချယ်မှု ဖျက်လိုက်ပါပြီ။ စုစုပေါင်း %s ရွေးချယ်ပြီးပါပြီ။"
+
+msgid "Add paragraphs and line breaks"
+msgstr "စာပိုဒ်များနှင့် လိုင်းခွဲမှုများ ထည့်ပါ"
+
+msgid "Also copy it to the clipboard"
+msgstr "၎င်းကို ကလစ်ဘုတ်သို့လည်း ကူးယူပါ"
+
+msgid "Apply settings"
+msgstr "ဆက်တင်များ အသုံးပြုပါ"
+
+msgid "Cancel"
+msgstr "မလုပ်တော့ပါ"
+
+msgid "Cancel this, or close this window"
+msgstr "ဒါကို မလုပ်တော့ပါ၊ သို့မဟုတ် ဒီဝင်းဒိုးကို ပိတ်ပါ"
+
+msgid "Choose the audio file to transcribe"
+msgstr "စာသားအဖြစ် ပြောင်းရန် အသံဖိုင် ရွေးပါ"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "နှိပ်၍ ခလုတ်အတိုကောက် ရွေးပါ"
+
+msgid "Close"
+msgstr "ပိတ်ပါ"
+
+msgid "Close the window and keep listening"
+msgstr "ဝင်းဒိုးကို ပိတ်ပြီး ဆက်နားထောင်ပါ"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "ဝင်းဒိုးကို ပိတ်ပြီး ထရေးတွင် ဆက်နားထောင်ပါ"
+
+msgid "Copied %s"
+msgstr "%s ကူးယူပြီးပါပြီ"
+
+msgid "Dictation"
+msgstr "အသံဖြင့်စာရိုက်ခြင်း"
+
+msgid "Downloading the %s model…"
+msgstr "%s မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်နေသည်…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်နေသည်… %s မီဂါဘိုက်"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်နေသည်… %s အနက် %s မီဂါဘိုက်"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "ပြီးပါပြီ။ ဒီဝင်းဒိုးကို ဖယ်ရန် ပိတ်ပါ ကို နှိပ်ပါ။"
+
+msgid "Follow the language being spoken"
+msgstr "ပြောနေသော ဘာသာစကားကို လိုက်နာပါ"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "ပြောနေသော ဘာသာစကားကို လိုက်နာပါ၊ ပြောင်းလဲပါက မော်ဒယ်ကို ပြောင်းပါ"
+
+msgid "Hold %s down to talk."
+msgstr "စကားပြောရန် %s ကို နှိပ်ထားပါ။"
+
+msgid "Hotkey %s."
+msgstr "ခလုတ်အတိုကောက် %s။"
+
+msgid "Hotkey heading"
+msgstr "ခလုတ်အတိုကောက် ခေါင်းစဉ်"
+
+msgid "Hotkey not changed: %s"
+msgstr "ခလုတ်အတိုကောက် မပြောင်းပါ: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "ခလုတ်အတိုကောက် ဥပမာ control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "ခလုတ်အတိုကောက် ဥပမာ ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "ခလုတ်အတိုကောက် ဘယ်လိုအလုပ်လုပ်သည်"
+
+msgid "How the hotkey works heading"
+msgstr "ခလုတ်အတိုကောက် ဘယ်လိုအလုပ်လုပ်သည် ခေါင်းစဉ်"
+
+msgid "Install the checked models"
+msgstr "ရွေးထားသော မော်ဒယ်များ ထည့်သွင်းပါ"
+
+msgid "Language"
+msgstr "ဘာသာစကား"
+
+msgid "Language heading"
+msgstr "ဘာသာစကား ခေါင်းစဉ်"
+
+msgid "Language to listen in"
+msgstr "နားထောင်မည့် ဘာသာစကား"
+
+msgid "Loading the %s model…"
+msgstr "%s မော်ဒယ်ကို ဖွင့်နေသည်…"
+
+msgid "Log"
+msgstr "မှတ်တမ်း"
+
+msgid "Log heading"
+msgstr "မှတ်တမ်း ခေါင်းစဉ်"
+
+msgid "Log, one line per event"
+msgstr "မှတ်တမ်း၊ ဖြစ်ရပ်တစ်ခုလျှင် တစ်လိုင်း"
+
+msgid "Models"
+msgstr "မော်ဒယ်များ"
+
+msgid "Models heading"
+msgstr "မော်ဒယ်များ ခေါင်းစဉ်"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "မော်ဒယ်များ။ ဒေါင်းလုဒ်လုပ်ရန် လိုအပ်သည်များကို Space နှိပ်၍ ရွေးပါ"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "ဘာမှ မကြားရပါ။ ခလုတ်အတိုကောက်ကို နှိပ်ပြီး စကားပြောပါ။"
+
+msgid "Play a tone when listening starts and stops"
+msgstr "နားထောင်ခြင်း စတင်ချိန်နှင့် ရပ်ချိန်တွင် အသံမြည်ပါ"
+
+msgid "Press %s to start and stop."
+msgstr "စတင်ရန်နှင့် ရပ်ရန် %s ကို နှိပ်ပါ။"
+
+msgid "Progress"
+msgstr "တိုးတက်မှု"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate မှ ထွက်ပါ"
+
+msgid "Ready. %s"
+msgstr "အသင့်ရှိပါပြီ။ %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "အသင့်ရှိပါပြီ။ %s ကို နှိပ်ထားပြီး စကားပြောပါ။"
+
+msgid "Ready. Press %s and speak."
+msgstr "အသင့်ရှိပါပြီ။ %s ကို နှိပ်ပြီး စကားပြောပါ။"
+
+msgid "Server port set to %s."
+msgstr "ဆာဗာပေါ့တ်ကို %s အဖြစ် သတ်မှတ်ပြီးပါပြီ။"
+
+msgid "Server running at %s"
+msgstr "ဆာဗာသည် %s တွင် အလုပ်လုပ်နေသည်"
+
+msgid "Server stopped."
+msgstr "ဆာဗာ ရပ်သွားပါပြီ။"
+
+msgid "Start and stop listening"
+msgstr "နားထောင်ခြင်း စတင်ပါ၊ ရပ်ပါ"
+
+msgid "Starting."
+msgstr "စတင်နေသည်။"
+
+msgid "Status"
+msgstr "အခြေအနေ"
+
+msgid "Status heading"
+msgstr "အခြေအနေ ခေါင်းစဉ်"
+
+msgid "Stopped. %s starts it again."
+msgstr "ရပ်သွားပါပြီ။ %s က ပြန်စတင်ပါမည်။"
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "ဒါက 1024 နှင့် 65535 အကြား ပေါ့တ်နံပါတ် မဟုတ်ပါ။"
+
+msgid "The endpoint is %s"
+msgstr "လိပ်စာမှာ %s ဖြစ်သည်"
+
+msgid "The file was not transcribed. %s"
+msgstr "ဖိုင်ကို စာသားအဖြစ် မပြောင်းနိုင်ပါ။ %s"
+
+msgid "The server could not start: %s"
+msgstr "ဆာဗာ စတင်၍ မရပါ: %s"
+
+msgid "The server did not start."
+msgstr "ဆာဗာ မစတင်ပါ။"
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "ဆာဗာ အလုပ်မလုပ်ပါ။ ဆာဗာမီနူးမှ စတင်ပါ။"
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "စာသားကို ရိုက်၍ မရပါ၊ ကူးယူ၍ မရပါ။ ၎င်းသည် မှတ်တမ်းထဲတွင် ရှိသည်။"
+
+msgid "The text is in %s"
+msgstr "စာသားသည် %s တွင် ရှိသည်"
+
+msgid "Transcribe an audio file"
+msgstr "အသံဖိုင်ကို စာသားအဖြစ် ပြောင်းပါ"
+
+msgid "Transcribe an audio file…"
+msgstr "အသံဖိုင်ကို စာသားအဖြစ် ပြောင်းပါ…"
+
+msgid "Type the text into the focused window"
+msgstr "စာသားကို လက်ရှိဝင်းဒိုးထဲ ရိုက်ထည့်ပါ"
+
+msgid "What has happened, newest last"
+msgstr "ဘာဖြစ်ခဲ့သည်၊ အသစ်ဆုံးက အဆုံးတွင်"
+
+msgid "What is happening now"
+msgstr "အခု ဘာဖြစ်နေသည်"
+
+msgid "What it hears, as you speak"
+msgstr "သင်ပြောနေစဉ် ၎င်းကြားသည့်အရာ"
+
+msgid "What it hears, as you speak, heading"
+msgstr "သင်ပြောနေစဉ် ၎င်းကြားသည့်အရာ ခေါင်းစဉ်"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "သင်ပြောနေစဉ် ၎င်းကြားသည့်အရာ။ စာရိုက်နေစဉ် မြှားခလုတ်များဖြင့် ကြည့်ပါ။"
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s မီဂါဘိုက် - %s"
+
+msgid "downloaded"
+msgstr "ဒေါင်းလုဒ်လုပ်ပြီး"
+
+msgid "not downloaded"
+msgstr "ဒေါင်းလုဒ် မလုပ်ရသေး"
+
+msgid "Follow the computer"
+msgstr "ကွန်ပျူတာကို လိုက်နာပါ"
+
+msgid "Use the language the computer is set to"
+msgstr "ကွန်ပျူတာတွင် သတ်မှတ်ထားသော ဘာသာစကားကို သုံးပါ"
+
+msgid "&Interface language"
+msgstr "&မျက်နှာပြင် ဘာသာစကား"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "ပြန်စပြီးနောက် ဝင်းဒိုးသည် ကွန်ပျူတာ၏ ဘာသာစကားကို လိုက်နာမည်။"
+
+msgid "The window will be in %s after a restart."
+msgstr "ပြန်စပြီးနောက် ဝင်းဒိုးသည် %s ဖြစ်မည်။"
+
+msgid "That language is not in this build."
+msgstr "ထိုဘာသာစကား ဤဗားရှင်းတွင် မပါပါ။"
+
+msgid "The engine did not start"
+msgstr "အင်ဂျင် မစတင်ပါ"
+
+msgid "Ready"
+msgstr "အသင့်"
+
+msgid "Language: %s"
+msgstr "ဘာသာစကား: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s ကို ဒေါင်းလုဒ်လုပ်နေသည်၊ %s အနက် %s မီဂါဘိုက်"
+
+msgid "Status: %s"
+msgstr "အခြေအနေ: %s"
+
+msgid "Error: %s"
+msgstr "အမှား: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "နားထောင်ခြင်း ရပ်ပြီး စာသားအဖြစ် ပြောင်းပါ"
+
+msgid "Start listening"
+msgstr "နားထောင်ခြင်း စတင်ပါ"
+
+msgid "Stop listening"
+msgstr "နားထောင်ခြင်း ရပ်ပါ"
+
+msgid "Keep dictation running in the background"
+msgstr "အသံဖြင့်စာရိုက်ခြင်းကို နောက်ခံတွင် ဆက်လုပ်ခွင့်ပြုပါ"
+
+msgid "Dictate in the background"
+msgstr "နောက်ခံတွင် စာရိုက်ပါ"
+
+msgid "Stop the background dictation"
+msgstr "နောက်ခံ စာရိုက်ခြင်းကို ရပ်ပါ"
+
+msgid "Stop background dictation"
+msgstr "နောက်ခံ စာရိုက်ခြင်းကို ရပ်ပါ"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "အသုံးပြုနိုင်စွမ်း ဆက်တင်များကို ဖွင့်ပါ၊ စကားလုံးများကို အခြားအက်ပ်များတွင် ရိုက်နိုင်မည်"
+
+msgid "Allow typing into other apps"
+msgstr "အခြားအက်ပ်များတွင် ရိုက်ခွင့်ပြုပါ"
+
+msgid "Live text: %s"
+msgstr "တိုက်ရိုက်စာသား: %s"
+
+msgid "Version %s"
+msgstr "ဗားရှင်း %s"
+
+msgid "%s, %s, installed"
+msgstr "%s၊ %s၊ ထည့်သွင်းပြီး"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s၊ ဒေါင်းလုဒ်လုပ်နေသည်၊ %s ရာခိုင်နှုန်း"
+
+msgid "%s, downloading"
+msgstr "%s၊ ဒေါင်းလုဒ်လုပ်နေသည်"
+
+msgid "%s, download failed: %s"
+msgstr "%s၊ ဒေါင်းလုဒ် မအောင်မြင်: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s၊ %s၊ မထည့်သွင်းရသေး"
+
+msgid "Download"
+msgstr "ဒေါင်းလုဒ်"
+
+msgid "%s megabytes"
+msgstr "%s မီဂါဘိုက်"
+
+msgid "&File"
+msgstr "&ဖိုင်"
+
+msgid "&Server"
+msgstr "&ဆာဗာ"
+
+msgid "&Help"
+msgstr "&အကူအညီ"
+
+msgid "Press it once to start and once to stop"
+msgstr "စတင်ရန် တစ်ချက်၊ ရပ်ရန် နောက်တစ်ချက် နှိပ်ပါ"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "စကားပြောရန် နှိပ်ထားပြီး ရပ်ရန် လွှတ်ပါ"
+

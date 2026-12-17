@@ -1,0 +1,347 @@
+# Thai translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "เลือก %s แล้ว เลือกทั้งหมด %s รายการ"
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "ดาวน์โหลด %s ไม่ได้ หน้าต่างดาวน์โหลดแสดงรายการไว้"
+
+msgid "%s could not be registered: %s"
+msgstr "ลงทะเบียน %s ไม่ได้: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "ยกเลิกการเลือก %s แล้ว เลือกทั้งหมด %s รายการ"
+
+msgid "Add paragraphs and line breaks"
+msgstr "เพิ่มย่อหน้าและการขึ้นบรรทัดใหม่"
+
+msgid "Also copy it to the clipboard"
+msgstr "คัดลอกไปยังคลิปบอร์ดด้วย"
+
+msgid "Apply settings"
+msgstr "ใช้การตั้งค่า"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Cancel this, or close this window"
+msgstr "ยกเลิกสิ่งนี้ หรือปิดหน้าต่างนี้"
+
+msgid "Choose the audio file to transcribe"
+msgstr "เลือกไฟล์เสียงที่จะถอดเป็นข้อความ"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "เลือกปุ่มลัดโดยการกดปุ่มนั้น"
+
+msgid "Close"
+msgstr "ปิด"
+
+msgid "Close the window and keep listening"
+msgstr "ปิดหน้าต่างและฟังต่อไป"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "ปิดหน้าต่างและฟังต่อไปในถาดระบบ"
+
+msgid "Copied %s"
+msgstr "คัดลอก %s แล้ว"
+
+msgid "Dictation"
+msgstr "การเขียนตามเสียง"
+
+msgid "Downloading the %s model…"
+msgstr "กำลังดาวน์โหลดโมเดล %s…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "กำลังดาวน์โหลดโมเดล %s… %s เมกะไบต์"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "กำลังดาวน์โหลดโมเดล %s… %s จาก %s เมกะไบต์"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "เสร็จแล้ว กดปิดเพื่อเก็บหน้าต่างนี้"
+
+msgid "Follow the language being spoken"
+msgstr "ตามภาษาที่กำลังพูด"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "ตามภาษาที่กำลังพูด และเปลี่ยนโมเดลเมื่อภาษาเปลี่ยน"
+
+msgid "Hold %s down to talk."
+msgstr "กด %s ค้างไว้เพื่อพูด"
+
+msgid "Hotkey %s."
+msgstr "ปุ่มลัด %s"
+
+msgid "Hotkey heading"
+msgstr "หัวข้อปุ่มลัด"
+
+msgid "Hotkey not changed: %s"
+msgstr "ปุ่มลัดไม่เปลี่ยน: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "ปุ่มลัด ตัวอย่าง control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "ปุ่มลัด ตัวอย่าง ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "ปุ่มลัดทำงานอย่างไร"
+
+msgid "How the hotkey works heading"
+msgstr "หัวข้อปุ่มลัดทำงานอย่างไร"
+
+msgid "Install the checked models"
+msgstr "ติดตั้งโมเดลที่เลือก"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Language heading"
+msgstr "หัวข้อภาษา"
+
+msgid "Language to listen in"
+msgstr "ภาษาที่จะฟัง"
+
+msgid "Loading the %s model…"
+msgstr "กำลังโหลดโมเดล %s…"
+
+msgid "Log"
+msgstr "บันทึก"
+
+msgid "Log heading"
+msgstr "หัวข้อบันทึก"
+
+msgid "Log, one line per event"
+msgstr "บันทึก หนึ่งบรรทัดต่อหนึ่งเหตุการณ์"
+
+msgid "Models"
+msgstr "โมเดล"
+
+msgid "Models heading"
+msgstr "หัวข้อโมเดล"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "โมเดล กดสเปซเพื่อเลือกอันที่จะดาวน์โหลด"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "ไม่ได้ยินอะไรเลย กดปุ่มลัดแล้วพูด"
+
+msgid "Play a tone when listening starts and stops"
+msgstr "เล่นเสียงเมื่อเริ่มและหยุดฟัง"
+
+msgid "Press %s to start and stop."
+msgstr "กด %s เพื่อเริ่มและหยุด"
+
+msgid "Progress"
+msgstr "ความคืบหน้า"
+
+msgid "Quit tinyasr-dictate"
+msgstr "ออกจาก tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "พร้อม %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "พร้อม กด %s ค้างไว้แล้วพูด"
+
+msgid "Ready. Press %s and speak."
+msgstr "พร้อม กด %s แล้วพูด"
+
+msgid "Server port set to %s."
+msgstr "ตั้งพอร์ตเซิร์ฟเวอร์เป็น %s แล้ว"
+
+msgid "Server running at %s"
+msgstr "เซิร์ฟเวอร์ทำงานที่ %s"
+
+msgid "Server stopped."
+msgstr "เซิร์ฟเวอร์หยุดแล้ว"
+
+msgid "Start and stop listening"
+msgstr "เริ่มและหยุดฟัง"
+
+msgid "Starting."
+msgstr "กำลังเริ่ม"
+
+msgid "Status"
+msgstr "สถานะ"
+
+msgid "Status heading"
+msgstr "หัวข้อสถานะ"
+
+msgid "Stopped. %s starts it again."
+msgstr "หยุดแล้ว %s จะเริ่มอีกครั้ง"
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "นี่ไม่ใช่เลขพอร์ตระหว่าง 1024 ถึง 65535"
+
+msgid "The endpoint is %s"
+msgstr "ที่อยู่คือ %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "ไฟล์ไม่ได้ถูกถอดเป็นข้อความ %s"
+
+msgid "The server could not start: %s"
+msgstr "เซิร์ฟเวอร์เริ่มไม่ได้: %s"
+
+msgid "The server did not start."
+msgstr "เซิร์ฟเวอร์ไม่ได้เริ่ม"
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "เซิร์ฟเวอร์ไม่ได้ทำงาน เริ่มจากเมนูเซิร์ฟเวอร์"
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "พิมพ์หรือคัดลอกข้อความไม่ได้ ข้อความอยู่ในบันทึก"
+
+msgid "The text is in %s"
+msgstr "ข้อความอยู่ใน %s"
+
+msgid "Transcribe an audio file"
+msgstr "ถอดไฟล์เสียงเป็นข้อความ"
+
+msgid "Transcribe an audio file…"
+msgstr "ถอดไฟล์เสียงเป็นข้อความ…"
+
+msgid "Type the text into the focused window"
+msgstr "พิมพ์ข้อความลงในหน้าต่างที่ใช้งานอยู่"
+
+msgid "What has happened, newest last"
+msgstr "สิ่งที่เกิดขึ้น ใหม่สุดอยู่ท้าย"
+
+msgid "What is happening now"
+msgstr "สิ่งที่กำลังเกิดขึ้นตอนนี้"
+
+msgid "What it hears, as you speak"
+msgstr "สิ่งที่มันได้ยินขณะที่คุณพูด"
+
+msgid "What it hears, as you speak, heading"
+msgstr "หัวข้อสิ่งที่มันได้ยินขณะที่คุณพูด"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "สิ่งที่มันได้ยินขณะที่คุณพูด ใช้ลูกศรเลื่อนดูขณะเขียนตามเสียง"
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s เมกะไบต์ - %s"
+
+msgid "downloaded"
+msgstr "ดาวน์โหลดแล้ว"
+
+msgid "not downloaded"
+msgstr "ยังไม่ได้ดาวน์โหลด"
+
+msgid "Follow the computer"
+msgstr "ตามคอมพิวเตอร์"
+
+msgid "Use the language the computer is set to"
+msgstr "ใช้ภาษาที่ตั้งไว้ในคอมพิวเตอร์"
+
+msgid "&Interface language"
+msgstr "&ภาษาของหน้าจอ"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "หน้าต่างจะตามภาษาของคอมพิวเตอร์หลังจากเริ่มใหม่"
+
+msgid "The window will be in %s after a restart."
+msgstr "หน้าต่างจะเป็น %s หลังจากเริ่มใหม่"
+
+msgid "That language is not in this build."
+msgstr "ไม่มีภาษานั้นในชุดนี้"
+
+msgid "The engine did not start"
+msgstr "เครื่องยนต์ไม่ได้เริ่ม"
+
+msgid "Ready"
+msgstr "พร้อม"
+
+msgid "Language: %s"
+msgstr "ภาษา: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "กำลังดาวน์โหลด %s, %s จาก %s เมกะไบต์"
+
+msgid "Status: %s"
+msgstr "สถานะ: %s"
+
+msgid "Error: %s"
+msgstr "ข้อผิดพลาด: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "หยุดฟังและถอดเป็นข้อความ"
+
+msgid "Start listening"
+msgstr "เริ่มฟัง"
+
+msgid "Stop listening"
+msgstr "หยุดฟัง"
+
+msgid "Keep dictation running in the background"
+msgstr "ให้การเขียนตามเสียงทำงานอยู่เบื้องหลัง"
+
+msgid "Dictate in the background"
+msgstr "เขียนตามเสียงเบื้องหลัง"
+
+msgid "Stop the background dictation"
+msgstr "หยุดการเขียนตามเสียงเบื้องหลัง"
+
+msgid "Stop background dictation"
+msgstr "หยุดการเขียนตามเสียงเบื้องหลัง"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "เปิดการตั้งค่าการช่วยเหลือพิเศษเพื่อให้พิมพ์คำลงในแอปอื่นได้"
+
+msgid "Allow typing into other apps"
+msgstr "อนุญาตให้พิมพ์ลงในแอปอื่น"
+
+msgid "Live text: %s"
+msgstr "ข้อความสด: %s"
+
+msgid "Version %s"
+msgstr "เวอร์ชัน %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, ติดตั้งแล้ว"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, กำลังดาวน์โหลด, %s เปอร์เซ็นต์"
+
+msgid "%s, downloading"
+msgstr "%s, กำลังดาวน์โหลด"
+
+msgid "%s, download failed: %s"
+msgstr "%s, ดาวน์โหลดล้มเหลว: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ยังไม่ได้ติดตั้ง"
+
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "%s megabytes"
+msgstr "%s เมกะไบต์"
+
+msgid "&File"
+msgstr "&ไฟล์"
+
+msgid "&Server"
+msgstr "&เซิร์ฟเวอร์"
+
+msgid "&Help"
+msgstr "&ช่วยเหลือ"
+
+msgid "Press it once to start and once to stop"
+msgstr "กดหนึ่งครั้งเพื่อเริ่ม และอีกครั้งเพื่อหยุด"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "กดค้างไว้เพื่อพูด และปล่อยเพื่อหยุด"
+

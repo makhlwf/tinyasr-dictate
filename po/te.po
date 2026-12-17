@@ -1,0 +1,347 @@
+# Telugu translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: te\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s ఎంచుకోబడింది. మొత్తం %s ఎంచుకోబడింది."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s డౌన్‌లోడ్ చేయలేకపోయాం. డౌన్‌లోడ్ విండో వాటిని జాబితా చేస్తుంది."
+
+msgid "%s could not be registered: %s"
+msgstr "%s నమోదు చేయలేకపోయాం: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s ఎంపిక తీసివేయబడింది. మొత్తం %s ఎంచుకోబడింది."
+
+msgid "Add paragraphs and line breaks"
+msgstr "పేరాలు మరియు పంక్తి విరామాలు జోడించు"
+
+msgid "Also copy it to the clipboard"
+msgstr "దాన్ని క్లిప్‌బోర్డ్‌కూ కాపీ చెయ్"
+
+msgid "Apply settings"
+msgstr "సెట్టింగ్‌లను వర్తింపజెయ్"
+
+msgid "Cancel"
+msgstr "రద్దు చెయ్"
+
+msgid "Cancel this, or close this window"
+msgstr "దీన్ని రద్దు చెయ్, లేదా ఈ విండోను మూసివేయ్"
+
+msgid "Choose the audio file to transcribe"
+msgstr "వచనంగా మార్చడానికి ఆడియో ఫైల్ ఎంచుకో"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "నొక్కి షార్ట్‌కట్ ఎంచుకో"
+
+msgid "Close"
+msgstr "మూసివేయ్"
+
+msgid "Close the window and keep listening"
+msgstr "విండో మూసి వినడం కొనసాగించు"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "విండో మూసి ట్రేలో వినడం కొనసాగించు"
+
+msgid "Copied %s"
+msgstr "%s కాపీ అయింది"
+
+msgid "Dictation"
+msgstr "డిక్టేషన్"
+
+msgid "Downloading the %s model…"
+msgstr "%s మాడల్ డౌన్‌లోడ్ అవుతోంది…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s మాడల్ డౌన్‌లోడ్ అవుతోంది… %s మెగాబైట్"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s మాడల్ డౌన్‌లోడ్ అవుతోంది… %s లో %s మెగాబైట్"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "పూర్తయింది. ఈ విండో పక్కకు పెట్టడానికి మూసివేయ్ నొక్కు."
+
+msgid "Follow the language being spoken"
+msgstr "మాట్లాడుతున్న భాషను అనుసరించు"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "మాట్లాడుతున్న భాషను అనుసరించు, అది మారితే మాడల్ మార్చు"
+
+msgid "Hold %s down to talk."
+msgstr "మాట్లాడటానికి %s నొక్కి పట్టుకో."
+
+msgid "Hotkey %s."
+msgstr "షార్ట్‌కట్ %s."
+
+msgid "Hotkey heading"
+msgstr "షార్ట్‌కట్ శీర్షిక"
+
+msgid "Hotkey not changed: %s"
+msgstr "షార్ట్‌కట్ మారలేదు: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "షార్ట్‌కట్, ఉదాహరణకు control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "షార్ట్‌కట్, ఉదాహరణకు ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "షార్ట్‌కట్ ఎలా పనిచేస్తుంది"
+
+msgid "How the hotkey works heading"
+msgstr "షార్ట్‌కట్ ఎలా పనిచేస్తుంది శీర్షిక"
+
+msgid "Install the checked models"
+msgstr "ఎంచుకున్న మాడళ్లను ఇన్‌స్టాల్ చెయ్"
+
+msgid "Language"
+msgstr "భాష"
+
+msgid "Language heading"
+msgstr "భాష శీర్షిక"
+
+msgid "Language to listen in"
+msgstr "వినవలసిన భాష"
+
+msgid "Loading the %s model…"
+msgstr "%s మాడల్ లోడ్ అవుతోంది…"
+
+msgid "Log"
+msgstr "లాగ్"
+
+msgid "Log heading"
+msgstr "లాగ్ శీర్షిక"
+
+msgid "Log, one line per event"
+msgstr "లాగ్, ప్రతి సంఘటనకు ఒక పంక్తి"
+
+msgid "Models"
+msgstr "మాడళ్లు"
+
+msgid "Models heading"
+msgstr "మాడళ్లు శీర్షిక"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "మాడళ్లు. డౌన్‌లోడ్ చేయాల్సినవి ఎంచుకోడానికి Space నొక్కు"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "ఏమీ వినిపించలేదు. షార్ట్‌కట్ నొక్కి మాట్లాడు."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "వినడం మొదలవ్వగానూ ఆగినప్పుడూ శబ్దం చెయ్"
+
+msgid "Press %s to start and stop."
+msgstr "మొదలుపెట్టడానికి, ఆపడానికి %s నొక్కు."
+
+msgid "Progress"
+msgstr "పురోగతి"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate నుండి నిష్క్రమించు"
+
+msgid "Ready. %s"
+msgstr "సిద్ధం. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "సిద్ధం. %s నొక్కి పట్టుకుని మాట్లాడు."
+
+msgid "Ready. Press %s and speak."
+msgstr "సిద్ధం. %s నొక్కి మాట్లాడు."
+
+msgid "Server port set to %s."
+msgstr "సర్వర్ పోర్ట్ %s కి సెట్ అయింది."
+
+msgid "Server running at %s"
+msgstr "సర్వర్ %s లో నడుస్తోంది"
+
+msgid "Server stopped."
+msgstr "సర్వర్ ఆగింది."
+
+msgid "Start and stop listening"
+msgstr "వినడం మొదలుపెట్టు, ఆపు"
+
+msgid "Starting."
+msgstr "మొదలవుతోంది."
+
+msgid "Status"
+msgstr "స్థితి"
+
+msgid "Status heading"
+msgstr "స్థితి శీర్షిక"
+
+msgid "Stopped. %s starts it again."
+msgstr "ఆగింది. %s మళ్లీ మొదలుపెడుతుంది."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "ఇది 1024 నుండి 65535 మధ్య పోర్ట్ నంబర్ కాదు."
+
+msgid "The endpoint is %s"
+msgstr "చిరునామా %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "ఫైల్ వచనంగా మారలేదు. %s"
+
+msgid "The server could not start: %s"
+msgstr "సర్వర్ మొదలుపెట్టలేకపోయాం: %s"
+
+msgid "The server did not start."
+msgstr "సర్వర్ మొదలుపెట్టలేదు."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "సర్వర్ నడవడం లేదు. సర్వర్ మెనూ నుండి మొదలుపెట్టు."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "వచనాన్ని టైప్ చేయలేకపోయాం, కాపీ చేయలేకపోయాం. అది లాగ్‌లో ఉంది."
+
+msgid "The text is in %s"
+msgstr "వచనం %s లో ఉంది"
+
+msgid "Transcribe an audio file"
+msgstr "ఆడియో ఫైల్‌ను వచనంగా మార్చు"
+
+msgid "Transcribe an audio file…"
+msgstr "ఆడియో ఫైల్‌ను వచనంగా మార్చు…"
+
+msgid "Type the text into the focused window"
+msgstr "వచనాన్ని సక్రియ విండోలో టైప్ చెయ్"
+
+msgid "What has happened, newest last"
+msgstr "ఏం జరిగింది, కొత్తది చివరన"
+
+msgid "What is happening now"
+msgstr "ఇప్పుడు ఏం జరుగుతోంది"
+
+msgid "What it hears, as you speak"
+msgstr "మీరు మాట్లాడుతుండగా అది వినేది"
+
+msgid "What it hears, as you speak, heading"
+msgstr "మీరు మాట్లాడుతుండగా అది వినేది శీర్షిక"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "మీరు మాట్లాడుతుండగా అది వినేది. డిక్టేట్ చేస్తుండగా బాణాలతో చూడు."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s మెగాబైట్ - %s"
+
+msgid "downloaded"
+msgstr "డౌన్‌లోడ్ అయింది"
+
+msgid "not downloaded"
+msgstr "డౌన్‌లోడ్ కాలేదు"
+
+msgid "Follow the computer"
+msgstr "కంప్యూటర్‌ను అనుసరించు"
+
+msgid "Use the language the computer is set to"
+msgstr "కంప్యూటర్‌లో సెట్ ఉన్న భాషను వాడు"
+
+msgid "&Interface language"
+msgstr "&ఇంటర్‌ఫేస్ భాష"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "పునఃప్రారంభం తర్వాత విండో కంప్యూటర్ భాషను అనుసరిస్తుంది."
+
+msgid "The window will be in %s after a restart."
+msgstr "పునఃప్రారంభం తర్వాత విండో %s లో ఉంటుంది."
+
+msgid "That language is not in this build."
+msgstr "ఆ భాష ఈ బిల్డ్‌లో లేదు."
+
+msgid "The engine did not start"
+msgstr "ఇంజిన్ మొదలుపెట్టలేదు"
+
+msgid "Ready"
+msgstr "సిద్ధం"
+
+msgid "Language: %s"
+msgstr "భాష: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s డౌన్‌లోడ్ అవుతోంది, %s లో %s మెగాబైట్"
+
+msgid "Status: %s"
+msgstr "స్థితి: %s"
+
+msgid "Error: %s"
+msgstr "లోపం: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "వినడం ఆపి వచనంగా మార్చు"
+
+msgid "Start listening"
+msgstr "వినడం మొదలుపెట్టు"
+
+msgid "Stop listening"
+msgstr "వినడం ఆపు"
+
+msgid "Keep dictation running in the background"
+msgstr "డిక్టేషన్ నేపథ్యంలో నడుస్తూ ఉండనివ్వు"
+
+msgid "Dictate in the background"
+msgstr "నేపథ్యంలో డిక్టేట్ చెయ్"
+
+msgid "Stop the background dictation"
+msgstr "నేపథ్య డిక్టేషన్ ఆపు"
+
+msgid "Stop background dictation"
+msgstr "నేపథ్య డిక్టేషన్ ఆపు"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "యాక్సెసిబిలిటీ సెట్టింగ్‌లు తెరువు, మాటలు ఇతర యాప్‌ల్లో టైప్ అవుతాయి"
+
+msgid "Allow typing into other apps"
+msgstr "ఇతర యాప్‌ల్లో టైప్ చేయడానికి అనుమతించు"
+
+msgid "Live text: %s"
+msgstr "ప్రత్యక్ష వచనం: %s"
+
+msgid "Version %s"
+msgstr "వెర్షన్ %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, ఇన్‌స్టాల్ అయింది"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, డౌన్‌లోడ్ అవుతోంది, %s శాతం"
+
+msgid "%s, downloading"
+msgstr "%s, డౌన్‌లోడ్ అవుతోంది"
+
+msgid "%s, download failed: %s"
+msgstr "%s, డౌన్‌లోడ్ విఫలమైంది: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ఇన్‌స్టాల్ కాలేదు"
+
+msgid "Download"
+msgstr "డౌన్‌లోడ్"
+
+msgid "%s megabytes"
+msgstr "%s మెగాబైట్"
+
+msgid "&File"
+msgstr "&ఫైల్"
+
+msgid "&Server"
+msgstr "&సర్వర్"
+
+msgid "&Help"
+msgstr "&సహాయం"
+
+msgid "Press it once to start and once to stop"
+msgstr "మొదలుపెట్టడానికి ఒకసారి, ఆపడానికి మరోసారి నొక్కు"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "మాట్లాడటానికి నొక్కి పట్టుకో, ఆపడానికి వదలు"
+
