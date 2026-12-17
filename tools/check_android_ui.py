@@ -14,6 +14,7 @@ on a child). Both count, and both are checked against the same list.
 
 It fails loudly rather than reporting a green tick for an app nobody can use.
 """
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -89,9 +90,20 @@ def main(path: str, part: str = "all", settled: bool = False) -> int:
             print(f"  {wanted}")
         failures.append(f"{len(missing)} required control(s) missing")
 
+    # A node clipped to a sliver at the edge of the screen is not a stop a person can reach:
+    # uiautomator still reports it as focusable, and it has no words because the row it belongs
+    # to is almost entirely off screen. Those are measured and skipped rather than counted.
+    def too_small(node) -> bool:
+        hit = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
+        if not hit:
+            return False
+        x1, y1, x2, y2 = (int(part) for part in hit.groups())
+        return (x2 - x1) < 8 or (y2 - y1) < 8
+
     silent = [n for n in nodes
               if (n.get("clickable") == "true" or n.get("focusable") == "true")
-              and not words_of(n, children)]
+              and not words_of(n, children)
+              and not too_small(n)]
     if silent:
         print(f"\n{len(silent)} clickable or focusable node(s) with nothing to announce:")
         for node in silent:
@@ -100,7 +112,9 @@ def main(path: str, part: str = "all", settled: bool = False) -> int:
 
     # After a model has been installed the status line must stop saying it is downloading: a
     # screen reader user hears that line first and would think the download never finished.
-    if settled:
+    # The status line only exists at the top of the screen, so a run that checked the model
+    # list has to scroll back up and check it there instead of failing for its absence.
+    if settled and part in ("all", "top"):
         status_lines = [n.get("content-desc") or "" for n in nodes
                         if (n.get("content-desc") or "").startswith("Status:")]
         if not status_lines:

@@ -492,6 +492,15 @@ jobs:
             # and a row to say installed, so the line a screen reader hears first cannot regress.
             echo "--- the tree after the tap:"
             python3 tools/check_android_ui.py window-after.xml --part=models --settled
+            # Back to the top, where the status line is: it is the line a screen reader reads
+            # first, and it is off the screen once the model list has been scrolled to. The same
+            # --settled check runs there, so a line left on "downloading" still fails the run.
+            adb shell input swipe 160 300 160 900 250
+            adb shell input swipe 160 300 160 900 250
+            adb shell input swipe 160 300 160 900 250
+            adb shell uiautomator dump /sdcard/window-settled.xml
+            adb pull /sdcard/window-settled.xml window-settled.xml
+            python3 tools/check_android_ui.py window-settled.xml --part=top --settled
             # The app posts a tick on the main looper every 100 ms and writes "main thread blocked
             # for N ms" when one arrives more than half a second late. A download that runs on the
             # main thread cannot throw and cannot log: the window just stops repainting, which is
@@ -529,6 +538,7 @@ jobs:
             window.xml
             window-models.xml
             window-after.xml
+            window-settled.xml
             window-rows1.xml
             window-rows2.xml
             window-rows3.xml
