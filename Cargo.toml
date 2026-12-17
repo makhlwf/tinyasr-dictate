@@ -67,3 +67,10 @@ windows = { version = "0.101", features = [
 lto = "fat"
 codegen-units = 1
 strip = "symbols"
+opt-level = "s"
+
+# The engine is the one place where every sample of every utterance is multiplied and
+# summed, so it keeps the speed-optimised code the size setting above takes away from
+# everything else.
+[profile.release.package.tinyasr]
+opt-level = 3
