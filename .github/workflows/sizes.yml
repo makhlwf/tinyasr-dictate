@@ -103,18 +103,34 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
-      - name: Install the Rust target the phone build needs
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: current
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      # The runner image already carries the SDK and an NDK. android-actions/setup-android asked
+      # sdkmanager for a package called "tools", which no longer exists, and the job died there.
+      - name: Find the NDK the runner already has
         run: |
-          rustup target add aarch64-linux-android
-          cargo install cargo-ndk --locked
+          ndk="$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)"
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+          echo "using $ndk"
 
-      - name: Install the Android SDK and NDK
-        uses: android-actions/setup-android@v3
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Build the engine for the phone ABI
+        run: |
+          cargo ndk -t arm64-v8a -o android/app/src/main/jniLibs \
+            build --release -p tinyasr-dictate-android
 
       - name: Build the release APK
         run: gradle -p android --no-daemon assembleRelease
