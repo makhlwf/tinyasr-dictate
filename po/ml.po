@@ -1,0 +1,347 @@
+# Malayalam translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ml\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s തിരഞ്ഞെടുത്തു. ആകെ %s തിരഞ്ഞെടുത്തു."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s ഡൗൺലോഡ് ചെയ്യാനായില്ല. ഡൗൺലോഡ് ജാലകം അവ ലിസ്റ്റ് ചെയ്യുന്നു."
+
+msgid "%s could not be registered: %s"
+msgstr "%s രജിസ്റ്റർ ചെയ്യാനായില്ല: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s തിരഞ്ഞെടുപ്പ് നീക്കി. ആകെ %s തിരഞ്ഞെടുത്തു."
+
+msgid "Add paragraphs and line breaks"
+msgstr "ഖണ്ഡികകളും വരി വിടവുകളും ചേർക്കുക"
+
+msgid "Also copy it to the clipboard"
+msgstr "അത് ക്ലിപ്ബോർഡിലേക്കും പകർത്തുക"
+
+msgid "Apply settings"
+msgstr "ക്രമീകരണങ്ങൾ പ്രയോഗിക്കുക"
+
+msgid "Cancel"
+msgstr "റദ്ദാക്കുക"
+
+msgid "Cancel this, or close this window"
+msgstr "ഇത് റദ്ദാക്കുക, അല്ലെങ്കിൽ ഈ ജാലകം അടയ്ക്കുക"
+
+msgid "Choose the audio file to transcribe"
+msgstr "പാഠമാക്കാൻ ഓഡിയോ ഫയൽ തിരഞ്ഞെടുക്കുക"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "അമർത്തി കീബോർഡ് കുറുക്കുവഴി തിരഞ്ഞെടുക്കുക"
+
+msgid "Close"
+msgstr "അടയ്ക്കുക"
+
+msgid "Close the window and keep listening"
+msgstr "ജാലകം അടച്ച് കേൾക്കുന്നത് തുടരുക"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "ജാലകം അടച്ച് ട്രേയിൽ കേൾക്കുന്നത് തുടരുക"
+
+msgid "Copied %s"
+msgstr "%s പകർത്തി"
+
+msgid "Dictation"
+msgstr "ഡിക്ടേഷൻ"
+
+msgid "Downloading the %s model…"
+msgstr "%s മാതൃക ഡൗൺലോഡ് ചെയ്യുന്നു…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s മാതൃക ഡൗൺലോഡ് ചെയ്യുന്നു… %s മെഗാബൈറ്റ്"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s മാതൃക ഡൗൺലോഡ് ചെയ്യുന്നു… %s ൽ %s മെഗാബൈറ്റ്"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "പൂർത്തിയായി. ഈ ജാലകം മാറ്റിവയ്ക്കാൻ അടയ്ക്കുക അമർത്തുക."
+
+msgid "Follow the language being spoken"
+msgstr "സംസാരിക്കുന്ന ഭാഷ പിന്തുടരുക"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "സംസാരിക്കുന്ന ഭാഷ പിന്തുടരുക, മാറുമ്പോൾ മാതൃക മാറ്റുക"
+
+msgid "Hold %s down to talk."
+msgstr "സംസാരിക്കാൻ %s അമർത്തിപ്പിടിക്കുക."
+
+msgid "Hotkey %s."
+msgstr "കുറുക്കുവഴി %s."
+
+msgid "Hotkey heading"
+msgstr "കുറുക്കുവഴി തലക്കെട്ട്"
+
+msgid "Hotkey not changed: %s"
+msgstr "കുറുക്കുവഴി മാറിയില്ല: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "കുറുക്കുവഴി, ഉദാഹരണത്തിന് control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "കുറുക്കുവഴി, ഉദാഹരണത്തിന് ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "കുറുക്കുവഴി എങ്ങനെ പ്രവർത്തിക്കുന്നു"
+
+msgid "How the hotkey works heading"
+msgstr "കുറുക്കുവഴി എങ്ങനെ പ്രവർത്തിക്കുന്നു തലക്കെട്ട്"
+
+msgid "Install the checked models"
+msgstr "തിരഞ്ഞെടുത്ത മാതൃകകൾ ഇൻസ്റ്റാൾ ചെയ്യുക"
+
+msgid "Language"
+msgstr "ഭാഷ"
+
+msgid "Language heading"
+msgstr "ഭാഷ തലക്കെട്ട്"
+
+msgid "Language to listen in"
+msgstr "കേൾക്കേണ്ട ഭാഷ"
+
+msgid "Loading the %s model…"
+msgstr "%s മാതൃക ലോഡ് ചെയ്യുന്നു…"
+
+msgid "Log"
+msgstr "രേഖ"
+
+msgid "Log heading"
+msgstr "രേഖ തലക്കെട്ട്"
+
+msgid "Log, one line per event"
+msgstr "രേഖ, ഓരോ സംഭവത്തിനും ഒരു വരി"
+
+msgid "Models"
+msgstr "മാതൃകകൾ"
+
+msgid "Models heading"
+msgstr "മാതൃകകൾ തലക്കെട്ട്"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "മാതൃകകൾ. ഡൗൺലോഡ് ചെയ്യേണ്ടവ സ്പേസ് അമർത്തി തിരഞ്ഞെടുക്കുക"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "ഒന്നും കേട്ടില്ല. കുറുക്കുവഴി അമർത്തി സംസാരിക്കുക."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "കേൾക്കൽ തുടങ്ങുമ്പോഴും നിൽക്കുമ്പോഴും ശബ്ദം കേൾപ്പിക്കുക"
+
+msgid "Press %s to start and stop."
+msgstr "തുടങ്ങാനും നിർത്താനും %s അമർത്തുക."
+
+msgid "Progress"
+msgstr "പുരോഗതി"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate ൽ നിന്ന് പുറത്തുകടക്കുക"
+
+msgid "Ready. %s"
+msgstr "തയ്യാർ. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "തയ്യാർ. %s അമർത്തിപ്പിടിച്ച് സംസാരിക്കുക."
+
+msgid "Ready. Press %s and speak."
+msgstr "തയ്യാർ. %s അമർത്തി സംസാരിക്കുക."
+
+msgid "Server port set to %s."
+msgstr "സെർവർ പോർട്ട് %s ആയി സജ്ജീകരിച്ചു."
+
+msgid "Server running at %s"
+msgstr "സെർവർ %s ൽ പ്രവർത്തിക്കുന്നു"
+
+msgid "Server stopped."
+msgstr "സെർവർ നിന്നു."
+
+msgid "Start and stop listening"
+msgstr "കേൾക്കൽ തുടങ്ങുകയും നിർത്തുകയും ചെയ്യുക"
+
+msgid "Starting."
+msgstr "തുടങ്ങുന്നു."
+
+msgid "Status"
+msgstr "നില"
+
+msgid "Status heading"
+msgstr "നില തലക്കെട്ട്"
+
+msgid "Stopped. %s starts it again."
+msgstr "നിന്നു. %s വീണ്ടും തുടങ്ങും."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "ഇത് 1024 മുതൽ 65535 വരെയുള്ള പോർട്ട് നമ്പർ അല്ല."
+
+msgid "The endpoint is %s"
+msgstr "വിലാസം %s ആണ്"
+
+msgid "The file was not transcribed. %s"
+msgstr "ഫയൽ പാഠമായില്ല. %s"
+
+msgid "The server could not start: %s"
+msgstr "സെർവർ തുടങ്ങാനായില്ല: %s"
+
+msgid "The server did not start."
+msgstr "സെർവർ തുടങ്ങിയില്ല."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "സെർവർ പ്രവർത്തിക്കുന്നില്ല. സെർവർ മെനുവിൽ നിന്ന് തുടങ്ങുക."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "പാഠം ടൈപ്പ് ചെയ്യാനോ പകർത്താനോ കഴിഞ്ഞില്ല. അത് രേഖയിലുണ്ട്."
+
+msgid "The text is in %s"
+msgstr "പാഠം %s ൽ ഉണ്ട്"
+
+msgid "Transcribe an audio file"
+msgstr "ഒരു ഓഡിയോ ഫയൽ പാഠമാക്കുക"
+
+msgid "Transcribe an audio file…"
+msgstr "ഒരു ഓഡിയോ ഫയൽ പാഠമാക്കുക…"
+
+msgid "Type the text into the focused window"
+msgstr "പാഠം സജീവ ജാലകത്തിൽ ടൈപ്പ് ചെയ്യുക"
+
+msgid "What has happened, newest last"
+msgstr "എന്ത് സംഭവിച്ചു, പുതിയത് അവസാനം"
+
+msgid "What is happening now"
+msgstr "ഇപ്പോൾ എന്ത് സംഭവിക്കുന്നു"
+
+msgid "What it hears, as you speak"
+msgstr "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത്"
+
+msgid "What it hears, as you speak, heading"
+msgstr "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത് തലക്കെട്ട്"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത്. ഡിക്ടേറ്റ് ചെയ്യുമ്പോൾ അമ്പടയാളങ്ങൾ ഉപയോഗിച്ച് നോക്കുക."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s മെഗാബൈറ്റ് - %s"
+
+msgid "downloaded"
+msgstr "ഡൗൺലോഡ് ചെയ്തു"
+
+msgid "not downloaded"
+msgstr "ഡൗൺലോഡ് ചെയ്തിട്ടില്ല"
+
+msgid "Follow the computer"
+msgstr "കമ്പ്യൂട്ടറിനെ പിന്തുടരുക"
+
+msgid "Use the language the computer is set to"
+msgstr "കമ്പ്യൂട്ടറിൽ സജ്ജീകരിച്ച ഭാഷ ഉപയോഗിക്കുക"
+
+msgid "&Interface language"
+msgstr "&ഇന്റർഫേസ് ഭാഷ"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "വീണ്ടും തുടങ്ങിയാൽ ജാലകം കമ്പ്യൂട്ടറിന്റെ ഭാഷ പിന്തുടരും."
+
+msgid "The window will be in %s after a restart."
+msgstr "വീണ്ടും തുടങ്ങിയാൽ ജാലകം %s ൽ ആയിരിക്കും."
+
+msgid "That language is not in this build."
+msgstr "ആ ഭാഷ ഈ ബിൽഡിൽ ഇല്ല."
+
+msgid "The engine did not start"
+msgstr "എഞ്ചിൻ തുടങ്ങിയില്ല"
+
+msgid "Ready"
+msgstr "തയ്യാർ"
+
+msgid "Language: %s"
+msgstr "ഭാഷ: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s ഡൗൺലോഡ് ചെയ്യുന്നു, %s ൽ %s മെഗാബൈറ്റ്"
+
+msgid "Status: %s"
+msgstr "നില: %s"
+
+msgid "Error: %s"
+msgstr "പിശക്: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "കേൾക്കൽ നിർത്തി പാഠമാക്കുക"
+
+msgid "Start listening"
+msgstr "കേൾക്കൽ തുടങ്ങുക"
+
+msgid "Stop listening"
+msgstr "കേൾക്കൽ നിർത്തുക"
+
+msgid "Keep dictation running in the background"
+msgstr "ഡിക്ടേഷൻ പശ്ചാത്തലത്തിൽ പ്രവർത്തിക്കട്ടെ"
+
+msgid "Dictate in the background"
+msgstr "പശ്ചാത്തലത്തിൽ ഡിക്ടേറ്റ് ചെയ്യുക"
+
+msgid "Stop the background dictation"
+msgstr "പശ്ചാത്തല ഡിക്ടേഷൻ നിർത്തുക"
+
+msgid "Stop background dictation"
+msgstr "പശ്ചാത്തല ഡിക്ടേഷൻ നിർത്തുക"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "ആക്സസിബിലിറ്റി ക്രമീകരണങ്ങൾ തുറക്കുക, വാക്കുകൾ മറ്റ് ആപ്പുകളിൽ ടൈപ്പ് ചെയ്യാം"
+
+msgid "Allow typing into other apps"
+msgstr "മറ്റ് ആപ്പുകളിൽ ടൈപ്പ് ചെയ്യാൻ അനുവദിക്കുക"
+
+msgid "Live text: %s"
+msgstr "നേരിട്ടുള്ള പാഠം: %s"
+
+msgid "Version %s"
+msgstr "പതിപ്പ് %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, ഇൻസ്റ്റാൾ ചെയ്തു"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, ഡൗൺലോഡ് ചെയ്യുന്നു, %s ശതമാനം"
+
+msgid "%s, downloading"
+msgstr "%s, ഡൗൺലോഡ് ചെയ്യുന്നു"
+
+msgid "%s, download failed: %s"
+msgstr "%s, ഡൗൺലോഡ് പരാജയപ്പെട്ടു: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"
+
+msgid "Download"
+msgstr "ഡൗൺലോഡ്"
+
+msgid "%s megabytes"
+msgstr "%s മെഗാബൈറ്റ്"
+
+msgid "&File"
+msgstr "&ഫയൽ"
+
+msgid "&Server"
+msgstr "&സെർവർ"
+
+msgid "&Help"
+msgstr "&സഹായം"
+
+msgid "Press it once to start and once to stop"
+msgstr "തുടങ്ങാൻ ഒരിക്കൽ, നിർത്താൻ വീണ്ടും ഒരിക്കൽ അമർത്തുക"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "സംസാരിക്കാൻ അമർത്തിപ്പിടിക്കുക, നിർത്താൻ വിടുക"
+
