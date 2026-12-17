@@ -34,6 +34,8 @@ concurrency:
 env:
   CARGO_PROFILE_DEV_DEBUG: 0
   CARGO_PROFILE_TEST_DEBUG: 0
+  RUSTC_WRAPPER: sccache
+  SCCACHE_GHA_ENABLED: "true"
 
 jobs:
   # What changed decides what has to run. A pull request that only adds or edits catalogs and
@@ -82,10 +84,20 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      # sccache keeps compiled crates in the Actions cache and reuses them across runs and
+      # across jobs. It replaces the monolithic target/ cache, which was 3 to 5 GB per job and
+      # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
+      # across ten entries, so entries kept being evicted and nothing was ever warm.
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
         with:
           key: tinyasr-dictate-tests
+          # The registry and the git checkouts, not target/: sccache owns compiled artifacts now,
+          # and a target/ cache this size is what pushed the repository over its allowance.
+          cache-targets: false
 
       # The microphone crate is not behind the GUI feature, so cpal still has to find
       # ALSA's headers even for a test that opens no window.
@@ -126,10 +138,18 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      # sccache keeps compiled crates in the Actions cache and reuses them across runs and
+      # across jobs. It replaces the monolithic target/ cache, which was 3 to 5 GB per job and
+      # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
+      # across ten entries, so entries kept being evicted and nothing was ever warm.
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
         with:
           key: tinyasr-dictate-check-windows
+          cache-targets: false
 
       - name: Install gettext, which compiles the translation catalogs
         if: needs.changes.outputs.catalogs_only != 'true'
@@ -170,10 +190,18 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      # sccache keeps compiled crates in the Actions cache and reuses them across runs and
+      # across jobs. It replaces the monolithic target/ cache, which was 3 to 5 GB per job and
+      # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
+      # across ten entries, so entries kept being evicted and nothing was ever warm.
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
         with:
           key: tinyasr-dictate-check-linux
+          cache-targets: false
 
       - name: Cache the wxWidgets build
         uses: actions/cache@v6
@@ -206,10 +234,14 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
         with:
           key: tinyasr-dictate-desktop-tree
+          cache-targets: false
 
       - name: Cache the wxWidgets build
         uses: actions/cache@v6
@@ -299,10 +331,18 @@ jobs:
         with:
           targets: aarch64-linux-android,x86_64-linux-android
 
+      # sccache keeps compiled crates in the Actions cache and reuses them across runs and
+      # across jobs. It replaces the monolithic target/ cache, which was 3 to 5 GB per job and
+      # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
+      # across ten entries, so entries kept being evicted and nothing was ever warm.
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
         with:
           key: tinyasr-dictate-android-tests
+          cache-targets: false
 
       - name: Find the NDK the runner already has
         run: |
