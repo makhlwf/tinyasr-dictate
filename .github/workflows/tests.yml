@@ -525,15 +525,17 @@ jobs:
     name: decode timing (not a merge gate)
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    # No sccache here, and that is deliberate. The workflow sets RUSTC_WRAPPER=sccache for
+    # every job, and this one compiles the whole dependency tree twice at two different
+    # optimisation levels: it got zero cache hits, and the entries it wrote pushed the
+    # compiled crates the merge gate needs out of the Actions cache. An empty wrapper opts
+    # this job out.
+    env:
+      RUSTC_WRAPPER: ""
     steps:
       - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
-
-      # The workflow sets RUSTC_WRAPPER=sccache for every job, so the compiler wrapper has to
-      # exist here too, and both builds below get the reuse the other jobs get.
-      - name: Cache compiled crates
-        uses: mozilla-actions/sccache-action@v0.0.9
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
