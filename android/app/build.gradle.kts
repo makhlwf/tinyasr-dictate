@@ -18,8 +18,8 @@ android {
         // Deliberately behind the compile SDK: raising this opts the app in to new runtime
         // behavior on devices nobody has tested yet.
         targetSdk = 36
-        versionCode = 3
-        versionName = System.getenv("TINYASR_VERSION") ?: "0.3.0"
+        versionCode = 4
+        versionName = System.getenv("TINYASR_VERSION") ?: "0.3.1"
         // The engine is compiled by cargo-ndk and dropped in as shared libraries. Which
         // ABIs end up in which APK is decided by the splits block below, not here.
     }
