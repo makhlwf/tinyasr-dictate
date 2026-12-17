@@ -436,15 +436,17 @@ jobs:
           pulseaudio --check && echo "pulseaudio is running"
           rm -f /tmp/mic.fifo
           mkfifo /tmp/mic.fifo
-          pactl load-module module-pipe-source source_name=fakemic file=/tmp/mic.fifo format=s16le rate=16000 channels=1
-          pactl set-default-source fakemic
-          pactl list sources short
-          # The writer keeps the clip going for the whole run, so whenever the app opens the
-          # microphone there is speech in it.
+          # The writer goes first. module-pipe-source opens the fifo for reading when it loads,
+          # and opening a fifo with nobody on the other end blocks until the module gives up:
+          # that is the "Module initialization failed" this step failed with the first time.
           ( while true; do sox android/testdata/hello-16k.wav -t raw -r 16000 -e signed -b 16 -c 1 - ; sleep 0.3; done > /tmp/mic.fifo ) &
           echo $! > /tmp/mic-writer.pid
           sleep 1
           echo "writing the clip into the microphone from pid $(cat /tmp/mic-writer.pid)"
+          pactl load-module module-pipe-source source_name=fakemic file=/tmp/mic.fifo format=s16le rate=16000 channels=1
+          pactl set-default-source fakemic
+          pactl list sources short
+          pactl list sources short | grep -q fakemic || { echo "the fake microphone is not there, so the recording test would record silence"; exit 1; }
 
       - name: Run it on an emulator, read its accessibility tree, and speak into it
         uses: reactivecircus/android-emulator-runner@v2
@@ -507,6 +509,23 @@ jobs:
             scroll2x6.xml
             top-2x.xml
             models-2x.xml
+            models-top.xml
+            dl1.xml
+            dl2.xml
+            dl3.xml
+            dl4.xml
+            dl5.xml
+            dl6.xml
+            dl7.xml
+            dl8.xml
+            dl2x1.xml
+            dl2x2.xml
+            dl2x3.xml
+            dl2x4.xml
+            dl2x5.xml
+            dl2x6.xml
+            dl2x7.xml
+            dl2x8.xml
             logcat.txt
             engine-download.txt
             engine-audio.txt

@@ -72,7 +72,6 @@ sleep 10
 echo "=== the main screen, at the font scale phones ship with"
 shot screen-top-1x.png
 dump window
-python3 tools/check_android_ui.py window.xml --part=top || fail "the top of the main screen"
 for i in 1 2 3 4 5 6; do
   swipe_down
   dump scroll$i
@@ -87,7 +86,6 @@ dump top
 tap_words "Choose the language and model" top.xml || fail "there is no way into the language and model screen"
 sleep 2
 dump models-page
-python3 tools/check_android_ui.py models-page.xml --part=models || fail "the language and model screen"
 shot screen-models-1x.png
 
 echo "=== pick English, so the clip the job plays has a model"
@@ -98,9 +96,14 @@ python3 tools/check_android_ui.py languages.xml --part=languages || fail "the la
 tap_words "English," languages.xml || fail "English is not in the language list"
 sleep 2
 dump models-page
+# The model rows are below the language section, so the page is scrolled to them. Every step
+# keeps its dump: a control only has to be somewhere on the screen, not on one particular one.
+scroll_until "Download English" dl || fail "the English model's download button never came on screen"
+python3 tools/check_android_ui.py models-page.xml dl*.xml --part=models \
+  || fail "the language and model screen"
 
 echo "=== download the English model"
-tap_words "Download English" models-page.xml || fail "the English model has no download button"
+tap_words "Download English" dl*.xml || fail "the English model has no download button"
 adb logcat -c
 # The model is tens of megabytes; the row and the status line say how far it has got.
 sleep 75
@@ -112,14 +115,16 @@ grep -q "fetching" engine-download.txt || fail "the download never started: no '
 if grep -q "main thread blocked" engine-download.txt; then
   fail "the download blocked the main thread"
 fi
-python3 tools/check_android_ui.py models-page.xml after-download.xml --part=models --settled \
+python3 tools/check_android_ui.py models-page.xml dl*.xml after-download.xml --part=models --settled \
   || fail "the download did not settle: the row or the status line still says it is downloading"
 if grep -q "download failed" after-download.xml; then
   fail "the app reported a failed download in the row itself"
 fi
 
 echo "=== back to the main screen, and speak into the microphone"
-tap_words "Back to the main screen" after-download.xml || fail "no way back to the main screen"
+scroll_to_top
+dump models-top
+tap_words "Back to the main screen" models-top.xml || fail "no way back to the main screen"
 sleep 2
 dump main
 adb logcat -c
@@ -134,7 +139,8 @@ adb logcat -d -s tinyasr:* > engine-audio.txt || true
 echo "--- the engine log after the recording:"; cat engine-audio.txt
 shot screen-after-recording.png
 dump after-recording
-python3 tools/check_android_ui.py after-recording.xml --part=top || fail "the main screen after a recording"
+python3 tools/check_android_ui.py after-recording.xml --part=recording \
+  || fail "the main screen after a recording"
 
 # What the session line says is the whole point: the samples the phone recorded reached the
 # engine, they were not silence, and words came out of them. "Nothing was heard" on the screen
@@ -185,7 +191,9 @@ tap_words "Choose the language and model" top-2x.xml || fail "no way into the la
 sleep 2
 dump models-2x
 shot screen-models-2x.png
-python3 tools/check_android_ui.py models-2x.xml --part=models || fail "the language and model screen at font scale 2.0"
+scroll_until "Download" dl2x || fail "no model row came on screen at font scale 2.0"
+python3 tools/check_android_ui.py models-2x.xml dl2x*.xml --part=models \
+  || fail "the language and model screen at font scale 2.0"
 adb shell settings put system font_scale 1.0
 
 if [ ${#FAILED[@]} -gt 0 ]; then

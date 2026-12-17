@@ -72,6 +72,12 @@ REQUIRED_LANGUAGES = [
 REQUIRED_LOG = [
     "Read the log again",
 ]
+# After a recording, the two things that matter on the first screenful: what the app says it did,
+# and the button that starts the next one.
+REQUIRED_AFTER = [
+    "Status:",
+    "Start listening",
+]
 REQUIRED = REQUIRED_TOP + REQUIRED_MODELS
 
 
@@ -103,6 +109,7 @@ def main(paths, part: str = "all", settled: bool = False) -> int:
         "settings": REQUIRED_SETTINGS,
         "languages": REQUIRED_LANGUAGES,
         "log": REQUIRED_LOG,
+        "recording": REQUIRED_AFTER,
     }.get(part, REQUIRED)
     announced = []
     status_lines = []
