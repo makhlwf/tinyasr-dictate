@@ -1,0 +1,347 @@
+# Marathi translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: mr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s निवडले. एकूण %s निवडले."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s डाउनलोड होऊ शकले नाही. डाउनलोड विंडो त्यांची यादी दाखवते."
+
+msgid "%s could not be registered: %s"
+msgstr "%s नोंदणी होऊ शकली नाही: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s निवड काढली. एकूण %s निवडले."
+
+msgid "Add paragraphs and line breaks"
+msgstr "परिच्छेद आणि ओळींचे विभाजन जोडा"
+
+msgid "Also copy it to the clipboard"
+msgstr "ते क्लिपबोर्डवरही कॉपी करा"
+
+msgid "Apply settings"
+msgstr "सेटिंग्ज लागू करा"
+
+msgid "Cancel"
+msgstr "रद्द करा"
+
+msgid "Cancel this, or close this window"
+msgstr "हे रद्द करा, किंवा ही विंडो बंद करा"
+
+msgid "Choose the audio file to transcribe"
+msgstr "मजकुरात रूपांतरित करण्यासाठी ऑडिओ फाइल निवडा"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "दाबून हॉटकी निवडा"
+
+msgid "Close"
+msgstr "बंद करा"
+
+msgid "Close the window and keep listening"
+msgstr "विंडो बंद करा आणि ऐकणे सुरू ठेवा"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "विंडो बंद करा आणि ट्रेमध्ये ऐकणे सुरू ठेवा"
+
+msgid "Copied %s"
+msgstr "%s कॉपी झाले"
+
+msgid "Dictation"
+msgstr "डिक्टेशन"
+
+msgid "Downloading the %s model…"
+msgstr "%s मॉडेल डाउनलोड होत आहे…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s मॉडेल डाउनलोड होत आहे… %s मेगाबाइट"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s मॉडेल डाउनलोड होत आहे… %s पैकी %s मेगाबाइट"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "पूर्ण. ही विंडो बाजूला ठेवण्यासाठी बंद करा दाबा."
+
+msgid "Follow the language being spoken"
+msgstr "जी भाषा बोलली जाते ती अनुसरा"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "जी भाषा बोलली जाते ती अनुसरा, आणि बदलल्यास मॉडेल बदला"
+
+msgid "Hold %s down to talk."
+msgstr "बोलण्यासाठी %s दाबून धरा."
+
+msgid "Hotkey %s."
+msgstr "हॉटकी %s."
+
+msgid "Hotkey heading"
+msgstr "हॉटकी शीर्षक"
+
+msgid "Hotkey not changed: %s"
+msgstr "हॉटकी बदलली नाही: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "हॉटकी, उदाहरणार्थ control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "हॉटकी, उदाहरणार्थ ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "हॉटकी कशी काम करते"
+
+msgid "How the hotkey works heading"
+msgstr "हॉटकी कशी काम करते शीर्षक"
+
+msgid "Install the checked models"
+msgstr "निवडलेली मॉडेल इन्स्टॉल करा"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Language heading"
+msgstr "भाषा शीर्षक"
+
+msgid "Language to listen in"
+msgstr "ज्या भाषेत ऐकायचे आहे"
+
+msgid "Loading the %s model…"
+msgstr "%s मॉडेल लोड होत आहे…"
+
+msgid "Log"
+msgstr "लॉग"
+
+msgid "Log heading"
+msgstr "लॉग शीर्षक"
+
+msgid "Log, one line per event"
+msgstr "लॉग, प्रत्येक घटनेसाठी एक ओळ"
+
+msgid "Models"
+msgstr "मॉडेल"
+
+msgid "Models heading"
+msgstr "मॉडेल शीर्षक"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "मॉडेल. डाउनलोड करायची असलेली स्पेस दाबून निवडा"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "काहीच ऐकू आले नाही. हॉटकी दाबा आणि बोला."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "ऐकणे सुरू आणि बंद होताना सूर वाजवा"
+
+msgid "Press %s to start and stop."
+msgstr "सुरू आणि बंद करण्यासाठी %s दाबा."
+
+msgid "Progress"
+msgstr "प्रगती"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate बंद करा"
+
+msgid "Ready. %s"
+msgstr "तयार. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "तयार. %s दाबून धरा आणि बोला."
+
+msgid "Ready. Press %s and speak."
+msgstr "तयार. %s दाबा आणि बोला."
+
+msgid "Server port set to %s."
+msgstr "सर्व्हर पोर्ट %s वर सेट झाला."
+
+msgid "Server running at %s"
+msgstr "सर्व्हर %s वर चालू आहे"
+
+msgid "Server stopped."
+msgstr "सर्व्हर थांबला."
+
+msgid "Start and stop listening"
+msgstr "ऐकणे सुरू आणि बंद करा"
+
+msgid "Starting."
+msgstr "सुरू होत आहे."
+
+msgid "Status"
+msgstr "स्थिती"
+
+msgid "Status heading"
+msgstr "स्थिती शीर्षक"
+
+msgid "Stopped. %s starts it again."
+msgstr "थांबले. %s पुन्हा सुरू करेल."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "हा 1024 ते 65535 मधील पोर्ट क्रमांक नाही."
+
+msgid "The endpoint is %s"
+msgstr "पत्ता %s आहे"
+
+msgid "The file was not transcribed. %s"
+msgstr "फाइलचे मजकुरात रूपांतर झाले नाही. %s"
+
+msgid "The server could not start: %s"
+msgstr "सर्व्हर सुरू होऊ शकला नाही: %s"
+
+msgid "The server did not start."
+msgstr "सर्व्हर सुरू झाला नाही."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "सर्व्हर चालू नाही. सर्व्हर मेनूमधून सुरू करा."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "मजकूर टाइप किंवा कॉपी होऊ शकला नाही. तो लॉगमध्ये आहे."
+
+msgid "The text is in %s"
+msgstr "मजकूर %s मध्ये आहे"
+
+msgid "Transcribe an audio file"
+msgstr "ऑडिओ फाइलचे मजकुरात रूपांतर करा"
+
+msgid "Transcribe an audio file…"
+msgstr "ऑडिओ फाइलचे मजकुरात रूपांतर करा…"
+
+msgid "Type the text into the focused window"
+msgstr "मजकूर सक्रिय विंडोमध्ये टाइप करा"
+
+msgid "What has happened, newest last"
+msgstr "काय घडले, नवीन शेवटी"
+
+msgid "What is happening now"
+msgstr "आता काय होत आहे"
+
+msgid "What it hears, as you speak"
+msgstr "तुम्ही बोलता तेव्हा ते काय ऐकते"
+
+msgid "What it hears, as you speak, heading"
+msgstr "तुम्ही बोलता तेव्हा ते काय ऐकते शीर्षक"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "तुम्ही बोलता तेव्हा ते काय ऐकते. डिक्टेट करताना बाणांनी पहा."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s मेगाबाइट - %s"
+
+msgid "downloaded"
+msgstr "डाउनलोड झाले"
+
+msgid "not downloaded"
+msgstr "डाउनलोड झाले नाही"
+
+msgid "Follow the computer"
+msgstr "संगणकाचे अनुसरण करा"
+
+msgid "Use the language the computer is set to"
+msgstr "संगणकावर सेट असलेली भाषा वापरा"
+
+msgid "&Interface language"
+msgstr "&इंटरफेस भाषा"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "पुन्हा सुरू केल्यावर विंडो संगणकाची भाषा वापरेल."
+
+msgid "The window will be in %s after a restart."
+msgstr "पुन्हा सुरू केल्यावर विंडो %s मध्ये असेल."
+
+msgid "That language is not in this build."
+msgstr "ती भाषा या बिल्डमध्ये नाही."
+
+msgid "The engine did not start"
+msgstr "इंजिन सुरू झाले नाही"
+
+msgid "Ready"
+msgstr "तयार"
+
+msgid "Language: %s"
+msgstr "भाषा: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s डाउनलोड होत आहे, %s पैकी %s मेगाबाइट"
+
+msgid "Status: %s"
+msgstr "स्थिती: %s"
+
+msgid "Error: %s"
+msgstr "त्रुटी: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "ऐकणे थांबवा आणि मजकुरात रूपांतर करा"
+
+msgid "Start listening"
+msgstr "ऐकणे सुरू करा"
+
+msgid "Stop listening"
+msgstr "ऐकणे थांबवा"
+
+msgid "Keep dictation running in the background"
+msgstr "डिक्टेशन पार्श्वभूमीत सुरू ठेवा"
+
+msgid "Dictate in the background"
+msgstr "पार्श्वभूमीत डिक्टेट करा"
+
+msgid "Stop the background dictation"
+msgstr "पार्श्वभूमीतील डिक्टेशन थांबवा"
+
+msgid "Stop background dictation"
+msgstr "पार्श्वभूमीतील डिक्टेशन थांबवा"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "प्रवेशयोग्यता सेटिंग्ज उघडा जेणेकरून शब्द इतर ॲपमध्ये टाइप होऊ शकतील"
+
+msgid "Allow typing into other apps"
+msgstr "इतर ॲपमध्ये टाइप करण्यास परवानगी द्या"
+
+msgid "Live text: %s"
+msgstr "थेट मजकूर: %s"
+
+msgid "Version %s"
+msgstr "आवृत्ती %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, इन्स्टॉल झाले"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, डाउनलोड होत आहे, %s टक्के"
+
+msgid "%s, downloading"
+msgstr "%s, डाउनलोड होत आहे"
+
+msgid "%s, download failed: %s"
+msgstr "%s, डाउनलोड अयशस्वी: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, इन्स्टॉल झाले नाही"
+
+msgid "Download"
+msgstr "डाउनलोड"
+
+msgid "%s megabytes"
+msgstr "%s मेगाबाइट"
+
+msgid "&File"
+msgstr "&फाइल"
+
+msgid "&Server"
+msgstr "&सर्व्हर"
+
+msgid "&Help"
+msgstr "&मदत"
+
+msgid "Press it once to start and once to stop"
+msgstr "सुरू करण्यासाठी एकदा आणि थांबवण्यासाठी पुन्हा एकदा दाबा"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "बोलण्यासाठी दाबून धरा आणि थांबवण्यासाठी सोडा"
+
