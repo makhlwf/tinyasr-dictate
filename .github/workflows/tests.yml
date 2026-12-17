@@ -18,7 +18,52 @@ on:
 permissions:
   contents: read
 
+# A second push to the same pull request makes the first run pointless: cancel it instead of
+# letting it finish and queue behind it. The group is the pull request, so two different pull
+# requests never cancel each other.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  # What changed decides what has to run. A pull request that only adds or edits catalogs and
+  # their generated phone assets cannot change a line of Rust, so the Windows type-check has
+  # nothing new to look at: it was the longest job in the run (11m35s and 14m14s on the two
+  # catalog-only pull requests so far) and it was what made those runs take a quarter of an hour.
+  changes:
+    name: what changed
+    runs-on: ubuntu-latest
+    outputs:
+      catalogs_only: ${{ steps.filter.outputs.catalogs_only }}
+    steps:
+      # The whole history, because the comparison below needs the merge base with the branch
+      # this pull request would merge into.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether only catalogs changed
+        id: filter
+        shell: bash
+        run: |
+          only=true
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            only=false
+          fi
+          if [ "$only" = true ]; then
+            changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+            echo "changed files:"
+            echo "$changed"
+            while IFS= read -r file; do
+              [ -z "$file" ] && continue
+              case "$file" in
+                po/*|android/app/src/main/assets/translations/*) ;;
+                *) only=false ;;
+              esac
+            done <<< "$changed"
+          fi
+          echo "catalogs_only=$only" >> "$GITHUB_OUTPUT"
+
   rust:
     name: rust tests
     runs-on: ubuntu-latest
@@ -57,9 +102,17 @@ jobs:
   # and the real platform crates. Running the window itself is what the user's machine is for.
   check-windows:
     name: type-check on Windows
+    needs: changes
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+
+      # Nothing in a catalog can change how a Rust module type-checks on Windows. The catalogs
+      # are still checked on this pull request, by the rust tests job, which runs the catalog
+      # checker and compiles every .po with gettext.
+      - name: Only catalogs changed, so the Windows build has nothing new to check
+        if: needs.changes.outputs.catalogs_only == 'true'
+        run: echo "catalogs only, so the Windows modules are unchanged"
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -69,11 +122,13 @@ jobs:
           key: tinyasr-dictate-check-windows
 
       - name: Install gettext, which compiles the translation catalogs
+        if: needs.changes.outputs.catalogs_only != 'true'
         run: |
           choco install gettext --no-progress -y
           "C:\Program Files\gettext-utils\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Cache the wxWidgets build
+        if: needs.changes.outputs.catalogs_only != 'true'
         uses: actions/cache@v6
         with:
           path: |
@@ -86,6 +141,7 @@ jobs:
           key: wxwidgets-3.3.4-${{ runner.os }}
 
       - name: Type-check every module
+        if: needs.changes.outputs.catalogs_only != 'true'
         run: cargo check --workspace --all-targets
 
   check-linux:
