@@ -2053,7 +2053,7 @@ source = "git+https://github.com/dkaraush/tinyasr?rev=8b01c3b21473ace649920802c2
 
 [[package]]
 name = "tinyasr-dictate"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "cpal",
  "live-region",
@@ -2069,7 +2069,7 @@ dependencies = [
 
 [[package]]
 name = "tinyasr-dictate-android"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "jni",
  "serde_json",
@@ -2078,7 +2078,7 @@ dependencies = [
 
 [[package]]
 name = "tinyasr-dictate-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "flate2",
  "hound",
