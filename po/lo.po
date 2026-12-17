@@ -1,0 +1,347 @@
+# Lao translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: lo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s ເລືອກແລ້ວ. ທັງໝົດ %s ເລືອກແລ້ວ."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s ບໍ່ສາມາດດາວໂຫຼດໄດ້. ໜ້າຕ່າງດາວໂຫຼດສະແດງລາຍຊື່ພວກມັນ."
+
+msgid "%s could not be registered: %s"
+msgstr "%s ບໍ່ສາມາດລົງທະບຽນໄດ້: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s ຍົກເລີກການເລືອກແລ້ວ. ທັງໝົດ %s ເລືອກແລ້ວ."
+
+msgid "Add paragraphs and line breaks"
+msgstr "ເພີ່ມຫຍໍ້ໜ້າ ແລະ ການຂຶ້ນແຖວໃໝ່"
+
+msgid "Also copy it to the clipboard"
+msgstr "ສຳເນົາລົງຄລິບບອດນຳ"
+
+msgid "Apply settings"
+msgstr "ນຳໃຊ້ການຕັ້ງຄ່າ"
+
+msgid "Cancel"
+msgstr "ຍົກເລີກ"
+
+msgid "Cancel this, or close this window"
+msgstr "ຍົກເລີກອັນນີ້ ຫຼື ປິດໜ້າຕ່າງນີ້"
+
+msgid "Choose the audio file to transcribe"
+msgstr "ເລືອກໄຟລ໌ສຽງເພື່ອຖອດຂໍ້ຄວາມ"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "ເລືອກປຸ່ມລັດໂດຍການກົດມັນ"
+
+msgid "Close"
+msgstr "ປິດ"
+
+msgid "Close the window and keep listening"
+msgstr "ປິດໜ້າຕ່າງ ແລະ ສືບຕໍ່ຟັງ"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "ປິດໜ້າຕ່າງ ແລະ ສືບຕໍ່ຟັງໃນຖາດ"
+
+msgid "Copied %s"
+msgstr "ສຳເນົາແລ້ວ %s"
+
+msgid "Dictation"
+msgstr "ການຂຽນຕາມສຽງ"
+
+msgid "Downloading the %s model…"
+msgstr "ກຳລັງດາວໂຫຼດໂມເດລ %s…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "ກຳລັງດາວໂຫຼດໂມເດລ %s… %s ເມກະໄບຕ໌"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "ກຳລັງດາວໂຫຼດໂມເດລ %s… %s ຈາກ %s ເມກະໄບຕ໌"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "ສຳເລັດແລ້ວ. ກົດປິດ ເພື່ອເກັບໜ້າຕ່າງນີ້."
+
+msgid "Follow the language being spoken"
+msgstr "ຕິດຕາມພາສາທີ່ກຳລັງເວົ້າ"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "ຕິດຕາມພາສາທີ່ກຳລັງເວົ້າ ແລະ ປ່ຽນໂມເດລເມື່ອມັນປ່ຽນ"
+
+msgid "Hold %s down to talk."
+msgstr "ກົດ %s ຄ້າງໄວ້ ເພື່ອເວົ້າ."
+
+msgid "Hotkey %s."
+msgstr "ປຸ່ມລັດ %s."
+
+msgid "Hotkey heading"
+msgstr "ຫົວຂໍ້ປຸ່ມລັດ"
+
+msgid "Hotkey not changed: %s"
+msgstr "ປຸ່ມລັດບໍ່ປ່ຽນ: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "ປຸ່ມລັດ ຕົວຢ່າງ control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "ປຸ່ມລັດ ຕົວຢ່າງ ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "ປຸ່ມລັດເຮັດວຽກແນວໃດ"
+
+msgid "How the hotkey works heading"
+msgstr "ຫົວຂໍ້ປຸ່ມລັດເຮັດວຽກແນວໃດ"
+
+msgid "Install the checked models"
+msgstr "ຕິດຕັ້ງໂມເດລທີ່ເລືອກ"
+
+msgid "Language"
+msgstr "ພາສາ"
+
+msgid "Language heading"
+msgstr "ຫົວຂໍ້ພາສາ"
+
+msgid "Language to listen in"
+msgstr "ພາສາທີ່ຈະຟັງ"
+
+msgid "Loading the %s model…"
+msgstr "ກຳລັງໂຫຼດໂມເດລ %s…"
+
+msgid "Log"
+msgstr "ບັນທຶກ"
+
+msgid "Log heading"
+msgstr "ຫົວຂໍ້ບັນທຶກ"
+
+msgid "Log, one line per event"
+msgstr "ບັນທຶກ ໜຶ່ງແຖວຕໍ່ເຫດການ"
+
+msgid "Models"
+msgstr "ໂມເດລ"
+
+msgid "Models heading"
+msgstr "ຫົວຂໍ້ໂມເດລ"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "ໂມເດລ. ກົດ Space ເພື່ອເລືອກອັນທີ່ຈະດາວໂຫຼດ"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "ບໍ່ໄດ້ຍິນຫຍັງ. ກົດປຸ່ມລັດ ແລ້ວເວົ້າ."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "ຫຼິ້ນສຽງເມື່ອເລີ່ມ ແລະ ຢຸດຟັງ"
+
+msgid "Press %s to start and stop."
+msgstr "ກົດ %s ເພື່ອເລີ່ມ ແລະ ຢຸດ."
+
+msgid "Progress"
+msgstr "ຄວາມຄືບໜ້າ"
+
+msgid "Quit tinyasr-dictate"
+msgstr "ອອກຈາກ tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "ພ້ອມແລ້ວ. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "ພ້ອມແລ້ວ. ກົດ %s ຄ້າງໄວ້ ແລ້ວເວົ້າ."
+
+msgid "Ready. Press %s and speak."
+msgstr "ພ້ອມແລ້ວ. ກົດ %s ແລ້ວເວົ້າ."
+
+msgid "Server port set to %s."
+msgstr "ຕັ້ງພອດເຊີບເວີເປັນ %s."
+
+msgid "Server running at %s"
+msgstr "ເຊີບເວີກຳລັງເຮັດວຽກຢູ່ %s"
+
+msgid "Server stopped."
+msgstr "ເຊີບເວີຢຸດແລ້ວ."
+
+msgid "Start and stop listening"
+msgstr "ເລີ່ມ ແລະ ຢຸດຟັງ"
+
+msgid "Starting."
+msgstr "ກຳລັງເລີ່ມ."
+
+msgid "Status"
+msgstr "ສະຖານະ"
+
+msgid "Status heading"
+msgstr "ຫົວຂໍ້ສະຖານະ"
+
+msgid "Stopped. %s starts it again."
+msgstr "ຢຸດແລ້ວ. %s ຈະເລີ່ມມັນອີກ."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "ນີ້ບໍ່ແມ່ນເລກພອດລະຫວ່າງ 1024 ຫາ 65535."
+
+msgid "The endpoint is %s"
+msgstr "ທີ່ຢູ່ແມ່ນ %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "ໄຟລ໌ບໍ່ຖືກຖອດຂໍ້ຄວາມ. %s"
+
+msgid "The server could not start: %s"
+msgstr "ເຊີບເວີບໍ່ສາມາດເລີ່ມໄດ້: %s"
+
+msgid "The server did not start."
+msgstr "ເຊີບເວີບໍ່ໄດ້ເລີ່ມ."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "ເຊີບເວີບໍ່ໄດ້ເຮັດວຽກ. ເລີ່ມມັນຈາກເມນູເຊີບເວີ."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "ຂໍ້ຄວາມບໍ່ສາມາດພິມ ຫຼື ສຳເນົາໄດ້. ມັນຢູ່ໃນບັນທຶກ."
+
+msgid "The text is in %s"
+msgstr "ຂໍ້ຄວາມຢູ່ໃນ %s"
+
+msgid "Transcribe an audio file"
+msgstr "ຖອດຂໍ້ຄວາມຈາກໄຟລ໌ສຽງ"
+
+msgid "Transcribe an audio file…"
+msgstr "ຖອດຂໍ້ຄວາມຈາກໄຟລ໌ສຽງ…"
+
+msgid "Type the text into the focused window"
+msgstr "ພິມຂໍ້ຄວາມລົງໃນໜ້າຕ່າງທີ່ເປີດຢູ່"
+
+msgid "What has happened, newest last"
+msgstr "ເຫດການທີ່ເກີດຂຶ້ນ ໃໝ່ສຸດຢູ່ທ້າຍ"
+
+msgid "What is happening now"
+msgstr "ສິ່ງທີ່ກຳລັງເກີດຂຶ້ນຕອນນີ້"
+
+msgid "What it hears, as you speak"
+msgstr "ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ"
+
+msgid "What it hears, as you speak, heading"
+msgstr "ຫົວຂໍ້ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ. ໃຊ້ລູກສອນເບິ່ງມັນຂະນະທີ່ຂຽນຕາມສຽງ."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s ເມກະໄບຕ໌ - %s"
+
+msgid "downloaded"
+msgstr "ດາວໂຫຼດແລ້ວ"
+
+msgid "not downloaded"
+msgstr "ຍັງບໍ່ໄດ້ດາວໂຫຼດ"
+
+msgid "Follow the computer"
+msgstr "ຕາມຄອມພິວເຕີ"
+
+msgid "Use the language the computer is set to"
+msgstr "ໃຊ້ພາສາທີ່ຄອມພິວເຕີຕັ້ງໄວ້"
+
+msgid "&Interface language"
+msgstr "&ພາສາໜ້າຈໍ"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "ໜ້າຕ່າງຈະຕາມພາສາຂອງຄອມພິວເຕີຫຼັງຈາກເລີ່ມໃໝ່."
+
+msgid "The window will be in %s after a restart."
+msgstr "ໜ້າຕ່າງຈະເປັນ %s ຫຼັງຈາກເລີ່ມໃໝ່."
+
+msgid "That language is not in this build."
+msgstr "ພາສານັ້ນບໍ່ມີໃນຊຸດນີ້."
+
+msgid "The engine did not start"
+msgstr "ເຄື່ອງຍົນບໍ່ໄດ້ເລີ່ມ"
+
+msgid "Ready"
+msgstr "ພ້ອມແລ້ວ"
+
+msgid "Language: %s"
+msgstr "ພາສາ: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "ກຳລັງດາວໂຫຼດ %s, %s ຈາກ %s ເມກະໄບຕ໌"
+
+msgid "Status: %s"
+msgstr "ສະຖານະ: %s"
+
+msgid "Error: %s"
+msgstr "ຂໍ້ຜິດພາດ: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "ຢຸດຟັງ ແລະ ຖອດຂໍ້ຄວາມ"
+
+msgid "Start listening"
+msgstr "ເລີ່ມຟັງ"
+
+msgid "Stop listening"
+msgstr "ຢຸດຟັງ"
+
+msgid "Keep dictation running in the background"
+msgstr "ໃຫ້ການຂຽນຕາມສຽງເຮັດວຽກຢູ່ພື້ນຫຼັງ"
+
+msgid "Dictate in the background"
+msgstr "ຂຽນຕາມສຽງຢູ່ພື້ນຫຼັງ"
+
+msgid "Stop the background dictation"
+msgstr "ຢຸດການຂຽນຕາມສຽງຢູ່ພື້ນຫຼັງ"
+
+msgid "Stop background dictation"
+msgstr "ຢຸດການຂຽນຕາມສຽງຢູ່ພື້ນຫຼັງ"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "ເປີດການຕັ້ງຄ່າການເຂົ້າເຖິງ ເພື່ອໃຫ້ຄຳສາມາດພິມລົງແອັບອື່ນໄດ້"
+
+msgid "Allow typing into other apps"
+msgstr "ອະນຸຍາດໃຫ້ພິມລົງແອັບອື່ນ"
+
+msgid "Live text: %s"
+msgstr "ຂໍ້ຄວາມສົດ: %s"
+
+msgid "Version %s"
+msgstr "ສະບັບ %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, ຕິດຕັ້ງແລ້ວ"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, ກຳລັງດາວໂຫຼດ, %s ເປີເຊັນ"
+
+msgid "%s, downloading"
+msgstr "%s, ກຳລັງດາວໂຫຼດ"
+
+msgid "%s, download failed: %s"
+msgstr "%s, ດາວໂຫຼດລົ້ມເຫຼວ: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ຍັງບໍ່ໄດ້ຕິດຕັ້ງ"
+
+msgid "Download"
+msgstr "ດາວໂຫຼດ"
+
+msgid "%s megabytes"
+msgstr "%s ເມກະໄບຕ໌"
+
+msgid "&File"
+msgstr "&ໄຟລ໌"
+
+msgid "&Server"
+msgstr "&ເຊີບເວີ"
+
+msgid "&Help"
+msgstr "&ຊ່ວຍເຫຼືອ"
+
+msgid "Press it once to start and once to stop"
+msgstr "ກົດໜຶ່ງເທື່ອເພື່ອເລີ່ມ ແລະ ອີກເທື່ອໜຶ່ງເພື່ອຢຸດ"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "ກົດຄ້າງໄວ້ເພື່ອເວົ້າ ແລະ ປ່ອຍເພື່ອຢຸດ"
+

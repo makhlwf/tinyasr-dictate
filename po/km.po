@@ -1,0 +1,347 @@
+# Khmer translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s បានជ្រើសរើស។ សរុប %s បានជ្រើសរើស។"
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s មិនអាចទាញយកបានទេ។ វិនដូទាញយកបង្ហាញបញ្ជីពួកវា។"
+
+msgid "%s could not be registered: %s"
+msgstr "%s មិនអាចចុះបញ្ជីបានទេ៖ %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s បានដកការជ្រើសរើស។ សរុប %s បានជ្រើសរើស។"
+
+msgid "Add paragraphs and line breaks"
+msgstr "បន្ថែមកថាខណ្ឌ និងការបំបែកបន្ទាត់"
+
+msgid "Also copy it to the clipboard"
+msgstr "ចម្លងវាទៅឃ្លាំងសម្រាប់ចម្លងផងដែរ"
+
+msgid "Apply settings"
+msgstr "អនុវត្តការកំណត់"
+
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgid "Cancel this, or close this window"
+msgstr "បោះបង់នេះ ឬបិទវិនដូនេះ"
+
+msgid "Choose the audio file to transcribe"
+msgstr "ជ្រើសរើសឯកសារសំឡេងដើម្បីសរសេរជាអក្សរ"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "ជ្រើសរើសគ្រាប់ចុចខ្លីដោយចុចវា"
+
+msgid "Close"
+msgstr "បិទ"
+
+msgid "Close the window and keep listening"
+msgstr "បិទវិនដូ ហើយបន្តស្តាប់"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "បិទវិនដូ ហើយបន្តស្តាប់ក្នុងថាស"
+
+msgid "Copied %s"
+msgstr "បានចម្លង %s"
+
+msgid "Dictation"
+msgstr "ការសរសេរតាមសំឡេង"
+
+msgid "Downloading the %s model…"
+msgstr "កំពុងទាញយកម៉ូដែល %s…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "កំពុងទាញយកម៉ូដែល %s… %s មេកាបៃ"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "កំពុងទាញយកម៉ូដែល %s… %s ក្នុងចំណោម %s មេកាបៃ"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "រួចរាល់។ ចុចបិទ ដើម្បីដាក់វិនដូនេះចេញ។"
+
+msgid "Follow the language being spoken"
+msgstr "ធ្វើតាមភាសាដែលកំពុងនិយាយ"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "ធ្វើតាមភាសាដែលកំពុងនិយាយ ហើយប្តូរម៉ូដែលនៅពេលវាប្តូរ"
+
+msgid "Hold %s down to talk."
+msgstr "ចុច %s ឱ្យជាប់ ដើម្បីនិយាយ។"
+
+msgid "Hotkey %s."
+msgstr "គ្រាប់ចុចខ្លី %s។"
+
+msgid "Hotkey heading"
+msgstr "ចំណងជើងគ្រាប់ចុចខ្លី"
+
+msgid "Hotkey not changed: %s"
+msgstr "គ្រាប់ចុចខ្លីមិនបានប្តូរទេ៖ %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "គ្រាប់ចុចខ្លី ឧទាហរណ៍ control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "គ្រាប់ចុចខ្លី ឧទាហរណ៍ ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "របៀបដែលគ្រាប់ចុចខ្លីដំណើរការ"
+
+msgid "How the hotkey works heading"
+msgstr "ចំណងជើងរបៀបដែលគ្រាប់ចុចខ្លីដំណើរការ"
+
+msgid "Install the checked models"
+msgstr "ដំឡើងម៉ូដែលដែលបានជ្រើសរើស"
+
+msgid "Language"
+msgstr "ភាសា"
+
+msgid "Language heading"
+msgstr "ចំណងជើងភាសា"
+
+msgid "Language to listen in"
+msgstr "ភាសាសម្រាប់ស្តាប់"
+
+msgid "Loading the %s model…"
+msgstr "កំពុងផ្ទុកម៉ូដែល %s…"
+
+msgid "Log"
+msgstr "កំណត់ហេតុ"
+
+msgid "Log heading"
+msgstr "ចំណងជើងកំណត់ហេតុ"
+
+msgid "Log, one line per event"
+msgstr "កំណត់ហេតុ មួយបន្ទាត់ក្នុងមួយព្រឹត្តិការណ៍"
+
+msgid "Models"
+msgstr "ម៉ូដែល"
+
+msgid "Models heading"
+msgstr "ចំណងជើងម៉ូដែល"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "ម៉ូដែល។ ចុច Space ដើម្បីជ្រើសរើសវាដែលត្រូវទាញយក"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "គ្មានអ្វីត្រូវបានឮទេ។ ចុចគ្រាប់ចុចខ្លី ហើយនិយាយ។"
+
+msgid "Play a tone when listening starts and stops"
+msgstr "លេងសំឡេងនៅពេលចាប់ផ្តើម និងបញ្ឈប់ការស្តាប់"
+
+msgid "Press %s to start and stop."
+msgstr "ចុច %s ដើម្បីចាប់ផ្តើម និងបញ្ឈប់។"
+
+msgid "Progress"
+msgstr "ដំណើរការ"
+
+msgid "Quit tinyasr-dictate"
+msgstr "ចាកចេញពី tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "រួចរាល់។ %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "រួចរាល់។ ចុច %s ឱ្យជាប់ ហើយនិយាយ។"
+
+msgid "Ready. Press %s and speak."
+msgstr "រួចរាល់។ ចុច %s ហើយនិយាយ។"
+
+msgid "Server port set to %s."
+msgstr "ច្រកម៉ាស៊ីនមេបានកំណត់ទៅ %s។"
+
+msgid "Server running at %s"
+msgstr "ម៉ាស៊ីនមេកំពុងដំណើរការនៅ %s"
+
+msgid "Server stopped."
+msgstr "ម៉ាស៊ីនមេបានឈប់។"
+
+msgid "Start and stop listening"
+msgstr "ចាប់ផ្តើម និងបញ្ឈប់ការស្តាប់"
+
+msgid "Starting."
+msgstr "កំពុងចាប់ផ្តើម។"
+
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+msgid "Status heading"
+msgstr "ចំណងជើងស្ថានភាព"
+
+msgid "Stopped. %s starts it again."
+msgstr "ឈប់ហើយ។ %s ចាប់ផ្តើមវាម្តងទៀត។"
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "នេះមិនមែនជាលេខច្រកចន្លោះ 1024 ដល់ 65535 ទេ។"
+
+msgid "The endpoint is %s"
+msgstr "អាសយដ្ឋានគឺ %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "ឯកសារមិនត្រូវបានសរសេរជាអក្សរទេ។ %s"
+
+msgid "The server could not start: %s"
+msgstr "ម៉ាស៊ីនមេមិនអាចចាប់ផ្តើមបានទេ៖ %s"
+
+msgid "The server did not start."
+msgstr "ម៉ាស៊ីនមេមិនបានចាប់ផ្តើមទេ។"
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "ម៉ាស៊ីនមេមិនកំពុងដំណើរការទេ។ ចាប់ផ្តើមវាពីម៉ឺនុយម៉ាស៊ីនមេ។"
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "អត្ថបទមិនអាចវាយ ឬចម្លងបានទេ។ វានៅក្នុងកំណត់ហេតុ។"
+
+msgid "The text is in %s"
+msgstr "អត្ថបទនៅក្នុង %s"
+
+msgid "Transcribe an audio file"
+msgstr "សរសេរឯកសារសំឡេងជាអក្សរ"
+
+msgid "Transcribe an audio file…"
+msgstr "សរសេរឯកសារសំឡេងជាអក្សរ…"
+
+msgid "Type the text into the focused window"
+msgstr "វាយអត្ថបទទៅក្នុងវិនដូដែលកំពុងសកម្ម"
+
+msgid "What has happened, newest last"
+msgstr "អ្វីដែលបានកើតឡើង ថ្មីបំផុតនៅចុងក្រោយ"
+
+msgid "What is happening now"
+msgstr "អ្វីដែលកំពុងកើតឡើងឥឡូវ"
+
+msgid "What it hears, as you speak"
+msgstr "អ្វីដែលវាឮ ពេលអ្នកនិយាយ"
+
+msgid "What it hears, as you speak, heading"
+msgstr "ចំណងជើងអ្វីដែលវាឮ ពេលអ្នកនិយាយ"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "អ្វីដែលវាឮ ពេលអ្នកនិយាយ។ ប្រើព្រួញដើម្បីមើលវាពេលអ្នកសរសេរតាមសំឡេង។"
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s មេកាបៃ - %s"
+
+msgid "downloaded"
+msgstr "បានទាញយក"
+
+msgid "not downloaded"
+msgstr "មិនបានទាញយក"
+
+msgid "Follow the computer"
+msgstr "ធ្វើតាមកុំព្យូទ័រ"
+
+msgid "Use the language the computer is set to"
+msgstr "ប្រើភាសាដែលកុំព្យូទ័រកំណត់"
+
+msgid "&Interface language"
+msgstr "&ភាសាចំណុចប្រទាក់"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "វិនដូនឹងធ្វើតាមភាសាកុំព្យូទ័រ បន្ទាប់ពីចាប់ផ្តើមឡើងវិញ។"
+
+msgid "The window will be in %s after a restart."
+msgstr "វិនដូនឹងមានជា %s បន្ទាប់ពីចាប់ផ្តើមឡើងវិញ។"
+
+msgid "That language is not in this build."
+msgstr "ភាសានោះមិនមានក្នុងកំណែនេះទេ។"
+
+msgid "The engine did not start"
+msgstr "ម៉ាស៊ីនមិនបានចាប់ផ្តើមទេ"
+
+msgid "Ready"
+msgstr "រួចរាល់"
+
+msgid "Language: %s"
+msgstr "ភាសា៖ %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "កំពុងទាញយក %s, %s ក្នុងចំណោម %s មេកាបៃ"
+
+msgid "Status: %s"
+msgstr "ស្ថានភាព៖ %s"
+
+msgid "Error: %s"
+msgstr "កំហុស៖ %s"
+
+msgid "Stop listening and transcribe"
+msgstr "បញ្ឈប់ការស្តាប់ ហើយសរសេរជាអក្សរ"
+
+msgid "Start listening"
+msgstr "ចាប់ផ្តើមស្តាប់"
+
+msgid "Stop listening"
+msgstr "បញ្ឈប់ការស្តាប់"
+
+msgid "Keep dictation running in the background"
+msgstr "ទុកការសរសេរតាមសំឡេងដំណើរការក្នុងផ្ទៃខាងក្រោយ"
+
+msgid "Dictate in the background"
+msgstr "សរសេរតាមសំឡេងក្នុងផ្ទៃខាងក្រោយ"
+
+msgid "Stop the background dictation"
+msgstr "បញ្ឈប់ការសរសេរតាមសំឡេងក្នុងផ្ទៃខាងក្រោយ"
+
+msgid "Stop background dictation"
+msgstr "បញ្ឈប់ការសរសេរតាមសំឡេងក្នុងផ្ទៃខាងក្រោយ"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "បើកការកំណត់ភាពអាចចូលដំណើរការ ដើម្បីឱ្យពាក្យអាចវាយទៅក្នុងកម្មវិធីផ្សេង"
+
+msgid "Allow typing into other apps"
+msgstr "អនុញ្ញាតឱ្យវាយទៅក្នុងកម្មវិធីផ្សេង"
+
+msgid "Live text: %s"
+msgstr "អត្ថបទផ្ទាល់៖ %s"
+
+msgid "Version %s"
+msgstr "កំណែ %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, បានដំឡើង"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, កំពុងទាញយក, %s ភាគរយ"
+
+msgid "%s, downloading"
+msgstr "%s, កំពុងទាញយក"
+
+msgid "%s, download failed: %s"
+msgstr "%s, ការទាញយកបរាជ័យ៖ %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, មិនបានដំឡើង"
+
+msgid "Download"
+msgstr "ទាញយក"
+
+msgid "%s megabytes"
+msgstr "%s មេកាបៃ"
+
+msgid "&File"
+msgstr "&ឯកសារ"
+
+msgid "&Server"
+msgstr "&ម៉ាស៊ីនមេ"
+
+msgid "&Help"
+msgstr "&ជំនួយ"
+
+msgid "Press it once to start and once to stop"
+msgstr "ចុចម្តងដើម្បីចាប់ផ្តើម និងម្តងទៀតដើម្បីបញ្ឈប់"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "ចុចឱ្យជាប់ដើម្បីនិយាយ ហើយលែងដើម្បីបញ្ឈប់"
+
