@@ -361,15 +361,68 @@ jobs:
             -o android/app/src/main/jniLibs \
             build --release -p tinyasr-dictate-android
 
-      - name: Build the app, run its unit tests, lint it
-        # -PincludeEmulatorAbi is what makes Gradle produce the x86_64 APK as well as the
-        # arm64-v8a one; a release build does not pass it and so carries the phone ABI only.
-        run: gradle -p android --no-daemon -PincludeEmulatorAbi testDebugUnitTest lintDebug assembleDebug
+      # Unit tests and lint only. The APK builds live in their own job so that a slow lint no
+      # longer holds up the emulator, which needs an APK and nothing else.
+      # -PincludeEmulatorAbi is what makes Gradle produce the x86_64 APK as well as the
+      # arm64-v8a one; a release build does not pass it and so carries the phone ABI only.
+      - name: Run the unit tests and lint
+        run: gradle -p android --no-daemon -PincludeEmulatorAbi testDebugUnitTest lintDebug
 
-      - name: Build the release APK too, the one users get
-        # Minified, shrunk, and signed with the debug key because there is no keystore here.
-        # The emulator job installs this one: a debug APK proves nothing about R8.
-        run: gradle -p android --no-daemon -PincludeEmulatorAbi assembleRelease
+  # The APKs themselves: the debug pair for the emulator and the minified release pair that
+  # users get. Signed with the debug key because there is no keystore here. The emulator job
+  # installs the release one, because a debug APK proves nothing about R8.
+  android-apks:
+    name: android apks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up the JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: current
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+
+      # sccache keeps compiled crates in the Actions cache and reuses them across runs and
+      # across jobs. It replaces the monolithic target/ cache, which was 3 to 5 GB per job and
+      # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
+      # across ten entries, so entries kept being evicted and nothing was ever warm.
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-android-apks
+          cache-targets: false
+
+      - name: Find the NDK the runner already has
+        run: |
+          ndk="$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)"
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+          echo "using $ndk"
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Build the engine for the phone ABI and the emulator ABI
+        # The emulator here is x86_64, so that ABI is built in this job only. It is never
+        # attached to a release.
+        run: |
+          cargo ndk -t arm64-v8a -t x86_64 \
+            -o android/app/src/main/jniLibs \
+            build --release -p tinyasr-dictate-android
+
+      - name: Build the debug and release APKs
+        run: gradle -p android --no-daemon -PincludeEmulatorAbi assembleDebug assembleRelease
 
       - name: Name the APKs
         run: |
@@ -397,7 +450,7 @@ jobs:
   # the evidence. A red result here is a question to answer, not a merge blocker.
   android-emulator:
     name: android emulator run (not a merge gate)
-    needs: android
+    needs: android-apks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
