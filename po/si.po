@@ -1,0 +1,347 @@
+# Sinhala translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: si\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s තෝරා ඇත. සියල්ලෙන් %s තෝරා ඇත."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s බාගත කළ නොහැක. බාගැනීමේ කවුළුව ඒවා ලැයිස්තුගත කරයි."
+
+msgid "%s could not be registered: %s"
+msgstr "%s ලියාපදිංචි කළ නොහැක: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s තේරීම ඉවත් කර ඇත. සියල්ලෙන් %s තෝරා ඇත."
+
+msgid "Add paragraphs and line breaks"
+msgstr "වගන්ති සහ පේළි බිඳීම් එකතු කරන්න"
+
+msgid "Also copy it to the clipboard"
+msgstr "එය පසුරු පුවරුවටත් පිටපත් කරන්න"
+
+msgid "Apply settings"
+msgstr "සැකසීම් යොදන්න"
+
+msgid "Cancel"
+msgstr "අවලංගු කරන්න"
+
+msgid "Cancel this, or close this window"
+msgstr "මෙය අවලංගු කරන්න, නැතහොත් මෙම කවුළුව වසන්න"
+
+msgid "Choose the audio file to transcribe"
+msgstr "පෙළට හැරවීමට ශ්‍රව්‍ය ගොනුව තෝරන්න"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "එබීමෙන් කෙටි යතුර තෝරන්න"
+
+msgid "Close"
+msgstr "වසන්න"
+
+msgid "Close the window and keep listening"
+msgstr "කවුළුව වසා දිගටම සවන් දෙන්න"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "කවුළුව වසා තැටියේ දිගටම සවන් දෙන්න"
+
+msgid "Copied %s"
+msgstr "%s පිටපත් කර ඇත"
+
+msgid "Dictation"
+msgstr "අකුරු කිරීම"
+
+msgid "Downloading the %s model…"
+msgstr "%s ආකෘතිය බාගනිමින්…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s ආකෘතිය බාගනිමින්… %s මෙගාබයිට්"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s ආකෘතිය බාගනිමින්… %s න් %s මෙගාබයිට්"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "අවසන්. මෙම කවුළුව ඉවත් කිරීමට වසන්න ඔබන්න."
+
+msgid "Follow the language being spoken"
+msgstr "කතා කරන භාෂාව අනුගමනය කරන්න"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "කතා කරන භාෂාව අනුගමනය කරන්න, එය වෙනස් විට ආකෘතිය මාරු කරන්න"
+
+msgid "Hold %s down to talk."
+msgstr "කතා කිරීමට %s ඔබා තබා ගන්න."
+
+msgid "Hotkey %s."
+msgstr "කෙටි යතුර %s."
+
+msgid "Hotkey heading"
+msgstr "කෙටි යතුරු ශීර්ෂය"
+
+msgid "Hotkey not changed: %s"
+msgstr "කෙටි යතුර වෙනස් නොවිණි: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "කෙටි යතුර, උදාහරණයක් ලෙස control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "කෙටි යතුර, උදාහරණයක් ලෙස ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "කෙටි යතුර ක්‍රියා කරන ආකාරය"
+
+msgid "How the hotkey works heading"
+msgstr "කෙටි යතුර ක්‍රියා කරන ආකාරය ශීර්ෂය"
+
+msgid "Install the checked models"
+msgstr "තෝරාගත් ආකෘති ස්ථාපනය කරන්න"
+
+msgid "Language"
+msgstr "භාෂාව"
+
+msgid "Language heading"
+msgstr "භාෂා ශීර්ෂය"
+
+msgid "Language to listen in"
+msgstr "සවන් දිය යුතු භාෂාව"
+
+msgid "Loading the %s model…"
+msgstr "%s ආකෘතිය පූරණය වෙමින්…"
+
+msgid "Log"
+msgstr "සටහන"
+
+msgid "Log heading"
+msgstr "සටහන් ශීර්ෂය"
+
+msgid "Log, one line per event"
+msgstr "සටහන, සිදුවීමකට එක් පේළියක්"
+
+msgid "Models"
+msgstr "ආකෘති"
+
+msgid "Models heading"
+msgstr "ආකෘති ශීර්ෂය"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "ආකෘති. බාගත කළ යුතු ඒවා තෝරාගැනීමට Space ඔබන්න"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "කිසිවක් ඇසුණේ නැත. කෙටි යතුර ඔබා කතා කරන්න."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "සවන් දීම ඇරඹෙන සහ නවතින විට හඬක් වාදනය කරන්න"
+
+msgid "Press %s to start and stop."
+msgstr "ඇරඹීමට සහ නැවැත්වීමට %s ඔබන්න."
+
+msgid "Progress"
+msgstr "ප්‍රගතිය"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate වෙතින් ඉවත් වන්න"
+
+msgid "Ready. %s"
+msgstr "සූදානම්. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "සූදානම්. %s ඔබා තබාගෙන කතා කරන්න."
+
+msgid "Ready. Press %s and speak."
+msgstr "සූදානම්. %s ඔබා කතා කරන්න."
+
+msgid "Server port set to %s."
+msgstr "සේවාදායක තොට %s ලෙස සකසා ඇත."
+
+msgid "Server running at %s"
+msgstr "සේවාදායකය %s හි ක්‍රියාත්මකයි"
+
+msgid "Server stopped."
+msgstr "සේවාදායකය නැවතිණි."
+
+msgid "Start and stop listening"
+msgstr "සවන් දීම අරඹන්න සහ නවත්වන්න"
+
+msgid "Starting."
+msgstr "ඇරඹෙමින්."
+
+msgid "Status"
+msgstr "තත්ත්වය"
+
+msgid "Status heading"
+msgstr "තත්ත්ව ශීර්ෂය"
+
+msgid "Stopped. %s starts it again."
+msgstr "නැවතිණි. %s නැවත අරඹයි."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "මෙය 1024 සහ 65535 අතර තොට අංකයක් නොවේ."
+
+msgid "The endpoint is %s"
+msgstr "ලිපිනය %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "ගොනුව පෙළට හැරවී නැත. %s"
+
+msgid "The server could not start: %s"
+msgstr "සේවාදායකය අරඹිය නොහැක: %s"
+
+msgid "The server did not start."
+msgstr "සේවාදායකය ඇරඹුණේ නැත."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "සේවාදායකය ක්‍රියාත්මක නොවේ. සේවාදායක මෙනුවෙන් එය අරඹන්න."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "පෙළ යතුරු ලියනය හෝ පිටපත් කළ නොහැක. එය සටහනේ ඇත."
+
+msgid "The text is in %s"
+msgstr "පෙළ %s හි ඇත"
+
+msgid "Transcribe an audio file"
+msgstr "ශ්‍රව්‍ය ගොනුවක් පෙළට හරවන්න"
+
+msgid "Transcribe an audio file…"
+msgstr "ශ්‍රව්‍ය ගොනුවක් පෙළට හරවන්න…"
+
+msgid "Type the text into the focused window"
+msgstr "පෙළ ක්‍රියාකාරී කවුළුවට යතුරු ලියන්න"
+
+msgid "What has happened, newest last"
+msgstr "සිදු වූ දේ, අලුත්ම අවසානයේ"
+
+msgid "What is happening now"
+msgstr "දැන් සිදු වන්නේ"
+
+msgid "What it hears, as you speak"
+msgstr "ඔබ කතා කරන විට එය අසන දේ"
+
+msgid "What it hears, as you speak, heading"
+msgstr "ඔබ කතා කරන විට එය අසන දේ ශීර්ෂය"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "ඔබ කතා කරන විට එය අසන දේ. අකුරු කරන විට ඊතලවලින් බලන්න."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s මෙගාබයිට් - %s"
+
+msgid "downloaded"
+msgstr "බාගෙන ඇත"
+
+msgid "not downloaded"
+msgstr "බාගෙන නැත"
+
+msgid "Follow the computer"
+msgstr "පරිගණකය අනුගමනය කරන්න"
+
+msgid "Use the language the computer is set to"
+msgstr "පරිගණකයේ සකසා ඇති භාෂාව භාවිත කරන්න"
+
+msgid "&Interface language"
+msgstr "&අතුරුමුහුණත් භාෂාව"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "නැවත ඇරඹීමෙන් පසු කවුළුව පරිගණකයේ භාෂාව අනුගමනය කරයි."
+
+msgid "The window will be in %s after a restart."
+msgstr "නැවත ඇරඹීමෙන් පසු කවුළුව %s හි වේ."
+
+msgid "That language is not in this build."
+msgstr "එම භාෂාව මෙම ගොඩනැගීමේ නැත."
+
+msgid "The engine did not start"
+msgstr "යන්ත්‍රය ඇරඹුණේ නැත"
+
+msgid "Ready"
+msgstr "සූදානම්"
+
+msgid "Language: %s"
+msgstr "භාෂාව: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s බාගනිමින්, %s න් %s මෙගාබයිට්"
+
+msgid "Status: %s"
+msgstr "තත්ත්වය: %s"
+
+msgid "Error: %s"
+msgstr "දෝෂය: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "සවන් දීම නවත්වා පෙළට හරවන්න"
+
+msgid "Start listening"
+msgstr "සවන් දීම අරඹන්න"
+
+msgid "Stop listening"
+msgstr "සවන් දීම නවත්වන්න"
+
+msgid "Keep dictation running in the background"
+msgstr "අකුරු කිරීම පසුබිමේ ක්‍රියාත්මක වීමට ඉඩ දෙන්න"
+
+msgid "Dictate in the background"
+msgstr "පසුබිමේ අකුරු කරන්න"
+
+msgid "Stop the background dictation"
+msgstr "පසුබිම් අකුරු කිරීම නවත්වන්න"
+
+msgid "Stop background dictation"
+msgstr "පසුබිම් අකුරු කිරීම නවත්වන්න"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "ප්‍රවේශ්‍යතා සැකසීම් විවෘත කරන්න, වචන වෙනත් යෙදුම්වල යතුරු ලියැවේ"
+
+msgid "Allow typing into other apps"
+msgstr "වෙනත් යෙදුම්වල යතුරු ලිවීමට ඉඩ දෙන්න"
+
+msgid "Live text: %s"
+msgstr "සජීවී පෙළ: %s"
+
+msgid "Version %s"
+msgstr "අනුවාදය %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, ස්ථාපිතයි"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, බාගනිමින්, %s ප්‍රතිශතය"
+
+msgid "%s, downloading"
+msgstr "%s, බාගනිමින්"
+
+msgid "%s, download failed: %s"
+msgstr "%s, බාගැනීම අසාර්ථකයි: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ස්ථාපිත නැත"
+
+msgid "Download"
+msgstr "බාගන්න"
+
+msgid "%s megabytes"
+msgstr "%s මෙගාබයිට්"
+
+msgid "&File"
+msgstr "&ගොනුව"
+
+msgid "&Server"
+msgstr "&සේවාදායකය"
+
+msgid "&Help"
+msgstr "&උදව්"
+
+msgid "Press it once to start and once to stop"
+msgstr "ඇරඹීමට එක් වරක්, නැවැත්වීමට තවත් වරක් ඔබන්න"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "කතා කිරීමට ඔබා තබාගෙන, නැවැත්වීමට මුදා හරින්න"
+

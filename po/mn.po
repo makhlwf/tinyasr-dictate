@@ -1,0 +1,347 @@
+# Mongolian translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: mn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s сонгогдлоо. Бүгдээс %s сонгогдлоо."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s татаж чадсангүй. Татах цонх тэдгээрийг жагсаана."
+
+msgid "%s could not be registered: %s"
+msgstr "%s бүртгэж чадсангүй: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s сонголтыг цуцаллаа. Бүгдээс %s сонгогдлоо."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Догол мөр болон мөрийн таслалт нэмэх"
+
+msgid "Also copy it to the clipboard"
+msgstr "Үүнийг санах ойд мөн хуулах"
+
+msgid "Apply settings"
+msgstr "Тохиргоог хэрэглэх"
+
+msgid "Cancel"
+msgstr "Цуцлах"
+
+msgid "Cancel this, or close this window"
+msgstr "Үүнийг цуцлах, эсвэл энэ цонхыг хаах"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Текст болгох аудио файл сонгох"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Дарж товчлол сонгох"
+
+msgid "Close"
+msgstr "Хаах"
+
+msgid "Close the window and keep listening"
+msgstr "Цонхыг хааж сонсохыг үргэлжлүүлэх"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Цонхыг хааж тавиурт сонсохыг үргэлжлүүлэх"
+
+msgid "Copied %s"
+msgstr "%s хуулагдлаа"
+
+msgid "Dictation"
+msgstr "Диктовк"
+
+msgid "Downloading the %s model…"
+msgstr "%s загварыг татаж байна…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s загварыг татаж байна… %s мегабайт"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s загварыг татаж байна… %s-аас %s мегабайт"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Дууслаа. Энэ цонхыг хажуудаа тавихын тулд Хаах дарна уу."
+
+msgid "Follow the language being spoken"
+msgstr "Яригдаж буй хэлийг дагах"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Яригдаж буй хэлийг дагах, өөрчлөгдвөл загварыг солих"
+
+msgid "Hold %s down to talk."
+msgstr "Ярихын тулд %s дарж барина уу."
+
+msgid "Hotkey %s."
+msgstr "Товчлол %s."
+
+msgid "Hotkey heading"
+msgstr "Товчлолын гарчиг"
+
+msgid "Hotkey not changed: %s"
+msgstr "Товчлол өөрчлөгдсөнгүй: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Товчлол, жишээ нь control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Товчлол, жишээ нь ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "Товчлол хэрхэн ажилладаг"
+
+msgid "How the hotkey works heading"
+msgstr "Товчлол хэрхэн ажилладаг гарчиг"
+
+msgid "Install the checked models"
+msgstr "Сонгосон загваруудыг суулгах"
+
+msgid "Language"
+msgstr "Хэл"
+
+msgid "Language heading"
+msgstr "Хэлний гарчиг"
+
+msgid "Language to listen in"
+msgstr "Сонсох хэл"
+
+msgid "Loading the %s model…"
+msgstr "%s загварыг ачаалж байна…"
+
+msgid "Log"
+msgstr "Бүртгэл"
+
+msgid "Log heading"
+msgstr "Бүртгэлийн гарчиг"
+
+msgid "Log, one line per event"
+msgstr "Бүртгэл, үйл явдал бүрт нэг мөр"
+
+msgid "Models"
+msgstr "Загварууд"
+
+msgid "Models heading"
+msgstr "Загваруудын гарчиг"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Загварууд. Татахыг хүссэнийг Space дарж сонгоно уу"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Юу ч сонсогдсонгүй. Товчлолыг дараад ярина уу."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Сонсож эхлэх, зогсох үед дуугаргах"
+
+msgid "Press %s to start and stop."
+msgstr "Эхлүүлэх, зогсоохын тулд %s дарна уу."
+
+msgid "Progress"
+msgstr "Явц"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate-аас гарах"
+
+msgid "Ready. %s"
+msgstr "Бэлэн. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Бэлэн. %s дарж бариад ярина уу."
+
+msgid "Ready. Press %s and speak."
+msgstr "Бэлэн. %s дараад ярина уу."
+
+msgid "Server port set to %s."
+msgstr "Серверийн портыг %s болголоо."
+
+msgid "Server running at %s"
+msgstr "Сервер %s дээр ажиллаж байна"
+
+msgid "Server stopped."
+msgstr "Сервер зогслоо."
+
+msgid "Start and stop listening"
+msgstr "Сонсохыг эхлүүлэх, зогсоох"
+
+msgid "Starting."
+msgstr "Эхэлж байна."
+
+msgid "Status"
+msgstr "Төлөв"
+
+msgid "Status heading"
+msgstr "Төлвийн гарчиг"
+
+msgid "Stopped. %s starts it again."
+msgstr "Зогслоо. %s дахин эхлүүлнэ."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Энэ нь 1024-аас 65535 хүртэлх портын дугаар биш."
+
+msgid "The endpoint is %s"
+msgstr "Хаяг нь %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "Файл текст болсонгүй. %s"
+
+msgid "The server could not start: %s"
+msgstr "Сервер эхэлж чадсангүй: %s"
+
+msgid "The server did not start."
+msgstr "Сервер эхлээгүй."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Сервер ажиллахгүй байна. Сервер цэснээс эхлүүлнэ үү."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Текстийг бичиж, хуулж чадсангүй. Энэ нь бүртгэлд байна."
+
+msgid "The text is in %s"
+msgstr "Текст %s дотор байна"
+
+msgid "Transcribe an audio file"
+msgstr "Аудио файлыг текст болгох"
+
+msgid "Transcribe an audio file…"
+msgstr "Аудио файлыг текст болгох…"
+
+msgid "Type the text into the focused window"
+msgstr "Текстийг идэвхтэй цонхонд бичих"
+
+msgid "What has happened, newest last"
+msgstr "Юу болсон, хамгийн шинэ нь төгсгөлд"
+
+msgid "What is happening now"
+msgstr "Одоо юу болж байна"
+
+msgid "What it hears, as you speak"
+msgstr "Та ярих үед түүний сонсож буй зүйл"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Та ярих үед түүний сонсож буй зүйл гарчиг"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Та ярих үед түүний сонсож буй зүйл. Диктовк хийх үед сумаар харна уу."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s мегабайт - %s"
+
+msgid "downloaded"
+msgstr "татагдсан"
+
+msgid "not downloaded"
+msgstr "татагдаагүй"
+
+msgid "Follow the computer"
+msgstr "Компьютерийг дагах"
+
+msgid "Use the language the computer is set to"
+msgstr "Компьютерт тохируулсан хэлийг ашиглах"
+
+msgid "&Interface language"
+msgstr "&Интерфэйсийн хэл"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Дахин эхэлсний дараа цонх компьютерийн хэлийг дагана."
+
+msgid "The window will be in %s after a restart."
+msgstr "Дахин эхэлсний дараа цонх %s хэл дээр байна."
+
+msgid "That language is not in this build."
+msgstr "Тэр хэл энэ хувилбарт байхгүй."
+
+msgid "The engine did not start"
+msgstr "Хөдөлгүүр эхлээгүй"
+
+msgid "Ready"
+msgstr "Бэлэн"
+
+msgid "Language: %s"
+msgstr "Хэл: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s татаж байна, %s-аас %s мегабайт"
+
+msgid "Status: %s"
+msgstr "Төлөв: %s"
+
+msgid "Error: %s"
+msgstr "Алдаа: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Сонсохыг зогсоож текст болгох"
+
+msgid "Start listening"
+msgstr "Сонсож эхлэх"
+
+msgid "Stop listening"
+msgstr "Сонсохыг зогсоох"
+
+msgid "Keep dictation running in the background"
+msgstr "Диктовкийг арын дэвсгэрт ажиллуулах"
+
+msgid "Dictate in the background"
+msgstr "Арын дэвсгэрт диктовк хийх"
+
+msgid "Stop the background dictation"
+msgstr "Арын дэвсгэрийн диктовкийг зогсоох"
+
+msgid "Stop background dictation"
+msgstr "Арын дэвсгэрийн диктовкийг зогсоох"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Хүртээмжийн тохиргоог нээх, ингэснээр үгс бусад апп-д бичигдэнэ"
+
+msgid "Allow typing into other apps"
+msgstr "Бусад апп-д бичихийг зөвшөөрөх"
+
+msgid "Live text: %s"
+msgstr "Шууд текст: %s"
+
+msgid "Version %s"
+msgstr "Хувилбар %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, суулгасан"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, татаж байна, %s хувь"
+
+msgid "%s, downloading"
+msgstr "%s, татаж байна"
+
+msgid "%s, download failed: %s"
+msgstr "%s, таталт амжилтгүй: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, суулгаагүй"
+
+msgid "Download"
+msgstr "Татах"
+
+msgid "%s megabytes"
+msgstr "%s мегабайт"
+
+msgid "&File"
+msgstr "&Файл"
+
+msgid "&Server"
+msgstr "&Сервер"
+
+msgid "&Help"
+msgstr "&Тусламж"
+
+msgid "Press it once to start and once to stop"
+msgstr "Эхлүүлэхийн тулд нэг удаа, зогсоохын тулд дахин нэг удаа дарна уу"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Ярихын тулд дарж бариад, зогсоохын тулд тавина уу"
+

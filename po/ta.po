@@ -1,0 +1,347 @@
+# Tamil translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s தேர்ந்தெடுக்கப்பட்டது. மொத்தம் %s தேர்ந்தெடுக்கப்பட்டது."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s பதிவிறக்க முடியவில்லை. பதிவிறக்கச் சாளரம் அவற்றைப் பட்டியலிடுகிறது."
+
+msgid "%s could not be registered: %s"
+msgstr "%s பதிவு செய்ய முடியவில்லை: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s தேர்வு நீக்கப்பட்டது. மொத்தம் %s தேர்ந்தெடுக்கப்பட்டது."
+
+msgid "Add paragraphs and line breaks"
+msgstr "பத்திகள் மற்றும் வரி முறிவுகளைச் சேர்"
+
+msgid "Also copy it to the clipboard"
+msgstr "அதை கிளிப்போர்டுக்கும் நகலெடு"
+
+msgid "Apply settings"
+msgstr "அமைப்புகளைப் பயன்படுத்து"
+
+msgid "Cancel"
+msgstr "ரத்துசெய்"
+
+msgid "Cancel this, or close this window"
+msgstr "இதை ரத்துசெய், அல்லது இந்தச் சாளரத்தை மூடு"
+
+msgid "Choose the audio file to transcribe"
+msgstr "உரையாக மாற்ற ஒலிக் கோப்பைத் தேர்ந்தெடு"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "அழுத்தி விசைக்குறுக்கைத் தேர்ந்தெடு"
+
+msgid "Close"
+msgstr "மூடு"
+
+msgid "Close the window and keep listening"
+msgstr "சாளரத்தை மூடி தொடர்ந்து கேள்"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "சாளரத்தை மூடி தட்டில் தொடர்ந்து கேள்"
+
+msgid "Copied %s"
+msgstr "%s நகலெடுக்கப்பட்டது"
+
+msgid "Dictation"
+msgstr "கட்டளை எழுத்து"
+
+msgid "Downloading the %s model…"
+msgstr "%s மாதிரி பதிவிறக்கப்படுகிறது…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s மாதிரி பதிவிறக்கப்படுகிறது… %s மெகாபைட்"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s மாதிரி பதிவிறக்கப்படுகிறது… %s இல் %s மெகாபைட்"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "முடிந்தது. இந்தச் சாளரத்தை விலக்க மூடு என்பதை அழுத்து."
+
+msgid "Follow the language being spoken"
+msgstr "பேசப்படும் மொழியைப் பின்பற்று"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "பேசப்படும் மொழியைப் பின்பற்று, அது மாறும்போது மாதிரியை மாற்று"
+
+msgid "Hold %s down to talk."
+msgstr "பேச %s ஐ அழுத்திப் பிடி."
+
+msgid "Hotkey %s."
+msgstr "விசைக்குறுக்கை %s."
+
+msgid "Hotkey heading"
+msgstr "விசைக்குறுக்கை தலைப்பு"
+
+msgid "Hotkey not changed: %s"
+msgstr "விசைக்குறுக்கை மாறவில்லை: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "விசைக்குறுக்கை, எடுத்துக்காட்டாக control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "விசைக்குறுக்கை, எடுத்துக்காட்டாக ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "விசைக்குறுக்கை எவ்வாறு செயல்படுகிறது"
+
+msgid "How the hotkey works heading"
+msgstr "விசைக்குறுக்கை எவ்வாறு செயல்படுகிறது தலைப்பு"
+
+msgid "Install the checked models"
+msgstr "தேர்ந்தெடுத்த மாதிரிகளை நிறுவு"
+
+msgid "Language"
+msgstr "மொழி"
+
+msgid "Language heading"
+msgstr "மொழி தலைப்பு"
+
+msgid "Language to listen in"
+msgstr "கேட்க வேண்டிய மொழி"
+
+msgid "Loading the %s model…"
+msgstr "%s மாதிரி ஏற்றப்படுகிறது…"
+
+msgid "Log"
+msgstr "பதிவு"
+
+msgid "Log heading"
+msgstr "பதிவு தலைப்பு"
+
+msgid "Log, one line per event"
+msgstr "பதிவு, ஒரு நிகழ்வுக்கு ஒரு வரி"
+
+msgid "Models"
+msgstr "மாதிரிகள்"
+
+msgid "Models heading"
+msgstr "மாதிரிகள் தலைப்பு"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "மாதிரிகள். பதிவிறக்க வேண்டியவற்றைத் தேர்ந்தெடுக்க Space அழுத்து"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "எதுவும் கேட்கவில்லை. விசைக்குறுக்கையை அழுத்திப் பேசு."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "கேட்பது தொடங்கும்போதும் நிற்கும்போதும் ஒலி எழுப்பு"
+
+msgid "Press %s to start and stop."
+msgstr "தொடங்கவும் நிறுத்தவும் %s அழுத்து."
+
+msgid "Progress"
+msgstr "முன்னேற்றம்"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate இலிருந்து வெளியேறு"
+
+msgid "Ready. %s"
+msgstr "தயார். %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "தயார். %s ஐ அழுத்திப் பிடித்துப் பேசு."
+
+msgid "Ready. Press %s and speak."
+msgstr "தயார். %s அழுத்திப் பேசு."
+
+msgid "Server port set to %s."
+msgstr "சேவையகப் போர்ட் %s ஆக அமைக்கப்பட்டது."
+
+msgid "Server running at %s"
+msgstr "சேவையகம் %s இல் இயங்குகிறது"
+
+msgid "Server stopped."
+msgstr "சேவையகம் நின்றது."
+
+msgid "Start and stop listening"
+msgstr "கேட்பதைத் தொடங்கு, நிறுத்து"
+
+msgid "Starting."
+msgstr "தொடங்குகிறது."
+
+msgid "Status"
+msgstr "நிலை"
+
+msgid "Status heading"
+msgstr "நிலை தலைப்பு"
+
+msgid "Stopped. %s starts it again."
+msgstr "நின்றது. %s மீண்டும் தொடங்கும்."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "இது 1024 முதல் 65535 வரையிலான போர்ட் எண் அல்ல."
+
+msgid "The endpoint is %s"
+msgstr "முகவரி %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "கோப்பு உரையாக மாற்றப்படவில்லை. %s"
+
+msgid "The server could not start: %s"
+msgstr "சேவையகம் தொடங்க முடியவில்லை: %s"
+
+msgid "The server did not start."
+msgstr "சேவையகம் தொடங்கவில்லை."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "சேவையகம் இயங்கவில்லை. சேவையகப் பட்டியிலிருந்து தொடங்கு."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "உரையைத் தட்டச்சு செய்யவோ நகலெடுக்கவோ முடியவில்லை. அது பதிவில் உள்ளது."
+
+msgid "The text is in %s"
+msgstr "உரை %s இல் உள்ளது"
+
+msgid "Transcribe an audio file"
+msgstr "ஒலிக் கோப்பை உரையாக மாற்று"
+
+msgid "Transcribe an audio file…"
+msgstr "ஒலிக் கோப்பை உரையாக மாற்று…"
+
+msgid "Type the text into the focused window"
+msgstr "உரையை செயலில் உள்ள சாளரத்தில் தட்டச்சு செய்"
+
+msgid "What has happened, newest last"
+msgstr "என்ன நடந்தது, புதியது கடைசியில்"
+
+msgid "What is happening now"
+msgstr "இப்போது என்ன நடக்கிறது"
+
+msgid "What it hears, as you speak"
+msgstr "நீங்கள் பேசும்போது அது கேட்பது"
+
+msgid "What it hears, as you speak, heading"
+msgstr "நீங்கள் பேசும்போது அது கேட்பது தலைப்பு"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "நீங்கள் பேசும்போது அது கேட்பது. கட்டளை எழுத்தின்போது அம்புக்குறிகளால் பார்."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s மெகாபைட் - %s"
+
+msgid "downloaded"
+msgstr "பதிவிறக்கப்பட்டது"
+
+msgid "not downloaded"
+msgstr "பதிவிறக்கப்படவில்லை"
+
+msgid "Follow the computer"
+msgstr "கணினியைப் பின்பற்று"
+
+msgid "Use the language the computer is set to"
+msgstr "கணினியில் அமைக்கப்பட்ட மொழியைப் பயன்படுத்து"
+
+msgid "&Interface language"
+msgstr "&இடைமுக மொழி"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "மறுதொடக்கத்திற்குப் பிறகு சாளரம் கணினியின் மொழியைப் பின்பற்றும்."
+
+msgid "The window will be in %s after a restart."
+msgstr "மறுதொடக்கத்திற்குப் பிறகு சாளரம் %s இல் இருக்கும்."
+
+msgid "That language is not in this build."
+msgstr "அந்த மொழி இந்தப் பதிப்பில் இல்லை."
+
+msgid "The engine did not start"
+msgstr "இயந்திரம் தொடங்கவில்லை"
+
+msgid "Ready"
+msgstr "தயார்"
+
+msgid "Language: %s"
+msgstr "மொழி: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s பதிவிறக்கப்படுகிறது, %s இல் %s மெகாபைட்"
+
+msgid "Status: %s"
+msgstr "நிலை: %s"
+
+msgid "Error: %s"
+msgstr "பிழை: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "கேட்பதை நிறுத்தி உரையாக மாற்று"
+
+msgid "Start listening"
+msgstr "கேட்பதைத் தொடங்கு"
+
+msgid "Stop listening"
+msgstr "கேட்பதை நிறுத்து"
+
+msgid "Keep dictation running in the background"
+msgstr "கட்டளை எழுத்தை பின்னணியில் இயக்கு"
+
+msgid "Dictate in the background"
+msgstr "பின்னணியில் கட்டளை எழுது"
+
+msgid "Stop the background dictation"
+msgstr "பின்னணிக் கட்டளை எழுத்தை நிறுத்து"
+
+msgid "Stop background dictation"
+msgstr "பின்னணிக் கட்டளை எழுத்தை நிறுத்து"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "அணுகல்தன்மை அமைப்புகளைத் திற, சொற்கள் பிற செயலிகளில் தட்டச்சாகும்"
+
+msgid "Allow typing into other apps"
+msgstr "பிற செயலிகளில் தட்டச்சு செய்ய அனுமதி"
+
+msgid "Live text: %s"
+msgstr "நேரடி உரை: %s"
+
+msgid "Version %s"
+msgstr "பதிப்பு %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, நிறுவப்பட்டது"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, பதிவிறக்கப்படுகிறது, %s சதவீதம்"
+
+msgid "%s, downloading"
+msgstr "%s, பதிவிறக்கப்படுகிறது"
+
+msgid "%s, download failed: %s"
+msgstr "%s, பதிவிறக்கம் தோல்வி: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, நிறுவப்படவில்லை"
+
+msgid "Download"
+msgstr "பதிவிறக்கு"
+
+msgid "%s megabytes"
+msgstr "%s மெகாபைட்"
+
+msgid "&File"
+msgstr "&கோப்பு"
+
+msgid "&Server"
+msgstr "&சேவையகம்"
+
+msgid "&Help"
+msgstr "&உதவி"
+
+msgid "Press it once to start and once to stop"
+msgstr "தொடங்க ஒருமுறை, நிறுத்த மீண்டும் ஒருமுறை அழுத்து"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "பேச அழுத்திப் பிடி, நிறுத்த விடு"
+
