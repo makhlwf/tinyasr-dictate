@@ -488,6 +488,19 @@ jobs:
             # is worth having even when the download assertion below fails.
             python3 tools/check_android_ui.py window.xml --part=top
             python3 tools/check_android_ui.py window-models.xml --part=models
+            # The language list, opened the way a person opens it: one tap on the button whose
+            # words the screen reader announces, then the tree is read again. The same spot
+            # closes it, because the list opens below the button and the button does not move.
+            adb shell input tap $(python3 tools/tap_text.py window-models.xml "Choose the language")
+            sleep 2
+            adb shell uiautomator dump /sdcard/window-languages.xml
+            adb pull /sdcard/window-languages.xml window-languages.xml
+            python3 tools/check_android_ui.py window-languages.xml --part=languages
+            adb shell input tap $(python3 tools/tap_text.py window-models.xml "Choose the language")
+            sleep 2
+            # The list moved the page, so the model rows are found again before the download tap.
+            adb shell uiautomator dump /sdcard/window-models.xml
+            adb pull /sdcard/window-models.xml window-models.xml
             # --settled also requires the status line to have stopped saying it is downloading
             # and a row to say installed, so the line a screen reader hears first cannot regress.
             echo "--- the tree after the tap:"
@@ -537,6 +550,7 @@ jobs:
             screen-after.png
             window.xml
             window-models.xml
+            window-languages.xml
             window-after.xml
             window-settled.xml
             window-rows1.xml

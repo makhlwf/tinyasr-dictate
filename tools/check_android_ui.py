@@ -33,6 +33,16 @@ REQUIRED_TOP = [
 REQUIRED_MODELS = [
     "Models",
     "Download",
+    "Language",
+    "Listening language:",
+    "Choose the language",
+    "Follow the language being spoken",
+]
+# The language list, once it has been opened: at least one row, and every row says which state
+# it is in, because a list of bare language names would leave a screen reader user guessing
+# whether tapping one switches to it or downloads it.
+REQUIRED_LANGUAGES = [
+    "in use",
 ]
 REQUIRED = REQUIRED_TOP + REQUIRED_MODELS
 
@@ -49,6 +59,7 @@ def main(path: str, part: str = "all", settled: bool = False) -> int:
     required = {
         "top": REQUIRED_TOP,
         "models": REQUIRED_MODELS,
+        "languages": REQUIRED_LANGUAGES,
     }.get(part, REQUIRED)
     tree = ET.parse(path)
     nodes = list(tree.iter("node"))
