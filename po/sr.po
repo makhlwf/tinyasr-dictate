@@ -63,11 +63,11 @@ msgstr "Диктирање"
 msgid "Downloading the %s model…"
 msgstr "Преузима се модел %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Преузима се модел %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Преузима се модел %s… %s мегабајта"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Преузима се модел %s… %s од %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Преузима се модел %s… %s од %s мегабајта"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Готово. Притисни Затвори да уклониш овај прозор."

@@ -63,11 +63,11 @@ msgstr "받아쓰기"
 msgid "Downloading the %s model…"
 msgstr "%s 모델 내려받는 중…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s 모델 내려받는 중… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s 모델 내려받는 중… %s 메가바이트"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s 모델 내려받는 중… %s MB / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s 모델 내려받는 중… %s 메가바이트 / %s 메가바이트"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "끝났습니다. 닫기를 눌러 이 창을 치우세요."
@@ -268,7 +268,7 @@ msgid "Language: %s"
 msgstr "언어: %s"
 
 msgid "Downloading %s, %s of %s megabytes"
-msgstr "%s 내려받는 중, %s MB / %s MB"
+msgstr "%s 내려받는 중, %s 메가바이트 / %s 메가바이트"
 
 msgid "Status: %s"
 msgstr "상태: %s"

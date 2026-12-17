@@ -63,11 +63,11 @@ msgstr "Diktat"
 msgid "Downloading the %s model…"
 msgstr "Modell %s wird heruntergeladen…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Modell %s wird heruntergeladen… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Modell %s wird heruntergeladen… %s Megabyte"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Modell %s wird heruntergeladen… %s von %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Modell %s wird heruntergeladen… %s von %s Megabyte"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Fertig. Mit Schließen verschwindet dieses Fenster."

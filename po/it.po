@@ -63,11 +63,11 @@ msgstr "Dettatura"
 msgid "Downloading the %s model…"
 msgstr "Download del modello %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Download del modello %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Download del modello %s… %s megabyte"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Download del modello %s… %s di %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Download del modello %s… %s di %s megabyte"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Finito. Premi Chiudi per nascondere questa finestra."

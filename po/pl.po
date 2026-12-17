@@ -63,11 +63,11 @@ msgstr "Dyktowanie"
 msgid "Downloading the %s model…"
 msgstr "Pobieranie modelu %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Pobieranie modelu %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Pobieranie modelu %s… %s megabajtów"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Pobieranie modelu %s… %s z %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Pobieranie modelu %s… %s z %s megabajtów"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Gotowe. Naciśnij Zamknij, aby ukryć to okno."

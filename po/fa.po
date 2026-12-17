@@ -63,11 +63,11 @@ msgstr "دیکته"
 msgid "Downloading the %s model…"
 msgstr "در حال دانلود مدل %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "در حال دانلود مدل %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "در حال دانلود مدل %s… %s مگابایت"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "در حال دانلود مدل %s… %s از %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "در حال دانلود مدل %s… %s از %s مگابایت"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "تمام شد. برای کنار گذاشتن این پنجره بستن را بفشار."

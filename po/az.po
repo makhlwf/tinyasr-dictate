@@ -63,11 +63,11 @@ msgstr "Diktə"
 msgid "Downloading the %s model…"
 msgstr "%s modeli endirilir…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s modeli endirilir… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s modeli endirilir… %s meqabayt"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s modeli endirilir… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s modeli endirilir… %s / %s meqabayt"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Bitdi. Bu pəncərəni kənara qoymaq üçün Bağla düyməsini bas."

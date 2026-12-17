@@ -63,11 +63,11 @@ msgstr "Dictare"
 msgid "Downloading the %s model…"
 msgstr "Se descarcă modelul %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Se descarcă modelul %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Se descarcă modelul %s… %s megabaiți"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Se descarcă modelul %s… %s din %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Se descarcă modelul %s… %s din %s megabaiți"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Gata. Apasă Închide pentru a ascunde această fereastră."

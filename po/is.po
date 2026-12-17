@@ -63,11 +63,11 @@ msgstr "Talritun"
 msgid "Downloading the %s model…"
 msgstr "Sæki %s líkanið…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Sæki %s líkanið… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Sæki %s líkanið… %s megabæti"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Sæki %s líkanið… %s af %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Sæki %s líkanið… %s af %s megabæti"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Lokið. Ýttu á Loka til að setja þennan glugga í burtu."

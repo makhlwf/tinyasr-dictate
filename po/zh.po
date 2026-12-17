@@ -63,11 +63,11 @@ msgstr "听写"
 msgid "Downloading the %s model…"
 msgstr "正在下载 %s 模型…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "正在下载 %s 模型… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "正在下载 %s 模型… %s 兆字节"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "正在下载 %s 模型… %s/%s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "正在下载 %s 模型… %s/%s 兆字节"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "完成。按“关闭”收起此窗口。"

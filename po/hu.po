@@ -63,11 +63,11 @@ msgstr "Diktálás"
 msgid "Downloading the %s model…"
 msgstr "%s modell letöltése…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s modell letöltése… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s modell letöltése… %s megabájt"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s modell letöltése… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s modell letöltése… %s / %s megabájt"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Kész. Nyomd meg a Bezárás gombot az ablak eltüntetéséhez."

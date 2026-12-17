@@ -63,11 +63,11 @@ msgstr "Dikteerimine"
 msgid "Downloading the %s model…"
 msgstr "Laaditakse alla %s mudelit…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Laaditakse alla %s mudelit… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Laaditakse alla %s mudelit… %s megabaiti"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Laaditakse alla %s mudelit… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Laaditakse alla %s mudelit… %s / %s megabaiti"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Valmis. Vajuta Sulge, et see aken kõrvale panna."

@@ -63,11 +63,11 @@ msgstr "Dictaat"
 msgid "Downloading the %s model…"
 msgstr "Model %s wordt gedownload…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Model %s wordt gedownload… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Model %s wordt gedownload… %s megabyte"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Model %s wordt gedownload… %s van %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Model %s wordt gedownload… %s van %s megabyte"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Klaar. Druk op Sluiten om dit venster weg te halen."

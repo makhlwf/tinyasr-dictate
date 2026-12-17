@@ -63,11 +63,11 @@ msgstr "Диктовка"
 msgid "Downloading the %s model…"
 msgstr "Загрузка модели %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Загрузка модели %s… %s МБ"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Загрузка модели %s… %s мегабайт"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Загрузка модели %s… %s из %s МБ"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Загрузка модели %s… %s из %s мегабайт"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Готово. Нажмите «Закрыть», чтобы убрать это окно."

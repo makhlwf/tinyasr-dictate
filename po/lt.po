@@ -63,11 +63,11 @@ msgstr "Diktavimas"
 msgid "Downloading the %s model…"
 msgstr "Atsisiunčiamas %s modelis…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Atsisiunčiamas %s modelis… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Atsisiunčiamas %s modelis… %s megabaitų"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Atsisiunčiamas %s modelis… %s iš %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Atsisiunčiamas %s modelis… %s iš %s megabaitų"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Baigta. Spauskite Uždaryti, kad pašalintumėte šį langą."

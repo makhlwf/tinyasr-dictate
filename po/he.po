@@ -63,11 +63,11 @@ msgstr "הכתבה"
 msgid "Downloading the %s model…"
 msgstr "מוריד את המודל %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "מוריד את המודל %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "מוריד את המודל %s… %s מגה בייט"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "מוריד את המודל %s… %s מתוך %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "מוריד את המודל %s… %s מתוך %s מגה בייט"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "סיום. יש ללחוץ סגירה כדי להעלים את החלון."

@@ -63,11 +63,11 @@ msgstr "Diktování"
 msgid "Downloading the %s model…"
 msgstr "Stahuje se model %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Stahuje se model %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Stahuje se model %s… %s megabajtů"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Stahuje se model %s… %s z %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Stahuje se model %s… %s z %s megabajtů"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Hotovo. Stiskněte Zavřít a toto okno zmizí."

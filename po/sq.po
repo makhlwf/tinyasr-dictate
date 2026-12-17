@@ -63,11 +63,11 @@ msgstr "Diktim"
 msgid "Downloading the %s model…"
 msgstr "Po shkarkohet modeli %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Po shkarkohet modeli %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Po shkarkohet modeli %s… %s megabajt"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Po shkarkohet modeli %s… %s nga %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Po shkarkohet modeli %s… %s nga %s megabajt"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Përfundoi. Shtyp Mbyll për ta hequr këtë dritare."

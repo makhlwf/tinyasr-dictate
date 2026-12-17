@@ -63,11 +63,11 @@ msgstr "Диктант"
 msgid "Downloading the %s model…"
 msgstr "%s модели жүктөлүүдө…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s модели жүктөлүүдө… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s модели жүктөлүүдө… %s мегабайт"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s модели жүктөлүүдө… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s модели жүктөлүүдө… %s / %s мегабайт"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Бүттү. Бул терезени четтетүү үчүн Жабуу баскычын бас."

@@ -63,11 +63,11 @@ msgstr "Đọc chính tả"
 msgid "Downloading the %s model…"
 msgstr "Đang tải mô hình %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Đang tải mô hình %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Đang tải mô hình %s… %s megabyte"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Đang tải mô hình %s… %s trên %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Đang tải mô hình %s… %s trên %s megabyte"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Xong. Nhấn Đóng để cất cửa sổ này đi."

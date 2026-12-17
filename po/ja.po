@@ -63,11 +63,11 @@ msgstr "ディクテーション"
 msgid "Downloading the %s model…"
 msgstr "%s モデルをダウンロードしています…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s モデルをダウンロードしています… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s モデルをダウンロードしています… %s メガバイト"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s モデルをダウンロードしています… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s モデルをダウンロードしています… %s / %s メガバイト"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "完了しました。「閉じる」を押すとこの画面が消えます。"

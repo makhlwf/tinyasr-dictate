@@ -63,11 +63,11 @@ msgstr "Թելադրում"
 msgid "Downloading the %s model…"
 msgstr "Ներբեռնվում է %s մոդելը…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Ներբեռնվում է %s մոդելը… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Ներբեռնվում է %s մոդելը… %s մեգաբայթ"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Ներբեռնվում է %s մոդելը… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Ներբեռնվում է %s մոդելը… %s / %s մեգաբայթ"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Ավարտված է։ Սեղմեք Փակել՝ այս պատուհանը հեռացնելու համար։"

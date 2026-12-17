@@ -63,11 +63,11 @@ msgstr "Υπαγόρευση"
 msgid "Downloading the %s model…"
 msgstr "Λήψη του μοντέλου %s…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "Λήψη του μοντέλου %s… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Λήψη του μοντέλου %s… %s μεγαβάιτ"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "Λήψη του μοντέλου %s… %s από %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Λήψη του μοντέλου %s… %s από %s μεγαβάιτ"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Τέλος. Πατήστε Κλείσιμο για να φύγει αυτό το παράθυρο."

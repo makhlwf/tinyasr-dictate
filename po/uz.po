@@ -63,11 +63,11 @@ msgstr "Diktovka"
 msgid "Downloading the %s model…"
 msgstr "%s modeli yuklanmoqda…"
 
-msgid "Downloading the %s model… %s MB"
-msgstr "%s modeli yuklanmoqda… %s MB"
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s modeli yuklanmoqda… %s megabayt"
 
-msgid "Downloading the %s model… %s of %s MB"
-msgstr "%s modeli yuklanmoqda… %s / %s MB"
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s modeli yuklanmoqda… %s / %s megabayt"
 
 msgid "Finished. Press Close to put this window away."
 msgstr "Tayyor. Bu oynani olib qoʻyish uchun Yopish tugmasini bos."
