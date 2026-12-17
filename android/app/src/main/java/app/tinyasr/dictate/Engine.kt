@@ -188,6 +188,15 @@ object Engine {
         if (reply.optBoolean("ok")) {
             Log.i(TAG, "model $id is installed")
             _progress.value = _progress.value - id
+            // The last progress note the engine sends is whatever byte count it reached, which can
+            // be short of the total: the emulator run caught the row saying "installed" while the
+            // status line still said "Downloading ... 32 of 35 megabytes". The row was right and
+            // the line a screen reader reads first was stale, so the settled sentence is set here,
+            // where the install is known to have finished, instead of waiting for a final note.
+            val mib = models().firstOrNull { it.optString("id") == id }?.optInt("sizeMib", 0) ?: 0
+            _state.value = _state.value.copy(
+                status = Strings.t("%s, %s, installed", languageName(id), spokenSize(mib.toLong())),
+            )
         } else {
             Log.e(TAG, "model $id did not download: ${reply.optString("error")}")
         }

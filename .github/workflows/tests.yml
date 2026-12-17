@@ -326,6 +326,11 @@ jobs:
         # arm64-v8a one; a release build does not pass it and so carries the phone ABI only.
         run: gradle -p android --no-daemon -PincludeEmulatorAbi testDebugUnitTest lintDebug assembleDebug
 
+      - name: Build the release APK too, the one users get
+        # Minified, shrunk, and signed with the debug key because there is no keystore here.
+        # The emulator job installs this one: a debug APK proves nothing about R8.
+        run: gradle -p android --no-daemon -PincludeEmulatorAbi assembleRelease
+
       - name: Name the APKs
         run: |
           find android/app/build/outputs/apk -name '*.apk' -print | sort
@@ -334,6 +339,10 @@ jobs:
              apk/tinyasr-dictate-android-arm64-v8a-debug.apk
           cp android/app/build/outputs/apk/debug/app-x86_64-debug.apk \
              apk/tinyasr-dictate-android-x86_64-debug.apk
+          cp android/app/build/outputs/apk/release/app-arm64-v8a-release.apk \
+             apk/tinyasr-dictate-android-arm64-v8a-release.apk
+          cp android/app/build/outputs/apk/release/app-x86_64-release.apk \
+             apk/tinyasr-dictate-android-x86_64-release.apk
           ls -l apk
 
       - uses: actions/upload-artifact@v7
@@ -389,7 +398,9 @@ jobs:
           # answered "Argument expected after tap". Everything that needs a value from a previous
           # command uses command substitution on the same line instead.
           script: |
-            adb install -r apk/tinyasr-dictate-android-x86_64-debug.apk
+            # The minified release APK, not the debug one: R8 renames and removes code, and the
+            # only way to know it did not remove something the engine needs is to run it.
+            adb install -r apk/tinyasr-dictate-android-x86_64-release.apk
             adb shell pm grant app.tinyasr.dictate android.permission.RECORD_AUDIO || true
             # Without this the system puts its own notification dialog over the app and the
             # accessibility dump captures that dialog instead of the app's controls.

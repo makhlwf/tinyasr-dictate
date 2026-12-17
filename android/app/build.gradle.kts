@@ -55,7 +55,17 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 and resource shrinking: the phone build shipped everything, including the parts
+            // of Compose and of our own code nothing reaches. The engine's JNI methods are named
+            // from Rust, so they are kept by name below; everything else can be renamed and
+            // dropped. The emulator job installs this minified APK rather than a debug one, so
+            // the proof runs against what users get.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             // The CI keystore when the repository has one, the debug key otherwise so
             // the APK still installs for testing.
             signingConfig =
