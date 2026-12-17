@@ -3,6 +3,39 @@
 What changed in each release, newest first. The version here is the version the app reports,
 which comes from the tag the release was built from.
 
+## 0.3.2 - 17 December 2026
+
+### Choose the language, choose the model
+
+There was no way to say which language to listen in, and no way to pick one of the models you
+had installed. There is now a Language section: the listening language by name, a button that
+opens the whole list with every language named in its own language, and each row saying
+whether it is in use, installed but not in use, or not installed yet. Every installed model
+also offers "Use this language", so picking a model and picking its language are the same
+gesture. A switch follows the language being spoken and switches model when it changes, at the
+end of a sentence.
+
+### The download button says what it is doing
+
+It used to stay a live Download button under a row that already said it was downloading.
+While a download runs the button now says the percentage and cannot be pressed again, it
+becomes "Try again" if the download fails, and it disappears when the model is installed.
+
+### Why the app asks for the accessibility permission
+
+A new section says, in plain words, that Android only lets an app put text into another app's
+field through an accessibility service, that this app uses it to type what you dictated and
+nothing else, that it does not read the screen and sends nothing anywhere, and that without it
+the words go to the clipboard. It says whether the permission is on, and what to do in the
+system list. A short "Getting started" list marks the two steps as they are done and goes away
+when both are.
+
+### Installing over 0.3.1
+
+0.3.1 was the first release signed with the project's release key, and this one is signed with
+the same key, so it installs over 0.3.1 without uninstalling anything. Anyone still on 0.3.0,
+which carried a debug key, has to remove it once first.
+
 ## 0.3.1 - 17 December 2026
 
 ### The download button no longer freezes the app
