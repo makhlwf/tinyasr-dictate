@@ -487,6 +487,7 @@ jobs:
             log*.xml
             logcat.txt
             engine-*.txt
+            recording-background.xml
 
   # What the release profile's size setting costs on the path a user feels: opening a
   # recording and getting it to the rate the recognizer takes. Two builds of one example on

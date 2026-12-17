@@ -42,7 +42,8 @@ class DictationService : Service() {
         Engine.copyText = { text -> clipboard(text) }
         Engine.tone = { which -> tone(which) }
         Engine.start(this, scope)
-        startForeground(NOTIFICATION_ID, notification("Listening"))
+        // Always true while this service runs, which is what the notification is for.
+        startForeground(NOTIFICATION_ID, notification(Strings.t("The microphone is open.")))
         startRecording()
     }
 
@@ -183,14 +184,35 @@ class DictationService : Service() {
 
     private fun notify(text: String) {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.notify(NOTIFICATION_ID, notification(text))
+        manager.notify(NOTIFICATION_ID, notification(text, Strings.t("Dictation problem")))
     }
 
-    private fun notification(text: String): Notification {
+    /**
+     * The notification that has to exist while the microphone is open, kept as quiet as it can be.
+     *
+     * Android shows a notification for as long as a foreground service runs, and a screen reader
+     * reads it out when it arrives. So it is silent (no sound, no vibration, no heads-up), its
+     * title says on its own what it is, because "tinyasr dictate" alone means nothing read out of
+     * the blue, and it carries one action, stop, which is the one thing a person who hears it may
+     * want without going back to the app.
+     */
+    private fun notification(
+        text: String,
+        title: String = Strings.t("Microphone open"),
+    ): Notification {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(
-                NotificationChannel(CHANNEL, "Dictation", NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(
+                    CHANNEL,
+                    Strings.t("Dictation"),
+                    NotificationManager.IMPORTANCE_LOW,
+                ).apply {
+                    setSound(null, null)
+                    enableVibration(false)
+                    setShowBadge(false)
+                    description = Strings.t("Shown while the microphone is open.")
+                }
             )
         }
         val open = PendingIntent.getActivity(
@@ -206,12 +228,15 @@ class DictationService : Service() {
             PendingIntent.FLAG_IMMUTABLE,
         )
         return Notification.Builder(this, CHANNEL)
-            .setContentTitle(getString(R.string.app_name))
+            .setContentTitle(title)
             .setContentText(text)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setOngoing(true)
+            .setSilent(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
             .setContentIntent(open)
-            .addAction(Notification.Action.Builder(null, getString(R.string.stop), stop).build())
+            .addAction(Notification.Action.Builder(null, Strings.t("Stop dictation"), stop).build())
             .build()
     }
 

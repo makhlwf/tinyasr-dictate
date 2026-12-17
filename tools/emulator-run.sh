@@ -75,6 +75,12 @@ walk_page() {
   return 1
 }
 
+# service_running: whether the microphone's foreground service is up. The microphone lives in that
+# service, so this is how the run tells whether the microphone is open.
+service_running() {
+  adb shell dumpsys activity services "$PACKAGE" 2>/dev/null | grep -q "DictationService"
+}
+
 scroll_to_top() {
   local i
   for i in 1 2 3 4 5 6 7 8; do swipe_up; done
@@ -144,9 +150,7 @@ if grep -q "download failed" after-download.xml; then
   fail "the app reported a failed download in the row itself"
 fi
 
-echo "=== back to the main screen, and speak into the microphone"
-scroll_to_top
-dump models-top
+echo "=== one dictation with background dictation off"
 tap_words "Back to the main screen" models-top.xml || fail "no way back to the main screen"
 sleep 2
 dump main
@@ -155,6 +159,7 @@ tap_words "Start listening" main.xml || fail "the main screen has no start butto
 # The clip is about three seconds long and repeats; this listens for longer than that so the
 # session has speech in it whatever moment the recorder picks up.
 sleep 9
+service_running || fail "the microphone is not open while listening"
 dump recording
 tap_words "Stop listening" recording.xml || fail "the stop button is not on screen while listening"
 sleep 8
@@ -166,8 +171,7 @@ python3 tools/check_android_ui.py after-recording.xml --part=recording \
   || fail "the main screen after a recording"
 
 # What the session line says is the whole point: the samples the phone recorded reached the
-# engine, they were not silence, and words came out of them. "Nothing was heard" on the screen
-# with no line in the log is how this defect stayed invisible.
+# engine, they were not silence, and words came out of them.
 session=$(grep -o "session: .*" engine-audio.txt | tail -1)
 echo "--- the session line: ${session:-none}"
 if [ -z "$session" ]; then
@@ -181,6 +185,46 @@ else
   awk "BEGIN { exit !(${peak:-0} > 0.01) }" || fail "every sample the engine was given was silent"
   [ "${words:-0}" -ge 1 ] || fail "the engine recognised no words from a recording of speech"
 fi
+
+# The microphone has to close when a one-shot dictation ends: an open microphone with nothing
+# recording is a light in the status bar and a battery cost for no reason.
+sleep 2
+if service_running; then
+  fail "the microphone stayed open after a one-shot dictation: the service is still running"
+fi
+echo "--- the microphone closed after the one-shot dictation"
+echo "--- the notification it left behind:"
+adb shell dumpsys notification --noredact 2>/dev/null | grep -A3 "app.tinyasr.dictate" | head -20 || true
+
+echo "=== background dictation on: the microphone must stay open after the session stops"
+dump main
+tap_words "Dictate in the background" main.xml || fail "the main screen has no background button"
+sleep 3
+service_running || fail "background dictation did not open the microphone"
+echo "--- the notification while background dictation runs:"
+adb shell dumpsys notification --noredact 2>/dev/null | grep -A6 "app.tinyasr.dictate" | head -24 || true
+adb logcat -c
+tap_words "Start listening" main.xml || fail "the main screen has no start button"
+sleep 9
+dump recording-background
+tap_words "Stop listening" recording-background.xml || fail "the stop button is not on screen while listening"
+sleep 8
+adb logcat -d -s tinyasr:* > engine-audio-background.txt || true
+background_session=$(grep -o "session: .*" engine-audio-background.txt | tail -1)
+echo "--- the session line with background dictation: ${background_session:-none}"
+if [ -z "$background_session" ]; then
+  fail "background dictation never finished a session"
+else
+  background_words=$(printf '%s' "$background_session" | sed -n 's/.* \([0-9]*\) words/\1/p')
+  [ "${background_words:-0}" -ge 1 ] || fail "background dictation recognised no words"
+fi
+service_running || fail "background dictation closed the microphone when the session stopped"
+tap_words "Stop background dictation" main.xml || fail "there is no way to stop background dictation"
+sleep 3
+if service_running; then
+  fail "the microphone stayed open after background dictation was stopped"
+fi
+echo "--- the microphone closed when background dictation was stopped"
 
 echo "=== the log screen has to show what the engine wrote"
 scroll_until "Show the log" log || fail "the log button never came on screen"
