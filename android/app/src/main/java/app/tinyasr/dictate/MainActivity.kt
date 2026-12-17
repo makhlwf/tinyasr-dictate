@@ -82,6 +82,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Started before anything can block: from here on, half a second of an unresponsive
+        // main thread is a line in logcat rather than a user saying the app froze.
+        MainThreadWatchdog.start()
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
         ) {

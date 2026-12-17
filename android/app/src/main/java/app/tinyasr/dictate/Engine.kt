@@ -9,6 +9,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -172,18 +173,25 @@ object Engine {
     private fun languageName(id: String): String = names[id] ?: id
 
     /**
-     * Download and install one model. Blocking, so call it off the main thread.
+     * Download and install one model, off the main thread.
+     *
+     * The call into the engine blocks for the whole download, tens of megabytes over whatever
+     * connection the phone has. It used to be a plain function, and the one caller launched it
+     * from a composition scope, which runs on the main thread: the window stopped repainting for
+     * the length of the download, so the row never showed its progress and the app looked frozen.
+     * Being a suspend function that switches to Dispatchers.IO here, rather than at each call
+     * site, means no caller can get it wrong again.
      *
      * The reply is returned rather than thrown away: a failure here used to be silent, which
      * looked exactly like a tap that did nothing.
      */
-    fun download(id: String): JSONObject {
+    suspend fun download(id: String): JSONObject = withContext(Dispatchers.IO) {
         Log.i(TAG, "downloading model $id")
         val reply = try {
             JSONObject(Native.nativeDownloadModel(id))
         } catch (error: Throwable) {
             Log.e(TAG, "downloading $id threw", error)
-            return JSONObject().put("ok", false).put("error", error.message ?: error.toString())
+            return@withContext JSONObject().put("ok", false).put("error", error.message ?: error.toString())
         }
         if (reply.optBoolean("ok")) {
             Log.i(TAG, "model $id is installed")
@@ -200,7 +208,7 @@ object Engine {
         } else {
             Log.e(TAG, "model $id did not download: ${reply.optString("error")}")
         }
-        return reply
+        reply
     }
 
     fun settings(): JSONObject = JSONObject(Native.nativeSettings()).optJSONObject("settings") ?: JSONObject()

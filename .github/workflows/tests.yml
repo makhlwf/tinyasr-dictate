@@ -455,7 +455,17 @@ jobs:
             # "fetching <url>" to logcat on Android now, so a silent failure cannot hide.
             # This runs before the tree check on purpose: a missing label must not stop the tap
             # from being attempted, and both results are reported together at the end.
+            # A cleared buffer, so everything in it afterwards was caused by the tap.
+            adb logcat -c
             adb shell input tap $(python3 tools/tap_model.py window.xml)
+            # While the tap is still blocking, what the main thread is actually doing. adb root is
+            # available on this emulator image, and debuggerd -b prints every thread's stack
+            # without stopping the process. If the download is on the main thread, its stack ends
+            # in the native download; if it is a lock, the stack says which lock.
+            sleep 1
+            adb root || true
+            adb shell debuggerd -b $(adb shell pidof app.tinyasr.dictate) > stacks-during-tap.txt 2>&1 || true
+            echo "--- the main thread while the tap is blocking:"; sed -n '/"main"/,/^$/p' stacks-during-tap.txt | head -30
             # Long enough for a 35 megabyte download to show up in the row and in the log.
             sleep 30
             # What the row says after the tap is the evidence that the app reacted at all.
@@ -474,6 +484,13 @@ jobs:
             # and a row to say installed, so the line a screen reader hears first cannot regress.
             echo "--- the tree after the tap:"
             python3 tools/check_android_ui.py window-after.xml --settled
+            # The app posts a tick on the main looper every 100 ms and writes "main thread blocked
+            # for N ms" when one arrives more than half a second late. A download that runs on the
+            # main thread cannot throw and cannot log: the window just stops repainting, which is
+            # what a user feels as a freeze. This makes that a fact in the log and a failure here.
+            adb logcat -d -s tinyasr:* > engine-log-after-tap.txt || true
+            echo "--- the engine log after the tap:"; cat engine-log-after-tap.txt
+            if grep -q "main thread blocked" engine-log-after-tap.txt; then echo "the tap blocked the main thread: the download is running on it"; exit 1; fi
             # One line, not a multi-line if: each line here is its own sh -c, so the `then` body
             # and the `fi` arrived as separate shells and the job died with "Syntax error: end of
             # file unexpected (expecting fi)" on a healthy run.
@@ -514,6 +531,8 @@ jobs:
             screen-rows.png
             logcat.txt
             engine-log.txt
+            engine-log-after-tap.txt
+            stacks-during-tap.txt
 
   # What the release profile's size setting costs on the path a user feels: opening a
   # recording and getting it to the rate the recognizer takes. Two builds of one example on
