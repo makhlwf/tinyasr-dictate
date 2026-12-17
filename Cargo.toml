@@ -64,6 +64,6 @@ windows = { version = "0.101", features = [
 # panic inside a wxWidgets callback already crosses an FFI boundary, and changing how it unwinds
 # is a behaviour change that has to be proven, not assumed.
 [profile.release]
-lto = "thin"
+lto = "fat"
 codegen-units = 1
 strip = "symbols"
