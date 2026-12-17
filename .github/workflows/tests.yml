@@ -423,7 +423,30 @@ jobs:
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost || true
           df -h / | cat
 
-      - name: Run it on an emulator and read its accessibility tree
+      # The microphone the emulator records from. A runner has no sound card, so the audio input
+      # is a PulseAudio pipe: the job writes a speech clip into a FIFO, and the emulator's audio
+      # backend reads it as the phone's microphone. Without this the emulator records silence and
+      # "nothing was heard" is indistinguishable from a broken capture path, which is exactly how
+      # the defect that this check exists for reached the user.
+      - name: Give the emulator a microphone that plays a file
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pulseaudio-utils pulseaudio sox
+          pulseaudio --start --exit-idle-time=-1 || true
+          pulseaudio --check && echo "pulseaudio is running"
+          rm -f /tmp/mic.fifo
+          mkfifo /tmp/mic.fifo
+          pactl load-module module-pipe-source source_name=fakemic file=/tmp/mic.fifo format=s16le rate=16000 channels=1
+          pactl set-default-source fakemic
+          pactl list sources short
+          # The writer keeps the clip going for the whole run, so whenever the app opens the
+          # microphone there is speech in it.
+          ( while true; do sox android/testdata/hello-16k.wav -t raw -r 16000 -e signed -b 16 -c 1 - ; sleep 0.3; done > /tmp/mic.fifo ) &
+          echo $! > /tmp/mic-writer.pid
+          sleep 1
+          echo "writing the clip into the microphone from pid $(cat /tmp/mic-writer.pid)"
+
+      - name: Run it on an emulator, read its accessibility tree, and speak into it
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -433,135 +456,10 @@ jobs:
           disk-size: 2048M
           emulator-boot-timeout: 1800
           disable-animations: true
-          # Each line of this script is run as its own `sh -c`, so a shell variable set on one
-          # line does not exist on the next: `set -- $(cat tap.txt)` left $1 and $2 empty and adb
-          # answered "Argument expected after tap". Everything that needs a value from a previous
-          # command uses command substitution on the same line instead.
-          script: |
-            # The minified release APK, not the debug one: R8 renames and removes code, and the
-            # only way to know it did not remove something the engine needs is to run it.
-            adb install -r apk/tinyasr-dictate-android-x86_64-release.apk
-            adb shell pm grant app.tinyasr.dictate android.permission.RECORD_AUDIO || true
-            # Without this the system puts its own notification dialog over the app and the
-            # accessibility dump captures that dialog instead of the app's controls.
-            adb shell pm grant app.tinyasr.dictate android.permission.POST_NOTIFICATIONS || true
-            adb shell am start -n app.tinyasr.dictate/.MainActivity
-            sleep 10
-            # A real screenshot, so the dark theme is checked in pixels and not by assumption.
-            adb exec-out screencap -p > screen.png
-            adb shell uiautomator dump /sdcard/window.xml
-            adb pull /sdcard/window.xml window.xml
-            # The screen no longer fits on one page: the top carries the status, the setup list
-            # and the explanation of the accessibility permission, and the language, the
-            # switches, the log and the model rows are below it. The language comes first,
-            # because it is the next section down and the dump that holds a control is the one
-            # whose coordinates can be tapped.
-            adb shell input swipe 160 500 160 150 250
-            adb shell uiautomator dump /sdcard/window-language.xml
-            adb pull /sdcard/window-language.xml window-language.xml
-            python3 tools/check_android_ui.py window-language.xml --part=language
-            # The language list, opened the way a person opens it: one tap on the button whose
-            # words the screen reader announces, then the tree is read again. The same spot
-            # closes it, because the list opens below the button and the button does not move.
-            adb shell input tap $(python3 tools/tap_text.py window-language.xml "Choose the language")
-            sleep 2
-            adb shell uiautomator dump /sdcard/window-languages.xml
-            adb pull /sdcard/window-languages.xml window-languages.xml
-            python3 tools/check_android_ui.py window-languages.xml --part=languages
-            adb shell input tap $(python3 tools/tap_text.py window-languages.xml "Choose the language")
-            sleep 2
-            adb shell uiautomator dump /sdcard/window-language.xml
-            adb pull /sdcard/window-language.xml window-language.xml
-            # How far below the language the switches sit depends on how tall the explanation
-            # above them is, so the page is scrolled until the log button is on screen rather
-            # than to a position guessed in advance. Every step keeps its dump: a control only
-            # has to be somewhere on the page, and the dump that holds it is the one used to tap.
-            for i in 1 2 3 4 5 6; do adb shell input swipe 160 500 160 150 250; adb shell uiautomator dump /sdcard/scroll$i.xml; adb pull /sdcard/scroll$i.xml window-scroll$i.xml; grep -q "Show the log" window-scroll$i.xml && break; done || true
-            # Each switch has to be a row with words, because a bare switch on the right is a
-            # control a screen reader user cannot find.
-            python3 tools/check_android_ui.py window-scroll*.xml --part=settings
-            # The log is opened the way a person opens it. The button that only exists while the
-            # log is showing is the proof that it opened and read the engine's log file.
-            adb shell input tap $(for f in window-scroll1.xml window-scroll2.xml window-scroll3.xml window-scroll4.xml window-scroll5.xml window-scroll6.xml; do python3 tools/tap_text.py "$f" "Show the log" 2>/dev/null && break; done)
-            sleep 2
-            adb shell uiautomator dump /sdcard/window-log.xml
-            adb pull /sdcard/window-log.xml window-log.xml
-            python3 tools/check_android_ui.py window-log.xml --part=log
-            adb shell input tap $(python3 tools/tap_text.py window-log.xml "Hide the log")
-            sleep 1
-            # The model rows are further down still, so the page is scrolled until one of them
-            # offers a download.
-            for i in 1 2 3 4 5 6; do adb shell input swipe 160 500 160 150 250; adb shell uiautomator dump /sdcard/more$i.xml; adb pull /sdcard/more$i.xml window-more$i.xml; grep -q "Download" window-more$i.xml && break; done || true
-            adb shell uiautomator dump /sdcard/window-models.xml
-            adb pull /sdcard/window-models.xml window-models.xml
-            # Tap the first model and see whether a download actually starts. The engine logs
-            # "fetching <url>" to logcat on Android now, so a silent failure cannot hide.
-            # This runs before the tree check on purpose: a missing label must not stop the tap
-            # from being attempted, and both results are reported together at the end.
-            # A cleared buffer, so everything in it afterwards was caused by the tap.
-            adb logcat -c
-            adb shell input tap $(python3 tools/tap_model.py window-models.xml)
-            # While the tap is still blocking, what the main thread is actually doing. adb root is
-            # available on this emulator image, and debuggerd -b prints every thread's stack
-            # without stopping the process. If the download is on the main thread, its stack ends
-            # in the native download; if it is a lock, the stack says which lock.
-            sleep 1
-            adb root || true
-            adb shell debuggerd -b $(adb shell pidof app.tinyasr.dictate) > stacks-during-tap.txt 2>&1 || true
-            echo "--- the main thread while the tap is blocking:"; sed -n '/"main"/,/^$/p' stacks-during-tap.txt | head -30
-            # Long enough for a 35 megabyte download to show up in the row and in the log.
-            sleep 30
-            # What the row says after the tap is the evidence that the app reacted at all.
-            adb exec-out screencap -p > screen-after.png
-            adb shell uiautomator dump /sdcard/window-after.xml
-            adb pull /sdcard/window-after.xml window-after.xml
-            adb logcat -d -s tinyasr:* > engine-log.txt || true
-            echo "--- engine log:"; cat engine-log.txt
-            echo "--- files the app has written:"
-            adb shell run-as app.tinyasr.dictate ls -lR files/tinyasr-dictate || true
-            adb logcat -d > logcat.txt || true
-            # The tree checks come first: they are the ones that can pass today, and their output
-            # is worth having even when the download assertion below fails.
-            python3 tools/check_android_ui.py window.xml --part=top
-            python3 tools/check_android_ui.py window-more*.xml window-models.xml --part=models
-            # --settled also requires a row to say installed and nothing on the page to still say
-            # it is downloading, so the line a screen reader hears first cannot regress.
-            echo "--- the tree after the tap:"
-            python3 tools/check_android_ui.py window-more*.xml window-models.xml window-after.xml --part=models --settled
-            # Back to the top, where the status line is: it is the line a screen reader reads
-            # first, and it is off the screen once the model list has been scrolled to. The same
-            # --settled check runs there, so a line left on "downloading" still fails the run.
-            adb shell input swipe 160 300 160 900 250
-            adb shell input swipe 160 300 160 900 250
-            adb shell input swipe 160 300 160 900 250
-            adb shell uiautomator dump /sdcard/window-settled.xml
-            adb pull /sdcard/window-settled.xml window-settled.xml
-            python3 tools/check_android_ui.py window-settled.xml --part=top --settled
-            # The app posts a tick on the main looper every 100 ms and writes "main thread blocked
-            # for N ms" when one arrives more than half a second late. A download that runs on the
-            # main thread cannot throw and cannot log: the window just stops repainting, which is
-            # what a user feels as a freeze. This makes that a fact in the log and a failure here.
-            adb logcat -d -s tinyasr:* > engine-log-after-tap.txt || true
-            echo "--- the engine log after the tap:"; cat engine-log-after-tap.txt
-            if grep -q "main thread blocked" engine-log-after-tap.txt; then echo "the tap blocked the main thread: the download is running on it"; exit 1; fi
-            # One line, not a multi-line if: each line here is its own sh -c, so the `then` body
-            # and the `fi` arrived as separate shells and the job died with "Syntax error: end of
-            # file unexpected (expecting fi)" on a healthy run.
-            if grep -q "download failed" window-after.xml; then echo "the app reported a failed download in the row itself"; exit 1; fi
-            grep -q "fetching" engine-log.txt || { echo "the download never started: no 'fetching' line in the engine log"; exit 1; }
-            # The Arabic, Hebrew and Urdu rows are further down the list. A right-to-left name
-            # inside a left-to-right sentence is the case a screenshot catches and a string test
-            # does not, so this scrolls to them and keeps both the picture and the tree. Each
-            # swipe is followed by a dump, because the rows are found on the way rather than at a
-            # position anyone can predict. window-after.xml is included: it is the only dump that
-            # still has the Arabic row, which scrolled off the top by the first swipe.
-            # Eight swipes in one line, each followed by a dump: a fixed number of steps missed
-            # the Urdu row once the rows grew taller, so this walks the whole list instead of
-            # assuming how many rows fit on the screen.
-            for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 160 500 160 150 250; adb shell uiautomator dump /sdcard/rows$i.xml; adb pull /sdcard/rows$i.xml window-rows$i.xml; done
-            adb exec-out screencap -p > screen-rows.png
-            echo "--- the right-to-left rows:"
-            python3 tools/check_rtl_rows.py window-after.xml window-rows1.xml window-rows2.xml window-rows3.xml window-rows4.xml window-rows5.xml window-rows6.xml window-rows7.xml window-rows8.xml
+          # No -no-audio: the emulator has to open the PulseAudio source as its microphone, or
+          # the recording test records silence and proves nothing.
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -audio pulseaudio
+          script: bash tools/emulator-run.sh
 
       - name: Keep what the run showed
         if: always()
@@ -569,40 +467,49 @@ jobs:
         with:
           name: tinyasr-dictate-android-emulator
           path: |
-            screen.png
-            screen-after.png
+            screen-top-1x.png
+            screen-bottom-1x.png
+            screen-models-1x.png
+            screen-after-download.png
+            screen-after-recording.png
+            screen-top-2x.png
+            screen-bottom-2x.png
+            screen-models-2x.png
             window.xml
-            window-language.xml
-            window-scroll1.xml
-            window-scroll2.xml
-            window-scroll3.xml
-            window-scroll4.xml
-            window-scroll5.xml
-            window-scroll6.xml
-            window-log.xml
-            window-more1.xml
-            window-more2.xml
-            window-more3.xml
-            window-more4.xml
-            window-more5.xml
-            window-more6.xml
-            window-models.xml
-            window-languages.xml
-            window-after.xml
-            window-settled.xml
-            window-rows1.xml
-            window-rows2.xml
-            window-rows3.xml
-            window-rows4.xml
-            window-rows5.xml
-            window-rows6.xml
-            window-rows7.xml
-            window-rows8.xml
-            screen-rows.png
+            scroll1.xml
+            scroll2.xml
+            scroll3.xml
+            scroll4.xml
+            scroll5.xml
+            scroll6.xml
+            top.xml
+            models-page.xml
+            languages.xml
+            after-download.xml
+            main.xml
+            recording.xml
+            after-recording.xml
+            log1.xml
+            log2.xml
+            log3.xml
+            log4.xml
+            log5.xml
+            log6.xml
+            log7.xml
+            log8.xml
+            log-after.xml
+            window-2x.xml
+            scroll2x1.xml
+            scroll2x2.xml
+            scroll2x3.xml
+            scroll2x4.xml
+            scroll2x5.xml
+            scroll2x6.xml
+            top-2x.xml
+            models-2x.xml
             logcat.txt
-            engine-log.txt
-            engine-log-after-tap.txt
-            stacks-during-tap.txt
+            engine-download.txt
+            engine-audio.txt
 
   # What the release profile's size setting costs on the path a user feels: opening a
   # recording and getting it to the rate the recognizer takes. Two builds of one example on

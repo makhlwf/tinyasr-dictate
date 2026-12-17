@@ -1,0 +1,199 @@
+#!/usr/bin/env bash
+# What the emulator job does, as one script instead of a block of YAML.
+#
+# The steps used to live in the workflow, where every line ran as its own `sh -c`: no variable
+# survived a line break and a multi-line `if` was impossible. That produced two real defects
+# (an `fi` arriving in a different shell, and a swipe count guessed for a layout that changed
+# under it), so the steps are here where they can be loops and functions with names.
+#
+# The failures are collected rather than thrown, because the dumps and the log are the evidence
+# and they are worth having even when the first check fails.
+set -uo pipefail
+
+PACKAGE=app.tinyasr.dictate
+FAILED=()
+
+fail() { echo "FAILED: $*"; FAILED+=("$*"); }
+
+# dump <name>: the accessibility tree, which is what TalkBack reads.
+dump() {
+  adb shell uiautomator dump "/sdcard/$1.xml" >/dev/null 2>&1
+  adb pull "/sdcard/$1.xml" "$1.xml" >/dev/null 2>&1
+}
+
+shot() { adb exec-out screencap -p > "$1"; }
+
+swipe_down() { adb shell input swipe 160 500 160 150 250; }
+swipe_up() { adb shell input swipe 160 200 160 550 250; }
+
+# tap_words <words> <dump>...: tap the control the words belong to, in whichever dump has them.
+tap_words() {
+  local wanted="$1"
+  shift
+  local f coords
+  for f in "$@"; do
+    if coords=$(python3 tools/tap_text.py "$f" "$wanted" 2>/dev/null); then
+      echo "tapping $wanted at $coords"
+      adb shell input tap $coords
+      return 0
+    fi
+  done
+  echo "nothing on screen says '$wanted' (looked in $*)"
+  return 1
+}
+
+# scroll_until <words> <prefix>: scroll down, dumping each step, until the words are on screen.
+scroll_until() {
+  local wanted="$1" prefix="$2" i
+  for i in 1 2 3 4 5 6 7 8; do
+    swipe_down
+    dump "$prefix$i"
+    if grep -q "$wanted" "$prefix$i.xml" 2>/dev/null; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+scroll_to_top() {
+  local i
+  for i in 1 2 3 4 5 6 7 8; do swipe_up; done
+}
+
+echo "=== install and start"
+adb install -r apk/tinyasr-dictate-android-x86_64-release.apk
+adb shell pm grant "$PACKAGE" android.permission.RECORD_AUDIO || true
+# Without this the system puts its own notification dialog over the app and the dump captures
+# that dialog instead of the app's controls.
+adb shell pm grant "$PACKAGE" android.permission.POST_NOTIFICATIONS || true
+adb shell am start -n "$PACKAGE/.MainActivity"
+sleep 10
+
+echo "=== the main screen, at the font scale phones ship with"
+shot screen-top-1x.png
+dump window
+python3 tools/check_android_ui.py window.xml --part=top || fail "the top of the main screen"
+for i in 1 2 3 4 5 6; do
+  swipe_down
+  dump scroll$i
+done
+shot screen-bottom-1x.png
+python3 tools/check_android_ui.py window.xml scroll1.xml scroll2.xml scroll3.xml scroll4.xml scroll5.xml scroll6.xml --part=top \
+  || fail "the main screen, all of it"
+
+echo "=== the language and model screen"
+scroll_to_top
+dump top
+tap_words "Choose the language and model" top.xml || fail "there is no way into the language and model screen"
+sleep 2
+dump models-page
+python3 tools/check_android_ui.py models-page.xml --part=models || fail "the language and model screen"
+shot screen-models-1x.png
+
+echo "=== pick English, so the clip the job plays has a model"
+tap_words "Choose the language" models-page.xml || fail "the language list has no way in"
+sleep 2
+dump languages
+python3 tools/check_android_ui.py languages.xml --part=languages || fail "the language list"
+tap_words "English," languages.xml || fail "English is not in the language list"
+sleep 2
+dump models-page
+
+echo "=== download the English model"
+tap_words "Download English" models-page.xml || fail "the English model has no download button"
+adb logcat -c
+# The model is tens of megabytes; the row and the status line say how far it has got.
+sleep 75
+dump after-download
+shot screen-after-download.png
+adb logcat -d -s tinyasr:* > engine-download.txt || true
+echo "--- the engine log after the download:"; cat engine-download.txt
+grep -q "fetching" engine-download.txt || fail "the download never started: no 'fetching' line in the engine log"
+if grep -q "main thread blocked" engine-download.txt; then
+  fail "the download blocked the main thread"
+fi
+python3 tools/check_android_ui.py models-page.xml after-download.xml --part=models --settled \
+  || fail "the download did not settle: the row or the status line still says it is downloading"
+if grep -q "download failed" after-download.xml; then
+  fail "the app reported a failed download in the row itself"
+fi
+
+echo "=== back to the main screen, and speak into the microphone"
+tap_words "Back to the main screen" after-download.xml || fail "no way back to the main screen"
+sleep 2
+dump main
+adb logcat -c
+tap_words "Start listening" main.xml || fail "the main screen has no start button"
+# The clip is about three seconds long and repeats; this listens for longer than that so the
+# session has speech in it whatever moment the recorder picks up.
+sleep 9
+dump recording
+tap_words "Stop listening" recording.xml || fail "the stop button is not on screen while listening"
+sleep 8
+adb logcat -d -s tinyasr:* > engine-audio.txt || true
+echo "--- the engine log after the recording:"; cat engine-audio.txt
+shot screen-after-recording.png
+dump after-recording
+python3 tools/check_android_ui.py after-recording.xml --part=top || fail "the main screen after a recording"
+
+# What the session line says is the whole point: the samples the phone recorded reached the
+# engine, they were not silence, and words came out of them. "Nothing was heard" on the screen
+# with no line in the log is how this defect stayed invisible.
+session=$(grep -o "session: .*" engine-audio.txt | tail -1)
+echo "--- the session line: ${session:-none}"
+if [ -z "$session" ]; then
+  fail "no session line in the log: the engine never finished a session"
+else
+  samples=$(printf '%s' "$session" | sed -n 's/.* \([0-9]*\) samples.*/\1/p')
+  peak=$(printf '%s' "$session" | sed -n 's/.*peak \([0-9.]*\).*/\1/p')
+  words=$(printf '%s' "$session" | sed -n 's/.* \([0-9]*\) words/\1/p')
+  echo "--- samples ${samples:-?}, peak ${peak:-?}, words ${words:-?}"
+  [ "${samples:-0}" -gt 0 ] || fail "the engine was given no samples at all"
+  awk "BEGIN { exit !(${peak:-0} > 0.01) }" || fail "every sample the engine was given was silent"
+  [ "${words:-0}" -ge 1 ] || fail "the engine recognised no words from a recording of speech"
+fi
+
+echo "=== the log screen has to show what the engine wrote"
+scroll_until "Show the log" log || fail "the log button never came on screen"
+tap_words "Show the log" log1.xml log2.xml log3.xml log4.xml log5.xml log6.xml log7.xml log8.xml \
+  || fail "the log button could not be tapped"
+sleep 2
+dump log-after
+python3 tools/check_android_ui.py log-after.xml --part=log || fail "the log screen"
+if grep -q "The log is empty" log-after.xml; then
+  fail "the log screen showed nothing after the engine had logged a session"
+fi
+grep -q "session:" log-after.xml || fail "the log screen does not show the session the engine logged"
+
+echo "=== the same screens at font scale 2.0"
+adb shell settings put system font_scale 2.0
+adb shell am force-stop "$PACKAGE"
+adb shell am start -n "$PACKAGE/.MainActivity"
+sleep 8
+shot screen-top-2x.png
+dump window-2x
+for i in 1 2 3 4 5 6; do
+  swipe_down
+  dump scroll2x$i
+done
+shot screen-bottom-2x.png
+python3 tools/check_android_ui.py window-2x.xml scroll2x1.xml scroll2x2.xml scroll2x3.xml scroll2x4.xml scroll2x5.xml scroll2x6.xml --part=top \
+  || fail "the main screen at font scale 2.0"
+scroll_to_top
+dump top-2x
+tap_words "Choose the language and model" top-2x.xml || fail "no way into the language and model screen at font scale 2.0"
+sleep 2
+dump models-2x
+shot screen-models-2x.png
+python3 tools/check_android_ui.py models-2x.xml --part=models || fail "the language and model screen at font scale 2.0"
+adb shell settings put system font_scale 1.0
+
+if [ ${#FAILED[@]} -gt 0 ]; then
+  echo
+  echo "=== what failed"
+  printf '  %s\n' "${FAILED[@]}"
+  exit 1
+fi
+
+echo
+echo "=== every check passed"

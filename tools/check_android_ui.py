@@ -29,20 +29,26 @@ import xml.etree.ElementTree as ET
 REQUIRED_TOP = [
     "Status:",
     "Start listening",
-    "Getting started",
-    "Typing into other apps",
-    "accessibility service",
-    "Open the accessibility settings",
-]
-REQUIRED_MODELS = [
-    "Models",
-    "Download",
-]
-REQUIRED_LANGUAGE = [
-    "Language",
+    "Language and models",
     "Listening language:",
+    "Choose the language and model",
+    "Where the words go",
+    "Type the text into the focused field",
+    "Also copy it to the clipboard",
+    "Behaviour",
+    "Add paragraphs and line breaks",
+    "Play a tone when listening starts and stops",
+    "Help",
+    "Log",
+    "Show the log",
+]
+# The language and the models live on their own screen now, reached from one button, so the
+# model list is not a hundred rows between the user and the start button.
+REQUIRED_MODELS = [
+    "Back to the main screen",
     "Choose the language",
     "Follow the language being spoken",
+    "Download",
 ]
 # The switches that change how dictation behaves. Each one is a whole row a person can swipe
 # to, and the label is what makes it usable without seeing the switch itself.
@@ -66,7 +72,7 @@ REQUIRED_LANGUAGES = [
 REQUIRED_LOG = [
     "Read the log again",
 ]
-REQUIRED = REQUIRED_TOP + REQUIRED_MODELS + REQUIRED_LANGUAGE + REQUIRED_SETTINGS
+REQUIRED = REQUIRED_TOP + REQUIRED_MODELS
 
 
 def words_of(node, children):
@@ -94,7 +100,6 @@ def main(paths, part: str = "all", settled: bool = False) -> int:
     required = {
         "top": REQUIRED_TOP,
         "models": REQUIRED_MODELS,
-        "language": REQUIRED_LANGUAGE,
         "settings": REQUIRED_SETTINGS,
         "languages": REQUIRED_LANGUAGES,
         "log": REQUIRED_LOG,
