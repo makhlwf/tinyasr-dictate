@@ -25,6 +25,16 @@ concurrency:
   group: tests-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# Debug info is the bulk of a Rust target directory and none of these jobs uses it. Without this
+# the repository's five caches came to 13.3 GB against GitHub's 10 GB limit, so every run evicted
+# the cache the next run needed and every run compiled 143 crates from scratch (the Windows
+# type-check spent 8m56s compiling and then five more minutes uploading the cache it had just
+# made useless). Turning it off shrinks target/ several fold, which both speeds the compile and
+# lets the caches actually survive.
+env:
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+
 jobs:
   # What changed decides what has to run. A pull request that only adds or edits catalogs and
   # their generated phone assets cannot change a line of Rust, so the Windows type-check has
