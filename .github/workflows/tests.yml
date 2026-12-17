@@ -458,6 +458,14 @@ jobs:
             # A cleared buffer, so everything in it afterwards was caused by the tap.
             adb logcat -c
             adb shell input tap $(python3 tools/tap_model.py window.xml)
+            # While the tap is still blocking, what the main thread is actually doing. adb root is
+            # available on this emulator image, and debuggerd -b prints every thread's stack
+            # without stopping the process. If the download is on the main thread, its stack ends
+            # in the native download; if it is a lock, the stack says which lock.
+            sleep 1
+            adb root || true
+            adb shell debuggerd -b $(adb shell pidof app.tinyasr.dictate) > stacks-during-tap.txt 2>&1 || true
+            echo "--- the main thread while the tap is blocking:"; sed -n '/"main"/,/^$/p' stacks-during-tap.txt | head -30
             # Long enough for a 35 megabyte download to show up in the row and in the log.
             sleep 30
             # What the row says after the tap is the evidence that the app reacted at all.
@@ -524,6 +532,7 @@ jobs:
             logcat.txt
             engine-log.txt
             engine-log-after-tap.txt
+            stacks-during-tap.txt
 
   # What the release profile's size setting costs on the path a user feels: opening a
   # recording and getting it to the rate the recognizer takes. Two builds of one example on
