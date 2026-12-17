@@ -1,0 +1,347 @@
+# Kannada translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s ಆಯ್ಕೆಯಾಗಿದೆ. ಒಟ್ಟು %s ಆಯ್ಕೆಯಾಗಿದೆ."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಡೌನ್‌ಲೋಡ್ ವಿಂಡೋ ಅವುಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ."
+
+msgid "%s could not be registered: %s"
+msgstr "%s ನೋಂದಣಿ ಆಗಲಿಲ್ಲ: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s ಆಯ್ಕೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಒಟ್ಟು %s ಆಯ್ಕೆಯಾಗಿದೆ."
+
+msgid "Add paragraphs and line breaks"
+msgstr "ಪ್ಯಾರಾಗ್ರಾಫ್‌ಗಳು ಮತ್ತು ಸಾಲು ವಿರಾಮಗಳನ್ನು ಸೇರಿಸಿ"
+
+msgid "Also copy it to the clipboard"
+msgstr "ಅದನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೂ ನಕಲಿಸಿ"
+
+msgid "Apply settings"
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಿ"
+
+msgid "Cancel"
+msgstr "ರದ್ದುಮಾಡಿ"
+
+msgid "Cancel this, or close this window"
+msgstr "ಇದನ್ನು ರದ್ದುಮಾಡಿ, ಅಥವಾ ಈ ವಿಂಡೋ ಮುಚ್ಚಿ"
+
+msgid "Choose the audio file to transcribe"
+msgstr "ಪಠ್ಯವಾಗಿ ಪರಿವರ್ತಿಸಲು ಆಡಿಯೋ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "ಒತ್ತಿ ಶಾರ್ಟ್‌ಕಟ್ ಆಯ್ಕೆಮಾಡಿ"
+
+msgid "Close"
+msgstr "ಮುಚ್ಚಿ"
+
+msgid "Close the window and keep listening"
+msgstr "ವಿಂಡೋ ಮುಚ್ಚಿ ಕೇಳುವುದನ್ನು ಮುಂದುವರಿಸಿ"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "ವಿಂಡೋ ಮುಚ್ಚಿ ಟ್ರೇನಲ್ಲಿ ಕೇಳುವುದನ್ನು ಮುಂದುವರಿಸಿ"
+
+msgid "Copied %s"
+msgstr "%s ನಕಲಾಗಿದೆ"
+
+msgid "Dictation"
+msgstr "ಡಿಕ್ಟೇಶನ್"
+
+msgid "Downloading the %s model…"
+msgstr "%s ಮಾಡೆಲ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "%s ಮಾಡೆಲ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… %s ಮೆಗಾಬೈಟ್"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "%s ಮಾಡೆಲ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… %s ರಲ್ಲಿ %s ಮೆಗಾಬೈಟ್"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "ಮುಗಿಯಿತು. ಈ ವಿಂಡೋ ಬದಿಗಿಡಲು ಮುಚ್ಚಿ ಒತ್ತಿ."
+
+msgid "Follow the language being spoken"
+msgstr "ಮಾತನಾಡುತ್ತಿರುವ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸಿ"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "ಮಾತನಾಡುತ್ತಿರುವ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸಿ, ಬದಲಾದಾಗ ಮಾಡೆಲ್ ಬದಲಿಸಿ"
+
+msgid "Hold %s down to talk."
+msgstr "ಮಾತನಾಡಲು %s ಒತ್ತಿ ಹಿಡಿಯಿರಿ."
+
+msgid "Hotkey %s."
+msgstr "ಶಾರ್ಟ್‌ಕಟ್ %s."
+
+msgid "Hotkey heading"
+msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಶೀರ್ಷಿಕೆ"
+
+msgid "Hotkey not changed: %s"
+msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಬದಲಾಗಿಲ್ಲ: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "ಶಾರ್ಟ್‌ಕಟ್, ಉದಾಹರಣೆಗೆ control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "ಶಾರ್ಟ್‌ಕಟ್, ಉದಾಹರಣೆಗೆ ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ"
+
+msgid "How the hotkey works heading"
+msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಶೀರ್ಷಿಕೆ"
+
+msgid "Install the checked models"
+msgstr "ಆಯ್ಕೆಯಾದ ಮಾಡೆಲ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಿ"
+
+msgid "Language"
+msgstr "ಭಾಷೆ"
+
+msgid "Language heading"
+msgstr "ಭಾಷೆ ಶೀರ್ಷಿಕೆ"
+
+msgid "Language to listen in"
+msgstr "ಕೇಳಬೇಕಾದ ಭಾಷೆ"
+
+msgid "Loading the %s model…"
+msgstr "%s ಮಾಡೆಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ…"
+
+msgid "Log"
+msgstr "ಲಾಗ್"
+
+msgid "Log heading"
+msgstr "ಲಾಗ್ ಶೀರ್ಷಿಕೆ"
+
+msgid "Log, one line per event"
+msgstr "ಲಾಗ್, ಪ್ರತಿ ಘಟನೆಗೆ ಒಂದು ಸಾಲು"
+
+msgid "Models"
+msgstr "ಮಾಡೆಲ್‌ಗಳು"
+
+msgid "Models heading"
+msgstr "ಮಾಡೆಲ್‌ಗಳು ಶೀರ್ಷಿಕೆ"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "ಮಾಡೆಲ್‌ಗಳು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕಾದವನ್ನು ಸ್ಪೇಸ್ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಿ"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಶಾರ್ಟ್‌ಕಟ್ ಒತ್ತಿ ಮಾತನಾಡಿ."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "ಕೇಳುವುದು ಪ್ರಾರಂಭ ಮತ್ತು ನಿಲ್ಲುವಾಗ ಶಬ್ದ ಮಾಡಿ"
+
+msgid "Press %s to start and stop."
+msgstr "ಪ್ರಾರಂಭಿಸಲು ಮತ್ತು ನಿಲ್ಲಿಸಲು %s ಒತ್ತಿ."
+
+msgid "Progress"
+msgstr "ಪ್ರಗತಿ"
+
+msgid "Quit tinyasr-dictate"
+msgstr "tinyasr-dictate ನಿಂದ ನಿರ್ಗಮಿಸಿ"
+
+msgid "Ready. %s"
+msgstr "ಸಿದ್ಧ. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "ಸಿದ್ಧ. %s ಒತ್ತಿ ಹಿಡಿದು ಮಾತನಾಡಿ."
+
+msgid "Ready. Press %s and speak."
+msgstr "ಸಿದ್ಧ. %s ಒತ್ತಿ ಮಾತನಾಡಿ."
+
+msgid "Server port set to %s."
+msgstr "ಸರ್ವರ್ ಪೋರ್ಟ್ %s ಗೆ ಸೆಟ್ ಆಗಿದೆ."
+
+msgid "Server running at %s"
+msgstr "ಸರ್ವರ್ %s ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆ"
+
+msgid "Server stopped."
+msgstr "ಸರ್ವರ್ ನಿಂತಿದೆ."
+
+msgid "Start and stop listening"
+msgstr "ಕೇಳುವುದನ್ನು ಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ನಿಲ್ಲಿಸಿ"
+
+msgid "Starting."
+msgstr "ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ."
+
+msgid "Status"
+msgstr "ಸ್ಥಿತಿ"
+
+msgid "Status heading"
+msgstr "ಸ್ಥಿತಿ ಶೀರ್ಷಿಕೆ"
+
+msgid "Stopped. %s starts it again."
+msgstr "ನಿಂತಿದೆ. %s ಮತ್ತೆ ಪ್ರಾರಂಭಿಸುತ್ತದೆ."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "ಇದು 1024 ಮತ್ತು 65535 ನಡುವಿನ ಪೋರ್ಟ್ ಸಂಖ್ಯೆ ಅಲ್ಲ."
+
+msgid "The endpoint is %s"
+msgstr "ವಿಳಾಸ %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "ಫೈಲ್ ಪಠ್ಯವಾಗಿ ಪರಿವರ್ತನೆಯಾಗಲಿಲ್ಲ. %s"
+
+msgid "The server could not start: %s"
+msgstr "ಸರ್ವರ್ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ: %s"
+
+msgid "The server did not start."
+msgstr "ಸರ್ವರ್ ಪ್ರಾರಂಭವಾಗಿಲ್ಲ."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "ಸರ್ವರ್ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ. ಸರ್ವರ್ ಮೆನುವಿನಿಂದ ಪ್ರಾರಂಭಿಸಿ."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "ಪಠ್ಯವನ್ನು ಟೈಪ್ ಅಥವಾ ನಕಲಿಸಲಾಗಲಿಲ್ಲ. ಅದು ಲಾಗ್‌ನಲ್ಲಿದೆ."
+
+msgid "The text is in %s"
+msgstr "ಪಠ್ಯ %s ನಲ್ಲಿದೆ"
+
+msgid "Transcribe an audio file"
+msgstr "ಆಡಿಯೋ ಫೈಲ್ ಅನ್ನು ಪಠ್ಯವಾಗಿಸಿ"
+
+msgid "Transcribe an audio file…"
+msgstr "ಆಡಿಯೋ ಫೈಲ್ ಅನ್ನು ಪಠ್ಯವಾಗಿಸಿ…"
+
+msgid "Type the text into the focused window"
+msgstr "ಪಠ್ಯವನ್ನು ಸಕ್ರಿಯ ವಿಂಡೋಗೆ ಟೈಪ್ ಮಾಡಿ"
+
+msgid "What has happened, newest last"
+msgstr "ಏನಾಯಿತು, ಹೊಸದು ಕೊನೆಯಲ್ಲಿ"
+
+msgid "What is happening now"
+msgstr "ಈಗ ಏನಾಗುತ್ತಿದೆ"
+
+msgid "What it hears, as you speak"
+msgstr "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು"
+
+msgid "What it hears, as you speak, heading"
+msgstr "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು ಶೀರ್ಷಿಕೆ"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು. ಡಿಕ್ಟೇಟ್ ಮಾಡುವಾಗ ಬಾಣಗಳಿಂದ ನೋಡಿ."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s ಮೆಗಾಬೈಟ್ - %s"
+
+msgid "downloaded"
+msgstr "ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ"
+
+msgid "not downloaded"
+msgstr "ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ"
+
+msgid "Follow the computer"
+msgstr "ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಅನುಸರಿಸಿ"
+
+msgid "Use the language the computer is set to"
+msgstr "ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಸೆಟ್ ಆಗಿರುವ ಭಾಷೆ ಬಳಸಿ"
+
+msgid "&Interface language"
+msgstr "&ಇಂಟರ್‌ಫೇಸ್ ಭಾಷೆ"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "ಮರುಪ್ರಾರಂಭದ ನಂತರ ವಿಂಡೋ ಕಂಪ್ಯೂಟರ್‌ನ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ."
+
+msgid "The window will be in %s after a restart."
+msgstr "ಮರುಪ್ರಾರಂಭದ ನಂತರ ವಿಂಡೋ %s ನಲ್ಲಿರುತ್ತದೆ."
+
+msgid "That language is not in this build."
+msgstr "ಆ ಭಾಷೆ ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿಲ್ಲ."
+
+msgid "The engine did not start"
+msgstr "ಎಂಜಿನ್ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ"
+
+msgid "Ready"
+msgstr "ಸಿದ್ಧ"
+
+msgid "Language: %s"
+msgstr "ಭಾಷೆ: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ, %s ರಲ್ಲಿ %s ಮೆಗಾಬೈಟ್"
+
+msgid "Status: %s"
+msgstr "ಸ್ಥಿತಿ: %s"
+
+msgid "Error: %s"
+msgstr "ದೋಷ: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ ಪಠ್ಯವಾಗಿಸಿ"
+
+msgid "Start listening"
+msgstr "ಕೇಳುವುದನ್ನು ಪ್ರಾರಂಭಿಸಿ"
+
+msgid "Stop listening"
+msgstr "ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ"
+
+msgid "Keep dictation running in the background"
+msgstr "ಡಿಕ್ಟೇಶನ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿರಲಿ"
+
+msgid "Dictate in the background"
+msgstr "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಡಿಕ್ಟೇಟ್ ಮಾಡಿ"
+
+msgid "Stop the background dictation"
+msgstr "ಹಿನ್ನೆಲೆ ಡಿಕ್ಟೇಶನ್ ನಿಲ್ಲಿಸಿ"
+
+msgid "Stop background dictation"
+msgstr "ಹಿನ್ನೆಲೆ ಡಿಕ್ಟೇಶನ್ ನಿಲ್ಲಿಸಿ"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "ಪ್ರವೇಶಿಸುವಿಕೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ, ಪದಗಳು ಬೇರೆ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಟೈಪ್ ಆಗುತ್ತವೆ"
+
+msgid "Allow typing into other apps"
+msgstr "ಬೇರೆ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಟೈಪ್ ಮಾಡಲು ಅನುಮತಿಸಿ"
+
+msgid "Live text: %s"
+msgstr "ನೇರ ಪಠ್ಯ: %s"
+
+msgid "Version %s"
+msgstr "ಆವೃತ್ತಿ %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, ಸ್ಥಾಪಿತ"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ, %s ಪ್ರತಿಶತ"
+
+msgid "%s, downloading"
+msgstr "%s, ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ"
+
+msgid "%s, download failed: %s"
+msgstr "%s, ಡೌನ್‌ಲೋಡ್ ವಿಫಲ: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ"
+
+msgid "Download"
+msgstr "ಡೌನ್‌ಲೋಡ್"
+
+msgid "%s megabytes"
+msgstr "%s ಮೆಗಾಬೈಟ್"
+
+msgid "&File"
+msgstr "&ಫೈಲ್"
+
+msgid "&Server"
+msgstr "&ಸರ್ವರ್"
+
+msgid "&Help"
+msgstr "&ಸಹಾಯ"
+
+msgid "Press it once to start and once to stop"
+msgstr "ಪ್ರಾರಂಭಿಸಲು ಒಮ್ಮೆ, ನಿಲ್ಲಿಸಲು ಇನ್ನೊಮ್ಮೆ ಒತ್ತಿ"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "ಮಾತನಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ನಿಲ್ಲಿಸಲು ಬಿಡಿ"
+

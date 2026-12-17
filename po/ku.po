@@ -1,0 +1,347 @@
+# Kurmanji translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ku\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s hate nîşankirin. Bi tevahî %s hate nîşankirin."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s nehat daxistin. Paceya daxistinê wan rêz dike."
+
+msgid "%s could not be registered: %s"
+msgstr "%s nehat tomarkirin: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s nîşan hatin rakirin. Bi tevahî %s hate nîşankirin."
+
+msgid "Add paragraphs and line breaks"
+msgstr "Paragraf û şikandina rêzê zêde bike"
+
+msgid "Also copy it to the clipboard"
+msgstr "Wê her weha têxe klîpboardê"
+
+msgid "Apply settings"
+msgstr "Sazkaran bicîh bîne"
+
+msgid "Cancel"
+msgstr "Betal"
+
+msgid "Cancel this, or close this window"
+msgstr "Vê betal bike, an vê paceyê bigire"
+
+msgid "Choose the audio file to transcribe"
+msgstr "Pelê deng hilbijêre da bibe nivîs"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "Bi lêdanê kurterêyê hilbijêre"
+
+msgid "Close"
+msgstr "Bigire"
+
+msgid "Close the window and keep listening"
+msgstr "Paceyê bigire û berdewam guhdarî bike"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "Paceyê bigire û di trayê de berdewam guhdarî bike"
+
+msgid "Copied %s"
+msgstr "%s hate kopîkirin"
+
+msgid "Dictation"
+msgstr "Dîktasyon"
+
+msgid "Downloading the %s model…"
+msgstr "Modela %s tê daxistin…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "Modela %s tê daxistin… %s megabyte"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "Modela %s tê daxistin… %s ji %s megabyte"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "Qediya. Ji bo rakirina vê paceyê Bigire bitikîne."
+
+msgid "Follow the language being spoken"
+msgstr "Zimanê tê axaftin bişopîne"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "Zimanê tê axaftin bişopîne, û gava diguhere modelê biguhere"
+
+msgid "Hold %s down to talk."
+msgstr "Ji bo axaftinê %s bitikîne û bigire."
+
+msgid "Hotkey %s."
+msgstr "Kurterê %s."
+
+msgid "Hotkey heading"
+msgstr "Sernavê kurterêyê"
+
+msgid "Hotkey not changed: %s"
+msgstr "Kurterê nehat guhertin: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "Kurterê, wek nimûne control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "Kurterê, wek nimûne ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "Kurterê çawa dixebite"
+
+msgid "How the hotkey works heading"
+msgstr "Sernavê kurterê çawa dixebite"
+
+msgid "Install the checked models"
+msgstr "Modelên hilbijartî saz bike"
+
+msgid "Language"
+msgstr "Ziman"
+
+msgid "Language heading"
+msgstr "Sernavê ziman"
+
+msgid "Language to listen in"
+msgstr "Zimanê guhdarîkirinê"
+
+msgid "Loading the %s model…"
+msgstr "Modela %s tê barkirin…"
+
+msgid "Log"
+msgstr "Tomar"
+
+msgid "Log heading"
+msgstr "Sernavê tomarê"
+
+msgid "Log, one line per event"
+msgstr "Tomar, ji bo her bûyerê rêzek"
+
+msgid "Models"
+msgstr "Model"
+
+msgid "Models heading"
+msgstr "Sernavê modelan"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "Model. Space bitikîne da yên ku dixwazî daxînî hilbijêrî"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "Tiştek nehat bihîstin. Kurterêyê bitikîne û biaxive."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "Dema guhdarî dest pê dike û disekine deng bike"
+
+msgid "Press %s to start and stop."
+msgstr "Ji bo destpêk û sekinandinê %s bitikîne."
+
+msgid "Progress"
+msgstr "Pêşveçûn"
+
+msgid "Quit tinyasr-dictate"
+msgstr "Ji tinyasr-dictate derkeve"
+
+msgid "Ready. %s"
+msgstr "Amade. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "Amade. %s bitikîne û bigire û biaxive."
+
+msgid "Ready. Press %s and speak."
+msgstr "Amade. %s bitikîne û biaxive."
+
+msgid "Server port set to %s."
+msgstr "Porta serverê li %s hate danîn."
+
+msgid "Server running at %s"
+msgstr "Server li %s dixebite"
+
+msgid "Server stopped."
+msgstr "Server sekinî."
+
+msgid "Start and stop listening"
+msgstr "Guhdarî dest pê bike û bisekine"
+
+msgid "Starting."
+msgstr "Dest pê dike."
+
+msgid "Status"
+msgstr "Rewş"
+
+msgid "Status heading"
+msgstr "Sernavê rewşê"
+
+msgid "Stopped. %s starts it again."
+msgstr "Sekinî. %s dîsa dest pê dike."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "Ev ne jimareya portê ye di navbera 1024 û 65535 de."
+
+msgid "The endpoint is %s"
+msgstr "Navnîşan %s e"
+
+msgid "The file was not transcribed. %s"
+msgstr "Pel nehat veguherandin bo nivîsê. %s"
+
+msgid "The server could not start: %s"
+msgstr "Server nekarî dest pê bike: %s"
+
+msgid "The server did not start."
+msgstr "Server dest pê nekir."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "Server naxebite. Ji menûya Server dest pê bike."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "Nivîs nehat nivîsandin an kopîkirin. Ew di tomarê de ye."
+
+msgid "The text is in %s"
+msgstr "Nivîs di %s de ye"
+
+msgid "Transcribe an audio file"
+msgstr "Pelekî deng biguhere nivîsê"
+
+msgid "Transcribe an audio file…"
+msgstr "Pelekî deng biguhere nivîsê…"
+
+msgid "Type the text into the focused window"
+msgstr "Nivîsê têxe paceya çalak"
+
+msgid "What has happened, newest last"
+msgstr "Çi bû, ya nû di dawiyê de"
+
+msgid "What is happening now"
+msgstr "Niha çi diqewime"
+
+msgid "What it hears, as you speak"
+msgstr "Dema tu diaxivî ew çi dibihîse"
+
+msgid "What it hears, as you speak, heading"
+msgstr "Sernavê dema tu diaxivî ew çi dibihîse"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "Dema tu diaxivî ew çi dibihîse. Dema dîkte dikî bi tîran lê binêre."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s megabyte - %s"
+
+msgid "downloaded"
+msgstr "hat daxistin"
+
+msgid "not downloaded"
+msgstr "nehat daxistin"
+
+msgid "Follow the computer"
+msgstr "Komputerê bişopîne"
+
+msgid "Use the language the computer is set to"
+msgstr "Zimanê ku li komputerê hatiye danîn bi kar bîne"
+
+msgid "&Interface language"
+msgstr "&Zimanê navrûyê"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "Piştî destpêkê pace dê zimanê komputerê bişopîne."
+
+msgid "The window will be in %s after a restart."
+msgstr "Piştî destpêkê pace dê bi %s be."
+
+msgid "That language is not in this build."
+msgstr "Ew ziman di vê çêkirinê de tune."
+
+msgid "The engine did not start"
+msgstr "Motora dest pê nekir"
+
+msgid "Ready"
+msgstr "Amade"
+
+msgid "Language: %s"
+msgstr "Ziman: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s tê daxistin, %s ji %s megabyte"
+
+msgid "Status: %s"
+msgstr "Rewş: %s"
+
+msgid "Error: %s"
+msgstr "Çewtî: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "Guhdarî rawestîne û biguhere nivîsê"
+
+msgid "Start listening"
+msgstr "Guhdarî dest pê bike"
+
+msgid "Stop listening"
+msgstr "Guhdarî rawestîne"
+
+msgid "Keep dictation running in the background"
+msgstr "Dîktasyon di paşerojê de berdewam be"
+
+msgid "Dictate in the background"
+msgstr "Di paşerojê de dîkte bike"
+
+msgid "Stop the background dictation"
+msgstr "Dîktasyona paşerojê rawestîne"
+
+msgid "Stop background dictation"
+msgstr "Dîktasyona paşerojê rawestîne"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "Sazkarên gihîştinê veke da peyv di sepanên din de bêne nivîsandin"
+
+msgid "Allow typing into other apps"
+msgstr "Destûr bide nivîsandinê di sepanên din de"
+
+msgid "Live text: %s"
+msgstr "Nivîsa rasterast: %s"
+
+msgid "Version %s"
+msgstr "Guherto %s"
+
+msgid "%s, %s, installed"
+msgstr "%s, %s, sazkirî"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s, tê daxistin, %s ji sedî"
+
+msgid "%s, downloading"
+msgstr "%s, tê daxistin"
+
+msgid "%s, download failed: %s"
+msgstr "%s, daxistin bi ser neket: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s, %s, nehatiye sazkirin"
+
+msgid "Download"
+msgstr "Daxîne"
+
+msgid "%s megabytes"
+msgstr "%s megabyte"
+
+msgid "&File"
+msgstr "&Pel"
+
+msgid "&Server"
+msgstr "&Server"
+
+msgid "&Help"
+msgstr "&Alîkarî"
+
+msgid "Press it once to start and once to stop"
+msgstr "Carekê bitikîne bo destpêkê û carekê din bo sekinandinê"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "Bo axaftinê bitikîne û bigire, bo sekinandinê berde"
+

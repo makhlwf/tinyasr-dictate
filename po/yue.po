@@ -1,0 +1,347 @@
+# Cantonese translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: yue\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "已揀 %s。總共已揀 %s。"
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "下載唔到 %s。下載視窗有列出佢哋。"
+
+msgid "%s could not be registered: %s"
+msgstr "登記唔到 %s：%s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "取消咗 %s。總共已揀 %s。"
+
+msgid "Add paragraphs and line breaks"
+msgstr "加入段落同換行"
+
+msgid "Also copy it to the clipboard"
+msgstr "同時複製到剪貼簿"
+
+msgid "Apply settings"
+msgstr "套用設定"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cancel this, or close this window"
+msgstr "取消呢個，或者閂咗呢個視窗"
+
+msgid "Choose the audio file to transcribe"
+msgstr "揀要轉成文字嘅音檔"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "按落去揀快捷鍵"
+
+msgid "Close"
+msgstr "閂"
+
+msgid "Close the window and keep listening"
+msgstr "閂咗視窗，繼續聽"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "閂咗視窗，喺系統匣繼續聽"
+
+msgid "Copied %s"
+msgstr "已複製 %s"
+
+msgid "Dictation"
+msgstr "語音輸入"
+
+msgid "Downloading the %s model…"
+msgstr "正在下載 %s 模型…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "正在下載 %s 模型… %s 兆位元組"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "正在下載 %s 模型… %s 兆位元組，共 %s 兆位元組"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "搞好喇。按「閂」收埋呢個視窗。"
+
+msgid "Follow the language being spoken"
+msgstr "跟住講緊嘅語言"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "跟住講緊嘅語言，一轉就換模型"
+
+msgid "Hold %s down to talk."
+msgstr "按住 %s 講嘢。"
+
+msgid "Hotkey %s."
+msgstr "快捷鍵 %s。"
+
+msgid "Hotkey heading"
+msgstr "快捷鍵標題"
+
+msgid "Hotkey not changed: %s"
+msgstr "快捷鍵冇改到：%s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "快捷鍵，例如 control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "快捷鍵，例如 ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "快捷鍵點運作"
+
+msgid "How the hotkey works heading"
+msgstr "快捷鍵點運作標題"
+
+msgid "Install the checked models"
+msgstr "安裝已揀嘅模型"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Language heading"
+msgstr "語言標題"
+
+msgid "Language to listen in"
+msgstr "用邊種語言聽"
+
+msgid "Loading the %s model…"
+msgstr "正在載入 %s 模型…"
+
+msgid "Log"
+msgstr "記錄"
+
+msgid "Log heading"
+msgstr "記錄標題"
+
+msgid "Log, one line per event"
+msgstr "記錄，每件事一行"
+
+msgid "Models"
+msgstr "模型"
+
+msgid "Models heading"
+msgstr "模型標題"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "模型。按 Space 揀要下載嘅"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "聽唔到嘢。按快捷鍵再講。"
+
+msgid "Play a tone when listening starts and stops"
+msgstr "開始同停止聽嘅時候響一聲"
+
+msgid "Press %s to start and stop."
+msgstr "按 %s 開始同停止。"
+
+msgid "Progress"
+msgstr "進度"
+
+msgid "Quit tinyasr-dictate"
+msgstr "離開 tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "準備好。%s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "準備好。按住 %s 講嘢。"
+
+msgid "Ready. Press %s and speak."
+msgstr "準備好。按 %s 講嘢。"
+
+msgid "Server port set to %s."
+msgstr "伺服器端口設定為 %s。"
+
+msgid "Server running at %s"
+msgstr "伺服器喺 %s 運行緊"
+
+msgid "Server stopped."
+msgstr "伺服器停咗。"
+
+msgid "Start and stop listening"
+msgstr "開始同停止聽"
+
+msgid "Starting."
+msgstr "開始緊。"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Status heading"
+msgstr "狀態標題"
+
+msgid "Stopped. %s starts it again."
+msgstr "停咗。%s 會再開始。"
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "呢個唔係 1024 至 65535 之間嘅端口號碼。"
+
+msgid "The endpoint is %s"
+msgstr "位址係 %s"
+
+msgid "The file was not transcribed. %s"
+msgstr "個檔案冇轉成文字。%s"
+
+msgid "The server could not start: %s"
+msgstr "伺服器開始唔到：%s"
+
+msgid "The server did not start."
+msgstr "伺服器冇開始。"
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "伺服器冇運行。喺伺服器選單開始佢。"
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "打唔到或者複製唔到段文字。佢喺記錄度。"
+
+msgid "The text is in %s"
+msgstr "段文字喺 %s"
+
+msgid "Transcribe an audio file"
+msgstr "將音檔轉成文字"
+
+msgid "Transcribe an audio file…"
+msgstr "將音檔轉成文字…"
+
+msgid "Type the text into the focused window"
+msgstr "將文字打入當前視窗"
+
+msgid "What has happened, newest last"
+msgstr "發生咗咩事，最新喺最後"
+
+msgid "What is happening now"
+msgstr "而家發生緊咩事"
+
+msgid "What it hears, as you speak"
+msgstr "你講嘢嘅時候佢聽到嘅"
+
+msgid "What it hears, as you speak, heading"
+msgstr "你講嘢嘅時候佢聽到嘅標題"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "你講嘢嘅時候佢聽到嘅。語音輸入嘅時候用箭咀睇。"
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s 兆位元組 - %s"
+
+msgid "downloaded"
+msgstr "已下載"
+
+msgid "not downloaded"
+msgstr "未下載"
+
+msgid "Follow the computer"
+msgstr "跟住部電腦"
+
+msgid "Use the language the computer is set to"
+msgstr "用部電腦設定嘅語言"
+
+msgid "&Interface language"
+msgstr "&介面語言"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "重新開機之後，視窗會跟住部電腦嘅語言。"
+
+msgid "The window will be in %s after a restart."
+msgstr "重新開機之後，視窗會係 %s。"
+
+msgid "That language is not in this build."
+msgstr "呢個版本冇嗰種語言。"
+
+msgid "The engine did not start"
+msgstr "引擎冇開始"
+
+msgid "Ready"
+msgstr "準備好"
+
+msgid "Language: %s"
+msgstr "語言：%s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "正在下載 %s，%s 兆位元組，共 %s 兆位元組"
+
+msgid "Status: %s"
+msgstr "狀態：%s"
+
+msgid "Error: %s"
+msgstr "錯誤：%s"
+
+msgid "Stop listening and transcribe"
+msgstr "停止聽，轉成文字"
+
+msgid "Start listening"
+msgstr "開始聽"
+
+msgid "Stop listening"
+msgstr "停止聽"
+
+msgid "Keep dictation running in the background"
+msgstr "俾語音輸入喺背景運行"
+
+msgid "Dictate in the background"
+msgstr "喺背景語音輸入"
+
+msgid "Stop the background dictation"
+msgstr "停止背景語音輸入"
+
+msgid "Stop background dictation"
+msgstr "停止背景語音輸入"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "打開無障礙設定，等啲字可以打入其他應用程式"
+
+msgid "Allow typing into other apps"
+msgstr "允許打入其他應用程式"
+
+msgid "Live text: %s"
+msgstr "即時文字：%s"
+
+msgid "Version %s"
+msgstr "版本 %s"
+
+msgid "%s, %s, installed"
+msgstr "%s，%s，已安裝"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s，下載緊，%s 百分比"
+
+msgid "%s, downloading"
+msgstr "%s，下載緊"
+
+msgid "%s, download failed: %s"
+msgstr "%s，下載失敗：%s"
+
+msgid "%s, %s, not installed"
+msgstr "%s，%s，未安裝"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "%s megabytes"
+msgstr "%s 兆位元組"
+
+msgid "&File"
+msgstr "&檔案"
+
+msgid "&Server"
+msgstr "&伺服器"
+
+msgid "&Help"
+msgstr "&幫助"
+
+msgid "Press it once to start and once to stop"
+msgstr "按一次開始，再按一次停止"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "按住講嘢，放開就停"
+

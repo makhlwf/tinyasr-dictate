@@ -1,0 +1,347 @@
+# Sorani translation of tinyasr-dictate.
+# Copyright (C) 2026 the tinyasr-dictate authors
+# This file is distributed under the same licence as the app (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyasr-dictate 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/makhlwf/tinyasr-dictate/issues\n"
+"Language: ckb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s checked. %s checked in all."
+msgstr "%s هەڵبژێردرا. بە کۆی گشتی %s هەڵبژێردرا."
+
+msgid "%s could not be downloaded. The download window lists them."
+msgstr "%s نەتوانرا دابەزێنرێت. پەنجەرەی داگرتن لیستیان دەکات."
+
+msgid "%s could not be registered: %s"
+msgstr "%s نەتوانرا تۆمار بکرێت: %s"
+
+msgid "%s unchecked. %s checked in all."
+msgstr "%s هەڵبژاردنەکە لابرا. بە کۆی گشتی %s هەڵبژێردرا."
+
+msgid "Add paragraphs and line breaks"
+msgstr "پەرەگراف و شکانەوەی دێڕ زیاد بکە"
+
+msgid "Also copy it to the clipboard"
+msgstr "بیخەرە کلیپبۆردیشەوە"
+
+msgid "Apply settings"
+msgstr "ڕێکخستنەکان جێبەجێ بکە"
+
+msgid "Cancel"
+msgstr "پاشگەزبوونەوە"
+
+msgid "Cancel this, or close this window"
+msgstr "ئەمە پاشگەز بکەرەوە، یان ئەم پەنجەرەیە دابخە"
+
+msgid "Choose the audio file to transcribe"
+msgstr "فایلی دەنگ هەڵبژێرە بۆ گۆڕین بۆ دەق"
+
+msgid "Choose the hotkey by pressing it"
+msgstr "بە داگرتن کلیلە کورتەکە هەڵبژێرە"
+
+msgid "Close"
+msgstr "دابخە"
+
+msgid "Close the window and keep listening"
+msgstr "پەنجەرە دابخە و بەردەوام گوێ بگرە"
+
+msgid "Close the window and keep listening in the tray"
+msgstr "پەنجەرە دابخە و لە سینی سیستەم بەردەوام گوێ بگرە"
+
+msgid "Copied %s"
+msgstr "%s کۆپی کرا"
+
+msgid "Dictation"
+msgstr "دیکتەیشن"
+
+msgid "Downloading the %s model…"
+msgstr "مۆدێلی %s دادەبەزێت…"
+
+msgid "Downloading the %s model… %s megabytes"
+msgstr "مۆدێلی %s دادەبەزێت… %s مێگابایت"
+
+msgid "Downloading the %s model… %s of %s megabytes"
+msgstr "مۆدێلی %s دادەبەزێت… %s لە %s مێگابایت"
+
+msgid "Finished. Press Close to put this window away."
+msgstr "تەواو بوو. دوگمەی دابخە دابگرە بۆ لابردنی ئەم پەنجەرەیە."
+
+msgid "Follow the language being spoken"
+msgstr "شوێنکەوتنی زمانی قسەکردن"
+
+msgid "Follow the language being spoken, and switch models when it changes"
+msgstr "شوێنکەوتنی زمانی قسەکردن، و کاتێک دەگۆڕێت مۆدێل بگۆڕە"
+
+msgid "Hold %s down to talk."
+msgstr "بۆ قسەکردن %s دابگرە و ڕایبگرە."
+
+msgid "Hotkey %s."
+msgstr "کلیلە کورتە %s."
+
+msgid "Hotkey heading"
+msgstr "سەردێڕی کلیلە کورتە"
+
+msgid "Hotkey not changed: %s"
+msgstr "کلیلە کورتە نەگۆڕدرا: %s"
+
+msgid "Hotkey, for example control alt space"
+msgstr "کلیلە کورتە، بۆ نموونە control alt space"
+
+msgid "Hotkey, for example ctrl+alt+space"
+msgstr "کلیلە کورتە، بۆ نموونە ctrl+alt+space"
+
+msgid "How the hotkey works"
+msgstr "کلیلە کورتە چۆن کار دەکات"
+
+msgid "How the hotkey works heading"
+msgstr "سەردێڕی کلیلە کورتە چۆن کار دەکات"
+
+msgid "Install the checked models"
+msgstr "مۆدێلە هەڵبژێردراوەکان دامەزرێنە"
+
+msgid "Language"
+msgstr "زمان"
+
+msgid "Language heading"
+msgstr "سەردێڕی زمان"
+
+msgid "Language to listen in"
+msgstr "زمانی گوێگرتن"
+
+msgid "Loading the %s model…"
+msgstr "مۆدێلی %s بار دەکرێت…"
+
+msgid "Log"
+msgstr "تۆمار"
+
+msgid "Log heading"
+msgstr "سەردێڕی تۆمار"
+
+msgid "Log, one line per event"
+msgstr "تۆمار، یەک دێڕ بۆ هەر ڕووداوێک"
+
+msgid "Models"
+msgstr "مۆدێلەکان"
+
+msgid "Models heading"
+msgstr "سەردێڕی مۆدێلەکان"
+
+msgid "Models. Press Space to check the ones to download"
+msgstr "مۆدێلەکان. Space دابگرە بۆ هەڵبژاردنی ئەوانەی دەتەوێت دایبەزێنی"
+
+msgid "Nothing was heard. Press the hotkey and speak."
+msgstr "هیچ نەبیسترا. کلیلە کورتەکە دابگرە و قسە بکە."
+
+msgid "Play a tone when listening starts and stops"
+msgstr "دەنگێک لێبدە کاتێک گوێگرتن دەست پێدەکات و دەوەستێت"
+
+msgid "Press %s to start and stop."
+msgstr "بۆ دەستپێکردن و وەستان %s دابگرە."
+
+msgid "Progress"
+msgstr "بەرەوپێشچوون"
+
+msgid "Quit tinyasr-dictate"
+msgstr "دەرچوون لە tinyasr-dictate"
+
+msgid "Ready. %s"
+msgstr "ئامادەیە. %s"
+
+msgid "Ready. Hold %s down and speak."
+msgstr "ئامادەیە. %s دابگرە و ڕایبگرە و قسە بکە."
+
+msgid "Ready. Press %s and speak."
+msgstr "ئامادەیە. %s دابگرە و قسە بکە."
+
+msgid "Server port set to %s."
+msgstr "پۆرتی سێرڤەر خرایە سەر %s."
+
+msgid "Server running at %s"
+msgstr "سێرڤەر لە %s کار دەکات"
+
+msgid "Server stopped."
+msgstr "سێرڤەر وەستا."
+
+msgid "Start and stop listening"
+msgstr "دەستپێکردن و وەستاندنی گوێگرتن"
+
+msgid "Starting."
+msgstr "دەست پێدەکات."
+
+msgid "Status"
+msgstr "دۆخ"
+
+msgid "Status heading"
+msgstr "سەردێڕی دۆخ"
+
+msgid "Stopped. %s starts it again."
+msgstr "وەستا. %s دووبارە دەستی پێدەکاتەوە."
+
+msgid "That is not a port number between 1024 and 65535."
+msgstr "ئەمە ژمارەی پۆرت نییە لە نێوان 1024 و 65535."
+
+msgid "The endpoint is %s"
+msgstr "ناونیشان %s ە"
+
+msgid "The file was not transcribed. %s"
+msgstr "فایل نەگۆڕدرا بۆ دەق. %s"
+
+msgid "The server could not start: %s"
+msgstr "سێرڤەر نەیتوانی دەست پێبکات: %s"
+
+msgid "The server did not start."
+msgstr "سێرڤەر دەستی پێنەکرد."
+
+msgid "The server is not running. Start it from the Server menu."
+msgstr "سێرڤەر کار ناکات. لە لیستەی سێرڤەر دەستی پێبکە."
+
+msgid "The text could not be typed or copied. It is in the log."
+msgstr "دەق نەتوانرا بنووسرێت یان کۆپی بکرێت. لە تۆماردایە."
+
+msgid "The text is in %s"
+msgstr "دەق لە %s دایە"
+
+msgid "Transcribe an audio file"
+msgstr "فایلێکی دەنگ بگۆڕە بۆ دەق"
+
+msgid "Transcribe an audio file…"
+msgstr "فایلێکی دەنگ بگۆڕە بۆ دەق…"
+
+msgid "Type the text into the focused window"
+msgstr "دەق بنووسە لە پەنجەرەی چالاک"
+
+msgid "What has happened, newest last"
+msgstr "چی ڕوویدا، نوێترین لە کۆتاییدا"
+
+msgid "What is happening now"
+msgstr "ئێستا چی ڕوودەدات"
+
+msgid "What it hears, as you speak"
+msgstr "کاتێک قسە دەکەیت ئەوە چی دەبیستێت"
+
+msgid "What it hears, as you speak, heading"
+msgstr "سەردێڕی کاتێک قسە دەکەیت ئەوە چی دەبیستێت"
+
+msgid "What it hears, as you speak. Arrow through it while you dictate."
+msgstr "کاتێک قسە دەکەیت ئەوە چی دەبیستێت. بە تیرەکان سەیری بکە کاتێک دیکتە دەکەیت."
+
+msgid "%s (%s) - %s megabytes - %s"
+msgstr "%s (%s) - %s مێگابایت - %s"
+
+msgid "downloaded"
+msgstr "دابەزێنراوە"
+
+msgid "not downloaded"
+msgstr "نەدابەزێنراوە"
+
+msgid "Follow the computer"
+msgstr "شوێنکەوتنی کۆمپیوتەر"
+
+msgid "Use the language the computer is set to"
+msgstr "ئەو زمانە بەکاربهێنە کە لە کۆمپیوتەردا دانراوە"
+
+msgid "&Interface language"
+msgstr "&زمانی ڕووکار"
+
+msgid "The window will follow the computer's language after a restart."
+msgstr "دوای دەستپێکردنەوە پەنجەرە شوێنکەوتنی زمانی کۆمپیوتەر دەکات."
+
+msgid "The window will be in %s after a restart."
+msgstr "دوای دەستپێکردنەوە پەنجەرە بە %s دەبێت."
+
+msgid "That language is not in this build."
+msgstr "ئەو زمانە لەم وەشانەدا نییە."
+
+msgid "The engine did not start"
+msgstr "بزوێنەر دەستی پێنەکرد"
+
+msgid "Ready"
+msgstr "ئامادە"
+
+msgid "Language: %s"
+msgstr "زمان: %s"
+
+msgid "Downloading %s, %s of %s megabytes"
+msgstr "%s دادەبەزێت، %s لە %s مێگابایت"
+
+msgid "Status: %s"
+msgstr "دۆخ: %s"
+
+msgid "Error: %s"
+msgstr "هەڵە: %s"
+
+msgid "Stop listening and transcribe"
+msgstr "وەستاندنی گوێگرتن و گۆڕین بۆ دەق"
+
+msgid "Start listening"
+msgstr "دەستپێکردنی گوێگرتن"
+
+msgid "Stop listening"
+msgstr "وەستاندنی گوێگرتن"
+
+msgid "Keep dictation running in the background"
+msgstr "دیکتەیشن لە پاشبنەمدا بەردەوام بێت"
+
+msgid "Dictate in the background"
+msgstr "لە پاشبنەمدا دیکتە بکە"
+
+msgid "Stop the background dictation"
+msgstr "دیکتەیشنی پاشبنەم بوەستێنە"
+
+msgid "Stop background dictation"
+msgstr "دیکتەیشنی پاشبنەم بوەستێنە"
+
+msgid "Open Accessibility settings so the words can be typed into other apps"
+msgstr "ڕێکخستنەکانی دەستگەیشتن بکەرەوە بۆ ئەوەی وشەکان بنووسرێن لە ئەپی تر"
+
+msgid "Allow typing into other apps"
+msgstr "ڕێگە بدە بە نووسین لە ئەپی تر"
+
+msgid "Live text: %s"
+msgstr "دەقی ڕاستەوخۆ: %s"
+
+msgid "Version %s"
+msgstr "وەشان %s"
+
+msgid "%s, %s, installed"
+msgstr "%s، %s، دامەزراوە"
+
+msgid "%s, downloading, %s percent"
+msgstr "%s، دادەبەزێت، %s لە سەدا"
+
+msgid "%s, downloading"
+msgstr "%s، دادەبەزێت"
+
+msgid "%s, download failed: %s"
+msgstr "%s، داگرتن سەرکەوتوو نەبوو: %s"
+
+msgid "%s, %s, not installed"
+msgstr "%s، %s، دامەزرێنراو نییە"
+
+msgid "Download"
+msgstr "دابەزاندن"
+
+msgid "%s megabytes"
+msgstr "%s مێگابایت"
+
+msgid "&File"
+msgstr "&فایل"
+
+msgid "&Server"
+msgstr "&سێرڤەر"
+
+msgid "&Help"
+msgstr "&یارمەتی"
+
+msgid "Press it once to start and once to stop"
+msgstr "جارێک دابگرە بۆ دەستپێکردن و جارێکی تر بۆ وەستان"
+
+msgid "Hold it down to talk and let go to stop"
+msgstr "دابگرە و ڕایبگرە بۆ قسەکردن و بەریدە بۆ وەستان"
+
