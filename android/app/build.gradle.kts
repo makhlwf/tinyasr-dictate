@@ -46,6 +46,9 @@ android {
             val store = System.getenv("ANDROID_KEYSTORE_PATH")
             if (store != null) {
                 storeFile = file(store)
+                // The release keystore is PKCS12, made with keytool -storetype PKCS12, so it
+                // says so here rather than relying on what the file is called.
+                storeType = "PKCS12"
                 storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("ANDROID_KEY_ALIAS")
                 keyPassword = System.getenv("ANDROID_KEY_PASSWORD")

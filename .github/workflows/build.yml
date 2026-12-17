@@ -444,7 +444,7 @@ jobs:
             -o android/app/src/main/jniLibs \
             build --release -p tinyasr-dictate-android
 
-      - name: Unpack the release keystore, if there is one
+      - name: Unpack the release keystore
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -452,13 +452,20 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "No keystore in the repository secrets, so the APK will be debug-signed."
-            echo "That is fine for testing and not fine for a release."
+            # A tag is a release, and a release signed with a key that every runner invents is
+            # one nobody can update over: Android refuses an APK whose signing certificate
+            # changed. So a tag without the keystore stops here instead of shipping.
+            if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+              echo "::error::no release keystore in the repository secrets, so this tag cannot produce an installable APK"
+              exit 1
+            fi
+            echo "No keystore in the repository secrets, so this build's APK will be debug-signed."
+            echo "That is fine for testing and not fine for a release, which is why a tag fails above."
             exit 0
           fi
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
           {
-            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.p12"
             echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"
             echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD"
@@ -474,6 +481,23 @@ jobs:
           cp android/app/build/outputs/apk/release/app-arm64-v8a-release.apk \
              apk/tinyasr-dictate-android-arm64-v8a.apk
           ls -l apk
+
+      # The keystore is the one thing a user can never be given again: if a release is signed
+      # with the wrong key, the next one cannot be installed over it. So the APK is read back
+      # and its signing certificate compared with the fingerprint the release key carries.
+      - name: Check the APK carries the release key
+        if: env.ANDROID_KEYSTORE_PATH != ''
+        env:
+          EXPECTED_CERT_SHA256: f689574b2a65f8cdd7da1da08fbfda3236579ebe2ad0d5a44a7ef6dc7e26bb8b
+        run: |
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)"
+          echo "using $apksigner"
+          "$apksigner" verify --print-certs apk/tinyasr-dictate-android-arm64-v8a.apk | tee certs.txt
+          if ! grep -qi "SHA-256 digest: $EXPECTED_CERT_SHA256" certs.txt; then
+            echo "::error::the APK is not signed with the release key"
+            exit 1
+          fi
+          echo "the APK is signed with the release key"
 
       - name: Keep what the run showed
         if: always()
