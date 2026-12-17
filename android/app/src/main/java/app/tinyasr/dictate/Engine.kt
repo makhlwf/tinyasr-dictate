@@ -44,6 +44,15 @@ object Engine {
     private val _progress = MutableStateFlow<Map<String, Pair<Long, Long>>>(emptyMap())
     val progress: StateFlow<Map<String, Pair<Long, Long>>> = _progress
 
+    /**
+     * Whether the user asked for dictation to keep running while the app is not in front.
+     *
+     * The microphone belongs to the service, so a listening session without it hears nothing. The
+     * main button starts the service to get a microphone; this flag decides whether stopping the
+     * session closes it again or leaves it running for the notification to keep alive.
+     */
+    var backgroundWanted = false
+
     private var pollJob: Job? = null
 
     fun start(context: Context, scope: CoroutineScope, language: String = "") {

@@ -107,8 +107,12 @@ class MainActivity : ComponentActivity() {
             MaterialTheme(colorScheme = DarkColors) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     Screen(
-                        onStart = { startService(Intent(this, DictationService::class.java)) },
+                        onStart = {
+                            Engine.backgroundWanted = true
+                            startService(Intent(this, DictationService::class.java))
+                        },
                         onStop = {
+                            Engine.backgroundWanted = false
                             startService(
                                 Intent(this, DictationService::class.java)
                                     .setAction(DictationService.ACTION_STOP)
@@ -117,7 +121,21 @@ class MainActivity : ComponentActivity() {
                         onAccessibility = {
                             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                         },
-                        onToggle = { Engine.toggle() },
+                        onToggle = {
+                            // The microphone belongs to the service, so a session that starts
+                            // without the service hears nothing at all. This screen used to do
+                            // exactly that: "Start listening" began a session with no recorder
+                            // behind it, and the engine could only report that nothing was heard.
+                            if (Engine.state.value.listening) {
+                                Engine.toggle()
+                                if (!Engine.backgroundWanted) {
+                                    stopService(Intent(this, DictationService::class.java))
+                                }
+                            } else {
+                                startService(Intent(this, DictationService::class.java))
+                                Engine.toggle()
+                            }
+                        },
                     )
                 }
             }

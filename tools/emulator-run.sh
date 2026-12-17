@@ -187,11 +187,14 @@ scroll_until "Show the log" log || fail "the log button never came on screen"
 tap_words "Show the log" log*.xml || fail "the log button could not be tapped"
 sleep 2
 dump log-after
-python3 tools/check_android_ui.py log-after.xml --part=log || fail "the log screen"
-if grep -q "The log is empty" log-after.xml; then
+# The log opens below the button that opened it, so the lines it shows are below the fold.
+scroll_until "Read the log again" logafter || fail "the opened log has no way to read it again"
+python3 tools/check_android_ui.py log-after.xml logafter*.xml --part=log || fail "the log screen"
+if grep -q "The log is empty" log-after.xml logafter*.xml; then
   fail "the log screen showed nothing after the engine had logged a session"
 fi
-grep -q "session:" log-after.xml || fail "the log screen does not show the session the engine logged"
+grep -q "session:" log-after.xml logafter*.xml \
+  || fail "the log screen does not show the session the engine logged"
 
 echo "=== the same screens at font scale 2.0"
 adb shell settings put system font_scale 2.0
