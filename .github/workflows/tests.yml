@@ -443,14 +443,20 @@ jobs:
           # sink and paplay use the two things every pulseaudio has.
           pactl load-module module-null-sink sink_name=virtualmic \
             || { echo "no null sink module, so there is no microphone to play into"; pactl list modules short; exit 1; }
+          # Both defaults, because it is not obvious which one the emulator's audio backend opens:
+          # the input device may be the default source, or the monitor of the default sink.
+          pactl set-default-sink virtualmic
           pactl set-default-source virtualmic.monitor
+          pactl list short sinks
           pactl list sources short
+          pactl info | grep -i "default"
           pactl list sources short | grep -q "virtualmic.monitor" \
             || { echo "the monitor of the null sink is not a source"; pactl list sources short; exit 1; }
           ( while true; do paplay --device=virtualmic android/testdata/hello-16k.wav || exit 1; sleep 0.3; done ) &
           echo $! > /tmp/mic-writer.pid
-          sleep 2
+          sleep 3
           echo "playing the clip into virtualmic from pid $(cat /tmp/mic-writer.pid)"
+          pactl list sink-inputs short || true
 
       - name: Run it on an emulator, read its accessibility tree, and speak into it
         uses: reactivecircus/android-emulator-runner@v2

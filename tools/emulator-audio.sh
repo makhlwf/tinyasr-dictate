@@ -58,6 +58,18 @@ adb shell "chown -R \$(stat -c %u:%g /data/data/$PACKAGE) $DATA"
 echo "--- what the app will find:"
 adb shell "ls -l $DATA $DATA/models; cat $DATA/settings.json"
 
+echo "=== what this emulator has for audio"
+# The guest recorded 7.2 seconds of samples that were all zero, which means the emulator's input
+# device exists but nothing is connected to it. These lines say which of the two it is: the AVD's
+# own audio switches, whether the clip is really playing, and which source pulseaudio calls the
+# default.
+cat "$HOME"/.android/avd/*.avd/config.ini 2>/dev/null | grep -i audio || echo "no avd config found"
+pactl info 2>/dev/null | grep -i default || true
+pactl list short sinks 2>/dev/null || true
+pactl list sources short 2>/dev/null || true
+pactl list sink-inputs short 2>/dev/null || true
+ps -p "$(cat /tmp/mic-writer.pid 2>/dev/null)" -o pid,etime,cmd 2>/dev/null || echo "the clip writer is not running"
+
 echo "=== start a session the way the start button does, and speak into the microphone"
 adb shell am start -n "$PACKAGE/.MainActivity" >/dev/null
 sleep 8
