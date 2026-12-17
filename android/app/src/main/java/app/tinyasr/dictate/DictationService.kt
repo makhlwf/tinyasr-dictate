@@ -232,7 +232,9 @@ class DictationService : Service() {
             .setContentText(text)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setOngoing(true)
-            .setSilent(true)
+            // Silence comes from the channel above: no sound, no vibration, importance low, so
+            // nothing plays and nothing pops up. Notification.Builder has no setSilent, which is
+            // what the compiler said when I tried it.
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setContentIntent(open)
