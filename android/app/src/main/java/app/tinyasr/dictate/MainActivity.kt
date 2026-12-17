@@ -248,6 +248,21 @@ private fun Screen(
             )
         }
 
+        // What was just dictated, where the person who dictated it can hear it read back. Without
+        // it the words go somewhere else and the screen says nothing about what it heard.
+        if (state.transcript.isNotEmpty()) {
+            Text(
+                text = state.transcript,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics {
+                        liveRegion = LiveRegionMode.Polite
+                        contentDescription = Strings.t("Last dictation: %s", state.transcript)
+                    },
+            )
+        }
+
         if (state.listening || state.live.isNotEmpty()) {
             Text(
                 text = state.live,

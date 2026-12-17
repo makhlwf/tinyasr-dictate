@@ -396,7 +396,7 @@ jobs:
   # still runs on every pull request, every dispatch and every night, and its artifacts are
   # the evidence. A red result here is a question to answer, not a merge blocker.
   android-emulator:
-    name: android emulator run (not a merge gate)
+    name: android screens (not a merge gate)
     needs: android
     runs-on: ubuntu-latest
     steps:
@@ -488,6 +488,75 @@ jobs:
             logcat.txt
             engine-*.txt
             recording-background.xml
+
+  # The microphone, on its own. The screen job walks pages and is allowed to be fragile; this one
+  # is not, because "does the phone's audio reach the recogniser" is the question the user's defect
+  # report actually asks. It puts a model in place, sets the language in the settings file, starts a
+  # session the way the start button does, plays a known clip into the emulator's microphone, and
+  # reads the engine's own account of the session.
+  android-audio:
+    name: android microphone (not a merge gate)
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: tinyasr-dictate-android-apks
+          path: apk
+
+      - name: Open the kvm device and make room
+        run: |
+          sudo chmod 666 /dev/kvm 2>/dev/null || echo "no /dev/kvm to open"
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost || true
+          df -h / | cat
+
+      - name: Give the emulator a microphone that plays a file
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pulseaudio-utils pulseaudio sox
+          pulseaudio --start --exit-idle-time=-1 || true
+          pulseaudio --check && echo "pulseaudio is running"
+          # A runner has no sound card, so the phone's microphone is made of software: a sink that
+          # goes nowhere, and its monitor as the input device. Playing the clip into the sink puts
+          # it on the monitor, which is what the emulator records from.
+          pactl load-module module-null-sink sink_name=virtualmic \
+            || { echo "no null sink module, so there is no microphone to play into"; pactl list modules short; exit 1; }
+          pactl set-default-source virtualmic.monitor
+          pactl list sources short
+          pactl list sources short | grep -q "virtualmic.monitor" \
+            || { echo "the monitor of the null sink is not a source"; pactl list sources short; exit 1; }
+          ( while true; do paplay --device=virtualmic android/testdata/hello-16k.wav || exit 1; sleep 0.3; done ) &
+          echo $! > /tmp/mic-writer.pid
+          sleep 2
+          echo "playing the clip into virtualmic from pid $(cat /tmp/mic-writer.pid)"
+
+      - name: Record a known clip and read what the engine made of it
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 2048M
+          disk-size: 2048M
+          emulator-boot-timeout: 1800
+          disable-animations: true
+          # No -no-audio: the emulator has to open the PulseAudio source as its microphone.
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -audio pulseaudio
+          script: bash tools/emulator-audio.sh
+
+      - name: Keep what the run showed
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tinyasr-dictate-android-audio
+          path: |
+            engine-audio.txt
+            window-audio.xml
+            window-audio-listening.xml
+            window-audio-after.xml
+            screen-audio.png
 
   # What the release profile's size setting costs on the path a user feels: opening a
   # recording and getting it to the rate the recognizer takes. Two builds of one example on
