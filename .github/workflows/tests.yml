@@ -434,19 +434,23 @@ jobs:
           sudo apt-get install -y -qq pulseaudio-utils pulseaudio sox
           pulseaudio --start --exit-idle-time=-1 || true
           pulseaudio --check && echo "pulseaudio is running"
-          rm -f /tmp/mic.fifo
-          mkfifo /tmp/mic.fifo
-          # The writer goes first. module-pipe-source opens the fifo for reading when it loads,
-          # and opening a fifo with nobody on the other end blocks until the module gives up:
-          # that is the "Module initialization failed" this step failed with the first time.
-          ( while true; do sox android/testdata/hello-16k.wav -t raw -r 16000 -e signed -b 16 -c 1 - ; sleep 0.3; done > /tmp/mic.fifo ) &
-          echo $! > /tmp/mic-writer.pid
-          sleep 1
-          echo "writing the clip into the microphone from pid $(cat /tmp/mic-writer.pid)"
-          pactl load-module module-pipe-source source_name=fakemic file=/tmp/mic.fifo format=s16le rate=16000 channels=1
-          pactl set-default-source fakemic
+          # A runner has no sound card, so the phone's microphone has to be built out of software:
+          # a sink that goes nowhere, and its monitor as the input device. Playing the clip into
+          # that sink puts it on the monitor, which is what the emulator records from.
+          #
+          # The first attempt used module-pipe-source and a fifo, and pulseaudio answered
+          # "Module initialization failed" twice, with a writer waiting and without one. A null
+          # sink and paplay use the two things every pulseaudio has.
+          pactl load-module module-null-sink sink_name=virtualmic \
+            || { echo "no null sink module, so there is no microphone to play into"; pactl list modules short; exit 1; }
+          pactl set-default-source virtualmic.monitor
           pactl list sources short
-          pactl list sources short | grep -q fakemic || { echo "the fake microphone is not there, so the recording test would record silence"; exit 1; }
+          pactl list sources short | grep -q "virtualmic.monitor" \
+            || { echo "the monitor of the null sink is not a source"; pactl list sources short; exit 1; }
+          ( while true; do paplay --device=virtualmic android/testdata/hello-16k.wav || exit 1; sleep 0.3; done ) &
+          echo $! > /tmp/mic-writer.pid
+          sleep 2
+          echo "playing the clip into virtualmic from pid $(cat /tmp/mic-writer.pid)"
 
       - name: Run it on an emulator, read its accessibility tree, and speak into it
         uses: reactivecircus/android-emulator-runner@v2
