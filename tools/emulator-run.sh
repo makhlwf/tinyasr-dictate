@@ -52,7 +52,9 @@ scroll_until() {
   for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24; do
     adb shell input swipe 160 480 160 330 200
     dump "$prefix$i"
-    if grep -q "$wanted" "$prefix$i.xml" 2>/dev/null; then
+    # The app wraps language names in isolate characters, so "English," is written "⁨English⁩,":
+    # the bytes for U+2068 and U+2069 are stripped before the search, the same way tap_text does.
+    if sed 's/\xe2\x81\xa8//g; s/\xe2\x81\xa9//g' "$prefix$i.xml" 2>/dev/null | grep -q "$wanted"; then
       return 0
     fi
   done
@@ -113,6 +115,9 @@ python3 tools/check_android_ui.py languages.xml --part=languages || fail "the la
 scroll_until "English," lang || fail "no English row in the language list"
 tap_words "English," lang*.xml || fail "English is not in the language list"
 sleep 2
+# Closing the language list removes a screenful from above the model rows, so the page is put
+# back at its top before anything is looked for there.
+scroll_to_top
 dump models-page
 # The model rows are below the language section, so the page is scrolled to them. Every step
 # keeps its dump: a control only has to be somewhere on the screen, not on one particular one.

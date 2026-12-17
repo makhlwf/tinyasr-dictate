@@ -357,24 +357,6 @@ private fun Screen(
 
         Section(Strings.t("Help"))
         LogSection(scope = scope)
-        // Stacked rather than side by side: at a large font scale two buttons in a row clip
-        // each other's words, and clipped words are words a screen reader user cannot act on.
-        TextButton(
-            onClick = onStart,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics {
-                    contentDescription = Strings.t("Keep dictation running in the background")
-                },
-        ) { Text(Strings.t("Dictate in the background")) }
-        TextButton(
-            onClick = onStop,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics {
-                    contentDescription = Strings.t("Stop the background dictation")
-                },
-        ) { Text(Strings.t("Stop background dictation")) }
 
         Text(
             text = Strings.t("Version %s", Engine.version()),

@@ -29,9 +29,17 @@ def main(paths) -> int:
             if node.get("checkable") != "true":
                 continue
             children = node.findall("node")
+            row = bounds(node)
             labels = [c for c in children if (c.get("text") or "").strip() and bounds(c)]
-            others = [c for c in children if not (c.get("text") or "").strip() and bounds(c)]
+            # The row publishes a merged copy of itself as a child with the row's own bounds; that
+            # is not the switch, and taking it as one reported a switch starting at the row's left
+            # edge. The switch is the child in the right half of the row.
+            others = [c for c in children
+                      if not (c.get("text") or "").strip() and bounds(c) and bounds(c) != row
+                      and bounds(c)[0] > row[0] + (row[2] - row[0]) // 2]
             if not labels or not others:
+                # Nothing measurable in this dump: a row clipped by the screen edge can lose its
+                # switch entirely, and a row with no switch in the tree is not a pass.
                 continue
             rows += 1
             switch = max(others, key=lambda c: bounds(c)[0])

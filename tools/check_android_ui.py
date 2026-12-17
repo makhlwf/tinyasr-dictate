@@ -147,10 +147,19 @@ def main(paths, part: str = "all", settled: bool = False) -> int:
         # Two controls with the same words are two stops nobody can tell apart: eight buttons all
         # called "Download", or two links both called "Learn more". TalkBack offers no way to know
         # which one is which, so the name has to say what it belongs to.
-        clickable_words = [" ".join(words_of(n, children)).lower()
-                           for n in nodes if n.get("clickable") == "true"]
-        clickable_words = [words for words in clickable_words if words]
-        repeated = sorted({words for words in clickable_words if clickable_words.count(words) > 1})
+        # A control can be published twice in one dump (a row clipped by the screen edge arrives
+        # twice), so the name is counted per place on the screen rather than per node.
+        places = {}
+        for n in nodes:
+            if n.get("clickable") != "true":
+                continue
+            words = " ".join(words_of(n, children)).lower()
+            if not words:
+                continue
+            box = re.match(r"\[(-?\d+),(-?\d+)\]", n.get("bounds") or "")
+            place = (int(box.group(2)) // 24) if box else 0
+            places.setdefault(words, set()).add(place)
+        repeated = sorted(words for words, seen in places.items() if len(seen) > 1)
         if repeated:
             print(f"\n{len(repeated)} control name(s) used more than once in {path}:")
             for words in repeated:
