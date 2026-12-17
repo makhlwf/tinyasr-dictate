@@ -41,7 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -503,14 +502,6 @@ private fun Models(
                     },
             )
             // The code, for transparency, kept out of speech so it is not read twice.
-            Text(
-                // The detail line under the row is read out too, so it says megabytes in words
-                // rather than "MiB", which a screen reader spells out letter by letter.
-                text = "$id - " + Strings.t("%s megabytes", size.toString()),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.clearAndSetSemantics {},
-            )
             if (installed && id == current) {
                 Text(
                     text = Strings.t("In use"),
@@ -618,7 +609,15 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
             .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(text = label, modifier = Modifier.padding(end = 12.dp))
+        // The label takes the room the switch does not need, so a long one wraps onto a second
+        // line instead of being cut off by the switch: at font scale 1.0 "Type the text into the
+        // focused field" ran under the thumb, which is a clipped word to anyone reading it.
+        Text(
+            text = label,
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 12.dp),
+        )
         Switch(checked = checked, onCheckedChange = null)
     }
 }
@@ -738,7 +737,9 @@ private fun Language(
     ) {
         Text(
             text = Strings.t("Follow the language being spoken"),
-            modifier = Modifier.padding(end = 12.dp),
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 12.dp),
         )
         Switch(
             checked = auto,
@@ -748,8 +749,8 @@ private fun Language(
             },
         )
     }
-    Text(
-        text = Strings.t(
+    Explained(
+        more = Strings.t(
             "With this on, the app notices when the language changes and switches to that model at the end of a sentence. Both models have to be downloaded."
         ),
     )
