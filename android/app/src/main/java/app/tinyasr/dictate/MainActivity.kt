@@ -451,6 +451,7 @@ private fun ModelsPage(
         onUse = onChoose,
         onDownload = onDownload,
     )
+}
 
 @Composable
 private fun Models(
