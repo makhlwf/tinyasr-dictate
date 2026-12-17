@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -141,6 +142,7 @@ private fun Screen(
     // is installed, and the Models section needs the same list to draw its rows.
     var models by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
     var settings by remember { mutableStateOf(JSONObject()) }
+    var page by remember { mutableStateOf(Page.Main) }
     var reload by remember { mutableIntStateOf(0) }
     LaunchedEffect(reload) {
         models = withContext(Dispatchers.IO) { Engine.models() }
@@ -157,13 +159,34 @@ private fun Screen(
             settings = withContext(Dispatchers.IO) { Engine.settings() }
         }
     }
+    val scroll = rememberScrollState()
+    // Each screen starts at its top: coming back from the model list to the middle of the
+    // dictation screen would hide the status line a screen reader reads first.
+    LaunchedEffect(page) { scroll.scrollTo(0) }
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scroll)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (page == Page.Models) {
+            ModelsPage(
+                models = models,
+                current = currentLanguage,
+                auto = autoLanguage,
+                onBack = { page = Page.Main },
+                onChoose = { id -> change("language", id) },
+                onAuto = { on -> change("auto_language", on) },
+                onInstalled = { reload++ },
+                onDownload = { id -> Engine.download(id) },
+            )
+            return@Column
+        }
+
+        // What the app is doing, then the one thing it is for. A screen reader reads the status
+        // first and the button second, and both are the only things on the screen that carry
+        // weight; everything below is a quieter, named section.
         Text(
             text = state.status,
             style = MaterialTheme.typography.titleMedium,
@@ -188,6 +211,7 @@ private fun Screen(
             onClick = onToggle,
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = 80.dp)
                 .semantics {
                     contentDescription =
                         if (state.listening) {
@@ -197,37 +221,76 @@ private fun Screen(
                         }
                 },
         ) {
-            Text(if (state.listening) Strings.t("Stop listening") else Strings.t("Start listening"))
+            Text(
+                text = if (state.listening) {
+                    Strings.t("Stop listening")
+                } else {
+                    Strings.t("Start listening")
+                },
+                style = MaterialTheme.typography.headlineSmall,
+            )
         }
 
-        // Getting started: two steps, each one a state the app can see for itself, so the list
-        // finishes when the app is ready rather than when the user says it is.
+        if (state.listening || state.live.isNotEmpty()) {
+            Text(
+                text = state.live,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics {
+                        liveRegion = LiveRegionMode.Polite
+                        contentDescription = Strings.t("Live text: %s", state.live)
+                    },
+            )
+        }
+
+        // Two steps, each one a state the app can see for itself, so the list finishes when the
+        // app is ready rather than when the user says it is. One line each, and it goes away.
         if (!typingOn || !anyModelInstalled) {
-            Text(
-                text = Strings.t("Getting started"),
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.semantics { heading() },
+            Section(Strings.t("Getting started"))
+            Step(
+                Strings.t("Allow typing into other apps"),
+                typingOn,
             )
-            Text(
-                text = Strings.t(
-                    "%s: %s",
-                    Strings.t("Allow typing into other apps"),
-                    if (typingOn) Strings.t("done") else Strings.t("not done yet"),
-                ),
-            )
-            Text(
-                text = Strings.t(
-                    "%s: %s",
-                    Strings.t("Download a language model"),
-                    if (anyModelInstalled) Strings.t("done") else Strings.t("not done yet"),
-                ),
+            Step(
+                Strings.t("Download a language model"),
+                anyModelInstalled,
             )
         }
 
+        Section(Strings.t("Language and models"))
         Text(
-            text = Strings.t("Typing into other apps"),
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.semantics { heading() },
+            text = if (currentLanguage.isEmpty()) {
+                Strings.t("Listening language: none chosen yet")
+            } else {
+                Strings.t(
+                    "Listening language: %s",
+                    models.firstOrNull { it.optString("id") == currentLanguage }
+                        ?.optString("name")
+                        ?: currentLanguage,
+                )
+            },
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        OutlinedButton(
+            onClick = { page = Page.Models },
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics {
+                    contentDescription = Strings.t("Choose the language and model")
+                },
+        ) { Text(Strings.t("Choose the language and model")) }
+
+        Section(Strings.t("Where the words go"))
+        SwitchRow(
+            label = Strings.t("Type the text into the focused field"),
+            checked = settings.optBoolean("insert_into_focused", true),
+            onChange = { change("insert_into_focused", it) },
+        )
+        SwitchRow(
+            label = Strings.t("Also copy it to the clipboard"),
+            checked = settings.optBoolean("copy_also", true),
+            onChange = { change("copy_also", it) },
         )
         Text(
             text = if (typingOn) {
@@ -236,11 +299,6 @@ private fun Screen(
                 Strings.t("Typing into other apps is off, so the words go to the clipboard.")
             },
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        Text(
-            text = Strings.t(
-                "Android only lets an app put text into another app's text field through an accessibility service. This one types what you dictated and nothing else: it does not read the screen and it sends nothing anywhere."
-            ),
         )
         if (!typingOn) {
             OutlinedButton(
@@ -251,74 +309,148 @@ private fun Screen(
                         contentDescription = Strings.t("Open the accessibility settings")
                     },
             ) { Text(Strings.t("Open the accessibility settings")) }
-            Text(
-                text = Strings.t(
-                    "In that list, find tinyasr-dictate and turn it on, then come back to this screen."
-                ),
-            )
         }
-
-        Language(
-            models = models,
-            current = currentLanguage,
-            auto = autoLanguage,
-            onChoose = { id -> change("language", id) },
-            onAuto = { on -> change("auto_language", on) },
+        Explained(
+            more = Strings.t(
+                "Android only lets an app put text into another app's text field through an accessibility service. This one types what you dictated and nothing else: it does not read the screen and it sends nothing anywhere. In the accessibility list, find tinyasr-dictate and turn it on, then come back to this screen."
+            ),
         )
 
-        Button(
+        Section(Strings.t("Behaviour"))
+        SwitchRow(
+            label = Strings.t("Add paragraphs and line breaks"),
+            checked = settings.optBoolean("paragraphs", true),
+            onChange = { change("paragraphs", it) },
+        )
+        SwitchRow(
+            label = Strings.t("Play a tone when listening starts and stops"),
+            checked = settings.optBoolean("sounds", true),
+            onChange = { change("sounds", it) },
+        )
+
+        Section(Strings.t("Help"))
+        LogSection(scope = scope)
+        Explained(
+            more = Strings.t(
+                "Keep dictation running in the background, so the microphone stays open when you switch to another app or lock the screen. The notification says it is running, and stopping it closes the microphone."
+            ),
+        )
+        // Stacked rather than side by side: at a large font scale two buttons in a row clip
+        // each other's words, and clipped words are words a screen reader user cannot act on.
+        TextButton(
             onClick = onStart,
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { contentDescription = Strings.t("Keep dictation running in the background") },
+                .semantics {
+                    contentDescription = Strings.t("Keep dictation running in the background")
+                },
         ) { Text(Strings.t("Dictate in the background")) }
-
-        OutlinedButton(
+        TextButton(
             onClick = onStop,
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { contentDescription = Strings.t("Stop the background dictation") },
-        ) { Text(Strings.t("Stop background dictation")) }
-
-        Text(
-            text = Strings.t("What it hears, as you speak"),
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(
-            text = state.live,
-            modifier = Modifier
-                .fillMaxWidth()
                 .semantics {
-                    liveRegion = LiveRegionMode.Polite
-                    contentDescription = Strings.t("Live text: %s", state.live)
+                    contentDescription = Strings.t("Stop the background dictation")
                 },
-        )
-
-        SettingsSection(settings = settings, onChange = { key, value -> change(key, value) })
-
-        LogSection(scope = scope)
-
-        Text(
-            text = Strings.t("Models"),
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.semantics { heading() },
-        )
-        Models(
-            models = models,
-            current = currentLanguage,
-            onInstalled = { reload++ },
-            onUse = { id -> change("language", id) },
-            onDownload = { id -> Engine.download(id) },
-        )
+        ) { Text(Strings.t("Stop background dictation")) }
 
         Text(
             text = Strings.t("Version %s", Engine.version()),
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.semantics { contentDescription = Strings.t("Version %s", Engine.version()) },
+            modifier = Modifier.semantics {
+                contentDescription = Strings.t("Version %s", Engine.version())
+            },
         )
     }
 }
+
+/** Which of the two screens is showing: the dictation screen, or the language and model list. */
+private enum class Page { Main, Models }
+
+/** A section heading: the only thing that is bigger than the rows under it. */
+@Composable
+private fun Section(title: String) {
+    Text(
+        text = title,
+        style = MaterialTheme.typography.titleSmall,
+        modifier = Modifier
+            .padding(top = 8.dp)
+            .semantics { heading() },
+    )
+}
+
+/** One line of a checklist, said as done or not done rather than shown as a tick. */
+@Composable
+private fun Step(label: String, done: Boolean) {
+    Text(
+        text = Strings.t("%s: %s", label, if (done) Strings.t("done") else Strings.t("not done yet")),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
+
+/**
+ * One line, and the paragraph behind it only when it is asked for.
+ *
+ * The explanation has to be there for the person who needs it and must not be in the way of the
+ * person who does not: a screen reader user hears one line per section instead of a wall, and
+ * one extra stop opens the rest.
+ */
+@Composable
+private fun Explained(more: String) {
+    var open by remember { mutableStateOf(false) }
+    TextButton(
+        onClick = { open = !open },
+        modifier = Modifier.semantics {
+            contentDescription = if (open) Strings.t("Show less") else Strings.t("Learn more")
+        },
+    ) { Text(if (open) Strings.t("Show less") else Strings.t("Learn more")) }
+    if (open) {
+        Text(text = more, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+/** The language, the spoken-language switch and every model, on their own screen. */
+@Composable
+private fun ModelsPage(
+    models: List<JSONObject>,
+    current: String,
+    auto: Boolean,
+    onBack: () -> Unit,
+    onChoose: (String) -> Unit,
+    onAuto: (Boolean) -> Unit,
+    onInstalled: () -> Unit,
+    onDownload: suspend (String) -> JSONObject,
+) {
+    Text(
+        text = Strings.t("Language and models"),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.semantics { heading() },
+    )
+    OutlinedButton(
+        onClick = onBack,
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = Strings.t("Back to the main screen") },
+    ) { Text(Strings.t("Back to the main screen")) }
+    Language(
+        models = models,
+        current = current,
+        auto = auto,
+        onChoose = onChoose,
+        onAuto = onAuto,
+    )
+    Text(
+        text = Strings.t("Models"),
+        style = MaterialTheme.typography.titleSmall,
+        modifier = Modifier.semantics { heading() },
+    )
+    Models(
+        models = models,
+        current = current,
+        onInstalled = onInstalled,
+        onUse = onChoose,
+        onDownload = onDownload,
+    )
 
 @Composable
 private fun Models(
@@ -421,7 +553,12 @@ private fun Models(
                     // the things that made the app look stuck. When it finishes the row becomes
                     // installed and this button is not drawn at all.
                     enabled = state !is RowState.Downloading,
-                    modifier = Modifier.fillMaxWidth(),
+                    // Every row's button says the same word, so a screen reader user hears a
+                    // column of identical "Download" buttons and cannot tell which model is
+                    // which. The model's own name goes in front of it.
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { contentDescription = Strings.t("Download %s", name) },
                 ) {
                     Text(
                         when {
