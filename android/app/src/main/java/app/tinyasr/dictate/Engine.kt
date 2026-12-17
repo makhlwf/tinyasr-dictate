@@ -220,6 +220,13 @@ object Engine {
         JSONObject(Native.nativeTranscribeFile(path, outPath))
 
     fun version(): String = JSONObject(Native.nativeVersion()).optString("version", "?")
+
+    /** The last [lines] lines of the engine's log, oldest first, with the time of day on each. */
+    fun log(lines: Int): List<String> {
+        val reply = JSONObject(Native.nativeLog(lines))
+        val array = reply.optJSONArray("lines") ?: return emptyList()
+        return (0 until array.length()).map { array.getString(it) }
+    }
 }
 
 /// Bytes in a mebibyte, which is the unit the catalogue calls megabytes everywhere else.

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -47,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -292,6 +295,10 @@ private fun Screen(
                 },
         )
 
+        SettingsSection(settings = settings, onChange = { key, value -> change(key, value) })
+
+        LogSection(scope = scope)
+
         Text(
             text = Strings.t("Models"),
             style = MaterialTheme.typography.titleSmall,
@@ -427,6 +434,99 @@ private fun Models(
                     )
                 }
             }
+        }
+    }
+}
+
+/**
+ * The settings that change how dictation behaves, each one a switch that is also a whole row.
+ *
+ * The row is the control, not just the switch at its end: a row that can be toggled is one
+ * focus stop for TalkBack, it announces its label and its state together, and it can be
+ * reached by swiping rather than by hunting for a small target on the right.
+ */
+@Composable
+private fun SettingsSection(settings: JSONObject, onChange: (String, Any) -> Unit) {
+    Text(
+        text = Strings.t("Settings"),
+        style = MaterialTheme.typography.titleSmall,
+        modifier = Modifier.semantics { heading() },
+    )
+    SwitchRow(
+        label = Strings.t("Type the text into the focused field"),
+        checked = settings.optBoolean("insert_into_focused", true),
+        onChange = { onChange("insert_into_focused", it) },
+    )
+    SwitchRow(
+        label = Strings.t("Also copy it to the clipboard"),
+        checked = settings.optBoolean("copy_also", true),
+        onChange = { onChange("copy_also", it) },
+    )
+    SwitchRow(
+        label = Strings.t("Add paragraphs and line breaks"),
+        checked = settings.optBoolean("paragraphs", true),
+        onChange = { onChange("paragraphs", it) },
+    )
+    SwitchRow(
+        label = Strings.t("Play a tone when listening starts and stops"),
+        checked = settings.optBoolean("sounds", true),
+        onChange = { onChange("sounds", it) },
+    )
+}
+
+@Composable
+private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(text = label, modifier = Modifier.padding(end = 12.dp))
+        Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+/**
+ * What the engine has been doing, as the phone can show it.
+ *
+ * The log is a file next to the settings, which is no use to someone holding a phone: this
+ * reads its tail and shows it, so a failure can be described without a cable.
+ */
+@Composable
+private fun LogSection(scope: CoroutineScope) {
+    var open by remember { mutableStateOf(false) }
+    var lines by remember { mutableStateOf<List<String>>(emptyList()) }
+    Text(
+        text = Strings.t("Log"),
+        style = MaterialTheme.typography.titleSmall,
+        modifier = Modifier.semantics { heading() },
+    )
+    OutlinedButton(
+        onClick = {
+            open = !open
+            if (open) {
+                scope.launch {
+                    lines = withContext(Dispatchers.IO) { Engine.log(60) }
+                }
+            }
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) { Text(if (open) Strings.t("Hide the log") else Strings.t("Show the log")) }
+    if (open) {
+        OutlinedButton(
+            onClick = {
+                scope.launch {
+                    lines = withContext(Dispatchers.IO) { Engine.log(60) }
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(Strings.t("Read the log again")) }
+        if (lines.isEmpty()) {
+            Text(Strings.t("The log is empty."))
+        } else {
+            lines.forEach { line -> Text(text = line, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

@@ -456,6 +456,25 @@ jobs:
             # down. Each part is checked where it is, and the tap uses the dump taken after the
             # scroll, because a node scrolled off the screen cannot be tapped.
             adb shell input swipe 160 500 160 150 250
+            adb shell uiautomator dump /sdcard/window-language.xml
+            adb pull /sdcard/window-language.xml window-language.xml
+            # The language and the switches that change how dictation behaves are one screen
+            # down from the top, and each switch has to be a row with words, because a bare
+            # switch on the right is a control a screen reader user cannot find.
+            python3 tools/check_android_ui.py window-language.xml --part=language
+            python3 tools/check_android_ui.py window-language.xml --part=settings
+            # The log is opened the way a person opens it. The button that only exists while the
+            # log is showing is the proof that it opened and read the engine's log file.
+            adb shell input tap $(python3 tools/tap_text.py window-language.xml "Show the log")
+            sleep 2
+            adb shell uiautomator dump /sdcard/window-log.xml
+            adb pull /sdcard/window-log.xml window-log.xml
+            python3 tools/check_android_ui.py window-log.xml --part=log
+            adb shell input tap $(python3 tools/tap_text.py window-log.xml "Hide the log")
+            sleep 1
+            # The model rows are further down still, so the page is scrolled to them.
+            adb shell input swipe 160 500 160 150 250
+            adb shell input swipe 160 500 160 150 250
             adb shell uiautomator dump /sdcard/window-models.xml
             adb pull /sdcard/window-models.xml window-models.xml
             # Tap the first model and see whether a download actually starts. The engine logs
@@ -549,6 +568,8 @@ jobs:
             screen.png
             screen-after.png
             window.xml
+            window-language.xml
+            window-log.xml
             window-models.xml
             window-languages.xml
             window-after.xml

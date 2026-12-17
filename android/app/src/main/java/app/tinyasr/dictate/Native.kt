@@ -24,4 +24,5 @@ object Native {
     external fun nativeTranscribeFile(path: String, outPath: String): String
     external fun nativeSetForegroundOurs(ours: Boolean): String
     external fun nativeVersion(): String
+    external fun nativeLog(maxLines: Int): String
 }
