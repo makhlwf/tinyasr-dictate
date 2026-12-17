@@ -69,14 +69,6 @@ class DictationService : Service() {
      */
     private fun startRecording() {
         if (recording != null) return
-        // Lint is right to ask for this: without the permission the microphone throws, and a
-        // background service that dies on start is worse than one that says what is wrong.
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            failed("Microphone permission is off. Open the app and allow it, then start again.")
-            return
-        }
         recording = scope.launch {
             val opened = openRecorder() ?: return@launch
             val (recorder, encoding) = opened
@@ -118,6 +110,16 @@ class DictationService : Service() {
 
     /** A recorder that is actually initialized, or null after logging why none could be opened. */
     private fun openRecorder(): Pair<AudioRecord, Int>? {
+        // The permission is checked here, where the microphone is opened, and not only where the
+        // service is started: the service retries on every start, so the check has to be on the
+        // path that actually touches AudioRecord. Without it the call throws, and a background
+        // service that dies is worse than one that says what is wrong.
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            failed("Microphone permission is off. Open the app and allow it, then start again.")
+            return null
+        }
         val attempts = listOf(
             MediaRecorder.AudioSource.VOICE_RECOGNITION to AudioFormat.ENCODING_PCM_FLOAT,
             MediaRecorder.AudioSource.MIC to AudioFormat.ENCODING_PCM_FLOAT,
