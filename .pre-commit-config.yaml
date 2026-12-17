@@ -15,7 +15,11 @@ repos:
       # whitespace, so it is left alone.
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+      # The catalogs in po/ are written by the tool that fills them in, and gettext reads a
+      # trailing blank line there as nothing at all, so this hook leaves them alone rather
+      # than making every regenerated catalog a formatting change.
       - id: end-of-file-fixer
+        exclude: ^po/
       - id: check-yaml
       - id: check-toml
       - id: check-merge-conflict
