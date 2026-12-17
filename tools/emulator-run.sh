@@ -93,7 +93,11 @@ tap_words "Choose the language" models-page.xml || fail "the language list has n
 sleep 2
 dump languages
 python3 tools/check_android_ui.py languages.xml --part=languages || fail "the language list"
-tap_words "English," languages.xml || fail "English is not in the language list"
+# The list holds every language and English is below the first screenful: the page is scrolled
+# until an English row is on it, and the tap uses the dump that has it.
+scroll_until "English," lang || fail "no English row in the language list"
+tap_words "English," lang1.xml lang2.xml lang3.xml lang4.xml lang5.xml lang6.xml lang7.xml lang8.xml \
+  || fail "English is not in the language list"
 sleep 2
 dump models-page
 # The model rows are below the language section, so the page is scrolled to them. Every step

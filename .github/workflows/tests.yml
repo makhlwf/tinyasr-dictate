@@ -491,6 +491,14 @@ jobs:
             top.xml
             models-page.xml
             languages.xml
+            lang1.xml
+            lang2.xml
+            lang3.xml
+            lang4.xml
+            lang5.xml
+            lang6.xml
+            lang7.xml
+            lang8.xml
             after-download.xml
             main.xml
             recording.xml
