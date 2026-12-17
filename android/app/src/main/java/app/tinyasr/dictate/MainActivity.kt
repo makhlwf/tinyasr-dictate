@@ -11,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,7 +22,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.runtime.setValue
@@ -134,11 +137,23 @@ private fun Screen(
     // The model list lives here now: the getting-started list needs to know whether anything
     // is installed, and the Models section needs the same list to draw its rows.
     var models by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
+    var settings by remember { mutableStateOf(JSONObject()) }
     var reload by remember { mutableIntStateOf(0) }
     LaunchedEffect(reload) {
         models = withContext(Dispatchers.IO) { Engine.models() }
+        settings = withContext(Dispatchers.IO) { Engine.settings() }
     }
     val anyModelInstalled = models.any { it.optBoolean("installed") }
+    val currentLanguage = settings.optString("language", "")
+    val autoLanguage = settings.optBoolean("auto_language", false)
+    // One place that writes a setting and reads the settings back, so the screen always shows
+    // what the engine stored rather than what the tap assumed.
+    fun change(key: String, value: Any) {
+        scope.launch {
+            withContext(Dispatchers.IO) { Engine.setSetting(key, value) }
+            settings = withContext(Dispatchers.IO) { Engine.settings() }
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -240,6 +255,14 @@ private fun Screen(
             )
         }
 
+        Language(
+            models = models,
+            current = currentLanguage,
+            auto = autoLanguage,
+            onChoose = { id -> change("language", id) },
+            onAuto = { on -> change("auto_language", on) },
+        )
+
         Button(
             onClick = onStart,
             modifier = Modifier
@@ -274,7 +297,13 @@ private fun Screen(
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
-        Models(models = models, onInstalled = { reload++ }, onDownload = { id -> Engine.download(id) })
+        Models(
+            models = models,
+            current = currentLanguage,
+            onInstalled = { reload++ },
+            onUse = { id -> change("language", id) },
+            onDownload = { id -> Engine.download(id) },
+        )
 
         Text(
             text = Strings.t("Version %s", Engine.version()),
@@ -287,7 +316,9 @@ private fun Screen(
 @Composable
 private fun Models(
     models: List<JSONObject>,
+    current: String,
     onInstalled: () -> Unit,
+    onUse: (String) -> Unit,
     onDownload: suspend (String) -> JSONObject,
 ) {
     val scope = rememberCoroutineScope()
@@ -343,7 +374,26 @@ private fun Models(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.clearAndSetSemantics {},
             )
-            if (!installed) {
+            if (installed && id == current) {
+                Text(
+                    text = Strings.t("In use"),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.semantics {
+                        contentDescription = Strings.t("%s is the language in use", name)
+                    },
+                )
+            } else if (installed) {
+                // Picking a model is picking its language: one language is listened to at a
+                // time, so an installed row that is not the one in use offers to become it.
+                OutlinedButton(
+                    onClick = { onUse(id) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics {
+                            contentDescription = Strings.t("Use %s", name)
+                        },
+                ) { Text(Strings.t("Use this language")) }
+            } else {
                 OutlinedButton(
                     onClick = {
                         if (state is RowState.Downloading) return@OutlinedButton
@@ -379,6 +429,95 @@ private fun Models(
             }
         }
     }
+}
+
+/**
+ * The language to listen in, and whether to follow the language being spoken.
+ *
+ * The list is every language the catalogue carries, each named in its own language, and the
+ * rows are plain buttons rather than a dropdown: a dropdown on a phone is a popup that a
+ * screen reader has to find, while a list of buttons is one swipe per language and always in
+ * the same place.
+ */
+@Composable
+private fun Language(
+    models: List<JSONObject>,
+    current: String,
+    auto: Boolean,
+    onChoose: (String) -> Unit,
+    onAuto: (Boolean) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    val name = models.firstOrNull { it.optString("id") == current }?.optString("name").orEmpty()
+    Text(
+        text = Strings.t("Language"),
+        style = MaterialTheme.typography.titleSmall,
+        modifier = Modifier.semantics { heading() },
+    )
+    Text(
+        text = if (name.isEmpty()) {
+            Strings.t("Listening language: none chosen yet")
+        } else {
+            Strings.t("Listening language: %s", name)
+        },
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    )
+    OutlinedButton(
+        onClick = { open = !open },
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics {
+                contentDescription = if (open) {
+                    Strings.t("Hide the language list")
+                } else {
+                    Strings.t("Choose the language")
+                }
+            },
+    ) {
+        Text(if (open) Strings.t("Hide the language list") else Strings.t("Choose the language"))
+    }
+    if (open) {
+        models.forEach { model ->
+            val id = model.optString("id")
+            val label = model.optString("name", id)
+            val installed = model.optBoolean("installed")
+            val spoken = when {
+                id == current -> Strings.t("%s, in use", label)
+                installed -> Strings.t("%s, installed, not in use", label)
+                else -> Strings.t("%s, not installed yet", label)
+            }
+            TextButton(
+                onClick = {
+                    onChoose(id)
+                    open = false
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { contentDescription = spoken },
+            ) { Text(spoken) }
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = Strings.t("Follow the language being spoken"),
+            modifier = Modifier.padding(end = 12.dp),
+        )
+        Switch(
+            checked = auto,
+            onCheckedChange = onAuto,
+            modifier = Modifier.semantics {
+                contentDescription = Strings.t("Follow the language being spoken")
+            },
+        )
+    }
+    Text(
+        text = Strings.t(
+            "With this on, the app notices when the language changes and switches to that model at the end of a sentence. Both models have to be downloaded."
+        ),
+    )
 }
 
 /// "30 megabytes": the spoken form. The visible detail line keeps the exact MiB.
