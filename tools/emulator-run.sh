@@ -43,12 +43,30 @@ tap_words() {
 }
 
 # scroll_until <words> <prefix>: scroll down, dumping each step, until the words are on screen.
+#
+# The step is a quarter of a screen, not half. A dump only holds what is visible, so a heading one
+# line tall falls between two dumps when the page jumps half a screen at a time: "Behaviour" went
+# missing at font scale 2.0 exactly that way while the rows under it were found.
 scroll_until() {
   local wanted="$1" prefix="$2" i
-  for i in 1 2 3 4 5 6 7 8; do
-    swipe_down
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24; do
+    adb shell input swipe 160 480 160 330 200
     dump "$prefix$i"
     if grep -q "$wanted" "$prefix$i.xml" 2>/dev/null; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+# walk_page <prefix>: dump every step of the page, top to bottom, until the version line, which is
+# the last thing on it. Every control has to be in one of these dumps.
+walk_page() {
+  local prefix="$1" i
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24; do
+    adb shell input swipe 160 480 160 330 200
+    dump "$prefix$i"
+    if grep -q "Version " "$prefix$i.xml" 2>/dev/null; then
       return 0
     fi
   done
@@ -72,12 +90,9 @@ sleep 10
 echo "=== the main screen, at the font scale phones ship with"
 shot screen-top-1x.png
 dump window
-for i in 1 2 3 4 5 6; do
-  swipe_down
-  dump scroll$i
-done
+walk_page scroll || fail "the main screen never reached its last line"
 shot screen-bottom-1x.png
-python3 tools/check_android_ui.py window.xml scroll1.xml scroll2.xml scroll3.xml scroll4.xml scroll5.xml scroll6.xml --part=top \
+python3 tools/check_android_ui.py window.xml scroll*.xml --part=top \
   || fail "the main screen, all of it"
 
 echo "=== the language and model screen"
@@ -96,8 +111,7 @@ python3 tools/check_android_ui.py languages.xml --part=languages || fail "the la
 # The list holds every language and English is below the first screenful: the page is scrolled
 # until an English row is on it, and the tap uses the dump that has it.
 scroll_until "English," lang || fail "no English row in the language list"
-tap_words "English," lang1.xml lang2.xml lang3.xml lang4.xml lang5.xml lang6.xml lang7.xml lang8.xml \
-  || fail "English is not in the language list"
+tap_words "English," lang*.xml || fail "English is not in the language list"
 sleep 2
 dump models-page
 # The model rows are below the language section, so the page is scrolled to them. Every step
@@ -165,8 +179,7 @@ fi
 
 echo "=== the log screen has to show what the engine wrote"
 scroll_until "Show the log" log || fail "the log button never came on screen"
-tap_words "Show the log" log1.xml log2.xml log3.xml log4.xml log5.xml log6.xml log7.xml log8.xml \
-  || fail "the log button could not be tapped"
+tap_words "Show the log" log*.xml || fail "the log button could not be tapped"
 sleep 2
 dump log-after
 python3 tools/check_android_ui.py log-after.xml --part=log || fail "the log screen"
@@ -182,12 +195,9 @@ adb shell am start -n "$PACKAGE/.MainActivity"
 sleep 8
 shot screen-top-2x.png
 dump window-2x
-for i in 1 2 3 4 5 6; do
-  swipe_down
-  dump scroll2x$i
-done
+walk_page scroll2x || fail "the main screen at font scale 2.0 never reached its last line"
 shot screen-bottom-2x.png
-python3 tools/check_android_ui.py window-2x.xml scroll2x1.xml scroll2x2.xml scroll2x3.xml scroll2x4.xml scroll2x5.xml scroll2x6.xml --part=top \
+python3 tools/check_android_ui.py window-2x.xml scroll2x*.xml --part=top \
   || fail "the main screen at font scale 2.0"
 scroll_to_top
 dump top-2x

@@ -357,9 +357,6 @@ private fun Screen(
         Text(
             text = Strings.t("Version %s", Engine.version()),
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.semantics {
-                contentDescription = Strings.t("Version %s", Engine.version())
-            },
         )
     }
 }
