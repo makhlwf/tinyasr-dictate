@@ -128,6 +128,17 @@ private fun Screen(
 ) {
     val state by Engine.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    // The accessibility service is granted in the system settings and the user comes back, so
+    // this is asked again on every resume rather than once at start.
+    val typingOn = rememberTypingIntoOtherApps()
+    // The model list lives here now: the getting-started list needs to know whether anything
+    // is installed, and the Models section needs the same list to draw its rows.
+    var models by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
+    var reload by remember { mutableIntStateOf(0) }
+    LaunchedEffect(reload) {
+        models = withContext(Dispatchers.IO) { Engine.models() }
+    }
+    val anyModelInstalled = models.any { it.optBoolean("installed") }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -185,15 +196,68 @@ private fun Screen(
                 .semantics { contentDescription = Strings.t("Stop the background dictation") },
         ) { Text(Strings.t("Stop background dictation")) }
 
-        OutlinedButton(
-            onClick = onAccessibility,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics {
-                    contentDescription =
-                        Strings.t("Open Accessibility settings so the words can be typed into other apps")
-                },
-        ) { Text(Strings.t("Allow typing into other apps")) }
+        // Getting started: two steps, each one a state the app can see for itself, so the list
+        // finishes when the app is ready rather than when the user says it is.
+        if (!typingOn || !anyModelInstalled) {
+            Text(
+                text = Strings.t("Getting started"),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(
+                text = Strings.t(
+                    "Two steps and the app is ready. This list goes away when both are done."
+                ),
+            )
+            Text(
+                text = Strings.t(
+                    "%s: %s",
+                    Strings.t("Allow typing into other apps"),
+                    if (typingOn) Strings.t("done") else Strings.t("not done yet"),
+                ),
+            )
+            Text(
+                text = Strings.t(
+                    "%s: %s",
+                    Strings.t("Download a language model"),
+                    if (anyModelInstalled) Strings.t("done") else Strings.t("not done yet"),
+                ),
+            )
+        }
+
+        Text(
+            text = Strings.t("Typing into other apps"),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            text = Strings.t(
+                "Android only lets an app put text into another app's text field through an accessibility service. tinyasr-dictate uses it to type what you dictated, and for nothing else: it does not read the screen, and it does not send anything anywhere. Without it the words go to the clipboard instead."
+            ),
+        )
+        Text(
+            text = if (typingOn) {
+                Strings.t("Typing into other apps is on.")
+            } else {
+                Strings.t("Typing into other apps is off, so the words go to the clipboard.")
+            },
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        if (!typingOn) {
+            OutlinedButton(
+                onClick = onAccessibility,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics {
+                        contentDescription = Strings.t("Open the accessibility settings")
+                    },
+            ) { Text(Strings.t("Open the accessibility settings")) }
+            Text(
+                text = Strings.t(
+                    "In that list, find tinyasr-dictate and turn it on, then come back to this screen."
+                ),
+            )
+        }
 
         Text(
             text = Strings.t("What it hears, as you speak"),
@@ -215,7 +279,7 @@ private fun Screen(
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.semantics { heading() },
         )
-        Models(onDownload = { id -> Engine.download(id) })
+        Models(models = models, onInstalled = { reload++ }, onDownload = { id -> Engine.download(id) })
 
         Text(
             text = Strings.t("Version %s", Engine.version()),
@@ -226,15 +290,14 @@ private fun Screen(
 }
 
 @Composable
-private fun Models(onDownload: suspend (String) -> JSONObject) {
+private fun Models(
+    models: List<JSONObject>,
+    onInstalled: () -> Unit,
+    onDownload: suspend (String) -> JSONObject,
+) {
     val scope = rememberCoroutineScope()
-    var models by remember { mutableStateOf<List<JSONObject>>(emptyList()) }
     val states = remember { mutableStateMapOf<String, RowState>() }
-    var reload by remember { mutableIntStateOf(0) }
     val progress by Engine.progress.collectAsStateWithLifecycle()
-    LaunchedEffect(reload) {
-        models = withContext(Dispatchers.IO) { Engine.models() }
-    }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         models.forEach { model ->
             val id = model.optString("id")
@@ -294,16 +357,29 @@ private fun Models(onDownload: suspend (String) -> JSONObject) {
                             val reply = onDownload(id)
                             if (reply.optBoolean("ok")) {
                                 states.remove(id)
-                                reload++
+                                onInstalled()
                             } else {
                                 states[id] =
                                     RowState.Failed(reply.optString("error", "unknown error"))
                             }
                         }
                     },
+                    // While the download runs the button says so and cannot be pressed again:
+                    // a live Download button under a row that says it is downloading was one of
+                    // the things that made the app look stuck. When it finishes the row becomes
+                    // installed and this button is not drawn at all.
+                    enabled = state !is RowState.Downloading,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(Strings.t("Download"))
+                    Text(
+                        when {
+                            state is RowState.Downloading -> percent?.let {
+                                Strings.t("Downloading, %s percent", it.toString())
+                            } ?: Strings.t("Downloading")
+                            state is RowState.Failed -> Strings.t("Try again")
+                            else -> Strings.t("Download")
+                        }
+                    )
                 }
             }
         }
