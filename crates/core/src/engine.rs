@@ -101,7 +101,7 @@ fn run(
         match command {
             Cmd::Shutdown => break,
             Cmd::Start | Cmd::Toggle => match dictate(&store, &cfg, &platform, &cmds, &events) {
-                Ok(Some(text)) => deliver(text, &cfg, &platform, &events),
+                Ok(Some((text, samples))) => deliver(text, samples, &cfg, &platform, &events),
                 Ok(None) => break,
                 Err(message) => {
                     platform.tone(Tone::Error);
@@ -129,7 +129,7 @@ fn dictate(
     platform: &Arc<dyn Platform>,
     cmds: &Receiver<Cmd>,
     events: &Sender<Ev>,
-) -> Result<Option<String>, String> {
+) -> Result<Option<(String, usize)>, String> {
     let config = settings(cfg);
     let model_id = model_for(&config.language).to_string();
 
@@ -217,6 +217,11 @@ fn dictate(
     let mut current_model = model_id;
     let mut language = config.language.clone();
     let mut sentence: Vec<f32> = Vec::new();
+    // What the microphone actually handed over, so a session that heard nothing can say
+    // whether it was silent or never arrived at all. Those are different problems.
+    let mut blocks = 0usize;
+    let mut samples = 0usize;
+    let mut peak = 0f32;
 
     // One session at a time: a session belongs to one model, and Arabic and English live in
     // different ones. A switch drops this session and starts the other model at a sentence
@@ -245,6 +250,14 @@ fn dictate(
                 }
             }
             while let Ok(block) = audio_rx.try_recv() {
+                blocks += 1;
+                samples += block.len();
+                for sample in &block {
+                    let level = sample.abs();
+                    if level > peak {
+                        peak = level;
+                    }
+                }
                 if lid.is_some() {
                     sentence.extend_from_slice(&block);
                 }
@@ -300,6 +313,14 @@ fn dictate(
 
         // Stopping: everything still in the queue belongs to this session.
         while let Ok(block) = audio_rx.try_recv() {
+            blocks += 1;
+            samples += block.len();
+            for sample in &block {
+                let level = sample.abs();
+                if level > peak {
+                    peak = level;
+                }
+            }
             collect(&mut words, session.push(&block));
         }
         let _ = events.send(Ev::Status("Finishing…".to_string()));
@@ -309,6 +330,15 @@ fn dictate(
 
     drop(capture);
 
+    // One line per session, in the log the user can open on the phone: it says whether the
+    // microphone delivered anything, how loud it was, and what came out. Without it a session
+    // that heard nothing leaves no trace at all.
+    config::log(&format!(
+        "session: {blocks} blocks, {samples} samples ({:.1} s), peak {peak:.3}, {} words",
+        samples as f32 / crate::audio::SAMPLE_RATE as f32,
+        words.len()
+    ));
+
     let final_text = join_words(&words);
     if final_text != last_live {
         let _ = events.send(Ev::Live(final_text));
@@ -317,7 +347,7 @@ fn dictate(
         platform.tone(Tone::Stop);
     }
     let _ = events.send(Ev::Listening(false));
-    Ok(Some(join_words(&words)))
+    Ok(Some((join_words(&words), samples)))
 }
 
 /// A language the identifier is sure enough about to change model for.
@@ -439,15 +469,20 @@ pub fn join_words(words: &[Word]) -> String {
 
 fn deliver(
     text: String,
+    samples: usize,
     cfg: &Arc<Mutex<Config>>,
     platform: &Arc<dyn Platform>,
     events: &Sender<Ev>,
 ) {
     let config = settings(cfg);
     if text.trim().is_empty() {
-        let _ = events.send(Ev::Status(
-            t("Nothing was heard. Press the hotkey and speak."),
-        ));
+        // Silence and a dead microphone look the same in the transcript and are nothing like
+        // each other to fix, so they do not get the same sentence.
+        let _ = events.send(Ev::Status(if samples == 0 {
+            t("The microphone gave no audio. Check that no other app is using it, then start again.")
+        } else {
+            t("Nothing was heard. Press the hotkey and speak.")
+        }));
         return;
     }
 

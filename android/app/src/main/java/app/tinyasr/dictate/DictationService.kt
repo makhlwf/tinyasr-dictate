@@ -51,9 +51,22 @@ class DictationService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
+        // Starting the service again is how the app retries. The first attempt can find the
+        // microphone permission still missing, and the user grants it afterwards; without this
+        // the service kept running with no recorder at all, and every session after that heard
+        // nothing while the screen said the microphone was fine.
+        startRecording()
         return START_STICKY
     }
 
+    /**
+     * Open the microphone and keep handing what it hears to the engine.
+     *
+     * The configurations are tried in order and every failure is written to the engine's log,
+     * because a recorder that quietly reads nothing is the worst kind: the app looks like it is
+     * listening, the user speaks, and nothing is transcribed. VOICE_RECOGNITION with float
+     * samples is what most phones take; the others are here for the phones that do not.
+     */
     private fun startRecording() {
         if (recording != null) return
         // Lint is right to ask for this: without the permission the microphone throws, and a
@@ -61,42 +74,93 @@ class DictationService : Service() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
         ) {
-            notify("Microphone permission is off. Open the app and allow it, then start again.")
+            failed("Microphone permission is off. Open the app and allow it, then start again.")
             return
         }
         recording = scope.launch {
-            val rate = RATE
-            val minimum = AudioRecord.getMinBufferSize(
-                rate,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_FLOAT,
-            )
-            val bufferSize = maxOf(minimum, rate * 4)
-            val recorder = try {
-                AudioRecord(
-                    MediaRecorder.AudioSource.VOICE_RECOGNITION,
-                    rate,
-                    AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_FLOAT,
-                    bufferSize,
-                )
-            } catch (error: SecurityException) {
-                notify("The microphone could not be opened: ${error.message}")
-                return@launch
-            }
+            val opened = openRecorder() ?: return@launch
+            val (recorder, encoding) = opened
             record = recorder
-            if (recorder.state != AudioRecord.STATE_INITIALIZED) {
-                notify("The microphone could not be opened")
-                return@launch
-            }
+            Engine.clearError()
             recorder.startRecording()
-            val block = FloatArray(rate / 10) // 100 ms, the same block the engine expects
+            val block = FloatArray(RATE / 10) // 100 ms, the same block the engine expects
+            val shorts = ShortArray(RATE / 10)
+            var first = true
             while (true) {
-                val read = recorder.read(block, 0, block.size, AudioRecord.READ_BLOCKING)
-                if (read <= 0) continue
-                Engine.pushAudio(if (read == block.size) block else block.copyOf(read), rate)
+                val read = if (encoding == AudioFormat.ENCODING_PCM_FLOAT) {
+                    recorder.read(block, 0, block.size, AudioRecord.READ_BLOCKING)
+                } else {
+                    recorder.read(shorts, 0, shorts.size, AudioRecord.READ_BLOCKING)
+                }
+                if (read < 0) {
+                    // -3 is a call that went wrong, -6 is a recorder that died: either way no
+                    // more samples will arrive, so this says so instead of spinning on a read
+                    // that keeps failing and leaving the engine to report silence.
+                    failed("The microphone stopped: error $read. Start dictation again.")
+                    break
+                }
+                if (read == 0) continue
+                if (first) {
+                    Engine.note("microphone: first block of $read samples")
+                    first = false
+                }
+                Engine.pushAudio(
+                    if (encoding == AudioFormat.ENCODING_PCM_FLOAT) {
+                        if (read == block.size) block else block.copyOf(read)
+                    } else {
+                        FloatArray(read) { shorts[it] / 32768f }
+                    },
+                    RATE,
+                )
             }
         }
+    }
+
+    /** A recorder that is actually initialized, or null after logging why none could be opened. */
+    private fun openRecorder(): Pair<AudioRecord, Int>? {
+        val attempts = listOf(
+            MediaRecorder.AudioSource.VOICE_RECOGNITION to AudioFormat.ENCODING_PCM_FLOAT,
+            MediaRecorder.AudioSource.MIC to AudioFormat.ENCODING_PCM_FLOAT,
+            MediaRecorder.AudioSource.VOICE_RECOGNITION to AudioFormat.ENCODING_PCM_16BIT,
+            MediaRecorder.AudioSource.MIC to AudioFormat.ENCODING_PCM_16BIT,
+        )
+        for ((source, encoding) in attempts) {
+            val name = (if (source == MediaRecorder.AudioSource.MIC) "MIC" else "VOICE_RECOGNITION") +
+                (if (encoding == AudioFormat.ENCODING_PCM_FLOAT) " float" else " 16-bit")
+            val minimum = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, encoding)
+            if (minimum <= 0) {
+                Engine.note("microphone: $name refused, buffer size $minimum")
+                continue
+            }
+            val recorder = try {
+                AudioRecord(
+                    source,
+                    RATE,
+                    AudioFormat.CHANNEL_IN_MONO,
+                    encoding,
+                    maxOf(minimum, RATE * 4),
+                )
+            } catch (error: Exception) {
+                Engine.note("microphone: $name could not be made: ${error.message}")
+                continue
+            }
+            if (recorder.state != AudioRecord.STATE_INITIALIZED) {
+                Engine.note("microphone: $name came back uninitialized")
+                recorder.release()
+                continue
+            }
+            Engine.note("microphone: recording with $name at $RATE Hz")
+            return recorder to encoding
+        }
+        failed("The microphone could not be opened at all. Check that no other app is using it.")
+        return null
+    }
+
+    /** Something bad enough that dictation cannot work: into the log, the screen, and a notification. */
+    private fun failed(text: String) {
+        Engine.note("microphone: $text")
+        Engine.fail(text)
+        notify(text)
     }
 
     private fun clipboard(text: String) {

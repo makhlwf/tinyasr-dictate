@@ -155,6 +155,27 @@ object Engine {
         Native.nativePushAudio(samples, rate)
     }
 
+    /** One line in the engine's log, for something the phone's own side saw. */
+    fun note(text: String) {
+        Native.nativeNote(text)
+    }
+
+    /**
+     * A failure the phone's side has to show, not just log: a microphone that never opened
+     * looks exactly like a quiet room from the engine's side, so the reason has to come from
+     * here or the user is told nothing useful.
+     */
+    fun fail(text: String) {
+        note(text)
+        _state.value = _state.value.copy(error = text)
+    }
+
+    fun clearError() {
+        if (_state.value.error != null) {
+            _state.value = _state.value.copy(error = null)
+        }
+    }
+
     fun setForegroundOurs(ours: Boolean) {
         Native.nativeSetForegroundOurs(ours)
     }

@@ -553,6 +553,22 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeLog<'caller>(
     respond(unowned, json!({ "ok": true, "lines": config::log_tail(wanted) }))
 }
 
+/// One line in the engine's log, written by the phone's own side.
+///
+/// The microphone, the clipboard and the accessibility service live in Kotlin, and a failure
+/// there used to leave no trace anywhere the user could reach. This puts it in the same log the
+/// app can show on the screen.
+#[no_mangle]
+pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeNote<'caller>(
+    unowned: EnvUnowned<'caller>,
+    _class: JClass<'caller>,
+    text: JString<'caller>,
+) -> JString<'caller> {
+    let message = text.to_string();
+    config::log(&message);
+    respond(unowned, json!({ "ok": true }))
+}
+
 /// The version the app shows, so a bug report says which build it came from.
 #[no_mangle]
 pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeVersion<'caller>(
