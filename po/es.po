@@ -297,9 +297,6 @@ msgstr "Parar el dictado en segundo plano"
 msgid "Stop background dictation"
 msgstr "Parar el dictado en segundo plano"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Abrir los ajustes de accesibilidad para que las palabras se escriban en otras aplicaciones"
-
 msgid "Allow typing into other apps"
 msgstr "Permitir escribir en otras aplicaciones"
 

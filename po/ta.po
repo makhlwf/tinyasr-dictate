@@ -297,9 +297,6 @@ msgstr "பின்னணிக் கட்டளை எழுத்தை ந
 msgid "Stop background dictation"
 msgstr "பின்னணிக் கட்டளை எழுத்தை நிறுத்து"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "அணுகல்தன்மை அமைப்புகளைத் திற, சொற்கள் பிற செயலிகளில் தட்டச்சாகும்"
-
 msgid "Allow typing into other apps"
 msgstr "பிற செயலிகளில் தட்டச்சு செய்ய அனுமதி"
 

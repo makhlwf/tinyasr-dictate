@@ -297,9 +297,6 @@ msgstr "Háttérbeli diktálás leállítása"
 msgid "Stop background dictation"
 msgstr "Háttérbeli diktálás leállítása"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Nyisd meg az akadálymentesítési beállításokat, hogy a szavak más alkalmazásokba íródjanak"
-
 msgid "Allow typing into other apps"
 msgstr "Írás engedélyezése más alkalmazásokba"
 

@@ -297,9 +297,6 @@ msgstr "Ndalo diktimin në sfond"
 msgid "Stop background dictation"
 msgstr "Ndalo diktimin në sfond"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Hap cilësimet e aksesueshmërisë që fjalët të shkruhen në aplikacione të tjera"
-
 msgid "Allow typing into other apps"
 msgstr "Lejo shkrimin në aplikacione të tjera"
 

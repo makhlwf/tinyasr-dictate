@@ -297,9 +297,6 @@ msgstr "أوقف الإملاء في الخلفية"
 msgid "Stop background dictation"
 msgstr "أوقف الإملاء في الخلفية"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "افتح إعدادات إمكانية الوصول لتُكتب الكلمات في التطبيقات الأخرى"
-
 msgid "Allow typing into other apps"
 msgstr "اسمح بالكتابة في التطبيقات الأخرى"
 

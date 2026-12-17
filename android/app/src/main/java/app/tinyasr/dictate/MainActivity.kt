@@ -182,20 +182,6 @@ private fun Screen(
             Text(if (state.listening) Strings.t("Stop listening") else Strings.t("Start listening"))
         }
 
-        Button(
-            onClick = onStart,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics { contentDescription = Strings.t("Keep dictation running in the background") },
-        ) { Text(Strings.t("Dictate in the background")) }
-
-        OutlinedButton(
-            onClick = onStop,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics { contentDescription = Strings.t("Stop the background dictation") },
-        ) { Text(Strings.t("Stop background dictation")) }
-
         // Getting started: two steps, each one a state the app can see for itself, so the list
         // finishes when the app is ready rather than when the user says it is.
         if (!typingOn || !anyModelInstalled) {
@@ -203,11 +189,6 @@ private fun Screen(
                 text = Strings.t("Getting started"),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                text = Strings.t(
-                    "Two steps and the app is ready. This list goes away when both are done."
-                ),
             )
             Text(
                 text = Strings.t(
@@ -231,17 +212,17 @@ private fun Screen(
             modifier = Modifier.semantics { heading() },
         )
         Text(
-            text = Strings.t(
-                "Android only lets an app put text into another app's text field through an accessibility service. tinyasr-dictate uses it to type what you dictated, and for nothing else: it does not read the screen, and it does not send anything anywhere. Without it the words go to the clipboard instead."
-            ),
-        )
-        Text(
             text = if (typingOn) {
                 Strings.t("Typing into other apps is on.")
             } else {
                 Strings.t("Typing into other apps is off, so the words go to the clipboard.")
             },
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        Text(
+            text = Strings.t(
+                "Android only lets an app put text into another app's text field through an accessibility service. This one types what you dictated and nothing else: it does not read the screen and it sends nothing anywhere."
+            ),
         )
         if (!typingOn) {
             OutlinedButton(
@@ -258,6 +239,20 @@ private fun Screen(
                 ),
             )
         }
+
+        Button(
+            onClick = onStart,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = Strings.t("Keep dictation running in the background") },
+        ) { Text(Strings.t("Dictate in the background")) }
+
+        OutlinedButton(
+            onClick = onStop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = Strings.t("Stop the background dictation") },
+        ) { Text(Strings.t("Stop background dictation")) }
 
         Text(
             text = Strings.t("What it hears, as you speak"),

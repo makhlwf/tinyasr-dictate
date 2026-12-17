@@ -297,9 +297,6 @@ msgstr "Sustabdyti diktavimą fone"
 msgid "Stop background dictation"
 msgstr "Sustabdyti diktavimą fone"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Atidaryti pritaikymo neįgaliesiems nustatymus, kad žodžius būtų galima įvesti kitose programose"
-
 msgid "Allow typing into other apps"
 msgstr "Leisti įvesti kitose programose"
 

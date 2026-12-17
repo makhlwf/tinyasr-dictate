@@ -297,9 +297,6 @@ msgstr "Stöðva talritun í bakgrunni"
 msgid "Stop background dictation"
 msgstr "Stöðva talritun í bakgrunni"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Opna aðgengisstillingar svo hægt sé að skrifa orðin í önnur forrit"
-
 msgid "Allow typing into other apps"
 msgstr "Leyfa skrif í önnur forrit"
 

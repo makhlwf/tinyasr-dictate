@@ -297,9 +297,6 @@ msgstr "دیکتەیشنی پاشبنەم بوەستێنە"
 msgid "Stop background dictation"
 msgstr "دیکتەیشنی پاشبنەم بوەستێنە"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "ڕێکخستنەکانی دەستگەیشتن بکەرەوە بۆ ئەوەی وشەکان بنووسرێن لە ئەپی تر"
-
 msgid "Allow typing into other apps"
 msgstr "ڕێگە بدە بە نووسین لە ئەپی تر"
 

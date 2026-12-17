@@ -297,9 +297,6 @@ msgstr "Зупинити диктування у фоні"
 msgid "Stop background dictation"
 msgstr "Зупинити диктування у фоні"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Відкрити налаштування доступності, щоб слова вводилися в інших застосунках"
-
 msgid "Allow typing into other apps"
 msgstr "Дозволити введення в інших застосунках"
 

@@ -297,9 +297,6 @@ msgstr "Фондағы диктантты тоқтату"
 msgid "Stop background dictation"
 msgstr "Фондағы диктантты тоқтату"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Сөздерді басқа қолданбаларға енгізу үшін қолжетімділік параметрлерін аш"
-
 msgid "Allow typing into other apps"
 msgstr "Басқа қолданбаларға енгізуге рұқсат ет"
 

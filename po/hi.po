@@ -297,9 +297,6 @@ msgstr "पृष्ठभूमि का श्रुतलेख रोके
 msgid "Stop background dictation"
 msgstr "पृष्ठभूमि का श्रुतलेख रोकें"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "अन्य ऐप्स में शब्द लिखे जा सकें इसलिए एक्सेसिबिलिटी सेटिंग खोलें"
-
 msgid "Allow typing into other apps"
 msgstr "अन्य ऐप्स में लिखने की अनुमति दें"
 

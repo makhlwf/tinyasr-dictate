@@ -297,9 +297,6 @@ msgstr "បញ្ឈប់ការសរសេរតាមសំឡេងក្
 msgid "Stop background dictation"
 msgstr "បញ្ឈប់ការសរសេរតាមសំឡេងក្នុងផ្ទៃខាងក្រោយ"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "បើកការកំណត់ភាពអាចចូលដំណើរការ ដើម្បីឱ្យពាក្យអាចវាយទៅក្នុងកម្មវិធីផ្សេង"
-
 msgid "Allow typing into other apps"
 msgstr "អនុញ្ញាតឱ្យវាយទៅក្នុងកម្មវិធីផ្សេង"
 

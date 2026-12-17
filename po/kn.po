@@ -297,9 +297,6 @@ msgstr "ಹಿನ್ನೆಲೆ ಡಿಕ್ಟೇಶನ್ ನಿಲ್ಲಿ�
 msgid "Stop background dictation"
 msgstr "ಹಿನ್ನೆಲೆ ಡಿಕ್ಟೇಶನ್ ನಿಲ್ಲಿಸಿ"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "ಪ್ರವೇಶಿಸುವಿಕೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ, ಪದಗಳು ಬೇರೆ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಟೈಪ್ ಆಗುತ್ತವೆ"
-
 msgid "Allow typing into other apps"
 msgstr "ಬೇರೆ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಟೈಪ್ ಮಾಡಲು ಅನುಮತಿಸಿ"
 

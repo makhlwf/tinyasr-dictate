@@ -297,9 +297,6 @@ msgstr "Hentikan dikte latar belakang"
 msgid "Stop background dictation"
 msgstr "Hentikan dikte latar belakang"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Buka pengaturan aksesibilitas agar kata-kata dapat diketik ke aplikasi lain"
-
 msgid "Allow typing into other apps"
 msgstr "Izinkan mengetik ke aplikasi lain"
 

@@ -297,9 +297,6 @@ msgstr "Арын дэвсгэрийн диктовкийг зогсоох"
 msgid "Stop background dictation"
 msgstr "Арын дэвсгэрийн диктовкийг зогсоох"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Хүртээмжийн тохиргоог нээх, ингэснээр үгс бусад апп-д бичигдэнэ"
-
 msgid "Allow typing into other apps"
 msgstr "Бусад апп-д бичихийг зөвшөөрөх"
 

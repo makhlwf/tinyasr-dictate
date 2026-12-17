@@ -297,9 +297,6 @@ msgstr "Dừng đọc chính tả ở chế độ nền"
 msgid "Stop background dictation"
 msgstr "Dừng đọc chính tả ở chế độ nền"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Mở cài đặt trợ năng để các từ được nhập vào ứng dụng khác"
-
 msgid "Allow typing into other apps"
 msgstr "Cho phép nhập vào ứng dụng khác"
 

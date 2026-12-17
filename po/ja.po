@@ -297,9 +297,6 @@ msgstr "バックグラウンドのディクテーションを停止"
 msgid "Stop background dictation"
 msgstr "バックグラウンドのディクテーションを停止"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "他のアプリに文字を入力できるよう、アクセシビリティ設定を開く"
-
 msgid "Allow typing into other apps"
 msgstr "他のアプリへの入力を許可する"
 

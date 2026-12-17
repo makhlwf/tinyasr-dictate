@@ -297,9 +297,6 @@ msgstr "පසුබිම් අකුරු කිරීම නවත්වන
 msgid "Stop background dictation"
 msgstr "පසුබිම් අකුරු කිරීම නවත්වන්න"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "ප්‍රවේශ්‍යතා සැකසීම් විවෘත කරන්න, වචන වෙනත් යෙදුම්වල යතුරු ලියැවේ"
-
 msgid "Allow typing into other apps"
 msgstr "වෙනත් යෙදුම්වල යතුරු ලිවීමට ඉඩ දෙන්න"
 
