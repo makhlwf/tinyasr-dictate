@@ -38,6 +38,7 @@ REQUIRED_TOP = [
     "Behaviour",
     "Add paragraphs and line breaks",
     "Play a tone when listening starts and stops",
+    "Background dictation",
     "Help",
     "Log",
     "Show the log",
@@ -142,6 +143,19 @@ def main(paths, part: str = "all", settled: bool = False) -> int:
               f"{len(focusable)} focusable")
         for line in leaves:
             print(f"  {line}")
+
+        # Two controls with the same words are two stops nobody can tell apart: eight buttons all
+        # called "Download", or two links both called "Learn more". TalkBack offers no way to know
+        # which one is which, so the name has to say what it belongs to.
+        clickable_words = [" ".join(words_of(n, children)).lower()
+                           for n in nodes if n.get("clickable") == "true"]
+        clickable_words = [words for words in clickable_words if words]
+        repeated = sorted({words for words in clickable_words if clickable_words.count(words) > 1})
+        if repeated:
+            print(f"\n{len(repeated)} control name(s) used more than once in {path}:")
+            for words in repeated:
+                print(f"  {words}")
+            failures.append(f"{len(repeated)} duplicated control name(s) in {path}")
 
         silent = [n for n in nodes
                   if (n.get("clickable") == "true" or n.get("focusable") == "true")

@@ -265,7 +265,7 @@ private fun Screen(
                 Strings.t(
                     "Listening language: %s",
                     models.firstOrNull { it.optString("id") == currentLanguage }
-                        ?.optString("name")
+                        ?.let { modelName(it) }
                         ?: currentLanguage,
                 )
             },
@@ -310,6 +310,7 @@ private fun Screen(
             ) { Text(Strings.t("Open the accessibility settings")) }
         }
         Explained(
+            topic = Strings.t("typing into other apps"),
             more = Strings.t(
                 "Android only lets an app put text into another app's text field through an accessibility service. This one types what you dictated and nothing else: it does not read the screen and it sends nothing anywhere. In the accessibility list, find tinyasr-dictate and turn it on, then come back to this screen."
             ),
@@ -327,13 +328,35 @@ private fun Screen(
             onChange = { change("sounds", it) },
         )
 
-        Section(Strings.t("Help"))
-        LogSection(scope = scope)
+        Section(Strings.t("Background dictation"))
+        Text(
+            text = Strings.t("Keeps the microphone open when you switch apps or lock the screen."),
+        )
+        OutlinedButton(
+            onClick = onStart,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics {
+                    contentDescription = Strings.t("Keep dictation running in the background")
+                },
+        ) { Text(Strings.t("Dictate in the background")) }
+        TextButton(
+            onClick = onStop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics {
+                    contentDescription = Strings.t("Stop the background dictation")
+                },
+        ) { Text(Strings.t("Stop background dictation")) }
         Explained(
+            topic = Strings.t("dictating in the background"),
             more = Strings.t(
                 "Keep dictation running in the background, so the microphone stays open when you switch to another app or lock the screen. The notification says it is running, and stopping it closes the microphone."
             ),
         )
+
+        Section(Strings.t("Help"))
+        LogSection(scope = scope)
         // Stacked rather than side by side: at a large font scale two buttons in a row clip
         // each other's words, and clipped words are words a screen reader user cannot act on.
         TextButton(
@@ -392,12 +415,19 @@ private fun Step(label: String, done: Boolean) {
  * one extra stop opens the rest.
  */
 @Composable
-private fun Explained(more: String) {
+private fun Explained(topic: String, more: String) {
     var open by remember { mutableStateOf(false) }
+    // The topic is in the name, not just in the visible words: two links both called "Learn more"
+    // are two stops a screen reader user cannot tell apart, the same defect as eight buttons all
+    // called "Download".
     TextButton(
         onClick = { open = !open },
         modifier = Modifier.semantics {
-            contentDescription = if (open) Strings.t("Show less") else Strings.t("Learn more")
+            contentDescription = if (open) {
+                Strings.t("Show less about %s", topic)
+            } else {
+                Strings.t("Learn more about %s", topic)
+            }
         },
     ) { Text(if (open) Strings.t("Show less") else Strings.t("Learn more")) }
     if (open) {
@@ -464,7 +494,7 @@ private fun Models(
         models.forEach { model ->
             val id = model.optString("id")
             // The language names come from the same catalogue the desktop list uses.
-            val name = model.optString("name", id)
+            val name = modelName(model)
             val installed = model.optBoolean("installed")
             val size = model.optInt("sizeMib")
             val state = states[id]
@@ -713,7 +743,7 @@ private fun Language(
     if (open) {
         models.forEach { model ->
             val id = model.optString("id")
-            val label = model.optString("name", id)
+            val label = modelName(model)
             val installed = model.optBoolean("installed")
             val spoken = when {
                 id == current -> Strings.t("%s, in use", label)
@@ -750,10 +780,39 @@ private fun Language(
         )
     }
     Explained(
+        topic = Strings.t("following the spoken language"),
         more = Strings.t(
             "With this on, the app notices when the language changes and switches to that model at the end of a sentence. Both models have to be downloaded."
         ),
     )
+}
+
+/**
+ * The language's own name, or its English name when this phone cannot draw it.
+ *
+ * The emulator has no Ethiopic glyphs, so the Amharic name came out as empty boxes. A screen
+ * reader still says it, but anyone looking at the screen sees a broken row, so a name the fonts
+ * cannot draw is replaced by the English name the engine sends beside it.
+ */
+private fun modelName(model: JSONObject): String {
+    val endonym = model.optString("name")
+    val english = model.optString("english", endonym)
+    return if (endonym.isEmpty() || hasGlyphs(endonym)) endonym else english
+}
+
+/** Whether the system fonts can draw every character of this text. */
+private fun hasGlyphs(text: String): Boolean {
+    // The isolate characters around a name are formatting, not glyphs, and asking the font about
+    // them would answer no on every device.
+    val plain = text.replace("\u2068", "").replace("\u2069", "")
+    val paint = android.graphics.Paint()
+    var index = 0
+    while (index < plain.length) {
+        val code = plain.codePointAt(index)
+        if (!paint.hasGlyph(String(Character.toChars(code)))) return false
+        index += Character.charCount(code)
+    }
+    return true
 }
 
 /// "30 megabytes": the spoken form. The visible detail line keeps the exact MiB.

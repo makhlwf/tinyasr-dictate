@@ -86,6 +86,27 @@ pub fn display_name(model: &str) -> String {
         .join(", ")
 }
 
+/// The same list of languages as [display_name], but in English.
+///
+/// A phone whose fonts have no glyphs for a script draws the endonym as empty boxes. That hurts
+/// nobody listening, but it looks broken, so the app shows this instead when it cannot draw the
+/// name the language calls itself.
+pub fn english_name(model: &str) -> String {
+    let mut seen: Vec<&str> = Vec::new();
+    for language in languages_of(model) {
+        if !seen.contains(&language.name) {
+            seen.push(language.name);
+        }
+    }
+    if seen.is_empty() {
+        return model.to_string();
+    }
+    seen.iter()
+        .map(|name| isolate(name))
+        .collect::<Vec<String>>()
+        .join(", ")
+}
+
 /// The isolate characters that keep a name from reordering the sentence it sits in.
 ///
 /// FIRST STRONG ISOLATE … POP DIRECTIONAL ISOLATE. Without them "العربية, 30 megabytes, not

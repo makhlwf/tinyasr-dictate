@@ -210,6 +210,13 @@ python3 tools/check_android_ui.py models-2x.xml dl2x*.xml --part=models \
   || fail "the language and model screen at font scale 2.0"
 adb shell settings put system font_scale 1.0
 
+echo "=== every switch label stops before its switch, at both font scales"
+# The geometry, not just the words: at font scale 1.0 "Type the text into the focused field" ran
+# under the switch and was cut off, which the tree's words could not show and the screenshots did.
+python3 tools/check_switch_rows.py window.xml scroll*.xml scroll2x*.xml window-2x.xml \
+  models-page.xml models-2x.xml languages.xml \
+  || fail "a switch sits on top of its label"
+
 if [ ${#FAILED[@]} -gt 0 ]; then
   echo
   echo "=== what failed"
