@@ -5,6 +5,9 @@
 //! wxWidgets, Win32 or any other window system: the pieces it cannot own by itself (a
 //! microphone, the keyboard, the clipboard, a tone) are traits in [`platform`], and each
 //! front-end implements them.
+//!
+//! This crate is also where the CI caches get their workout: it depends on the engine, the audio
+//! decoders and the HTTP client, so a change here rebuilds every one of them.
 
 pub mod audio;
 pub mod audiofile;
