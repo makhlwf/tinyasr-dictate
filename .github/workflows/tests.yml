@@ -530,6 +530,11 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      # The workflow sets RUSTC_WRAPPER=sccache for every job, so the compiler wrapper has to
+      # exist here too, and both builds below get the reuse the other jobs get.
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
         with:
@@ -564,6 +569,11 @@ jobs:
 
           shipped = read("shipped-profile.txt")
           lifted = read("opt-level-3.txt")
+          for name, found in (("shipped profile", shipped), ("opt-level 3", lifted)):
+              if "decode_median_ms" not in found or "resample_median_ms" not in found:
+                  print(f"the {name} run printed no timing; its output was:")
+                  print(open("shipped-profile.txt" if found is shipped else "opt-level-3.txt").read())
+                  raise SystemExit(1)
           for key, what in (
               ("decode", "decode 30 s stereo 44.1 kHz wav"),
               ("resample", "resample 30 s stereo 48 kHz to 16 kHz mono"),
