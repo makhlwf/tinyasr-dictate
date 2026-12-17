@@ -1,0 +1,126 @@
+name: release sizes
+
+# What the shipped files weigh, measured on the real release build of each platform, without
+# signing or publishing anything. Run it on a branch before and after a change to a release
+# profile and the numbers are comparable: same runner image, same toolchain, same steps.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-size-windows
+
+      - name: Install gettext, which compiles the translation catalogs
+        run: |
+          choco install gettext --no-progress -y
+          "C:\Program Files\gettext-utils\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/release/wxWidgets
+            target/release/wxwidgets_cmake_build
+            target/release/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Package the way the release does
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item target/release/tinyasr-dictate.exe dist/
+          Copy-Item README.md dist/
+          Compress-Archive -Path dist/* -DestinationPath tinyasr-dictate-windows-x64.zip -Force
+
+      - name: Say what it weighs
+        shell: pwsh
+        run: |
+          Get-Item target/release/tinyasr-dictate.exe, tinyasr-dictate-windows-x64.zip |
+            ForEach-Object { "SIZE $($_.Name) $($_.Length) bytes" }
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install what wxWidgets needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext \
+            libgtk-3-dev libasound2-dev cmake ninja-build pkg-config libsecret-1-dev \
+            libjpeg-dev libtiff-dev libpng-dev libexpat1-dev \
+            libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libxtst-dev
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-size-linux
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/release/wxWidgets
+            target/release/wxwidgets_cmake_build
+            target/release/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Package the way the release does
+        run: |
+          mkdir -p dist
+          cp target/release/tinyasr-dictate dist/
+          cp README.md dist/
+          tar -czf tinyasr-dictate-linux-x64.tar.gz -C dist .
+
+      - name: Say what it weighs
+        run: |
+          for f in target/release/tinyasr-dictate tinyasr-dictate-linux-x64.tar.gz; do
+            echo "SIZE $(basename "$f") $(stat -c %s "$f") bytes"
+          done
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install the Rust target the phone build needs
+        run: |
+          rustup target add aarch64-linux-android
+          cargo install cargo-ndk --locked
+
+      - name: Install the Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build the release APK
+        run: gradle -p android --no-daemon assembleRelease
+
+      - name: Say what it weighs
+        run: |
+          find android/app/build/outputs/apk -name "*.apk" | while read -r apk; do
+            echo "SIZE $(basename "$apk") $(stat -c %s "$apk") bytes"
+          done
