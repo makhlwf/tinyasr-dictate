@@ -514,3 +514,86 @@ jobs:
             screen-rows.png
             logcat.txt
             engine-log.txt
+
+  # What the release profile's size setting costs on the path a user feels: opening a
+  # recording and getting it to the rate the recognizer takes. Two builds of one example on
+  # one machine, at the shipped profile and with the size setting lifted, so the only thing
+  # that differs between the numbers is how the decoder and the resampler were compiled.
+  # Not a merge gate: a runner is shared, so the medians are for the record, and a difference
+  # inside the spread printed beside them is noise rather than a cost.
+  decode-timing:
+    name: decode timing (not a merge gate)
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      # The workflow sets RUSTC_WRAPPER=sccache for every job, so the compiler wrapper has to
+      # exist here too, and both builds below get the reuse the other jobs get.
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-decode-timing
+
+      # gettext is what turns po/*.po into the catalogs embedded in the binary.
+      - name: Install gettext, which the catalogs need
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext
+
+      - name: Time the decode and resample path at the shipped profile
+        run: cargo run --release -p tinyasr-dictate-core --example decode_timing | tee shipped-profile.txt
+
+      - name: Time the same path with the size setting lifted
+        env:
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: "3"
+        run: cargo run --release -p tinyasr-dictate-core --example decode_timing | tee opt-level-3.txt
+
+      - name: Say what the difference is
+        run: |
+          python3 - <<'PY'
+          import re
+
+          def read(path):
+              found = {}
+              for line in open(path):
+                  hit = re.match(r"TIMING (\w+) ([\d.]+)$", line.strip())
+                  if hit:
+                      found[hit.group(1)] = float(hit.group(2))
+              return found
+
+          shipped = read("shipped-profile.txt")
+          lifted = read("opt-level-3.txt")
+          for name, found in (("shipped profile", shipped), ("opt-level 3", lifted)):
+              if "decode_median_ms" not in found or "resample_median_ms" not in found:
+                  print(f"the {name} run printed no timing; its output was:")
+                  print(open("shipped-profile.txt" if found is shipped else "opt-level-3.txt").read())
+                  raise SystemExit(1)
+          for key, what in (
+              ("decode", "decode 30 s stereo 44.1 kHz wav"),
+              ("resample", "resample 30 s stereo 48 kHz to 16 kHz mono"),
+          ):
+              size = shipped[f"{key}_median_ms"]
+              speed = lifted[f"{key}_median_ms"]
+              spread = max(
+                  shipped[f"{key}_max_ms"] - shipped[f"{key}_min_ms"],
+                  lifted[f"{key}_max_ms"] - lifted[f"{key}_min_ms"],
+              )
+              difference = abs(size - speed)
+              verdict = (
+                  "inside the spread, so noise"
+                  if difference <= spread
+                  else "outside the spread, a real difference"
+              )
+              print(
+                  f"{what}: shipped profile {size:.1f} ms, opt-level 3 {speed:.1f} ms, "
+                  f"difference {difference:.1f} ms "
+                  f"({difference / max(speed, 0.001) * 100:.1f}%), "
+                  f"spread {spread:.1f} ms, {verdict}"
+              )
+          PY
