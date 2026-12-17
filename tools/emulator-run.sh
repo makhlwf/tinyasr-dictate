@@ -81,9 +81,18 @@ service_running() {
   adb shell dumpsys activity services "$PACKAGE" 2>/dev/null | grep -q "DictationService"
 }
 
+# scroll_to_top <marker>: back to the top of the page, and prove it by finding the marker there.
+#
+# A slow swipe moves about a third of a screen, and the model list is a hundred rows long: eight of
+# them left the page thousands of pixels from its top, which is how "Back to the main screen" was
+# reported missing on a screen that had it. Fast swipes fling the list to its end, and one dump
+# then says whether the top is really there.
 scroll_to_top() {
-  local i
-  for i in 1 2 3 4 5 6 7 8; do swipe_up; done
+  local marker="$1" i
+  for i in 1 2 3 4 5 6 7 8; do adb shell input swipe 160 200 160 600 60; done
+  sleep 1
+  dump top-tmp
+  grep -q "$marker" top-tmp.xml 2>/dev/null
 }
 
 echo "=== install and start"
@@ -104,7 +113,7 @@ python3 tools/check_android_ui.py window.xml scroll*.xml --part=top \
   || fail "the main screen, all of it"
 
 echo "=== the language and model screen"
-scroll_to_top
+scroll_to_top "Status:" || fail "the main screen would not scroll back to its top"
 dump top
 tap_words "Choose the language and model" top.xml || fail "there is no way into the language and model screen"
 sleep 2
@@ -123,7 +132,7 @@ tap_words "English," lang*.xml || fail "English is not in the language list"
 sleep 2
 # Closing the language list removes a screenful from above the model rows, so the page is put
 # back at its top before anything is looked for there.
-scroll_to_top
+scroll_to_top "Back to the main screen" || fail "the model list would not scroll back to its top"
 dump models-page
 # The model rows are below the language section, so the page is scrolled to them. Every step
 # keeps its dump: a control only has to be somewhere on the screen, not on one particular one.
@@ -151,6 +160,8 @@ if grep -q "download failed" after-download.xml; then
 fi
 
 echo "=== one dictation with background dictation off"
+scroll_to_top "Back to the main screen" || fail "the model list would not scroll back to its top"
+dump models-top
 tap_words "Back to the main screen" models-top.xml || fail "no way back to the main screen"
 sleep 2
 dump main
@@ -251,7 +262,7 @@ walk_page scroll2x || fail "the main screen at font scale 2.0 never reached its 
 shot screen-bottom-2x.png
 python3 tools/check_android_ui.py window-2x.xml scroll2x*.xml --part=top \
   || fail "the main screen at font scale 2.0"
-scroll_to_top
+scroll_to_top "Status:" || fail "the main screen would not scroll back to its top at font scale 2.0"
 dump top-2x
 tap_words "Choose the language and model" top-2x.xml || fail "no way into the language and model screen at font scale 2.0"
 sleep 2
