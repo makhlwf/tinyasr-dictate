@@ -297,9 +297,6 @@ msgstr "የዳራውን ዲክቴሽን አቁም"
 msgid "Stop background dictation"
 msgstr "የዳራ ዲክቴሽን አቁም"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "ቃላቱ በሌሎች መተግበሪያዎች ውስጥ እንዲጻፉ የተደራሽነት ቅንብሮችን ክፈት"
-
 msgid "Allow typing into other apps"
 msgstr "በሌሎች መተግበሪያዎች ውስጥ መጻፍ ፍቀድ"
 

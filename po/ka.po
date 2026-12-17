@@ -297,9 +297,6 @@ msgstr "შეაჩერე ფონური კარნახი"
 msgid "Stop background dictation"
 msgstr "შეაჩერე ფონური კარნახი"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "გახსენი ხელმისაწვდომობის პარამეტრები, რომ სიტყვები სხვა პროგრამებში ჩაიწეროს"
-
 msgid "Allow typing into other apps"
 msgstr "დაუშვი ჩაწერა სხვა პროგრამებში"
 

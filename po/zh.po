@@ -297,9 +297,6 @@ msgstr "停止后台听写"
 msgid "Stop background dictation"
 msgstr "停止后台听写"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "打开辅助功能设置，让文字可以输入到其他应用"
-
 msgid "Allow typing into other apps"
 msgstr "允许输入到其他应用"
 

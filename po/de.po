@@ -297,9 +297,6 @@ msgstr "Das Diktat im Hintergrund beenden"
 msgid "Stop background dictation"
 msgstr "Diktat im Hintergrund beenden"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Bedienungshilfen öffnen, damit die Wörter in andere Apps getippt werden können"
-
 msgid "Allow typing into other apps"
 msgstr "Tippen in andere Apps erlauben"
 

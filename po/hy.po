@@ -297,9 +297,6 @@ msgstr "Կանգնեցնել ֆոնային թելադրումը"
 msgid "Stop background dictation"
 msgstr "Կանգնեցնել ֆոնային թելադրումը"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Բացել հասանելիության կարգավորումները, որ բառերը մուտքագրվեն այլ ծրագրերում"
-
 msgid "Allow typing into other apps"
 msgstr "Թույլատրել մուտքագրել այլ ծրագրերում"
 

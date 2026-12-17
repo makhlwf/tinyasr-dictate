@@ -297,9 +297,6 @@ msgstr "Ustavi narekovanje v ozadju"
 msgid "Stop background dictation"
 msgstr "Ustavi narekovanje v ozadju"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Odpri nastavitve dostopnosti, da se besede lahko vnesejo v druge programe"
-
 msgid "Allow typing into other apps"
 msgstr "Dovoli vnašanje v druge programe"
 

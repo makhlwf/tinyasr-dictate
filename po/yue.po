@@ -297,9 +297,6 @@ msgstr "停止背景語音輸入"
 msgid "Stop background dictation"
 msgstr "停止背景語音輸入"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "打開無障礙設定，等啲字可以打入其他應用程式"
-
 msgid "Allow typing into other apps"
 msgstr "允許打入其他應用程式"
 

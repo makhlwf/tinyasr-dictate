@@ -297,9 +297,6 @@ msgstr "Dîktasyona paşerojê rawestîne"
 msgid "Stop background dictation"
 msgstr "Dîktasyona paşerojê rawestîne"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Sazkarên gihîştinê veke da peyv di sepanên din de bêne nivîsandin"
-
 msgid "Allow typing into other apps"
 msgstr "Destûr bide nivîsandinê di sepanên din de"
 

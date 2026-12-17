@@ -297,9 +297,6 @@ msgstr "Stop het dictaat op de achtergrond"
 msgid "Stop background dictation"
 msgstr "Stop het dictaat op de achtergrond"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Open de toegankelijkheidsinstellingen zodat de woorden in andere apps kunnen worden getypt"
-
 msgid "Allow typing into other apps"
 msgstr "Typen in andere apps toestaan"
 

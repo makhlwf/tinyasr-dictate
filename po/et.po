@@ -297,9 +297,6 @@ msgstr "Peata taustal dikteerimine"
 msgid "Stop background dictation"
 msgstr "Peata taustal dikteerimine"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Ava ligipääsetavuse seaded, et sõnu saaks teistesse rakendustesse sisestada"
-
 msgid "Allow typing into other apps"
 msgstr "Luba sisestamine teistesse rakendustesse"
 

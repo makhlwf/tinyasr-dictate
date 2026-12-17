@@ -297,9 +297,6 @@ msgstr "Arka plandaki dikteyi durdur"
 msgid "Stop background dictation"
 msgstr "Arka plandaki dikteyi durdur"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Kelimelerin diğer uygulamalara yazılabilmesi için erişilebilirlik ayarlarını aç"
-
 msgid "Allow typing into other apps"
 msgstr "Diğer uygulamalara yazmaya izin ver"
 

@@ -297,9 +297,6 @@ msgstr "Διακοπή υπαγόρευσης στο παρασκήνιο"
 msgid "Stop background dictation"
 msgstr "Διακοπή υπαγόρευσης στο παρασκήνιο"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Άνοιγμα ρυθμίσεων προσβασιμότητας ώστε οι λέξεις να γράφονται σε άλλες εφαρμογές"
-
 msgid "Allow typing into other apps"
 msgstr "Να επιτρέπεται η γραφή σε άλλες εφαρμογές"
 

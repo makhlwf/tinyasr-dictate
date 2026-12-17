@@ -297,9 +297,6 @@ msgstr "Диктанти заминаро қатъ кун"
 msgid "Stop background dictation"
 msgstr "Диктанти заминаро қатъ кун"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Танзимоти дастрасиро кушо, то калимаҳо дар барномаҳои дигар навишта шаванд"
-
 msgid "Allow typing into other apps"
 msgstr "Иҷозат деҳ ба барномаҳои дигар навиштан"
 

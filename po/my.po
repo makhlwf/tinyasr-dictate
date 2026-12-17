@@ -297,9 +297,6 @@ msgstr "နောက်ခံ စာရိုက်ခြင်းကို ရ�
 msgid "Stop background dictation"
 msgstr "နောက်ခံ စာရိုက်ခြင်းကို ရပ်ပါ"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "အသုံးပြုနိုင်စွမ်း ဆက်တင်များကို ဖွင့်ပါ၊ စကားလုံးများကို အခြားအက်ပ်များတွင် ရိုက်နိုင်မည်"
-
 msgid "Allow typing into other apps"
 msgstr "အခြားအက်ပ်များတွင် ရိုက်ခွင့်ပြုပါ"
 

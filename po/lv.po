@@ -297,9 +297,6 @@ msgstr "Apturēt diktēšanu fonā"
 msgid "Stop background dictation"
 msgstr "Apturēt diktēšanu fonā"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Atvērt pieejamības iestatījumus, lai vārdus varētu ievadīt citās lietotnēs"
-
 msgid "Allow typing into other apps"
 msgstr "Atļaut ievadīšanu citās lietotnēs"
 

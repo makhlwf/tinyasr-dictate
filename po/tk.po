@@ -297,9 +297,6 @@ msgstr "Fondaky diktanty sakla"
 msgid "Stop background dictation"
 msgstr "Fondaky diktanty sakla"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Sözler başga programmalara ýazylmagy üçin elýeterlilik sazlamalaryny aç"
-
 msgid "Allow typing into other apps"
 msgstr "Başga programmalara ýazmaga rugsat ber"
 

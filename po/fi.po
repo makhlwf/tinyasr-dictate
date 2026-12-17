@@ -297,9 +297,6 @@ msgstr "Pysäytä taustasanelu"
 msgid "Stop background dictation"
 msgstr "Pysäytä taustasanelu"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Avaa esteettömyysasetukset, jotta sanat voi kirjoittaa muihin sovelluksiin"
-
 msgid "Allow typing into other apps"
 msgstr "Salli kirjoittaminen muihin sovelluksiin"
 

@@ -297,9 +297,6 @@ msgstr "Zastavit diktování na pozadí"
 msgid "Stop background dictation"
 msgstr "Zastavit diktování na pozadí"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Otevřít nastavení přístupnosti, aby se slova dala psát do jiných aplikací"
-
 msgid "Allow typing into other apps"
 msgstr "Povolit psaní do jiných aplikací"
 

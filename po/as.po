@@ -297,9 +297,6 @@ msgstr "পটভূমি ডিক্টেচন বন্ধ কৰক"
 msgid "Stop background dictation"
 msgstr "পটভূমি ডিক্টেচন বন্ধ কৰক"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "অভিগম্যতা ছেটিংছ খোলক যাতে শব্দবোৰ অন্য এপত টাইপ হয়"
-
 msgid "Allow typing into other apps"
 msgstr "অন্য এপত টাইপ কৰিবলৈ অনুমতি দিয়ক"
 

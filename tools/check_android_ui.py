@@ -14,19 +14,27 @@ on a child). Both count, and both are checked against the same list.
 
 It fails loudly rather than reporting a green tick for an app nobody can use.
 """
+import re
 import sys
 import xml.etree.ElementTree as ET
 
-# What must be reachable: the status line, the listening button, the section headings and a
-# model row with its own button. Each entry is a fragment that must appear in the words of
-# some node, whether as text, as a content description, or as a merged child's words.
-REQUIRED = [
+# What must be reachable, in two parts because the screen no longer fits on one: the top of
+# the screen carries the state and the setup, the model list is scrolled to separately. Each
+# entry is a fragment that must appear in the words of some node, whether as text, as a
+# content description, or as a merged child's words.
+REQUIRED_TOP = [
     "Status:",
     "Start listening",
-    "What it hears, as you speak",
+    "Getting started",
+    "Typing into other apps",
+    "accessibility service",
+    "Open the accessibility settings",
+]
+REQUIRED_MODELS = [
     "Models",
     "Download",
 ]
+REQUIRED = REQUIRED_TOP + REQUIRED_MODELS
 
 
 def words_of(node, children):
@@ -37,7 +45,11 @@ def words_of(node, children):
     return [word for word in out if word]
 
 
-def main(path: str, settled: bool = False) -> int:
+def main(path: str, part: str = "all", settled: bool = False) -> int:
+    required = {
+        "top": REQUIRED_TOP,
+        "models": REQUIRED_MODELS,
+    }.get(part, REQUIRED)
     tree = ET.parse(path)
     nodes = list(tree.iter("node"))
     children = {}
@@ -69,7 +81,7 @@ def main(path: str, settled: bool = False) -> int:
 
     missing = [
         wanted
-        for wanted in REQUIRED
+        for wanted in required
         if not any(wanted.lower() in line.lower() for line in announced)
     ]
     if missing:
@@ -78,9 +90,20 @@ def main(path: str, settled: bool = False) -> int:
             print(f"  {wanted}")
         failures.append(f"{len(missing)} required control(s) missing")
 
+    # A node clipped to a sliver at the edge of the screen is not a stop a person can reach:
+    # uiautomator still reports it as focusable, and it has no words because the row it belongs
+    # to is almost entirely off screen. Those are measured and skipped rather than counted.
+    def too_small(node) -> bool:
+        hit = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
+        if not hit:
+            return False
+        x1, y1, x2, y2 = (int(part) for part in hit.groups())
+        return (x2 - x1) < 8 or (y2 - y1) < 8
+
     silent = [n for n in nodes
               if (n.get("clickable") == "true" or n.get("focusable") == "true")
-              and not words_of(n, children)]
+              and not words_of(n, children)
+              and not too_small(n)]
     if silent:
         print(f"\n{len(silent)} clickable or focusable node(s) with nothing to announce:")
         for node in silent:
@@ -89,7 +112,9 @@ def main(path: str, settled: bool = False) -> int:
 
     # After a model has been installed the status line must stop saying it is downloading: a
     # screen reader user hears that line first and would think the download never finished.
-    if settled:
+    # The status line only exists at the top of the screen, so a run that checked the model
+    # list has to scroll back up and check it there instead of failing for its absence.
+    if settled and part in ("all", "top"):
         status_lines = [n.get("content-desc") or "" for n in nodes
                         if (n.get("content-desc") or "").startswith("Status:")]
         if not status_lines:
@@ -105,6 +130,10 @@ def main(path: str, settled: bool = False) -> int:
         if not any("installed" in line.lower() for line in announced):
             print("\nno model row says it is installed")
             failures.append("no installed row")
+        still_downloading = [line for line in announced if "downloading" in line.lower()]
+        if still_downloading:
+            print(f"\nsomething still says it is downloading after the install: {still_downloading[0]!r}")
+            failures.append("still says downloading after the install")
 
     if failures:
         print("\nFAILED: " + "; ".join(failures))
@@ -116,4 +145,8 @@ def main(path: str, settled: bool = False) -> int:
 
 if __name__ == "__main__":
     arguments = [argument for argument in sys.argv[1:] if not argument.startswith("--")]
-    sys.exit(main(arguments[0], settled="--settled" in sys.argv[1:]))
+    part = "all"
+    for argument in sys.argv[1:]:
+        if argument.startswith("--part="):
+            part = argument.split("=", 1)[1]
+    sys.exit(main(arguments[0], part=part, settled="--settled" in sys.argv[1:]))

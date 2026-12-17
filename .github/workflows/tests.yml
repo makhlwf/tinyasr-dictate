@@ -451,13 +451,20 @@ jobs:
             adb exec-out screencap -p > screen.png
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml window.xml
+            # The screen no longer fits on one page: the top carries the status, the setup list
+            # and the explanation of the accessibility permission, the model rows are further
+            # down. Each part is checked where it is, and the tap uses the dump taken after the
+            # scroll, because a node scrolled off the screen cannot be tapped.
+            adb shell input swipe 160 500 160 150 250
+            adb shell uiautomator dump /sdcard/window-models.xml
+            adb pull /sdcard/window-models.xml window-models.xml
             # Tap the first model and see whether a download actually starts. The engine logs
             # "fetching <url>" to logcat on Android now, so a silent failure cannot hide.
             # This runs before the tree check on purpose: a missing label must not stop the tap
             # from being attempted, and both results are reported together at the end.
             # A cleared buffer, so everything in it afterwards was caused by the tap.
             adb logcat -c
-            adb shell input tap $(python3 tools/tap_model.py window.xml)
+            adb shell input tap $(python3 tools/tap_model.py window-models.xml)
             # While the tap is still blocking, what the main thread is actually doing. adb root is
             # available on this emulator image, and debuggerd -b prints every thread's stack
             # without stopping the process. If the download is on the main thread, its stack ends
@@ -479,11 +486,21 @@ jobs:
             adb logcat -d > logcat.txt || true
             # The tree checks come first: they are the ones that can pass today, and their output
             # is worth having even when the download assertion below fails.
-            python3 tools/check_android_ui.py window.xml
+            python3 tools/check_android_ui.py window.xml --part=top
+            python3 tools/check_android_ui.py window-models.xml --part=models
             # --settled also requires the status line to have stopped saying it is downloading
             # and a row to say installed, so the line a screen reader hears first cannot regress.
             echo "--- the tree after the tap:"
-            python3 tools/check_android_ui.py window-after.xml --settled
+            python3 tools/check_android_ui.py window-after.xml --part=models --settled
+            # Back to the top, where the status line is: it is the line a screen reader reads
+            # first, and it is off the screen once the model list has been scrolled to. The same
+            # --settled check runs there, so a line left on "downloading" still fails the run.
+            adb shell input swipe 160 300 160 900 250
+            adb shell input swipe 160 300 160 900 250
+            adb shell input swipe 160 300 160 900 250
+            adb shell uiautomator dump /sdcard/window-settled.xml
+            adb pull /sdcard/window-settled.xml window-settled.xml
+            python3 tools/check_android_ui.py window-settled.xml --part=top --settled
             # The app posts a tick on the main looper every 100 ms and writes "main thread blocked
             # for N ms" when one arrives more than half a second late. A download that runs on the
             # main thread cannot throw and cannot log: the window just stops repainting, which is
@@ -519,7 +536,9 @@ jobs:
             screen.png
             screen-after.png
             window.xml
+            window-models.xml
             window-after.xml
+            window-settled.xml
             window-rows1.xml
             window-rows2.xml
             window-rows3.xml

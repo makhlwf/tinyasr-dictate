@@ -297,9 +297,6 @@ msgstr "לעצור את ההכתבה ברקע"
 msgid "Stop background dictation"
 msgstr "לעצור את ההכתבה ברקע"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "לפתוח את הגדרות הנגישות כדי שאפשר יהיה להקליד את המילים באפליקציות אחרות"
-
 msgid "Allow typing into other apps"
 msgstr "לאפשר הקלדה באפליקציות אחרות"
 

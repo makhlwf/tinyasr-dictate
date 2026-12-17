@@ -297,9 +297,6 @@ msgstr "Stoppa bakgrundsdikteringen"
 msgid "Stop background dictation"
 msgstr "Stoppa bakgrundsdikteringen"
 
-msgid "Open Accessibility settings so the words can be typed into other apps"
-msgstr "Öppna tillgänglighetsinställningarna så att orden kan skrivas in i andra appar"
-
 msgid "Allow typing into other apps"
 msgstr "Tillåt att skriva i andra appar"
 
