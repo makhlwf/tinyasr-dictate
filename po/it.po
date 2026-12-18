@@ -342,3 +342,8 @@ msgstr "Premi una volta per iniziare e una per fermare"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Tieni premuto per parlare e rilascia per fermare"
 
+msgid "Version %s is available."
+msgstr "La versione %s è disponibile."
+
+msgid "Open the download page"
+msgstr "Apri la pagina di download"

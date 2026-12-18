@@ -2,6 +2,7 @@ package app.tinyasr.dictate
 
 import android.Manifest
 import android.content.Intent
+import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -121,6 +122,9 @@ class MainActivity : ComponentActivity() {
                         onAccessibility = {
                             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                         },
+                        onOpenRelease = {
+                            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Updates.PAGE)))
+                        },
                         onToggle = {
                             // The microphone belongs to the service, so a session that starts
                             // without the service hears nothing at all. This screen used to do
@@ -149,6 +153,7 @@ private fun Screen(
     onStop: () -> Unit,
     onAccessibility: () -> Unit,
     onToggle: () -> Unit,
+    onOpenRelease: () -> Unit,
 ) {
     val state by Engine.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -161,6 +166,12 @@ private fun Screen(
     var settings by remember { mutableStateOf(JSONObject()) }
     var page by remember { mutableStateOf(Page.Main) }
     var reload by remember { mutableIntStateOf(0) }
+    // The newest release, when it is newer than this build. Asked once per opening, off the main
+    // thread, and nothing is drawn unless there really is something to install.
+    var newerVersion by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        newerVersion = withContext(Dispatchers.IO) { Updates.newerThan(Engine.version()) }
+    }
     LaunchedEffect(reload) {
         models = withContext(Dispatchers.IO) { Engine.models() }
         settings = withContext(Dispatchers.IO) { Engine.settings() }
@@ -391,6 +402,15 @@ private fun Screen(
             text = Strings.t("Version %s", Engine.version()),
             style = MaterialTheme.typography.bodySmall,
         )
+        newerVersion?.let { version ->
+            Text(
+                text = Strings.t("Version %s is available.", version),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            OutlinedButton(onClick = onOpenRelease) {
+                Text(Strings.t("Open the download page"))
+            }
+        }
     }
 }
 

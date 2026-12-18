@@ -342,3 +342,8 @@ msgstr "Nyomd meg egyszer az indításhoz és egyszer a leállításhoz"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Tartsd nyomva a beszédhez, engedd el a leállításhoz"
 
+msgid "Version %s is available."
+msgstr "A %s verzió elérhető."
+
+msgid "Open the download page"
+msgstr "Letöltési oldal megnyitása"

@@ -342,3 +342,8 @@ msgstr "Apasă o dată pentru a porni și încă o dată pentru a opri"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Ține apăsat pentru a vorbi, eliberează pentru a opri"
 
+msgid "Version %s is available."
+msgstr "Versiunea %s este disponibilă."
+
+msgid "Open the download page"
+msgstr "Deschide pagina de descărcare"

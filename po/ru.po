@@ -342,3 +342,8 @@ msgstr "Нажмите один раз, чтобы начать, и ещё ра�
 msgid "Hold it down to talk and let go to stop"
 msgstr "Удерживайте, чтобы говорить, отпустите, чтобы остановить"
 
+msgid "Version %s is available."
+msgstr "Доступна версия %s."
+
+msgid "Open the download page"
+msgstr "Открыть страницу загрузки"

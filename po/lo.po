@@ -342,3 +342,8 @@ msgstr "ກົດໜຶ່ງເທື່ອເພື່ອເລີ່ມ ແ�
 msgid "Hold it down to talk and let go to stop"
 msgstr "ກົດຄ້າງໄວ້ເພື່ອເວົ້າ ແລະ ປ່ອຍເພື່ອຢຸດ"
 
+msgid "Version %s is available."
+msgstr "ລຸ້ນ %s ມີໃຫ້ໃຊ້."
+
+msgid "Open the download page"
+msgstr "ເປີດໜ້າດາວໂຫຼດ"

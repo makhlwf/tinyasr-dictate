@@ -342,3 +342,8 @@ msgstr "Paspauskite kartą, kad pradėtumėte, ir kartą, kad sustabdytumėte"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Laikykite nuspaudę, kad kalbėtumėte, atleiskite, kad sustotumėte"
 
+msgid "Version %s is available."
+msgstr "Versija %s yra prieinama."
+
+msgid "Open the download page"
+msgstr "Atidaryti atsisiuntimo puslapį"

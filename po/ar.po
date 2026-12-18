@@ -342,3 +342,8 @@ msgstr "&خادم"
 msgid "&Help"
 msgstr "&مساعدة"
 
+msgid "Version %s is available."
+msgstr "النسخة %s متاحة."
+
+msgid "Open the download page"
+msgstr "افتح صفحة التنزيل"

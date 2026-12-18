@@ -342,3 +342,8 @@ msgstr "Սկսելու համար սեղմեք մեկ անգամ, կանգնեց
 msgid "Hold it down to talk and let go to stop"
 msgstr "Խոսելու համար պահեք սեղմած, կանգնեցնելու համար բաց թողեք"
 
+msgid "Version %s is available."
+msgstr "%s տարբերակը հասանելի է։"
+
+msgid "Open the download page"
+msgstr "Բացել ներբեռնման էջը"

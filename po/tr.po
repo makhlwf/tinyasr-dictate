@@ -342,3 +342,8 @@ msgstr "Başlatmak için bir kez, durdurmak için bir kez bas"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Konuşmak için basılı tut, durdurmak için bırak"
 
+msgid "Version %s is available."
+msgstr "%s sürümü hazır."
+
+msgid "Open the download page"
+msgstr "İndirme sayfasını aç"

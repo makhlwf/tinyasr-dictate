@@ -342,3 +342,8 @@ msgstr "Stiskněte jednou pro spuštění a jednou pro zastavení"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Podržte pro mluvení, pusťte pro zastavení"
 
+msgid "Version %s is available."
+msgstr "Verze %s je k dispozici."
+
+msgid "Open the download page"
+msgstr "Otevřít stránku ke stažení"

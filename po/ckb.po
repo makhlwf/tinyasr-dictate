@@ -342,3 +342,8 @@ msgstr "جارێک دابگرە بۆ دەستپێکردن و جارێکی تر �
 msgid "Hold it down to talk and let go to stop"
 msgstr "دابگرە و ڕایبگرە بۆ قسەکردن و بەریدە بۆ وەستان"
 
+msgid "Version %s is available."
+msgstr "وەشان %s بەردەستە."
+
+msgid "Open the download page"
+msgstr "پەڕەی داگرتن بکەرەوە"

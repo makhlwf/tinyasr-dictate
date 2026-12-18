@@ -342,3 +342,8 @@ msgstr "დასაწყებად ერთხელ დააჭირე,
 msgid "Hold it down to talk and let go to stop"
 msgstr "სალაპარაკოდ დააჭირე და გეჭიროს, შესაჩერებლად გაუშვი"
 
+msgid "Version %s is available."
+msgstr "ვერსია %s ხელმისაწვდომია."
+
+msgid "Open the download page"
+msgstr "ჩამოტვირთვის გვერდის გახსნა"

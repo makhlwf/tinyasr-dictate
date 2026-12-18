@@ -342,3 +342,8 @@ msgstr "Tryck en gång för att starta och en gång för att stoppa"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Håll ned för att tala och släpp för att stoppa"
 
+msgid "Version %s is available."
+msgstr "Version %s är tillgänglig."
+
+msgid "Open the download page"
+msgstr "Öppna nedladdningssidan"

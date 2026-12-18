@@ -342,3 +342,8 @@ msgstr "Einmal drücken zum Starten und Stoppen"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Gedrückt halten zum Sprechen, loslassen zum Stoppen"
 
+msgid "Version %s is available."
+msgstr "Version %s ist verfügbar."
+
+msgid "Open the download page"
+msgstr "Downloadseite öffnen"

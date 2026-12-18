@@ -342,3 +342,8 @@ msgstr "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇੱਕ ਵਾਰ ਅਤੇ ਬੰਦ
 msgid "Hold it down to talk and let go to stop"
 msgstr "ਬੋਲਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ ਅਤੇ ਬੰਦ ਕਰਨ ਲਈ ਛੱਡੋ"
 
+msgid "Version %s is available."
+msgstr "ਵਰਜਨ %s ਉਪਲਬਧ ਹੈ।"
+
+msgid "Open the download page"
+msgstr "ਡਾਊਨਲੋਡ ਪੰਨਾ ਖੋਲ੍ਹੋ"

@@ -342,3 +342,8 @@ msgstr "Nospiediet vienreiz, lai sāktu, un vienreiz, lai apturētu"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Turiet nospiestu, lai runātu, atlaidiet, lai apturētu"
 
+msgid "Version %s is available."
+msgstr "Versija %s ir pieejama."
+
+msgid "Open the download page"
+msgstr "Atvērt lejupielādes lapu"

@@ -342,3 +342,8 @@ msgstr "1回押すと開始、もう1回で停止"
 msgid "Hold it down to talk and let go to stop"
 msgstr "押したまま話し、離すと停止"
 
+msgid "Version %s is available."
+msgstr "バージョン %s が利用できます。"
+
+msgid "Open the download page"
+msgstr "ダウンロードページを開く"

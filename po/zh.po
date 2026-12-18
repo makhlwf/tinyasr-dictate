@@ -342,3 +342,8 @@ msgstr "按一次开始，再按一次停止"
 msgid "Hold it down to talk and let go to stop"
 msgstr "按住说话，松开停止"
 
+msgid "Version %s is available."
+msgstr "版本 %s 已可用。"
+
+msgid "Open the download page"
+msgstr "打开下载页面"

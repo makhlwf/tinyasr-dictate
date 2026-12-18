@@ -342,3 +342,8 @@ msgstr "మొదలుపెట్టడానికి ఒకసారి, ఆ
 msgid "Hold it down to talk and let go to stop"
 msgstr "మాట్లాడటానికి నొక్కి పట్టుకో, ఆపడానికి వదలు"
 
+msgid "Version %s is available."
+msgstr "వెర్షన్ %s అందుబాటులో ఉంది."
+
+msgid "Open the download page"
+msgstr "డౌన్‌లోడ్ పేజీని తెరవండి"

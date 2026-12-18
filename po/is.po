@@ -342,3 +342,8 @@ msgstr "Ýttu einu sinni til að byrja og einu sinni til að stöðva"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Haltu niðri til að tala, slepptu til að stöðva"
 
+msgid "Version %s is available."
+msgstr "Útgáfa %s er í boði."
+
+msgid "Open the download page"
+msgstr "Opna niðurhalssíðu"

@@ -342,3 +342,8 @@ msgstr "Boshlash uchun bir marta, toʻxtatish uchun yana bir marta bos"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Gapirish uchun bosib tur, toʻxtatish uchun qoʻyib yubor"
 
+msgid "Version %s is available."
+msgstr "%s versiyasi mavjud."
+
+msgid "Open the download page"
+msgstr "Yuklab olish sahifasini ochish"

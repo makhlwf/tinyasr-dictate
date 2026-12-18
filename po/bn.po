@@ -342,3 +342,8 @@ msgstr "শুরু করতে একবার, থামাতে আরে�
 msgid "Hold it down to talk and let go to stop"
 msgstr "কথা বলতে চেপে ধরে রাখুন, থামাতে ছেড়ে দিন"
 
+msgid "Version %s is available."
+msgstr "সংস্করণ %s পাওয়া যাচ্ছে।"
+
+msgid "Open the download page"
+msgstr "ডাউনলোড পৃষ্ঠা খুলুন"

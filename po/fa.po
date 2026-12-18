@@ -342,3 +342,8 @@ msgstr "یک بار برای شروع و یک بار برای توقف بفشا�
 msgid "Hold it down to talk and let go to stop"
 msgstr "برای صحبت نگه دار و برای توقف رها کن"
 
+msgid "Version %s is available."
+msgstr "نسخه %s موجود است."
+
+msgid "Open the download page"
+msgstr "باز کردن صفحه دانلود"

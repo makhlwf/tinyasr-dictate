@@ -342,3 +342,8 @@ msgstr "לחץ פעם אחת להתחלה ופעם נוספת לעצירה"
 msgid "Hold it down to talk and let go to stop"
 msgstr "החזק לחוץ כדי לדבר, שחרר כדי לעצור"
 
+msgid "Version %s is available."
+msgstr "גרסה %s זמינה."
+
+msgid "Open the download page"
+msgstr "פתח את עמוד ההורדה"

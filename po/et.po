@@ -342,3 +342,8 @@ msgstr "Vajuta korra alustamiseks ja korra peatamiseks"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Hoia all rääkimiseks, vabasta peatamiseks"
 
+msgid "Version %s is available."
+msgstr "Versioon %s on saadaval."
+
+msgid "Open the download page"
+msgstr "Ava allalaadimise leht"

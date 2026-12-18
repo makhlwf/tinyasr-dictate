@@ -342,3 +342,8 @@ msgstr "Shtyp një herë për të nisur dhe një herë për të ndalur"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Mbaje shtypur për të folur, lësho për të ndalur"
 
+msgid "Version %s is available."
+msgstr "Versioni %s është i disponueshëm."
+
+msgid "Open the download page"
+msgstr "Hap faqen e shkarkimit"

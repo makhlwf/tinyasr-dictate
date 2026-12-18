@@ -342,3 +342,8 @@ msgstr "ለመጀመር አንድ ጊዜ፣ ለማቆም አንድ ጊዜ ተጫ
 msgid "Hold it down to talk and let go to stop"
 msgstr "ለመናገር ተጭነው ይያዙ፣ ለማቆም ይልቀቁ"
 
+msgid "Version %s is available."
+msgstr "ስሪት %s ይገኛል።"
+
+msgid "Open the download page"
+msgstr "የማውረጃ ገጹን ክፈት"

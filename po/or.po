@@ -342,3 +342,8 @@ msgstr "ଆରମ୍ଭ କରିବାକୁ ଥରେ ଏବଂ ବନ୍ଦ �
 msgid "Hold it down to talk and let go to stop"
 msgstr "କଥା କହିବାକୁ ଚାପି ଧରନ୍ତୁ ଏବଂ ବନ୍ଦ କରିବାକୁ ଛାଡ଼ନ୍ତୁ"
 
+msgid "Version %s is available."
+msgstr "ସଂସ୍କରଣ %s ଉପଲବ୍ଧ।"
+
+msgid "Open the download page"
+msgstr "ଡାଉନଲୋଡ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ"

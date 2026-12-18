@@ -342,3 +342,8 @@ msgstr "Башлау өчен бер тапкыр, туктату өчен та�
 msgid "Hold it down to talk and let go to stop"
 msgstr "Сөйләшү өчен басып тотыгыз, туктату өчен җибәрегез"
 
+msgid "Version %s is available."
+msgstr "%s версиясе бар."
+
+msgid "Open the download page"
+msgstr "Йөкләү битен ачу"

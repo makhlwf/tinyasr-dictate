@@ -342,3 +342,8 @@ msgstr "ඇරඹීමට එක් වරක්, නැවැත්වීම�
 msgid "Hold it down to talk and let go to stop"
 msgstr "කතා කිරීමට ඔබා තබාගෙන, නැවැත්වීමට මුදා හරින්න"
 
+msgid "Version %s is available."
+msgstr "අනුවාදය %s ලබා ගත හැක."
+
+msgid "Open the download page"
+msgstr "බාගැනීමේ පිටුව විවෘත කරන්න"

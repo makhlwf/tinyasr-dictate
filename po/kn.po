@@ -342,3 +342,8 @@ msgstr "ಪ್ರಾರಂಭಿಸಲು ಒಮ್ಮೆ, ನಿಲ್ಲಿಸ
 msgid "Hold it down to talk and let go to stop"
 msgstr "ಮಾತನಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ನಿಲ್ಲಿಸಲು ಬಿಡಿ"
 
+msgid "Version %s is available."
+msgstr "ಆವೃತ್ತಿ %s ಲಭ್ಯವಿದೆ."
+
+msgid "Open the download page"
+msgstr "ಡೌನ್‌ಲೋಡ್ ಪುಟ ತೆರೆಯಿರಿ"

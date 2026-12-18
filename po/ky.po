@@ -342,3 +342,8 @@ msgstr "Баштоо үчүн бир жолу, токтотуу үчүн даг�
 msgid "Hold it down to talk and let go to stop"
 msgstr "Сүйлөө үчүн басып тур, токтотуу үчүн коё бер"
 
+msgid "Version %s is available."
+msgstr "%s версиясы жеткиликтүү."
+
+msgid "Open the download page"
+msgstr "Жүктөө баракчасын ачуу"

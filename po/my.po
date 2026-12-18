@@ -342,3 +342,8 @@ msgstr "စတင်ရန် တစ်ချက်၊ ရပ်ရန် နေ
 msgid "Hold it down to talk and let go to stop"
 msgstr "စကားပြောရန် နှိပ်ထားပြီး ရပ်ရန် လွှတ်ပါ"
 
+msgid "Version %s is available."
+msgstr "ဗားရှင်း %s ရနိုင်သည်။"
+
+msgid "Open the download page"
+msgstr "ဒေါင်းလုဒ်စာမျက်နှာ ဖွင့်ရန်"

@@ -342,3 +342,8 @@ msgstr "தொடங்க ஒருமுறை, நிறுத்த மீ�
 msgid "Hold it down to talk and let go to stop"
 msgstr "பேச அழுத்திப் பிடி, நிறுத்த விடு"
 
+msgid "Version %s is available."
+msgstr "பதிப்பு %s கிடைக்கிறது."
+
+msgid "Open the download page"
+msgstr "பதிவிறக்கப் பக்கத்தைத் திற"

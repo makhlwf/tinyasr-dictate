@@ -342,3 +342,8 @@ msgstr "Як бор барои оғоз ва як бор барои қатъ п�
 msgid "Hold it down to talk and let go to stop"
 msgstr "Барои гап задан нигоҳ дор ва барои қатъ раҳо кун"
 
+msgid "Version %s is available."
+msgstr "Нусхаи %s дастрас аст."
+
+msgid "Open the download page"
+msgstr "Саҳифаи боргириро кушодан"

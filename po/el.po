@@ -342,3 +342,8 @@ msgstr "Πατήστε μία φορά για έναρξη και μία για 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Κρατήστε πατημένο για ομιλία, αφήστε για διακοπή"
 
+msgid "Version %s is available."
+msgstr "Η έκδοση %s είναι διαθέσιμη."
+
+msgid "Open the download page"
+msgstr "Άνοιγμα σελίδας λήψης"

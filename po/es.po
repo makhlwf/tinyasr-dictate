@@ -342,3 +342,8 @@ msgstr "Pulsa una vez para empezar y otra para parar"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Mantén pulsado para hablar y suelta para parar"
 
+msgid "Version %s is available."
+msgstr "La versión %s está disponible."
+
+msgid "Open the download page"
+msgstr "Abrir la página de descarga"

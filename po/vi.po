@@ -342,3 +342,8 @@ msgstr "Nhấn một lần để bắt đầu và một lần để dừng"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Giữ để nói và thả ra để dừng"
 
+msgid "Version %s is available."
+msgstr "Đã có phiên bản %s."
+
+msgid "Open the download page"
+msgstr "Mở trang tải xuống"

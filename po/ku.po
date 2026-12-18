@@ -342,3 +342,8 @@ msgstr "Carekê bitikîne bo destpêkê û carekê din bo sekinandinê"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Bo axaftinê bitikîne û bigire, bo sekinandinê berde"
 
+msgid "Version %s is available."
+msgstr "Guherto %s heye."
+
+msgid "Open the download page"
+msgstr "Rûpela dakêşanê veke"

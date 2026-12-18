@@ -342,3 +342,8 @@ msgstr "Эхлүүлэхийн тулд нэг удаа, зогсоохын ту
 msgid "Hold it down to talk and let go to stop"
 msgstr "Ярихын тулд дарж бариад, зогсоохын тулд тавина уу"
 
+msgid "Version %s is available."
+msgstr "%s хувилбар боломжтой."
+
+msgid "Open the download page"
+msgstr "Татах хуудсыг нээх"

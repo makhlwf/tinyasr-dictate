@@ -342,3 +342,8 @@ msgstr "Притисни еднаш за почеток и еднаш за за�
 msgid "Hold it down to talk and let go to stop"
 msgstr "Држи за говор, пушти за запирање"
 
+msgid "Version %s is available."
+msgstr "Верзијата %s е достапна."
+
+msgid "Open the download page"
+msgstr "Отвори ја страницата за преземање"

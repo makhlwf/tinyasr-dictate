@@ -342,3 +342,8 @@ msgstr "Appuyez une fois pour démarrer et une fois pour arrêter"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Maintenez enfoncé pour parler, relâchez pour arrêter"
 
+msgid "Version %s is available."
+msgstr "La version %s est disponible."
+
+msgid "Open the download page"
+msgstr "Ouvrir la page de téléchargement"

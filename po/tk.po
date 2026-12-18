@@ -342,3 +342,8 @@ msgstr "Başlamak üçin bir gezek, saklamak üçin ýene bir gezek bas"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Gürlemek üçin basyp dur, saklamak üçin goýber"
 
+msgid "Version %s is available."
+msgstr "%s wersiýasy bar."
+
+msgid "Open the download page"
+msgstr "Ýükleme sahypasyny aç"

@@ -342,3 +342,8 @@ msgstr "한 번 누르면 시작하고 다시 누르면 멈춥니다"
 msgid "Hold it down to talk and let go to stop"
 msgstr "누르고 있는 동안 말하고 놓으면 멈춥니다"
 
+msgid "Version %s is available."
+msgstr "버전 %s을(를) 사용할 수 있습니다."
+
+msgid "Open the download page"
+msgstr "다운로드 페이지 열기"

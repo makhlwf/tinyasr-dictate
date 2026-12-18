@@ -342,3 +342,8 @@ msgstr "Tekan sekali untuk mulai dan sekali untuk berhenti"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Tahan untuk berbicara, lepas untuk berhenti"
 
+msgid "Version %s is available."
+msgstr "Versi %s tersedia."
+
+msgid "Open the download page"
+msgstr "Buka halaman unduhan"

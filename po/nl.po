@@ -342,3 +342,8 @@ msgstr "Eén keer drukken om te starten en één keer om te stoppen"
 msgid "Hold it down to talk and let go to stop"
 msgstr "Houd ingedrukt om te praten, laat los om te stoppen"
 
+msgid "Version %s is available."
+msgstr "Versie %s is beschikbaar."
+
+msgid "Open the download page"
+msgstr "Downloadpagina openen"
