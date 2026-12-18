@@ -212,10 +212,13 @@ dump main
 tap_words "Dictate in the background" main.xml || fail "the main screen has no background button"
 sleep 3
 service_running || fail "background dictation did not open the microphone"
+# The start button for the background is gone now that the stop applies, so the page is read again
+# before anything is tapped on it.
+dump main-background
 echo "--- the notification while background dictation runs:"
 adb shell dumpsys notification --noredact 2>/dev/null | grep -A6 "app.tinyasr.dictate" | head -24 || true
 adb logcat -c
-tap_words "Start listening" main.xml || fail "the main screen has no start button"
+tap_words "Start listening" main-background.xml || fail "the main screen has no start button"
 sleep 9
 dump recording-background
 tap_words "Stop listening" recording-background.xml || fail "the stop button is not on screen while listening"
@@ -230,7 +233,9 @@ else
   [ "${background_words:-0}" -ge 1 ] || fail "background dictation recognised no words"
 fi
 service_running || fail "background dictation closed the microphone when the session stopped"
-tap_words "Stop background dictation" main.xml || fail "there is no way to stop background dictation"
+dump main-background
+tap_words "Stop background dictation" main-background.xml \
+  || fail "there is no way to stop background dictation"
 sleep 3
 if service_running; then
   fail "the microphone stayed open after background dictation was stopped"

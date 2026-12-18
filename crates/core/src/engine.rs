@@ -480,8 +480,10 @@ fn deliver(
         // each other to fix, so they do not get the same sentence.
         let _ = events.send(Ev::Status(if samples == 0 {
             t("The microphone gave no audio. Check that no other app is using it, then start again.")
-        } else {
+        } else if platform.has_hotkey() {
             t("Nothing was heard. Press the hotkey and speak.")
+        } else {
+            t("Nothing was heard. Tap Start listening and speak.")
         }));
         return;
     }

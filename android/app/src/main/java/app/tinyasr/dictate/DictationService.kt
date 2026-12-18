@@ -44,6 +44,7 @@ class DictationService : Service() {
         Engine.start(this, scope)
         // Always true while this service runs, which is what the notification is for.
         startForeground(NOTIFICATION_ID, notification(Strings.t("The microphone is open.")))
+        Engine.setBackground(true)
         startRecording()
     }
 
@@ -249,6 +250,7 @@ class DictationService : Service() {
             it.release()
         }
         record = null
+        Engine.setBackground(false)
         scope.cancel()
         super.onDestroy()
     }

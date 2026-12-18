@@ -292,16 +292,7 @@ private fun Screen(
 
         Section(Strings.t("Language and models"))
         Text(
-            text = if (currentLanguage.isEmpty()) {
-                Strings.t("Listening language: none chosen yet")
-            } else {
-                Strings.t(
-                    "Listening language: %s",
-                    models.firstOrNull { it.optString("id") == currentLanguage }
-                        ?.let { modelName(it) }
-                        ?: currentLanguage,
-                )
-            },
+            text = listeningLine(models, currentLanguage, autoLanguage),
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
         OutlinedButton(
@@ -365,22 +356,27 @@ private fun Screen(
         Text(
             text = Strings.t("Keeps the microphone open when you switch apps or lock the screen."),
         )
-        OutlinedButton(
-            onClick = onStart,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics {
-                    contentDescription = Strings.t("Keep dictation running in the background")
-                },
-        ) { Text(Strings.t("Dictate in the background")) }
-        TextButton(
-            onClick = onStop,
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics {
-                    contentDescription = Strings.t("Stop the background dictation")
-                },
-        ) { Text(Strings.t("Stop background dictation")) }
+        // One of the two, never both: a start and a stop side by side leaves a person guessing
+        // which one is true now.
+        if (state.background) {
+            OutlinedButton(
+                onClick = onStop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics {
+                        contentDescription = Strings.t("Stop the background dictation")
+                    },
+            ) { Text(Strings.t("Stop background dictation")) }
+        } else {
+            OutlinedButton(
+                onClick = onStart,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics {
+                        contentDescription = Strings.t("Keep dictation running in the background")
+                    },
+            ) { Text(Strings.t("Dictate in the background")) }
+        }
         Explained(
             topic = Strings.t("dictating in the background"),
             more = Strings.t(
@@ -727,18 +723,13 @@ private fun Language(
     onAuto: (Boolean) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
-    val name = models.firstOrNull { it.optString("id") == current }?.optString("name").orEmpty()
     Text(
         text = Strings.t("Language"),
         style = MaterialTheme.typography.titleSmall,
         modifier = Modifier.semantics { heading() },
     )
     Text(
-        text = if (name.isEmpty()) {
-            Strings.t("Listening language: none chosen yet")
-        } else {
-            Strings.t("Listening language: %s", name)
-        },
+        text = listeningLine(models, current, auto),
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
     OutlinedButton(
@@ -814,6 +805,32 @@ private fun modelName(model: JSONObject): String {
     val english = model.optString("english", endonym)
     return if (endonym.isEmpty() || hasGlyphs(endonym)) endonym else english
 }
+
+/**
+ * What the app is listening in, as one true sentence.
+ *
+ * A model like "en-es-it-pt" reads four languages, so naming all four under "Listening language"
+ * said the app was listening in four languages at once. With following off it listens in the one
+ * the model is named after; with following on the sentence says what following does and which
+ * languages it can switch between.
+ */
+private fun listeningLine(models: List<JSONObject>, current: String, auto: Boolean): String {
+    if (current.isEmpty()) {
+        return Strings.t("Listening language: none chosen yet")
+    }
+    val model = models.firstOrNull { it.optString("id") == current }
+    val primary = model?.optString("primary").orEmpty().ifEmpty { current }
+    val all = model?.optString("english").orEmpty().ifEmpty { primary }
+    return if (auto) {
+        Strings.t("Language follows what it hears, between: %s", drawable(all, primary))
+    } else {
+        Strings.t("Listening language: %s", drawable(primary, primary))
+    }
+}
+
+/** A name the fonts can draw, or the English one when they cannot. */
+private fun drawable(name: String, english: String): String =
+    if (name.isEmpty() || hasGlyphs(name)) name else english
 
 /** Whether the system fonts can draw every character of this text. */
 private fun hasGlyphs(text: String): Boolean {

@@ -28,6 +28,8 @@ object Engine {
         val status: String = "Starting",
         val error: String? = null,
         val transcript: String = "",
+        /** Whether the microphone service is running, which is what the background buttons show. */
+        val background: Boolean = false,
     )
 
     private val _state = MutableStateFlow(State())
@@ -91,7 +93,16 @@ object Engine {
             when (event.optString("event")) {
                 "listening" -> state = state.copy(listening = event.optBoolean("on"))
                 "live" -> state = state.copy(live = event.optString("text"))
-                "status" -> state = state.copy(status = event.optString("text"))
+                "status" -> {
+                    val text = event.optString("text")
+                    val blamesTheMicrophone = text.startsWith("Nothing was heard") ||
+                        text.startsWith("The microphone gave no audio")
+                    state = if (blamesTheMicrophone && micFailure != null) {
+                        state.copy(status = micFailure!!)
+                    } else {
+                        state.copy(status = text)
+                    }
+                }
                 "language" -> state = state.copy(
                     status = Strings.t("Language: %s", event.optString("name")),
                 )
@@ -176,14 +187,27 @@ object Engine {
      */
     fun fail(text: String) {
         note(text)
-        _state.value = _state.value.copy(error = text)
+        // One line, not two: the engine will also finish the session and say it heard nothing, and
+        // two explanations for one failure leave the user to work out which one is true. This one
+        // knows the cause, so it wins.
+        micFailure = text
+        _state.value = _state.value.copy(status = text, error = null)
     }
 
     fun clearError() {
+        micFailure = null
         if (_state.value.error != null) {
             _state.value = _state.value.copy(error = null)
         }
     }
+
+    /** The microphone service tells the screen whether it is running, so one button shows. */
+    fun setBackground(on: Boolean) {
+        _state.value = _state.value.copy(background = on)
+    }
+
+    /** The failure the phone's own side found, while it still applies to this session. */
+    private var micFailure: String? = null
 
     fun setForegroundOurs(ours: Boolean) {
         Native.nativeSetForegroundOurs(ours)

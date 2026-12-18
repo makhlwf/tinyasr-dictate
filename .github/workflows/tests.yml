@@ -500,6 +500,7 @@ jobs:
             logcat.txt
             engine-*.txt
             recording-background.xml
+            main-background.xml
 
   # The microphone, on its own. The screen job walks pages and is allowed to be fragile; this one
   # is not, because "does the phone's audio reach the recogniser" is the question the user's defect

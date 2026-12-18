@@ -86,6 +86,15 @@ pub fn display_name(model: &str) -> String {
         .join(", ")
 }
 
+/// The English name of the language a model is named after, which is the one to show when only one
+/// language can be shown: "en-es-it-pt" is English first, with three more it can also read.
+pub fn primary_name(model: &str) -> String {
+    match languages_of(model).first() {
+        Some(language) => language.name.to_string(),
+        None => model.to_string(),
+    }
+}
+
 /// The same list of languages as [display_name], but in English.
 ///
 /// A phone whose fonts have no glyphs for a script draws the endonym as empty boxes. That hurts

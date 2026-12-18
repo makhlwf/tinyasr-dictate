@@ -37,4 +37,10 @@ pub trait Platform: Send + Sync {
 
     /// Open the microphone, handing 100 ms blocks of 16 kHz mono samples to `sink`.
     fn start_capture(&self, sink: Sender<Vec<f32>>) -> Result<Box<dyn Capture>, String>;
+
+    /// Whether this device starts dictation with a hotkey. A phone does not, and telling a phone
+    /// user to press one describes a device they are not holding.
+    fn has_hotkey(&self) -> bool {
+        true
+    }
 }

@@ -78,6 +78,10 @@ impl Platform for Phone {
         true
     }
 
+    fn has_hotkey(&self) -> bool {
+        false
+    }
+
     fn start_capture(&self, sink: Sender<Vec<f32>>) -> Result<Box<dyn Capture>, String> {
         let state = STATE
             .get()
@@ -306,6 +310,7 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeModels<'caller>(
                         "id": model.id,
                         "name": tinyasr_dictate_core::catalog::display_name(model.id),
                         "english": tinyasr_dictate_core::catalog::english_name(model.id),
+                        "primary": tinyasr_dictate_core::catalog::primary_name(model.id),
                         "languages": languages,
                         "installed": state.store.installed(model.id),
                         "sizeMib": model.size_mib,
