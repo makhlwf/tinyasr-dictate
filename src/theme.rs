@@ -53,6 +53,23 @@ impl Palette {
     }
 }
 
+impl Palette {
+    /// The colour of the one action that matters. Windows blue in the light theme, the lighter
+    /// accent the dark theme uses, so the fill carries the same weight in both.
+    pub fn accent(&self) -> (u8, u8, u8) {
+        if self.dark { (76, 194, 255) } else { (0, 103, 192) }
+    }
+
+    /// The text that sits on the accent.
+    pub fn on_accent(&self) -> Colour {
+        if self.dark {
+            Colour::new(0, 0, 0, 255)
+        } else {
+            Colour::new(255, 255, 255, 255)
+        }
+    }
+}
+
 /// Paint one control: its background and its text. `field` is for the controls whose inside is a
 /// different shade from the page.
 pub fn paint<T: WxWidget>(control: &T, palette: &Palette, field: bool) {

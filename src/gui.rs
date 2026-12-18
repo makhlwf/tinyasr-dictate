@@ -12,7 +12,9 @@ use wxdragon::accessible::AccRole;
 use wxdragon::dialogs::file_dialog::FileDialog;
 use wxdragon::widgets::checklistbox::CheckListBoxEventData;
 use wxdragon::prelude::{
-    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, Frame, Gauge, ID_OK,
+    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, DeviceContext, Font,
+    FontFamily,
+    FontStyle, FontWeight, Frame, Gauge, ID_OK, MemoryDC,
     ID_YES, Menu,
     MenuBar, MessageDialog, MessageDialogStyle, Orientation, Panel, ScrolledWindow, Size, SizerFlag,
     RadioButton, StaticLine, StaticText, SystemOptions,
@@ -84,6 +86,56 @@ fn heading<W: WxWidget>(parent: &W, sizer: &BoxSizer, text: &str, palette: &them
     #[cfg(target_os = "windows")]
     label.set_accessibility_role(AccRole::StaticText);
     sizer.add(&label, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+}
+
+/// The face of the primary button, drawn rather than themed.
+///
+/// A Windows push button draws its own face, so SetBackgroundColour on it does nothing: a button
+/// told to be blue stays grey. The one control that has to look like the only thing to press is
+/// therefore drawn into a bitmap and handed to the button as its image. The button's text is empty
+/// on purpose - the words are pixels now - and its name comes from its accessibility object, which
+/// is set separately, so a screen reader still says "Start listening, button".
+fn primary_face(label: &str, palette: &theme::Palette) -> Option<Bitmap> {
+    let (r, g, b) = palette.accent();
+    let mut pixels = vec![0u8; (PRIMARY_WIDTH * PRIMARY_HEIGHT * 4) as usize];
+    for pixel in pixels.chunks_mut(4) {
+        pixel[0] = r;
+        pixel[1] = g;
+        pixel[2] = b;
+        pixel[3] = 255;
+    }
+    let mut bitmap = Bitmap::from_rgba(&pixels, PRIMARY_WIDTH as u32, PRIMARY_HEIGHT as u32)?;
+    let mut dc = MemoryDC::new();
+    dc.select_object(&mut bitmap);
+    let font = Font::new_with_details(
+        12,
+        FontFamily::Swiss.as_i32(),
+        FontStyle::Normal.as_i32(),
+        FontWeight::Bold.as_i32(),
+        false,
+        "Segoe UI",
+    )?;
+    dc.set_font(&font);
+    dc.set_text_foreground(palette.on_accent());
+    let (text_width, text_height) = dc.get_text_extent(label);
+    dc.draw_text(
+        label,
+        (PRIMARY_WIDTH - text_width) / 2,
+        (PRIMARY_HEIGHT - text_height) / 2,
+    );
+    Some(bitmap)
+}
+
+/// Put words on the primary button, either as a drawn face or, if the drawing fails, as its label.
+fn set_primary(button: &Button, words: &str, palette: &theme::Palette) {
+    match primary_face(words, palette) {
+        Some(face) => {
+            button.set_bitmap_label(&face);
+            button.set_label("");
+        }
+        None => button.set_label(words),
+    }
+    button.set_accessibility_label(words);
 }
 
 fn code_in(choice: &str) -> Option<String> {
@@ -476,18 +528,13 @@ fn build(app: App) {
     // background colour - the theme draws its face - so weight has to come from the type and the
     // size rather than from a fill.
     let start_button = Button::builder(&top)
-        .with_label(&t("Start listening"))
+        .with_label("")
         .with_size(Size::new(PRIMARY_WIDTH, PRIMARY_HEIGHT))
         .build();
-    if let Some(mut font) = start_button.get_font() {
-        font.set_point_size(font.get_point_size() + 3);
-        font.make_bold();
-        start_button.set_font(&font);
-    }
     theme::paint(&start_button, &palette, false);
     #[cfg(target_os = "windows")]
     start_button.set_accessibility_role(AccRole::PushButton);
-    start_button.set_accessibility_label(&t("Start listening"));
+    set_primary(&start_button, &t("Start listening"), &palette);
     top_sizer.add(
         &start_button,
         0,
@@ -525,9 +572,9 @@ fn build(app: App) {
     theme::paint(&live_box, &palette, true);
     #[cfg(target_os = "windows")]
     live_box.set_accessibility_role(AccRole::Text);
-    live_box.set_accessibility_label(&t(
-        "What it hears, as you speak. Arrow through it while you dictate.",
-    ));
+    // Short name: this control is landed on constantly, and a name that is a paragraph is read out
+    // in full every time. The instruction lives in the heading above it.
+    live_box.set_accessibility_label(&t("What it hears, as you speak"));
     content.add(
         &live_box,
         1,
@@ -608,7 +655,7 @@ fn build(app: App) {
     theme::paint(&hotkey, &palette, true);
     #[cfg(target_os = "windows")]
     hotkey.set_accessibility_role(AccRole::Text);
-    hotkey.set_accessibility_label(&t("Hotkey, for example control alt space"));
+    hotkey.set_accessibility_label(&t("How the hotkey works"));
     let shortcut_button = Button::builder(&scrolled)
         .with_label(&t("Change hotkey"))
         .build();
@@ -1226,8 +1273,11 @@ fn build(app: App) {
                     }
                     Ev::Listening(now) => {
                         let hotkey_text = app.settings().hotkey;
-                        start_button
-                            .set_label(&t(if now { "Stop listening" } else { "Start listening" }));
+                        set_primary(
+                            &start_button,
+                            &t(if now { "Stop listening" } else { "Start listening" }),
+                            &palette,
+                        );
                         if now {
                             live_box.set_value("");
                             live_shown.borrow_mut().clear();
