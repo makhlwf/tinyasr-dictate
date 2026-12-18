@@ -1,11 +1,16 @@
 # The window's accessibility tree, the way NVDA reads it.
 #
-# The phone has uiautomator and Linux has AT-SPI; on Windows the tree a screen reader walks is UI
-# Automation, and nothing else. This launches the app, waits for its window, walks the control view
-# - the view NVDA asks for by default - and writes the same XML shape tools/check_desktop_ui.py
-# already reads, with UI Automation's control types mapped to the role names that checker knows.
+# The phone has uiautomator and Linux has AT-SPI; on Windows a screen reader reads a plain Win32
+# control through MSAA - IAccessible - and that is what NVDA is handed for a wxWidgets window.
 #
-# The properties are read one by one and a failed read becomes an empty value rather than an
+# UI Automation was tried first and cannot answer the question: it reaches these controls through
+# its legacy bridge, and the bridge reported Pane as the control type for all 27 nodes, including
+# the buttons. A dump that says a window full of buttons has no buttons is a broken instrument. So
+# this walks MSAA directly: role, name, state and default action per node, which is the data a
+# screen reader actually speaks. The UI Automation tree is still written beside it as a second file,
+# because a disagreement between the two is worth knowing about.
+#
+# The properties are read one at a time and a failed read becomes an empty value rather than an
 # exception: a control that cannot answer a question is a fact worth having, not a reason to stop.
 #
 # Usage: dump_windows_tree.ps1 -Exe path\to\tinyasr-dictate.exe -Output tree.xml [-Seconds 90]
@@ -19,14 +24,19 @@ param(
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
+Add-Type -AssemblyName Accessibility
+
+Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public class Msaa {
+    [DllImport("oleacc.dll")]
+    public static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint id, ref Guid iid,
+        [In, Out, MarshalAs(UnmanagedType.IUnknown)] ref object ppvObject);
+}
+"@ -ReferencedAssemblies "Accessibility"
 
 # The MSAA role numbers, in the words the Linux dump uses, so one checker reads both.
-#
-# wxWidgets controls are plain Win32 controls, and what NVDA reads from them is MSAA, not UI
-# Automation: UIA reaches them through the legacy bridge, whose ControlType for every one of them
-# comes back as Pane. The first dump of this window was 27 nodes and all 27 were panes, which would
-# have said "the window publishes no buttons" about a window full of buttons. LegacyIAccessible is
-# the bridge's own answer, and its Role is the number a screen reader actually gets.
 $script:Roles = @{
     0x1  = "title bar"
     0x2  = "menu bar"
@@ -60,186 +70,171 @@ $script:Roles = @{
     0x3C = "page tab"
 }
 
-# UI Automation's own control types, for the controls that do have a native UIA provider.
-$script:ControlTypes = @{
-    "ControlType.Button"      = "push button"
-    "ControlType.CheckBox"    = "check box"
-    "ControlType.ComboBox"    = "combo box"
-    "ControlType.Edit"        = "entry"
-    "ControlType.Hyperlink"   = "link"
-    "ControlType.List"        = "list"
-    "ControlType.ListItem"    = "list item"
-    "ControlType.MenuBar"     = "menu bar"
-    "ControlType.MenuItem"    = "menu item"
-    "ControlType.ProgressBar" = "progress bar"
-    "ControlType.RadioButton" = "radio button"
-    "ControlType.Slider"      = "slider"
-    "ControlType.StatusBar"   = "status bar"
-    "ControlType.Tab"         = "page tab"
-    "ControlType.TabItem"     = "page tab"
-    "ControlType.Text"        = "label"
-    "ControlType.ToolBar"     = "tool bar"
-    "ControlType.Tree"        = "tree"
-    "ControlType.TreeItem"    = "tree item"
-    "ControlType.Window"      = "frame"
-    "ControlType.Pane"        = "panel"
-    "ControlType.Group"       = "panel"
-    "ControlType.Custom"      = "panel"
-    "ControlType.Document"    = "document"
-    "ControlType.DataGrid"    = "table"
-    "ControlType.DataItem"    = "table cell"
-}
-
-# MSAA state bits, which is how the legacy bridge says "you can tab to this" and "it is on screen".
+# MSAA state bits: "you can tab to this", and the two ways of being invisible.
 $STATE_SYSTEM_FOCUSABLE = 0x00100000
 $STATE_SYSTEM_INVISIBLE = 0x00008000
 $STATE_SYSTEM_OFFSCREEN = 0x00010000
 
-function Legacy-Of($element) {
-    try {
-        return $element.GetCurrentPattern([System.Windows.Automation.LegacyIAccessiblePattern]::Pattern)
-    } catch {
-        return $null
-    }
-}
-
-function Role-Of($element) {
-    $legacy = Legacy-Of $element
-    if ($legacy -ne $null) {
-        $role = 0
-        try { $role = [int]$legacy.Current.Role } catch { }
-        if ($role -ne 0 -and $script:Roles.ContainsKey($role)) {
-            $script:LegacyRoles++
-            return $script:Roles[$role]
+function Start-The-App {
+    $process = Start-Process -FilePath $Exe -PassThru
+    Write-Output "started $Exe as pid $($process.Id)"
+    $deadline = (Get-Date).AddSeconds($Seconds)
+    while ((Get-Date) -lt $deadline) {
+        Start-Sleep -Milliseconds 500
+        try { $process.Refresh() } catch { }
+        if ($process.HasExited) {
+            Write-Output "the app exited before it showed a window, exit code $($process.ExitCode)"
+            exit 2
         }
-        if ($role -ne 0) {
-            $script:LegacyRoles++
-            return "role $role"
-        }
+        if ($process.MainWindowHandle -ne [IntPtr]::Zero) { return $process }
     }
-    try {
-        $type = $element.Current.ControlType
-        if ($type -ne $null -and $script:ControlTypes.ContainsKey($type.ProgrammaticName)) {
-            return $script:ControlTypes[$type.ProgrammaticName]
-        }
-        if ($type -ne $null) { return $type.ProgrammaticName }
-    } catch { }
-    return "unknown"
-}
-
-# What the control says. Name is what a screen reader announces; the patterns carry the text a
-# control holds without putting it in its name, which is how an edit field and a grid cell behave.
-function Text-Of($element) {
-    try {
-        $pattern = $element.GetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern)
-        $text = $pattern.DocumentRange.GetText(-1)
-        if ($text) { return $text }
-    } catch { }
-    try {
-        $pattern = $element.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
-        if ($pattern.Current.Value) { return [string]$pattern.Current.Value }
-    } catch { }
-    return ""
-}
-
-function Name-Of($element) {
-    $legacy = Legacy-Of $element
-    if ($legacy -ne $null) {
-        try {
-            $name = [string]$legacy.Current.Name
-            if ($name) { return $name }
-        } catch { }
-    }
-    try { return [string]$element.Current.Name } catch { return "" }
-}
-
-function Action-Of($element) {
-    $legacy = Legacy-Of $element
-    if ($legacy -ne $null) {
-        try { return [string]$legacy.Current.DefaultAction } catch { }
-    }
-    return ""
-}
-
-function Flag-Of($element, $which) {
-    $legacy = Legacy-Of $element
-    if ($legacy -ne $null) {
-        try {
-            $state = [int]$legacy.Current.State
-            if ($which -eq "focusable") { return (($state -band $STATE_SYSTEM_FOCUSABLE) -ne 0) }
-            $hidden = (($state -band $STATE_SYSTEM_INVISIBLE) -ne 0) -or (($state -band $STATE_SYSTEM_OFFSCREEN) -ne 0)
-            return (-not $hidden)
-        } catch { }
-    }
-    try {
-        if ($which -eq "focusable") { return [bool]$element.Current.IsKeyboardFocusable }
-        return -not [bool]$element.Current.IsOffscreen
-    } catch { return $false }
-}
-
-$script:Writer = [System.Xml.XmlWriter]::Create($Output)
-$script:Count = 0
-# How many nodes got their role from the legacy bridge. If this is zero, the dump has names but no
-# roles, and "no focus stop is silent" was not really checked.
-$script:LegacyRoles = 0
-
-function Write-Node($element, $depth) {
-    if ($depth -gt 40) { return }
-    $script:Count++
-    $role = Role-Of $element
-    $script:Writer.WriteStartElement("node")
-    $script:Writer.WriteAttributeString("role", $role)
-    $script:Writer.WriteAttributeString("name", (Name-Of $element))
-    $script:Writer.WriteAttributeString("text", (Text-Of $element))
-    $script:Writer.WriteAttributeString("showing", $(if (Flag-Of $element "showing") { "true" } else { "false" }))
-    $script:Writer.WriteAttributeString("focusable", $(if (Flag-Of $element "focusable") { "true" } else { "false" }))
-    $script:Writer.WriteAttributeString("action", (Action-Of $element))
-    try {
-        $walker = [System.Windows.Automation.TreeWalker]::ControlViewWalker
-        $child = $walker.GetFirstChild($element)
-        while ($child -ne $null) {
-            Write-Node $child ($depth + 1)
-            $child = $walker.GetNextSibling($child)
-        }
-    } catch { }
-    $script:Writer.WriteEndElement()
-}
-
-$process = Start-Process -FilePath $Exe -PassThru
-Write-Output "started $Exe as pid $($process.Id)"
-
-$root = $null
-$deadline = (Get-Date).AddSeconds($Seconds)
-while ((Get-Date) -lt $deadline) {
-    Start-Sleep -Milliseconds 500
-    try { $process.Refresh() } catch { }
-    if ($process.HasExited) {
-        Write-Output "the app exited before it showed a window, exit code $($process.ExitCode)"
-        exit 2
-    }
-    if ($process.MainWindowHandle -ne [IntPtr]::Zero) {
-        $root = [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
-        if ($root -ne $null) { break }
-    }
-}
-
-if ($root -eq $null) {
     Write-Output "no window appeared within $Seconds seconds, so there is no tree to read"
     try { Stop-Process -Id $process.Id -Force } catch { }
     exit 2
 }
 
-Write-Output "window: '$($root.Current.Name)' from $($root.Current.ClassName)"
-try {
-    $script:Writer.WriteStartDocument()
-    $script:Writer.WriteStartElement("tree")
-    $script:Writer.WriteAttributeString("application", (Name-Of $root))
-    Write-Node $root 0
+function Msaa-Root($hwnd) {
+    $iid = [Guid]"618736E0-3C3D-11CF-810C-00AA00389B71"   # IID_IAccessible
+    $pointer = $null
+    $hr = [Msaa]::AccessibleObjectFromWindow($hwnd, 0xFFFFFFFC, [ref]$iid, [ref]$pointer)  # OBJID_CLIENT
+    if ($hr -ne 0 -or $pointer -eq $null) {
+        Write-Output "MSAA refused the window: AccessibleObjectFromWindow returned $hr"
+        return $null
+    }
+    return [Accessibility.IAccessible]$pointer
+}
+
+function Msaa-Write($acc, $childId, $depth) {
+    if ($depth -gt 40) { return }
+    $script:Count++
+    $role = 0
+    $name = ""
+    $action = ""
+    $state = 0
+    try { $role = [int]$acc.accRole($childId) } catch { }
+    try { $name = [string]$acc.accName($childId) } catch { }
+    try { $action = [string]$acc.accDefaultAction($childId) } catch { }
+    try { $state = [int]$acc.accState($childId) } catch { }
+    $roleName = if ($script:Roles.ContainsKey($role)) { $script:Roles[$role] } elseif ($role -ne 0) { "role $role" } else { "unknown" }
+
+    $script:Writer.WriteStartElement("node")
+    $script:Writer.WriteAttributeString("role", $roleName)
+    $script:Writer.WriteAttributeString("name", $name)
+    $script:Writer.WriteAttributeString("text", "")
+    $hidden = (($state -band $STATE_SYSTEM_INVISIBLE) -ne 0) -or (($state -band $STATE_SYSTEM_OFFSCREEN) -ne 0)
+    $script:Writer.WriteAttributeString("showing", $(if ($hidden) { "false" } else { "true" }))
+    $script:Writer.WriteAttributeString("focusable", $(if (($state -band $STATE_SYSTEM_FOCUSABLE) -ne 0) { "true" } else { "false" }))
+    $script:Writer.WriteAttributeString("action", $action)
+
+    # Only the object itself has children to enumerate; a simple child is a leaf by definition.
+    if ($childId -eq 0) {
+        $count = 0
+        try { $count = [int]$acc.accChildCount } catch { }
+        for ($index = 1; $index -le $count; $index++) {
+            $child = $null
+            try { $child = $acc.accChild($index) } catch { continue }
+            if ($child -eq $null) { continue }
+            if ($child -is [Accessibility.IAccessible]) {
+                Msaa-Write $child 0 ($depth + 1)
+            } else {
+                Msaa-Write $acc ([int]$child) ($depth + 1)
+            }
+        }
+    }
     $script:Writer.WriteEndElement()
-    $script:Writer.WriteEndDocument()
-    $script:Writer.Flush()
-    $script:Writer.Close()
-    Write-Output "$($script:Count) nodes written to $Output, $($script:LegacyRoles) of them with a role from the legacy bridge"
+}
+
+# UI Automation, written beside the MSAA tree: it is the other half of what Windows publishes, and
+# the two disagreeing is information.
+$script:ControlTypes = @{
+    "ControlType.Button" = "push button"; "ControlType.CheckBox" = "check box"
+    "ControlType.ComboBox" = "combo box"; "ControlType.Edit" = "entry"
+    "ControlType.Hyperlink" = "link"; "ControlType.List" = "list"
+    "ControlType.ListItem" = "list item"; "ControlType.MenuBar" = "menu bar"
+    "ControlType.MenuItem" = "menu item"; "ControlType.ProgressBar" = "progress bar"
+    "ControlType.RadioButton" = "radio button"; "ControlType.Slider" = "slider"
+    "ControlType.StatusBar" = "status bar"; "ControlType.Tab" = "page tab"
+    "ControlType.TabItem" = "page tab"; "ControlType.Text" = "label"
+    "ControlType.ToolBar" = "tool bar"; "ControlType.Tree" = "tree"
+    "ControlType.TreeItem" = "tree item"; "ControlType.Window" = "frame"
+    "ControlType.Pane" = "panel"; "ControlType.Group" = "panel"
+    "ControlType.Custom" = "panel"; "ControlType.Document" = "document"
+    "ControlType.DataGrid" = "table"; "ControlType.DataItem" = "table cell"
+}
+
+function Uia-Write($element, $depth) {
+    if ($depth -gt 40) { return }
+    $script:UiaCount++
+    $role = "unknown"
+    try {
+        $type = $element.Current.ControlType
+        if ($type -ne $null -and $script:ControlTypes.ContainsKey($type.ProgrammaticName)) {
+            $role = $script:ControlTypes[$type.ProgrammaticName]
+        } elseif ($type -ne $null) {
+            $role = $type.ProgrammaticName
+        }
+    } catch { }
+    $name = ""
+    try { $name = [string]$element.Current.Name } catch { }
+    $focusable = $false
+    $showing = $false
+    try { $focusable = [bool]$element.Current.IsKeyboardFocusable } catch { }
+    try { $showing = -not [bool]$element.Current.IsOffscreen } catch { }
+    $script:UiaWriter.WriteStartElement("node")
+    $script:UiaWriter.WriteAttributeString("role", $role)
+    $script:UiaWriter.WriteAttributeString("name", $name)
+    $script:UiaWriter.WriteAttributeString("text", "")
+    $script:UiaWriter.WriteAttributeString("showing", $(if ($showing) { "true" } else { "false" }))
+    $script:UiaWriter.WriteAttributeString("focusable", $(if ($focusable) { "true" } else { "false" }))
+    $script:UiaWriter.WriteAttributeString("action", "")
+    try {
+        $walker = [System.Windows.Automation.TreeWalker]::ControlViewWalker
+        $child = $walker.GetFirstChild($element)
+        while ($child -ne $null) {
+            Uia-Write $child ($depth + 1)
+            $child = $walker.GetNextSibling($child)
+        }
+    } catch { }
+    $script:UiaWriter.WriteEndElement()
+}
+
+$process = Start-The-App
+$hwnd = $process.MainWindowHandle
+
+try {
+    $root = Msaa-Root $hwnd
+    if ($root -ne $null) {
+        $script:Writer = [System.Xml.XmlWriter]::Create($Output)
+        $script:Count = 0
+        $script:Writer.WriteStartDocument()
+        $script:Writer.WriteStartElement("tree")
+        $script:Writer.WriteAttributeString("application", "tinyasr-dictate")
+        $script:Writer.WriteAttributeString("source", "MSAA")
+        Msaa-Write $root 0 0
+        $script:Writer.WriteEndElement()
+        $script:Writer.WriteEndDocument()
+        $script:Writer.Flush()
+        $script:Writer.Close()
+        Write-Output "$($script:Count) nodes written to $Output from MSAA, which is what NVDA reads"
+    } else {
+        Write-Output "no MSAA tree, so the UI Automation tree below is all there is"
+    }
+
+    $uiaRoot = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+    if ($uiaRoot -ne $null) {
+        $script:UiaWriter = [System.Xml.XmlWriter]::Create("$Output.uia.xml")
+        $script:UiaCount = 0
+        $script:UiaWriter.WriteStartDocument()
+        $script:UiaWriter.WriteStartElement("tree")
+        $script:UiaWriter.WriteAttributeString("application", "tinyasr-dictate")
+        $script:UiaWriter.WriteAttributeString("source", "UI Automation")
+        Uia-Write $uiaRoot 0
+        $script:UiaWriter.WriteEndElement()
+        $script:UiaWriter.WriteEndDocument()
+        $script:UiaWriter.Flush()
+        $script:UiaWriter.Close()
+        Write-Output "$($script:UiaCount) nodes written to $Output.uia.xml from UI Automation"
+    }
 } finally {
     try { Stop-Process -Id $process.Id -Force } catch { }
     Start-Sleep -Seconds 2

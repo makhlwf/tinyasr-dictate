@@ -397,7 +397,7 @@ jobs:
         with:
           name: tinyasr-dictate-desktop-windows
           path: |
-            tree-windows.xml
+            tree-windows.xml*
             window-*.png
 
   check-macos:
