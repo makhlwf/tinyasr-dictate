@@ -7,6 +7,7 @@ use tinyasr_dictate_core::catalog;
 use tinyasr_dictate_core::config::{self, Config};
 use tinyasr_dictate_core::engine::{Cmd, Delivery, Ev};
 use live_region::{announce_with_priority, set_live_region, Priority};
+#[cfg(target_os = "windows")]
 use wxdragon::accessible::AccRole;
 use wxdragon::dialogs::file_dialog::FileDialog;
 use wxdragon::widgets::checklistbox::CheckListBoxEventData;
@@ -80,6 +81,7 @@ fn heading<W: WxWidget>(parent: &W, sizer: &BoxSizer, text: &str, palette: &them
     let label = StaticText::builder(parent).with_label(text).build();
     theme::paint(&label, palette, false);
     label.set_accessibility_label(text);
+    #[cfg(target_os = "windows")]
     label.set_accessibility_role(AccRole::StaticText);
     sizer.add(&label, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 }
@@ -417,6 +419,7 @@ fn build(app: App) {
         .build();
     // Every control says what it is, because a wxWidgets window publishes no accessibility object
     // until one is asked for, and a control with no object is announced as a pane with a name.
+    #[cfg(target_os = "windows")]
     frame.set_accessibility_role(AccRole::Window);
     let panel = Panel::builder(&frame).build();
     theme::paint(&panel, &palette, false);
@@ -445,6 +448,7 @@ fn build(app: App) {
     // accessibility label of "Status" would replace the sentence with one word.
     let status_caption = StaticText::builder(&top).with_label(&t("Status")).build();
     theme::paint(&status_caption, &palette, false);
+    #[cfg(target_os = "windows")]
     status_caption.set_accessibility_role(AccRole::StaticText);
     top_sizer.add(
         &status_caption,
@@ -455,6 +459,7 @@ fn build(app: App) {
 
     let status = StaticText::builder(&top).with_label(&ready).build();
     theme::paint(&status, &palette, false);
+    #[cfg(target_os = "windows")]
     status.set_accessibility_role(AccRole::StaticText);
     set_live_region(&status);
     top_sizer.add(
@@ -480,6 +485,7 @@ fn build(app: App) {
         start_button.set_font(&font);
     }
     theme::paint(&start_button, &palette, false);
+    #[cfg(target_os = "windows")]
     start_button.set_accessibility_role(AccRole::PushButton);
     start_button.set_accessibility_label(&t("Start listening"));
     top_sizer.add(
@@ -493,8 +499,10 @@ fn build(app: App) {
         .with_label(&t("Hotkey %s.").replace("%s", &settings.hotkey))
         .build();
     theme::paint(&hotkey_line, &palette, false);
+    #[cfg(target_os = "windows")]
     hotkey_line.set_accessibility_role(AccRole::StaticText);
-    hotkey_line.set_accessibility_label(&t("Hotkey heading"));
+    // No accessibility label here: the line's own words are the hotkey, and a label of "Hotkey
+    // heading" replaced them, so the one thing the line exists to say was never spoken.
     top_sizer.add(
         &hotkey_line,
         0,
@@ -515,6 +523,7 @@ fn build(app: App) {
         .with_size(Size::new(-1, 150))
         .build();
     theme::paint(&live_box, &palette, true);
+    #[cfg(target_os = "windows")]
     live_box.set_accessibility_role(AccRole::Text);
     live_box.set_accessibility_label(&t(
         "What it hears, as you speak. Arrow through it while you dictate.",
@@ -536,6 +545,7 @@ fn build(app: App) {
         .with_size(Size::new(320, -1))
         .build();
     theme::paint(&language, &palette, true);
+    #[cfg(target_os = "windows")]
     language.set_accessibility_role(AccRole::ComboBox);
     language.set_accessibility_label(&t("Language to listen in"));
     content.add(&language, 0, SizerFlag::Left | SizerFlag::Right, GAP);
@@ -556,8 +566,9 @@ fn build(app: App) {
         models.set_font(&font);
     }
     theme::paint(&models, &palette, true);
+    #[cfg(target_os = "windows")]
     models.set_accessibility_role(AccRole::List);
-    models.set_accessibility_label(&t("Models. Press Space to check the ones to download"));
+    models.set_accessibility_label(&t("Models"));
     content.add(
         &models,
         0,
@@ -570,14 +581,16 @@ fn build(app: App) {
     let model_buttons = BoxSizer::builder(Orientation::Horizontal).build();
     let install_button = Button::builder(&scrolled).with_label(&t("Download")).build();
     theme::paint(&install_button, &palette, false);
+    #[cfg(target_os = "windows")]
     install_button.set_accessibility_role(AccRole::PushButton);
     // The screen shows one word; the screen reader gets the sentence, because "Download" on its own
     // does not say what will be downloaded.
-    install_button.set_accessibility_label(&t("Install the checked models"));
+    install_button.set_accessibility_label(&t("Download"));
     let transcribe_button = Button::builder(&scrolled)
         .with_label(&t("Transcribe an audio file…"))
         .build();
     theme::paint(&transcribe_button, &palette, false);
+    #[cfg(target_os = "windows")]
     transcribe_button.set_accessibility_role(AccRole::PushButton);
     transcribe_button.set_accessibility_label(&t("Transcribe an audio file"));
     model_buttons.add(&install_button, 0, SizerFlag::Right, GAP);
@@ -593,12 +606,14 @@ fn build(app: App) {
         .with_size(Size::new(220, -1))
         .build();
     theme::paint(&hotkey, &palette, true);
+    #[cfg(target_os = "windows")]
     hotkey.set_accessibility_role(AccRole::Text);
     hotkey.set_accessibility_label(&t("Hotkey, for example control alt space"));
     let shortcut_button = Button::builder(&scrolled)
         .with_label(&t("Change hotkey"))
         .build();
     theme::paint(&shortcut_button, &palette, false);
+    #[cfg(target_os = "windows")]
     shortcut_button.set_accessibility_role(AccRole::PushButton);
     shortcut_button.set_accessibility_label(&t("Change hotkey"));
     let hotkey_row = BoxSizer::builder(Orientation::Horizontal).build();
@@ -613,6 +628,7 @@ fn build(app: App) {
         .first_in_group()
         .build();
     theme::paint(&mode_toggle, &palette, false);
+    #[cfg(target_os = "windows")]
     mode_toggle.set_accessibility_role(AccRole::RadioButton);
     mode_toggle.set_accessibility_label(&t("Press it once to start and once to stop"));
     content.add(&mode_toggle, 0, SizerFlag::Left | SizerFlag::Right, GAP);
@@ -620,6 +636,7 @@ fn build(app: App) {
         .with_label(&t("Hold it down to talk and let go to stop"))
         .build();
     theme::paint(&mode_hold, &palette, false);
+    #[cfg(target_os = "windows")]
     mode_hold.set_accessibility_role(AccRole::RadioButton);
     mode_hold.set_accessibility_label(&t("Hold it down to talk and let go to stop"));
     content.add(&mode_hold, 0, SizerFlag::Left | SizerFlag::Right, GAP);
@@ -637,6 +654,7 @@ fn build(app: App) {
         .with_value(settings.insert_into_focused)
         .build();
     theme::paint(&insert, &palette, false);
+    #[cfg(target_os = "windows")]
     insert.set_accessibility_role(AccRole::CheckButton);
     insert.set_accessibility_label(&t("Type the text into the focused window"));
     content.add(&insert, 0, SizerFlag::Left | SizerFlag::Right, GAP);
@@ -646,6 +664,7 @@ fn build(app: App) {
         .with_value(settings.copy_also)
         .build();
     theme::paint(&copy, &palette, false);
+    #[cfg(target_os = "windows")]
     copy.set_accessibility_role(AccRole::CheckButton);
     copy.set_accessibility_label(&t("Also copy it to the clipboard"));
     content.add(&copy, 0, SizerFlag::Left | SizerFlag::Right, GAP);
@@ -655,6 +674,7 @@ fn build(app: App) {
         .with_value(settings.paragraphs)
         .build();
     theme::paint(&paragraphs, &palette, false);
+    #[cfg(target_os = "windows")]
     paragraphs.set_accessibility_role(AccRole::CheckButton);
     paragraphs.set_accessibility_label(&t("Add paragraphs and line breaks"));
     content.add(&paragraphs, 0, SizerFlag::Left | SizerFlag::Right, GAP);
@@ -664,6 +684,7 @@ fn build(app: App) {
         .with_value(settings.auto_language)
         .build();
     theme::paint(&follow, &palette, false);
+    #[cfg(target_os = "windows")]
     follow.set_accessibility_role(AccRole::CheckButton);
     follow.set_accessibility_label(&t("Follow the language being spoken"));
     content.add(&follow, 0, SizerFlag::Left | SizerFlag::Right, GAP);
@@ -673,6 +694,7 @@ fn build(app: App) {
         .with_value(settings.sounds)
         .build();
     theme::paint(&sounds, &palette, false);
+    #[cfg(target_os = "windows")]
     sounds.set_accessibility_role(AccRole::CheckButton);
     sounds.set_accessibility_label(&t("Play a tone when listening starts and stops"));
     content.add(&sounds, 0, SizerFlag::Left | SizerFlag::Right, GAP);
@@ -681,6 +703,7 @@ fn build(app: App) {
         .with_label(&t("Apply settings"))
         .build();
     theme::paint(&apply_button, &palette, false);
+    #[cfg(target_os = "windows")]
     apply_button.set_accessibility_role(AccRole::PushButton);
     apply_button.set_accessibility_label(&t("Apply settings"));
     content.add(
@@ -696,6 +719,7 @@ fn build(app: App) {
         .with_size(Size::new(-1, 110))
         .build();
     theme::paint(&log_box, &palette, true);
+    #[cfg(target_os = "windows")]
     log_box.set_accessibility_role(AccRole::Text);
     log_box.set_accessibility_label(&t("Log"));
     content.add(
