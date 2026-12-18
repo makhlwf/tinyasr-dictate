@@ -208,12 +208,17 @@ echo "--- the notification it left behind:"
 adb shell dumpsys notification --noredact 2>/dev/null | grep -A3 "app.tinyasr.dictate" | head -20 || true
 
 echo "=== background dictation on: the microphone must stay open after the session stops"
-dump main
-tap_words "Dictate in the background" main.xml || fail "the main screen has no background button"
+# The background section is below the first screenful, and the last dictation's status line pushed
+# it further down: a dump of the top of the page does not hold the button, so the page is scrolled
+# to it the same way the rest of the page is walked.
+scroll_to_top "Status:" || fail "the main screen would not scroll back to its top"
+scroll_until "Dictate in the background" bgdl || fail "the background button never came on screen"
+tap_words "Dictate in the background" bgdl*.xml || fail "the main screen has no background button"
 sleep 3
 service_running || fail "background dictation did not open the microphone"
-# The start button for the background is gone now that the stop applies, so the page is read again
-# before anything is tapped on it.
+# With the background running, the button that started it is replaced by the one that stops it, so
+# the page is read again from its top before the start button is looked for there.
+scroll_to_top "Status:" || fail "the main screen would not scroll back to its top"
 dump main-background
 echo "--- the notification while background dictation runs:"
 adb shell dumpsys notification --noredact 2>/dev/null | grep -A6 "app.tinyasr.dictate" | head -24 || true
@@ -233,8 +238,8 @@ else
   [ "${background_words:-0}" -ge 1 ] || fail "background dictation recognised no words"
 fi
 service_running || fail "background dictation closed the microphone when the session stopped"
-dump main-background
-tap_words "Stop background dictation" main-background.xml \
+scroll_until "Stop background dictation" bgstop || fail "the stop background button never came on screen"
+tap_words "Stop background dictation" bgstop*.xml \
   || fail "there is no way to stop background dictation"
 sleep 3
 if service_running; then
@@ -250,10 +255,14 @@ dump log-after
 # The log opens below the button that opened it, so the lines it shows are below the fold.
 scroll_until "Read the log again" logafter || fail "the opened log has no way to read it again"
 python3 tools/check_android_ui.py log-after.xml logafter*.xml --part=log || fail "the log screen"
-if grep -q "The log is empty" log-after.xml logafter*.xml; then
+# The log itself is a scrollable block of text under that button, and a dump only holds the lines
+# that are on the screen: the session line is the newest line in the log, so it is at the end of
+# the block and the page is scrolled on to reach it.
+scroll_until "session:" logtext || true
+if grep -q "The log is empty" log-after.xml logafter*.xml logtext*.xml 2>/dev/null; then
   fail "the log screen showed nothing after the engine had logged a session"
 fi
-grep -q "session:" log-after.xml logafter*.xml \
+grep -q "session:" log-after.xml logafter*.xml logtext*.xml 2>/dev/null \
   || fail "the log screen does not show the session the engine logged"
 
 echo "=== the same screens at font scale 2.0"
