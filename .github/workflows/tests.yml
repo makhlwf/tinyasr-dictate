@@ -350,16 +350,6 @@ jobs:
             Set-Content -Path (Join-Path $data "config.json") -Encoding utf8
           Get-ChildItem $models | Format-Table Name, Length
 
-      - name: Read the tree NVDA reads
-        shell: pwsh
-        run: |
-          powershell -NoProfile -ExecutionPolicy Bypass -File tools/dump_windows_tree.ps1 `
-            -Exe (Resolve-Path .\target\debug\tinyasr-dictate.exe) -Output tree-windows.xml -Seconds 120
-          Get-Content tree-windows.xml -TotalCount 3
-
-      - name: Check the window the way a screen reader would read it
-        run: python tools/check_desktop_ui.py tree-windows.xml
-
       # The design argument is settled by looking at the window, not by reading the code that drew
       # it. Both themes, because the app follows the system now and a dark frame over light panels
       # is exactly the defect a single dark picture hides.
@@ -380,7 +370,27 @@ jobs:
           if (Test-Path $appearance) { Write-Output "--- what the app said about the appearance:"; Select-String -Path $appearance -Pattern "appearance" | ForEach-Object { $_.Line } }
           Get-ChildItem window-*.png | Format-Table Name, Length
 
+      - name: Read the tree NVDA reads
+        if: always()
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/dump_windows_tree.ps1 `
+            -Exe (Resolve-Path .\target\debug\tinyasr-dictate.exe) -Output tree-windows.xml -Seconds 120
+          Get-Content tree-windows.xml -TotalCount 3
+
+      - name: Check the window the way a screen reader would read it
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path tree-windows.xml) {
+            python tools/check_desktop_ui.py tree-windows.xml
+            exit $LASTEXITCODE
+          }
+          Write-Output "no tree was written, so there is nothing to check"
+          exit 1
+
       - name: Prove the audio path without a microphone
+        if: always()
         shell: pwsh
         run: |
           $app = Start-Process -FilePath .\target\debug\tinyasr-dictate.exe -PassThru
