@@ -36,12 +36,19 @@ class InsertService : AccessibilityService() {
     override fun onInterrupt() = Unit
 
     private fun insert(text: String): Boolean {
+        // The engine pads what it returns, and the field's own spaces are the ones to keep, so the
+        // words are trimmed once here and every route below - paste, splice, clipboard - uses the
+        // same trimmed text. Nothing to insert means the engine is told it failed, rather than a
+        // stray space being typed into somebody's document.
+        val words = text.trim()
+        if (words.isEmpty()) return false
+
         val node = rootInActiveWindow ?: return false
         val target = focusedEditable(node) ?: return false
         val existing = target.text?.toString().orEmpty()
 
         // An empty field: set the text outright, which leaves the cursor after it.
-        if (existing.isEmpty() && setText(target, text)) return true
+        if (existing.isEmpty() && setText(target, words)) return true
 
         val caret = target.textSelectionStart.let { if (it in 0..existing.length) it else existing.length }
 
@@ -49,13 +56,13 @@ class InsertService : AccessibilityService() {
         // the only action that does that, so the clipboard is set to our own text first - pasting
         // whatever the user last copied into their document would be worse than not pasting.
         if (placeCursor(target, caret)) {
-            setClipboard(text)
+            setClipboard(words)
             if (target.performAction(AccessibilityNodeInfo.ACTION_PASTE)) return true
         }
 
         // Paste refused: write the whole field back with the transcript spliced in at the cursor.
         // That loses the undo granularity but keeps every word that was there.
-        val joined = textAround(existing, caret, text)
+        val joined = textAround(existing, caret, words)
         if (setText(target, joined)) return true
 
         // Nothing worked: the engine falls back to the clipboard and says so out loud.
@@ -98,5 +105,15 @@ class InsertService : AccessibilityService() {
  */
 internal fun textAround(existing: String, caret: Int, insert: String): String {
     val at = caret.coerceIn(0, existing.length)
-    return existing.substring(0, at) + insert + existing.substring(at)
+    val before = existing.substring(0, at)
+    val after = existing.substring(at)
+    val words = insert.trim()
+    if (words.isEmpty()) return existing
+
+    // One space where two words would otherwise touch, and only there: dictating at the end of a
+    // half-written message must not glue the new words to the last one, and dictating after a
+    // space must not add a second one.
+    val lead = if (before.isNotEmpty() && !before.last().isWhitespace()) " " else ""
+    val trail = if (after.isNotEmpty() && !after.first().isWhitespace()) " " else ""
+    return before + lead + words + trail + after
 }

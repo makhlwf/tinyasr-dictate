@@ -27,13 +27,15 @@ class InsertTest {
 
     @Test
     fun atTheStart() {
-        assertEquals("helloDear Sam, ", textAround("Dear Sam, ", 0, "hello"))
+        // A space after the words, because "helloDear" is one word to a reader and to a spell
+        // checker, and the person dictated two.
+        assertEquals("hello Dear Sam, ", textAround("Dear Sam, ", 0, "hello"))
     }
 
     @Test
     fun aCaretOutsideTheTextFallsBackToTheEnd() {
         assertEquals("Dear Sam, hello", textAround("Dear Sam, ", 999, "hello"))
-        assertEquals("helloDear Sam, ", textAround("Dear Sam, ", -1, "hello"))
+        assertEquals("hello Dear Sam, ", textAround("Dear Sam, ", -1, "hello"))
     }
 
     @Test
@@ -43,5 +45,15 @@ class InsertTest {
         assertEquals(true, result.contains("one two"))
         assertEquals(true, result.contains("three"))
         assertEquals("one two and a half three", result)
+    }
+
+    @Test
+    fun thePaddingTheEngineAddsIsNotTyped() {
+        assertEquals("Dear Sam, hello", textAround("Dear Sam, ", 10, "  hello  "))
+    }
+
+    @Test
+    fun nothingButSpacesChangesNothing() {
+        assertEquals("Dear Sam, ", textAround("Dear Sam, ", 10, "   "))
     }
 }
