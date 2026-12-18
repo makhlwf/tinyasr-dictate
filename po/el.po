@@ -42,17 +42,8 @@ msgstr "Άκυρο σε αυτό ή κλείσιμο αυτού του παρα�
 msgid "Choose the audio file to transcribe"
 msgstr "Επιλέξτε το αρχείο ήχου για μεταγραφή"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Ορίστε τη συντόμευση πατώντας την"
-
 msgid "Close"
 msgstr "Κλείσιμο"
-
-msgid "Close the window and keep listening"
-msgstr "Κλείσιμο του παραθύρου και συνέχεια ακρόασης"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Κλείσιμο του παραθύρου και συνέχεια ακρόασης στη γραμμή εργασιών"
 
 msgid "Copied %s"
 msgstr "Το %s αντιγράφηκε"
@@ -84,32 +75,14 @@ msgstr "Κρατήστε πατημένο το %s για να μιλήσετε."
 msgid "Hotkey %s."
 msgstr "Συντόμευση %s."
 
-msgid "Hotkey heading"
-msgstr "Επικεφαλίδα συντόμευση"
-
 msgid "Hotkey not changed: %s"
 msgstr "Η συντόμευση δεν άλλαξε: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Συντόμευση, για παράδειγμα control alt διάστημα"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Συντόμευση, για παράδειγμα ctrl+alt+διάστημα"
 
 msgid "How the hotkey works"
 msgstr "Πώς λειτουργεί η συντόμευση"
 
-msgid "How the hotkey works heading"
-msgstr "Επικεφαλίδα πώς λειτουργεί η συντόμευση"
-
-msgid "Install the checked models"
-msgstr "Εγκατάσταση των επιλεγμένων μοντέλων"
-
 msgid "Language"
 msgstr "Γλώσσα"
-
-msgid "Language heading"
-msgstr "Επικεφαλίδα γλώσσα"
 
 msgid "Language to listen in"
 msgstr "Γλώσσα ακρόασης"
@@ -129,12 +102,6 @@ msgstr "Μητρώο, μία γραμμή ανά συμβάν"
 msgid "Models"
 msgstr "Μοντέλα"
 
-msgid "Models heading"
-msgstr "Επικεφαλίδα μοντέλα"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Μοντέλα. Πατήστε διάστημα για να επιλέξετε όσα θα ληφθούν"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Δεν ακούστηκε τίποτα. Πατήστε τη συντόμευση και μιλήστε."
 
@@ -146,9 +113,6 @@ msgstr "Πατήστε %s για έναρξη και διακοπή."
 
 msgid "Progress"
 msgstr "Πρόοδος"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Έξοδος από το tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Έτοιμο. %s"
@@ -176,9 +140,6 @@ msgstr "Γίνεται εκκίνηση."
 
 msgid "Status"
 msgstr "Κατάσταση"
-
-msgid "Status heading"
-msgstr "Επικεφαλίδα κατάσταση"
 
 msgid "Stopped. %s starts it again."
 msgstr "Σταμάτησε. Το %s το ξεκινά ξανά."
@@ -225,12 +186,6 @@ msgstr "Τι συμβαίνει τώρα"
 msgid "What it hears, as you speak"
 msgstr "Τι ακούει όσο μιλάτε"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Επικεφαλίδα τι ακούει όσο μιλάτε"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Τι ακούει όσο μιλάτε. Περιηγηθείτε με τα βέλη όσο υπαγορεύετε."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"
 
@@ -239,15 +194,6 @@ msgstr "ελήφθη"
 
 msgid "not downloaded"
 msgstr "δεν ελήφθη"
-
-msgid "Follow the computer"
-msgstr "Ακολούθηση του υπολογιστή"
-
-msgid "Use the language the computer is set to"
-msgstr "Χρήση της γλώσσας του υπολογιστή"
-
-msgid "&Interface language"
-msgstr "&Γλώσσα διεπαφής"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Μετά από επανεκκίνηση, το παράθυρο θα ακολουθεί τη γλώσσα του υπολογιστή."
@@ -327,18 +273,17 @@ msgstr "Λήψη"
 msgid "%s megabytes"
 msgstr "%s megabyte"
 
-msgid "&File"
-msgstr "&Αρχείο"
-
-msgid "&Server"
-msgstr "&Διακομιστής"
-
-msgid "&Help"
-msgstr "&Βοήθεια"
-
 msgid "Press it once to start and once to stop"
 msgstr "Πατήστε μία φορά για έναρξη και μία για διακοπή"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Κρατήστε πατημένο για ομιλία, αφήστε για διακοπή"
 
+msgid "Version %s is available."
+msgstr "Η έκδοση %s είναι διαθέσιμη."
+
+msgid "Open the download page"
+msgstr "Άνοιγμα σελίδας λήψης"
+
+msgid "Change hotkey"
+msgstr "Αλλαγή συντόμευσης"

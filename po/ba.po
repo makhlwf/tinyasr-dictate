@@ -42,17 +42,8 @@ msgstr "Быны кире ҡағыу, йәки был тәҙрәне ябыу"
 msgid "Choose the audio file to transcribe"
 msgstr "Тексҡа әйләндереү өсөн аудио файл һайлау"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Баҫып ҡыҫҡа юл һайлау"
-
 msgid "Close"
 msgstr "Ябыу"
-
-msgid "Close the window and keep listening"
-msgstr "Тәҙрәне ябып тыңлауҙы дауам итеү"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Тәҙрәне ябып лотокта тыңлауҙы дауам итеү"
 
 msgid "Copied %s"
 msgstr "%s күсерелде"
@@ -84,32 +75,14 @@ msgstr "Һөйләшеү өсөн %s баҫып тотоғоҙ."
 msgid "Hotkey %s."
 msgstr "Ҡыҫҡа юл %s."
 
-msgid "Hotkey heading"
-msgstr "Ҡыҫҡа юл башлығы"
-
 msgid "Hotkey not changed: %s"
 msgstr "Ҡыҫҡа юл үҙгәрмәне: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Ҡыҫҡа юл, мәҫәлән control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Ҡыҫҡа юл, мәҫәлән ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "Ҡыҫҡа юл нисек эшләй"
 
-msgid "How the hotkey works heading"
-msgstr "Ҡыҫҡа юл нисек эшләй башлығы"
-
-msgid "Install the checked models"
-msgstr "Һайланған моделдәрҙе ҡуйыу"
-
 msgid "Language"
 msgstr "Тел"
-
-msgid "Language heading"
-msgstr "Тел башлығы"
 
 msgid "Language to listen in"
 msgstr "Тыңлау теле"
@@ -129,12 +102,6 @@ msgstr "Журнал, һәр ваҡиғаға бер юл"
 msgid "Models"
 msgstr "Моделдәр"
 
-msgid "Models heading"
-msgstr "Моделдәр башлығы"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Моделдәр. Тейәргә кәрәктәрен Space баҫып һайлағыҙ"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Бер нәмә лә ишетелмәне. Ҡыҫҡа юлды баҫып һөйләгеҙ."
 
@@ -146,9 +113,6 @@ msgstr "Башлау һәм туҡтатыу өсөн %s баҫығыҙ."
 
 msgid "Progress"
 msgstr "Алғарыш"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate программаһынан сығыу"
 
 msgid "Ready. %s"
 msgstr "Әҙер. %s"
@@ -176,9 +140,6 @@ msgstr "Башлана."
 
 msgid "Status"
 msgstr "Хәл"
-
-msgid "Status heading"
-msgstr "Хәл башлығы"
 
 msgid "Stopped. %s starts it again."
 msgstr "Туҡтаны. %s ҡабат башлаясаҡ."
@@ -225,12 +186,6 @@ msgstr "Хәҙер нимә була"
 msgid "What it hears, as you speak"
 msgstr "Һеҙ һөйләгәндә ул нимә ишетә"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Һеҙ һөйләгәндә ул нимә ишетә башлығы"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Һеҙ һөйләгәндә ул нимә ишетә. Диктовка ваҡытында уҡтар менән ҡарағыҙ."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайт - %s"
 
@@ -239,15 +194,6 @@ msgstr "тейәлгән"
 
 msgid "not downloaded"
 msgstr "тейәлмәгән"
-
-msgid "Follow the computer"
-msgstr "Компьютерға эйәреү"
-
-msgid "Use the language the computer is set to"
-msgstr "Компьютерҙа ҡуйылған телде ҡулланыу"
-
-msgid "&Interface language"
-msgstr "&Интерфейс теле"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Яңынан башлағандан һуң тәҙрә компьютер теленә эйәрәсәк."
@@ -327,18 +273,17 @@ msgstr "Тейәү"
 msgid "%s megabytes"
 msgstr "%s мегабайт"
 
-msgid "&File"
-msgstr "&Файл"
-
-msgid "&Server"
-msgstr "&Сервер"
-
-msgid "&Help"
-msgstr "&Ярҙам"
-
 msgid "Press it once to start and once to stop"
 msgstr "Башлау өсөн бер тапҡыр, туҡтатыу өсөн тағы бер тапҡыр баҫығыҙ"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Һөйләшеү өсөн баҫып тотоғоҙ, туҡтатыу өсөн ебәрегеҙ"
 
+msgid "Version %s is available."
+msgstr "%s версияһы бар."
+
+msgid "Open the download page"
+msgstr "Йөкләү битен асыу"
+
+msgid "Change hotkey"
+msgstr "Ҡыҫҡа юлды үҙгәртергә"

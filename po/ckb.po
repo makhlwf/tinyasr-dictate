@@ -42,17 +42,8 @@ msgstr "ئەمە پاشگەز بکەرەوە، یان ئەم پەنجەرەیە 
 msgid "Choose the audio file to transcribe"
 msgstr "فایلی دەنگ هەڵبژێرە بۆ گۆڕین بۆ دەق"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "بە داگرتن کلیلە کورتەکە هەڵبژێرە"
-
 msgid "Close"
 msgstr "دابخە"
-
-msgid "Close the window and keep listening"
-msgstr "پەنجەرە دابخە و بەردەوام گوێ بگرە"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "پەنجەرە دابخە و لە سینی سیستەم بەردەوام گوێ بگرە"
 
 msgid "Copied %s"
 msgstr "%s کۆپی کرا"
@@ -84,32 +75,14 @@ msgstr "بۆ قسەکردن %s دابگرە و ڕایبگرە."
 msgid "Hotkey %s."
 msgstr "کلیلە کورتە %s."
 
-msgid "Hotkey heading"
-msgstr "سەردێڕی کلیلە کورتە"
-
 msgid "Hotkey not changed: %s"
 msgstr "کلیلە کورتە نەگۆڕدرا: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "کلیلە کورتە، بۆ نموونە control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "کلیلە کورتە، بۆ نموونە ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "کلیلە کورتە چۆن کار دەکات"
 
-msgid "How the hotkey works heading"
-msgstr "سەردێڕی کلیلە کورتە چۆن کار دەکات"
-
-msgid "Install the checked models"
-msgstr "مۆدێلە هەڵبژێردراوەکان دامەزرێنە"
-
 msgid "Language"
 msgstr "زمان"
-
-msgid "Language heading"
-msgstr "سەردێڕی زمان"
 
 msgid "Language to listen in"
 msgstr "زمانی گوێگرتن"
@@ -129,12 +102,6 @@ msgstr "تۆمار، یەک دێڕ بۆ هەر ڕووداوێک"
 msgid "Models"
 msgstr "مۆدێلەکان"
 
-msgid "Models heading"
-msgstr "سەردێڕی مۆدێلەکان"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "مۆدێلەکان. Space دابگرە بۆ هەڵبژاردنی ئەوانەی دەتەوێت دایبەزێنی"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "هیچ نەبیسترا. کلیلە کورتەکە دابگرە و قسە بکە."
 
@@ -146,9 +113,6 @@ msgstr "بۆ دەستپێکردن و وەستان %s دابگرە."
 
 msgid "Progress"
 msgstr "بەرەوپێشچوون"
-
-msgid "Quit tinyasr-dictate"
-msgstr "دەرچوون لە tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "ئامادەیە. %s"
@@ -176,9 +140,6 @@ msgstr "دەست پێدەکات."
 
 msgid "Status"
 msgstr "دۆخ"
-
-msgid "Status heading"
-msgstr "سەردێڕی دۆخ"
 
 msgid "Stopped. %s starts it again."
 msgstr "وەستا. %s دووبارە دەستی پێدەکاتەوە."
@@ -225,12 +186,6 @@ msgstr "ئێستا چی ڕوودەدات"
 msgid "What it hears, as you speak"
 msgstr "کاتێک قسە دەکەیت ئەوە چی دەبیستێت"
 
-msgid "What it hears, as you speak, heading"
-msgstr "سەردێڕی کاتێک قسە دەکەیت ئەوە چی دەبیستێت"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "کاتێک قسە دەکەیت ئەوە چی دەبیستێت. بە تیرەکان سەیری بکە کاتێک دیکتە دەکەیت."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s مێگابایت - %s"
 
@@ -239,15 +194,6 @@ msgstr "دابەزێنراوە"
 
 msgid "not downloaded"
 msgstr "نەدابەزێنراوە"
-
-msgid "Follow the computer"
-msgstr "شوێنکەوتنی کۆمپیوتەر"
-
-msgid "Use the language the computer is set to"
-msgstr "ئەو زمانە بەکاربهێنە کە لە کۆمپیوتەردا دانراوە"
-
-msgid "&Interface language"
-msgstr "&زمانی ڕووکار"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "دوای دەستپێکردنەوە پەنجەرە شوێنکەوتنی زمانی کۆمپیوتەر دەکات."
@@ -327,18 +273,17 @@ msgstr "دابەزاندن"
 msgid "%s megabytes"
 msgstr "%s مێگابایت"
 
-msgid "&File"
-msgstr "&فایل"
-
-msgid "&Server"
-msgstr "&سێرڤەر"
-
-msgid "&Help"
-msgstr "&یارمەتی"
-
 msgid "Press it once to start and once to stop"
 msgstr "جارێک دابگرە بۆ دەستپێکردن و جارێکی تر بۆ وەستان"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "دابگرە و ڕایبگرە بۆ قسەکردن و بەریدە بۆ وەستان"
 
+msgid "Version %s is available."
+msgstr "وەشان %s بەردەستە."
+
+msgid "Open the download page"
+msgstr "پەڕەی داگرتن بکەرەوە"
+
+msgid "Change hotkey"
+msgstr "کورتەڕێگە بگۆڕە"

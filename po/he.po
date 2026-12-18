@@ -42,17 +42,8 @@ msgstr "לבטל זאת, או לסגור את החלון"
 msgid "Choose the audio file to transcribe"
 msgstr "לבחור את קובץ השמע לתמלול"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "לקבוע קיצור דרך על ידי לחיצה עליו"
-
 msgid "Close"
 msgstr "סגירה"
-
-msgid "Close the window and keep listening"
-msgstr "לסגור את החלון ולהמשיך להאזין"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "לסגור את החלון ולהמשיך להאזין במגש המערכת"
 
 msgid "Copied %s"
 msgstr "%s הועתק"
@@ -84,32 +75,14 @@ msgstr "יש להחזיק את %s כדי לדבר."
 msgid "Hotkey %s."
 msgstr "קיצור דרך %s."
 
-msgid "Hotkey heading"
-msgstr "כותרת קיצור דרך"
-
 msgid "Hotkey not changed: %s"
 msgstr "קיצור הדרך לא השתנה: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "קיצור דרך, למשל control alt רווח"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "קיצור דרך, למשל ctrl+alt+רווח"
 
 msgid "How the hotkey works"
 msgstr "איך קיצור הדרך עובד"
 
-msgid "How the hotkey works heading"
-msgstr "כותרת איך קיצור הדרך עובד"
-
-msgid "Install the checked models"
-msgstr "להתקין את המודלים המסומנים"
-
 msgid "Language"
 msgstr "שפה"
-
-msgid "Language heading"
-msgstr "כותרת שפה"
 
 msgid "Language to listen in"
 msgstr "שפת האזנה"
@@ -129,12 +102,6 @@ msgstr "יומן, שורה לכל אירוע"
 msgid "Models"
 msgstr "מודלים"
 
-msgid "Models heading"
-msgstr "כותרת מודלים"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "מודלים. יש ללחוץ רווח כדי לסמן את אלה להורדה"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "לא נשמע דבר. יש ללחוץ על קיצור הדרך ולדבר."
 
@@ -146,9 +113,6 @@ msgstr "יש ללחוץ %s כדי להתחיל ולעצור."
 
 msgid "Progress"
 msgstr "התקדמות"
-
-msgid "Quit tinyasr-dictate"
-msgstr "לצאת מ-tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "מוכן. %s"
@@ -176,9 +140,6 @@ msgstr "מתחיל."
 
 msgid "Status"
 msgstr "מצב"
-
-msgid "Status heading"
-msgstr "כותרת מצב"
 
 msgid "Stopped. %s starts it again."
 msgstr "נעצר. %s יתחיל שוב."
@@ -225,12 +186,6 @@ msgstr "מה קורה עכשיו"
 msgid "What it hears, as you speak"
 msgstr "מה הוא שומע בזמן שאתם מדברים"
 
-msgid "What it hears, as you speak, heading"
-msgstr "כותרת מה הוא שומע בזמן שאתם מדברים"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "מה הוא שומע בזמן שאתם מדברים. אפשר לעבור עם החצים בזמן ההכתבה."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s מגה-בייט - %s"
 
@@ -239,15 +194,6 @@ msgstr "הורד"
 
 msgid "not downloaded"
 msgstr "לא הורד"
-
-msgid "Follow the computer"
-msgstr "לעקוב אחרי המחשב"
-
-msgid "Use the language the computer is set to"
-msgstr "להשתמש בשפה שהמחשב מוגדר אליה"
-
-msgid "&Interface language"
-msgstr "&שפת הממשק"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "לאחר הפעלה מחדש החלון יעקוב אחרי שפת המחשב."
@@ -327,18 +273,17 @@ msgstr "הורדה"
 msgid "%s megabytes"
 msgstr "%s מגה-בייט"
 
-msgid "&File"
-msgstr "&קובץ"
-
-msgid "&Server"
-msgstr "&שרת"
-
-msgid "&Help"
-msgstr "&עזרה"
-
 msgid "Press it once to start and once to stop"
 msgstr "לחץ פעם אחת להתחלה ופעם נוספת לעצירה"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "החזק לחוץ כדי לדבר, שחרר כדי לעצור"
 
+msgid "Version %s is available."
+msgstr "גרסה %s זמינה."
+
+msgid "Open the download page"
+msgstr "פתח את עמוד ההורדה"
+
+msgid "Change hotkey"
+msgstr "שנה קיצור"

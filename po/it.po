@@ -42,17 +42,8 @@ msgstr "Annulla, oppure chiudi questa finestra"
 msgid "Choose the audio file to transcribe"
 msgstr "Scegli il file audio da trascrivere"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Scegli la scorciatoia premendola"
-
 msgid "Close"
 msgstr "Chiudi"
-
-msgid "Close the window and keep listening"
-msgstr "Chiudi la finestra e continua ad ascoltare"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Chiudi la finestra e continua ad ascoltare nella barra delle applicazioni"
 
 msgid "Copied %s"
 msgstr "%s copiato"
@@ -84,32 +75,14 @@ msgstr "Tieni premuto %s per parlare."
 msgid "Hotkey %s."
 msgstr "Scorciatoia %s."
 
-msgid "Hotkey heading"
-msgstr "Intestazione scorciatoia"
-
 msgid "Hotkey not changed: %s"
 msgstr "Scorciatoia non cambiata: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Scorciatoia, per esempio control alt spazio"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Scorciatoia, per esempio ctrl+alt+spazio"
 
 msgid "How the hotkey works"
 msgstr "Come funziona la scorciatoia"
 
-msgid "How the hotkey works heading"
-msgstr "Intestazione come funziona la scorciatoia"
-
-msgid "Install the checked models"
-msgstr "Installa i modelli selezionati"
-
 msgid "Language"
 msgstr "Lingua"
-
-msgid "Language heading"
-msgstr "Intestazione lingua"
 
 msgid "Language to listen in"
 msgstr "Lingua di ascolto"
@@ -129,12 +102,6 @@ msgstr "Registro, una riga per evento"
 msgid "Models"
 msgstr "Modelli"
 
-msgid "Models heading"
-msgstr "Intestazione modelli"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modelli. Premi spazio per selezionare quelli da scaricare"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Non si è sentito nulla. Premi la scorciatoia e parla."
 
@@ -146,9 +113,6 @@ msgstr "Premi %s per iniziare e fermare."
 
 msgid "Progress"
 msgstr "Avanzamento"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Esci da tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Pronto. %s"
@@ -176,9 +140,6 @@ msgstr "Avvio."
 
 msgid "Status"
 msgstr "Stato"
-
-msgid "Status heading"
-msgstr "Intestazione stato"
 
 msgid "Stopped. %s starts it again."
 msgstr "Fermato. %s lo avvia di nuovo."
@@ -225,12 +186,6 @@ msgstr "Cosa sta succedendo ora"
 msgid "What it hears, as you speak"
 msgstr "Cosa sente mentre parli"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Intestazione cosa sente mentre parli"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Cosa sente mentre parli. Scorrilo con le frecce mentre detti."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"
 
@@ -239,15 +194,6 @@ msgstr "scaricato"
 
 msgid "not downloaded"
 msgstr "non scaricato"
-
-msgid "Follow the computer"
-msgstr "Segui il computer"
-
-msgid "Use the language the computer is set to"
-msgstr "Usa la lingua impostata sul computer"
-
-msgid "&Interface language"
-msgstr "&Lingua dell'interfaccia"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Dopo un riavvio la finestra seguirà la lingua del computer."
@@ -327,18 +273,17 @@ msgstr "Scarica"
 msgid "%s megabytes"
 msgstr "%s megabyte"
 
-msgid "&File"
-msgstr "&File"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Aiuto"
-
 msgid "Press it once to start and once to stop"
 msgstr "Premi una volta per iniziare e una per fermare"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Tieni premuto per parlare e rilascia per fermare"
 
+msgid "Version %s is available."
+msgstr "La versione %s è disponibile."
+
+msgid "Open the download page"
+msgstr "Apri la pagina di download"
+
+msgid "Change hotkey"
+msgstr "Cambia scorciatoia"

@@ -42,17 +42,8 @@ msgstr "Откажи го ова или затвори го овој прозо�
 msgid "Choose the audio file to transcribe"
 msgstr "Избери звучна датотека за препишување"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Постави кратенка со притискање на неа"
-
 msgid "Close"
 msgstr "Затвори"
-
-msgid "Close the window and keep listening"
-msgstr "Затвори го прозорецот и продолжи да слушаш"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Затвори го прозорецот и продолжи да слушаш во системската лента"
 
 msgid "Copied %s"
 msgstr "%s е копирано"
@@ -84,32 +75,14 @@ msgstr "Држи %s за да зборуваш."
 msgid "Hotkey %s."
 msgstr "Кратенка %s."
 
-msgid "Hotkey heading"
-msgstr "Наслов кратенка"
-
 msgid "Hotkey not changed: %s"
 msgstr "Кратенката не е променета: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Кратенка, на пример control alt празно место"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Кратенка, на пример ctrl+alt+празно место"
 
 msgid "How the hotkey works"
 msgstr "Како работи кратенката"
 
-msgid "How the hotkey works heading"
-msgstr "Наслов како работи кратенката"
-
-msgid "Install the checked models"
-msgstr "Инсталирај ги означените модели"
-
 msgid "Language"
 msgstr "Јазик"
-
-msgid "Language heading"
-msgstr "Наслов јазик"
 
 msgid "Language to listen in"
 msgstr "Јазик за слушање"
@@ -129,12 +102,6 @@ msgstr "Дневник, еден ред по настан"
 msgid "Models"
 msgstr "Модели"
 
-msgid "Models heading"
-msgstr "Наслов модели"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Модели. Притисни празно место за да ги означиш тие за преземање"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Ништо не се слушна. Притисни ја кратенката и зборувај."
 
@@ -146,9 +113,6 @@ msgstr "Притисни %s за почеток и запирање."
 
 msgid "Progress"
 msgstr "Напредок"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Затвори tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Готово. %s"
@@ -176,9 +140,6 @@ msgstr "Се стартува."
 
 msgid "Status"
 msgstr "Состојба"
-
-msgid "Status heading"
-msgstr "Наслов состојба"
 
 msgid "Stopped. %s starts it again."
 msgstr "Запрено. %s повторно ќе го стартува."
@@ -225,12 +186,6 @@ msgstr "Што се случува сега"
 msgid "What it hears, as you speak"
 msgstr "Што слуша додека зборуваш"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Наслов што слуша додека зборуваш"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Што слуша додека зборуваш. Листај со стрелките додека диктираш."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабајти - %s"
 
@@ -239,15 +194,6 @@ msgstr "преземено"
 
 msgid "not downloaded"
 msgstr "не е преземено"
-
-msgid "Follow the computer"
-msgstr "Следи го сметачот"
-
-msgid "Use the language the computer is set to"
-msgstr "Користи го јазикот поставен на сметачот"
-
-msgid "&Interface language"
-msgstr "&Јазик на интерфејсот"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "По повторно стартување прозорецот ќе го следи јазикот на сметачот."
@@ -327,18 +273,17 @@ msgstr "Преземи"
 msgid "%s megabytes"
 msgstr "%s мегабајти"
 
-msgid "&File"
-msgstr "&Датотека"
-
-msgid "&Server"
-msgstr "&Сервер"
-
-msgid "&Help"
-msgstr "&Помош"
-
 msgid "Press it once to start and once to stop"
 msgstr "Притисни еднаш за почеток и еднаш за запирање"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Држи за говор, пушти за запирање"
 
+msgid "Version %s is available."
+msgstr "Верзијата %s е достапна."
+
+msgid "Open the download page"
+msgstr "Отвори ја страницата за преземање"
+
+msgid "Change hotkey"
+msgstr "Промени кратенка"

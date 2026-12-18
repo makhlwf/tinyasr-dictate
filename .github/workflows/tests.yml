@@ -283,14 +283,164 @@ jobs:
             tree-ar.xml
 
   # Free on a public repository, so it runs with the rest. BUILD_MACOS=false turns it off.
-  check-macos:
-    name: type-check on macOS
-    if: vars.BUILD_MACOS != 'false'
-    runs-on: macos-14
+  # The window on Windows, with the tree NVDA reads.
+  #
+  # Every other check of the window runs on Linux, where the tree comes from AT-SPI. On Windows the
+  # tree comes from UI Automation, a different API with different rules, and the only way to know
+  # what NVDA announces is to ask on Windows. This launches the built exe, dumps that tree, runs the
+  # same checker the Linux job runs, and then proves the audio path without a microphone: a WAV
+  # posted to the app's own OpenAI-compatible server.
+  #
+  # Not a merge gate, and its name says so: it needs a Windows runner and a first wxWidgets build,
+  # which is minutes rather than seconds.
+  desktop-windows:
+    name: desktop window on Windows (not a merge gate)
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: tinyasr-dictate-desktop-windows
+          cache-targets: false
+
+      - name: Install gettext, which compiles the translation catalogs
+        run: |
+          choco install gettext --no-progress -y
+          "C:\Program Files\gettext-utils\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Cache the wxWidgets build
+        uses: actions/cache@v6
+        with:
+          path: |
+            target/debug/wxWidgets
+            target/debug/wxwidgets_cmake_build
+            target/debug/wxdragon_sys_cmake_build
+          key: wxwidgets-3.3.4-${{ runner.os }}
+
+      - name: Build the window
+        run: cargo build -p tinyasr-dictate
+
+      - name: Put a model and the settings in place, without touching the window
+        shell: pwsh
+        run: |
+          $data = Join-Path $env:LOCALAPPDATA "tinyasr-dictate"
+          $models = Join-Path $data "models"
+          New-Item -ItemType Directory -Force -Path $models | Out-Null
+          $upstream = "https://raw.githubusercontent.com/dkaraush/tinyasr/8b01c3b21473ace649920802c28b4af8032a249e/models"
+          # en-ru-uk is what the engine resolves for language "en" when the config names no model,
+          # and the transcription step failed with "the en-ru-uk model is not available" because
+          # only en-es-it-pt had been downloaded.
+          foreach ($name in @("en-es-it-pt.tzf", "en-ru-uk.tzf", "silero_vad.onnx")) {
+            $gz = Join-Path $env:TEMP "$name.gz"
+            Invoke-WebRequest -Uri "$upstream/$name.gz" -OutFile $gz
+            $in = [System.IO.File]::OpenRead($gz)
+            $out = [System.IO.File]::Create((Join-Path $models $name))
+            $gzip = New-Object System.IO.Compression.GzipStream($in, [System.IO.Compression.CompressionMode]::Decompress)
+            $gzip.CopyTo($out)
+            $gzip.Dispose(); $out.Dispose(); $in.Dispose()
+          }
+          # One field is a valid settings file: the engine fills the rest from its defaults.
+          # config.json, which is the name the engine reads: settings.json sat beside it doing
+          # nothing, and the app reported "api: off in the settings" while that file said otherwise.
+          '{"language":"en","server_enabled":true,"server_port":8765,"paragraphs":false}' |
+            Set-Content -Path (Join-Path $data "config.json") -Encoding utf8
+          Get-ChildItem $models | Format-Table Name, Length
+
+      # The design argument is settled by looking at the window, not by reading the code that drew
+      # it. Both themes, because the app follows the system now and a dark frame over light panels
+      # is exactly the defect a single dark picture hides.
+      - name: Take pictures of the window, in both themes and both sizes
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path .\target\debug\tinyasr-dictate.exe).Path
+          $personalize = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+          if (-not (Test-Path $personalize)) { New-Item -Path $personalize -Force | Out-Null }
+          foreach ($theme in @(@{ name = "dark"; light = 0 }, @{ name = "light"; light = 1 })) {
+            Set-ItemProperty -Path $personalize -Name AppsUseLightTheme -Value $theme.light -Type DWord
+            Start-Sleep -Seconds 2
+            powershell -NoProfile -ExecutionPolicy Bypass -File tools/shots_windows.ps1 `
+              -Exe $exe -Prefix "window-$($theme.name)" -Seconds 120
+            if ($LASTEXITCODE -ne 0) { throw "no pictures of the window in $($theme.name)" }
+          }
+          $appearance = Join-Path $env:LOCALAPPDATA "tinyasr-dictate\log.txt"
+          if (Test-Path $appearance) { Write-Output "--- what the app said about the appearance:"; Select-String -Path $appearance -Pattern "appearance" | ForEach-Object { $_.Line } }
+          Get-ChildItem window-*.png | Format-Table Name, Length
+
+      # NVDA reads MSAA, so MSAA is the tree that has to be right, and it is the one the checker
+      # judges. UI Automation is read beside it because a UIA client asks a different question and
+      # the two disagreeing is worth knowing.
+      - name: Read the tree a screen reader reads, through MSAA
+        if: always()
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/dump_windows_msaa.ps1 `
+            -Exe (Resolve-Path .\target\debug\tinyasr-dictate.exe) -Output tree-windows.xml -Seconds 120
+          Get-Content tree-windows.xml -TotalCount 3
+
+      - name: Read the tree a UI Automation client sees
+        if: always()
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/dump_windows_tree.ps1 `
+            -Exe (Resolve-Path .\target\debug\tinyasr-dictate.exe) -Output tree-uia.xml -Seconds 120
+
+      - name: Check the window the way a screen reader would read it
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path tree-windows.xml) {
+            python tools/check_desktop_ui.py tree-windows.xml
+            exit $LASTEXITCODE
+          }
+          Write-Output "no tree was written, so there is nothing to check"
+          exit 1
+
+      - name: Prove the audio path without a microphone
+        if: always()
+        shell: pwsh
+        run: |
+          $app = Start-Process -FilePath .\target\debug\tinyasr-dictate.exe -PassThru
+          try {
+            python tools/transcribe_over_server.py android/testdata/hello-16k.wav 8765 --wait 120
+            if ($LASTEXITCODE -ne 0) { throw "the server did not transcribe the clip" }
+          } finally {
+            $log = Join-Path $env:LOCALAPPDATA "tinyasr-dictate\log.txt"
+            if (Test-Path $log) { Write-Output "--- the app's own log:"; Get-Content $log -Tail 60 }
+            try { Stop-Process -Id $app.Id -Force } catch { }
+          }
+
+      - name: Keep what the run showed
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tinyasr-dictate-desktop-windows
+          path: |
+            tree-windows.xml*
+            tree-uia.xml*
+            window-*.png
+
+  check-macos:
+    name: type-check on macOS
+    if: vars.BUILD_MACOS != 'false'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      # The workflow sets RUSTC_WRAPPER=sccache for every job, and a macOS runner does not have
+      # sccache until this step installs it: without it the first rustc call fails with "could not
+      # execute process `sccache rustc -vV` (never executed)". This job never ran on a Mac before,
+      # so nothing had ever said so.
+      - name: Cache compiled crates
+        uses: mozilla-actions/sccache-action@v0.0.9
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2

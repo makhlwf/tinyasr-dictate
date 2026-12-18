@@ -42,17 +42,8 @@ msgstr "Buni bekor qil yoki bu oynani yop"
 msgid "Choose the audio file to transcribe"
 msgstr "Matnga aylantiriladigan audio faylni tanla"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Tezkor tugmani bosib belgila"
-
 msgid "Close"
 msgstr "Yopish"
-
-msgid "Close the window and keep listening"
-msgstr "Oynani yopib, tinglashni davom ettir"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Oynani yopib, tizim patnisida tinglashni davom ettir"
 
 msgid "Copied %s"
 msgstr "%s nusxalandi"
@@ -84,32 +75,14 @@ msgstr "Gapirish uchun %s ni bosib tur."
 msgid "Hotkey %s."
 msgstr "Tezkor tugma %s."
 
-msgid "Hotkey heading"
-msgstr "Sarlavha tezkor tugma"
-
 msgid "Hotkey not changed: %s"
 msgstr "Tezkor tugma oʻzgarmadi: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Tezkor tugma, masalan control alt probel"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Tezkor tugma, masalan ctrl+alt+probel"
 
 msgid "How the hotkey works"
 msgstr "Tezkor tugma qanday ishlaydi"
 
-msgid "How the hotkey works heading"
-msgstr "Sarlavha tezkor tugma qanday ishlaydi"
-
-msgid "Install the checked models"
-msgstr "Belgilangan modellarni oʻrnatish"
-
 msgid "Language"
 msgstr "Til"
-
-msgid "Language heading"
-msgstr "Sarlavha til"
 
 msgid "Language to listen in"
 msgstr "Tinglash tili"
@@ -129,12 +102,6 @@ msgstr "Jurnal, har bir hodisaga bir satr"
 msgid "Models"
 msgstr "Modellar"
 
-msgid "Models heading"
-msgstr "Sarlavha modellar"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modellar. Yuklanadiganlarini belgilash uchun probelni bos"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Hech narsa eshitilmadi. Tezkor tugmani bos va gapir."
 
@@ -146,9 +113,6 @@ msgstr "Boshlash va toʻxtatish uchun %s ni bos."
 
 msgid "Progress"
 msgstr "Jarayon"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate dasturidan chiqish"
 
 msgid "Ready. %s"
 msgstr "Tayyor. %s"
@@ -176,9 +140,6 @@ msgstr "Boshlanmoqda."
 
 msgid "Status"
 msgstr "Holat"
-
-msgid "Status heading"
-msgstr "Sarlavha holat"
 
 msgid "Stopped. %s starts it again."
 msgstr "Toʻxtatildi. %s uni yana boshlaydi."
@@ -225,12 +186,6 @@ msgstr "Hozir nima boʻlyapti"
 msgid "What it hears, as you speak"
 msgstr "Gapirayotganingizda nima eshitadi"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Sarlavha gapirayotganingizda nima eshitadi"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Gapirayotganingizda nima eshitadi. Diktovka paytida strelkalar bilan yuring."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabayt - %s"
 
@@ -239,15 +194,6 @@ msgstr "yuklandi"
 
 msgid "not downloaded"
 msgstr "yuklanmagan"
-
-msgid "Follow the computer"
-msgstr "Kompyuterga ergash"
-
-msgid "Use the language the computer is set to"
-msgstr "Kompyuterda oʻrnatilgan tildan foydalan"
-
-msgid "&Interface language"
-msgstr "&Interfeys tili"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Qayta ishga tushirilgandan keyin oyna kompyuter tiliga ergashadi."
@@ -327,18 +273,17 @@ msgstr "Yuklab olish"
 msgid "%s megabytes"
 msgstr "%s megabayt"
 
-msgid "&File"
-msgstr "&Fayl"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Yordam"
-
 msgid "Press it once to start and once to stop"
 msgstr "Boshlash uchun bir marta, toʻxtatish uchun yana bir marta bos"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Gapirish uchun bosib tur, toʻxtatish uchun qoʻyib yubor"
 
+msgid "Version %s is available."
+msgstr "%s versiyasi mavjud."
+
+msgid "Open the download page"
+msgstr "Yuklab olish sahifasini ochish"
+
+msgid "Change hotkey"
+msgstr "Tezkor tugmani o'zgartirish"

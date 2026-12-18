@@ -42,17 +42,8 @@ msgstr "Tühista see või sulge see aken"
 msgid "Choose the audio file to transcribe"
 msgstr "Vali helifail, mille tekstiks teisendada"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Määra kiirklahv seda vajutades"
-
 msgid "Close"
 msgstr "Sulge"
-
-msgid "Close the window and keep listening"
-msgstr "Sulge aken ja jätka kuulamist"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Sulge aken ja jätka kuulamist süsteemisalves"
 
 msgid "Copied %s"
 msgstr "%s kopeeritud"
@@ -84,32 +75,14 @@ msgstr "Hoia %s all, et rääkida."
 msgid "Hotkey %s."
 msgstr "Kiirklahv %s."
 
-msgid "Hotkey heading"
-msgstr "Pealkiri kiirklahv"
-
 msgid "Hotkey not changed: %s"
 msgstr "Kiirklahvi ei muudetud: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Kiirklahv, näiteks control alt tühik"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Kiirklahv, näiteks ctrl+alt+tühik"
 
 msgid "How the hotkey works"
 msgstr "Kuidas kiirklahv töötab"
 
-msgid "How the hotkey works heading"
-msgstr "Pealkiri kuidas kiirklahv töötab"
-
-msgid "Install the checked models"
-msgstr "Paigalda märgitud mudelid"
-
 msgid "Language"
 msgstr "Keel"
-
-msgid "Language heading"
-msgstr "Pealkiri keel"
 
 msgid "Language to listen in"
 msgstr "Kuulamise keel"
@@ -129,12 +102,6 @@ msgstr "Logi, üks rida sündmuse kohta"
 msgid "Models"
 msgstr "Mudelid"
 
-msgid "Models heading"
-msgstr "Pealkiri mudelid"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Mudelid. Vajuta tühikut, et märkida allalaaditavad"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Midagi ei kuuldud. Vajuta kiirklahvi ja räägi."
 
@@ -146,9 +113,6 @@ msgstr "Vajuta %s, et alustada ja peatada."
 
 msgid "Progress"
 msgstr "Edenemine"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Sulge tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Valmis. %s"
@@ -176,9 +140,6 @@ msgstr "Käivitub."
 
 msgid "Status"
 msgstr "Olek"
-
-msgid "Status heading"
-msgstr "Pealkiri olek"
 
 msgid "Stopped. %s starts it again."
 msgstr "Peatatud. %s käivitab selle uuesti."
@@ -225,12 +186,6 @@ msgstr "Mis praegu toimub"
 msgid "What it hears, as you speak"
 msgstr "Mida see kuuleb, kui räägid"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Pealkiri mida see kuuleb, kui räägid"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Mida see kuuleb, kui räägid. Dikteerimise ajal liigu nooltega."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabaiti - %s"
 
@@ -239,15 +194,6 @@ msgstr "alla laaditud"
 
 msgid "not downloaded"
 msgstr "pole alla laaditud"
-
-msgid "Follow the computer"
-msgstr "Järgi arvutit"
-
-msgid "Use the language the computer is set to"
-msgstr "Kasuta arvutisse seatud keelt"
-
-msgid "&Interface language"
-msgstr "&Liidese keel"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Pärast taaskäivitust järgib aken arvuti keelt."
@@ -327,18 +273,17 @@ msgstr "Laadi alla"
 msgid "%s megabytes"
 msgstr "%s megabaiti"
 
-msgid "&File"
-msgstr "&Fail"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Abi"
-
 msgid "Press it once to start and once to stop"
 msgstr "Vajuta korra alustamiseks ja korra peatamiseks"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Hoia all rääkimiseks, vabasta peatamiseks"
 
+msgid "Version %s is available."
+msgstr "Versioon %s on saadaval."
+
+msgid "Open the download page"
+msgstr "Ava allalaadimise leht"
+
+msgid "Change hotkey"
+msgstr "Muuda kiirklahvi"

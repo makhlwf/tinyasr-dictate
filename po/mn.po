@@ -42,17 +42,8 @@ msgstr "Үүнийг цуцлах, эсвэл энэ цонхыг хаах"
 msgid "Choose the audio file to transcribe"
 msgstr "Текст болгох аудио файл сонгох"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Дарж товчлол сонгох"
-
 msgid "Close"
 msgstr "Хаах"
-
-msgid "Close the window and keep listening"
-msgstr "Цонхыг хааж сонсохыг үргэлжлүүлэх"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Цонхыг хааж тавиурт сонсохыг үргэлжлүүлэх"
 
 msgid "Copied %s"
 msgstr "%s хуулагдлаа"
@@ -84,32 +75,14 @@ msgstr "Ярихын тулд %s дарж барина уу."
 msgid "Hotkey %s."
 msgstr "Товчлол %s."
 
-msgid "Hotkey heading"
-msgstr "Товчлолын гарчиг"
-
 msgid "Hotkey not changed: %s"
 msgstr "Товчлол өөрчлөгдсөнгүй: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Товчлол, жишээ нь control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Товчлол, жишээ нь ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "Товчлол хэрхэн ажилладаг"
 
-msgid "How the hotkey works heading"
-msgstr "Товчлол хэрхэн ажилладаг гарчиг"
-
-msgid "Install the checked models"
-msgstr "Сонгосон загваруудыг суулгах"
-
 msgid "Language"
 msgstr "Хэл"
-
-msgid "Language heading"
-msgstr "Хэлний гарчиг"
 
 msgid "Language to listen in"
 msgstr "Сонсох хэл"
@@ -129,12 +102,6 @@ msgstr "Бүртгэл, үйл явдал бүрт нэг мөр"
 msgid "Models"
 msgstr "Загварууд"
 
-msgid "Models heading"
-msgstr "Загваруудын гарчиг"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Загварууд. Татахыг хүссэнийг Space дарж сонгоно уу"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Юу ч сонсогдсонгүй. Товчлолыг дараад ярина уу."
 
@@ -146,9 +113,6 @@ msgstr "Эхлүүлэх, зогсоохын тулд %s дарна уу."
 
 msgid "Progress"
 msgstr "Явц"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate-аас гарах"
 
 msgid "Ready. %s"
 msgstr "Бэлэн. %s"
@@ -176,9 +140,6 @@ msgstr "Эхэлж байна."
 
 msgid "Status"
 msgstr "Төлөв"
-
-msgid "Status heading"
-msgstr "Төлвийн гарчиг"
 
 msgid "Stopped. %s starts it again."
 msgstr "Зогслоо. %s дахин эхлүүлнэ."
@@ -225,12 +186,6 @@ msgstr "Одоо юу болж байна"
 msgid "What it hears, as you speak"
 msgstr "Та ярих үед түүний сонсож буй зүйл"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Та ярих үед түүний сонсож буй зүйл гарчиг"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Та ярих үед түүний сонсож буй зүйл. Диктовк хийх үед сумаар харна уу."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайт - %s"
 
@@ -239,15 +194,6 @@ msgstr "татагдсан"
 
 msgid "not downloaded"
 msgstr "татагдаагүй"
-
-msgid "Follow the computer"
-msgstr "Компьютерийг дагах"
-
-msgid "Use the language the computer is set to"
-msgstr "Компьютерт тохируулсан хэлийг ашиглах"
-
-msgid "&Interface language"
-msgstr "&Интерфэйсийн хэл"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Дахин эхэлсний дараа цонх компьютерийн хэлийг дагана."
@@ -327,18 +273,17 @@ msgstr "Татах"
 msgid "%s megabytes"
 msgstr "%s мегабайт"
 
-msgid "&File"
-msgstr "&Файл"
-
-msgid "&Server"
-msgstr "&Сервер"
-
-msgid "&Help"
-msgstr "&Тусламж"
-
 msgid "Press it once to start and once to stop"
 msgstr "Эхлүүлэхийн тулд нэг удаа, зогсоохын тулд дахин нэг удаа дарна уу"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Ярихын тулд дарж бариад, зогсоохын тулд тавина уу"
 
+msgid "Version %s is available."
+msgstr "%s хувилбар боломжтой."
+
+msgid "Open the download page"
+msgstr "Татах хуудсыг нээх"
+
+msgid "Change hotkey"
+msgstr "Товчлолыг өөрчлөх"

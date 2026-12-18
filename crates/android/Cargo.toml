@@ -1,6 +1,6 @@
 [package]
 name = "tinyasr-dictate-android"
-version = "0.3.3"
+version = "0.3.4"
 edition = "2021"
 rust-version = "1.85"
 description = "The Android front-end: the engine crate behind a small JNI surface"

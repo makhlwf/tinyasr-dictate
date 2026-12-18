@@ -42,17 +42,8 @@ msgstr "ಇದನ್ನು ರದ್ದುಮಾಡಿ, ಅಥವಾ ಈ ವಿ�
 msgid "Choose the audio file to transcribe"
 msgstr "ಪಠ್ಯವಾಗಿ ಪರಿವರ್ತಿಸಲು ಆಡಿಯೋ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "ಒತ್ತಿ ಶಾರ್ಟ್‌ಕಟ್ ಆಯ್ಕೆಮಾಡಿ"
-
 msgid "Close"
 msgstr "ಮುಚ್ಚಿ"
-
-msgid "Close the window and keep listening"
-msgstr "ವಿಂಡೋ ಮುಚ್ಚಿ ಕೇಳುವುದನ್ನು ಮುಂದುವರಿಸಿ"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "ವಿಂಡೋ ಮುಚ್ಚಿ ಟ್ರೇನಲ್ಲಿ ಕೇಳುವುದನ್ನು ಮುಂದುವರಿಸಿ"
 
 msgid "Copied %s"
 msgstr "%s ನಕಲಾಗಿದೆ"
@@ -84,32 +75,14 @@ msgstr "ಮಾತನಾಡಲು %s ಒತ್ತಿ ಹಿಡಿಯಿರಿ."
 msgid "Hotkey %s."
 msgstr "ಶಾರ್ಟ್‌ಕಟ್ %s."
 
-msgid "Hotkey heading"
-msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಶೀರ್ಷಿಕೆ"
-
 msgid "Hotkey not changed: %s"
 msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಬದಲಾಗಿಲ್ಲ: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "ಶಾರ್ಟ್‌ಕಟ್, ಉದಾಹರಣೆಗೆ control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "ಶಾರ್ಟ್‌ಕಟ್, ಉದಾಹರಣೆಗೆ ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ"
 
-msgid "How the hotkey works heading"
-msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಶೀರ್ಷಿಕೆ"
-
-msgid "Install the checked models"
-msgstr "ಆಯ್ಕೆಯಾದ ಮಾಡೆಲ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಿ"
-
 msgid "Language"
 msgstr "ಭಾಷೆ"
-
-msgid "Language heading"
-msgstr "ಭಾಷೆ ಶೀರ್ಷಿಕೆ"
 
 msgid "Language to listen in"
 msgstr "ಕೇಳಬೇಕಾದ ಭಾಷೆ"
@@ -129,12 +102,6 @@ msgstr "ಲಾಗ್, ಪ್ರತಿ ಘಟನೆಗೆ ಒಂದು ಸಾಲ�
 msgid "Models"
 msgstr "ಮಾಡೆಲ್‌ಗಳು"
 
-msgid "Models heading"
-msgstr "ಮಾಡೆಲ್‌ಗಳು ಶೀರ್ಷಿಕೆ"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "ಮಾಡೆಲ್‌ಗಳು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕಾದವನ್ನು ಸ್ಪೇಸ್ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಿ"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಶಾರ್ಟ್‌ಕಟ್ ಒತ್ತಿ ಮಾತನಾಡಿ."
 
@@ -146,9 +113,6 @@ msgstr "ಪ್ರಾರಂಭಿಸಲು ಮತ್ತು ನಿಲ್ಲಿಸ�
 
 msgid "Progress"
 msgstr "ಪ್ರಗತಿ"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate ನಿಂದ ನಿರ್ಗಮಿಸಿ"
 
 msgid "Ready. %s"
 msgstr "ಸಿದ್ಧ. %s"
@@ -176,9 +140,6 @@ msgstr "ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ."
 
 msgid "Status"
 msgstr "ಸ್ಥಿತಿ"
-
-msgid "Status heading"
-msgstr "ಸ್ಥಿತಿ ಶೀರ್ಷಿಕೆ"
 
 msgid "Stopped. %s starts it again."
 msgstr "ನಿಂತಿದೆ. %s ಮತ್ತೆ ಪ್ರಾರಂಭಿಸುತ್ತದೆ."
@@ -225,12 +186,6 @@ msgstr "ಈಗ ಏನಾಗುತ್ತಿದೆ"
 msgid "What it hears, as you speak"
 msgstr "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು"
 
-msgid "What it hears, as you speak, heading"
-msgstr "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು ಶೀರ್ಷಿಕೆ"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು. ಡಿಕ್ಟೇಟ್ ಮಾಡುವಾಗ ಬಾಣಗಳಿಂದ ನೋಡಿ."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s ಮೆಗಾಬೈಟ್ - %s"
 
@@ -239,15 +194,6 @@ msgstr "ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ"
 
 msgid "not downloaded"
 msgstr "ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ"
-
-msgid "Follow the computer"
-msgstr "ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಅನುಸರಿಸಿ"
-
-msgid "Use the language the computer is set to"
-msgstr "ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಸೆಟ್ ಆಗಿರುವ ಭಾಷೆ ಬಳಸಿ"
-
-msgid "&Interface language"
-msgstr "&ಇಂಟರ್‌ಫೇಸ್ ಭಾಷೆ"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "ಮರುಪ್ರಾರಂಭದ ನಂತರ ವಿಂಡೋ ಕಂಪ್ಯೂಟರ್‌ನ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ."
@@ -327,18 +273,17 @@ msgstr "ಡೌನ್‌ಲೋಡ್"
 msgid "%s megabytes"
 msgstr "%s ಮೆಗಾಬೈಟ್"
 
-msgid "&File"
-msgstr "&ಫೈಲ್"
-
-msgid "&Server"
-msgstr "&ಸರ್ವರ್"
-
-msgid "&Help"
-msgstr "&ಸಹಾಯ"
-
 msgid "Press it once to start and once to stop"
 msgstr "ಪ್ರಾರಂಭಿಸಲು ಒಮ್ಮೆ, ನಿಲ್ಲಿಸಲು ಇನ್ನೊಮ್ಮೆ ಒತ್ತಿ"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "ಮಾತನಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ನಿಲ್ಲಿಸಲು ಬಿಡಿ"
 
+msgid "Version %s is available."
+msgstr "ಆವೃತ್ತಿ %s ಲಭ್ಯವಿದೆ."
+
+msgid "Open the download page"
+msgstr "ಡೌನ್‌ಲೋಡ್ ಪುಟ ತೆರೆಯಿರಿ"
+
+msgid "Change hotkey"
+msgstr "ಶಾರ್ಟ್ಕಟ್ ಬದಲಿಸಿ"

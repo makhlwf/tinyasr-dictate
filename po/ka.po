@@ -42,17 +42,8 @@ msgstr "გააუქმე ეს ან დახურე ეს ფან�
 msgid "Choose the audio file to transcribe"
 msgstr "აირჩიე აუდიო ფაილი ტექსტად გადასაქცევად"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "დააყენე მალსახმობი მისი დაჭერით"
-
 msgid "Close"
 msgstr "დახურვა"
-
-msgid "Close the window and keep listening"
-msgstr "დახურე ფანჯარა და გააგრძელე მოსმენა"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "დახურე ფანჯარა და გააგრძელე მოსმენა სისტემურ უჯრაში"
 
 msgid "Copied %s"
 msgstr "%s დაკოპირებულია"
@@ -84,32 +75,14 @@ msgstr "სალაპარაკოდ %s დააჭირე და გე
 msgid "Hotkey %s."
 msgstr "მალსახმობი %s."
 
-msgid "Hotkey heading"
-msgstr "სათაური მალსახმობი"
-
 msgid "Hotkey not changed: %s"
 msgstr "მალსახმობი არ შეიცვალა: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "მალსახმობი, მაგალითად control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "მალსახმობი, მაგალითად ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "როგორ მუშაობს მალსახმობი"
 
-msgid "How the hotkey works heading"
-msgstr "სათაური როგორ მუშაობს მალსახმობი"
-
-msgid "Install the checked models"
-msgstr "მონიშნული მოდელების დაყენება"
-
 msgid "Language"
 msgstr "ენა"
-
-msgid "Language heading"
-msgstr "სათაური ენა"
 
 msgid "Language to listen in"
 msgstr "მოსმენის ენა"
@@ -129,12 +102,6 @@ msgstr "ჟურნალი, ერთი სტრიქონი თით�
 msgid "Models"
 msgstr "მოდელები"
 
-msgid "Models heading"
-msgstr "სათაური მოდელები"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "მოდელები. ჩამოსატვირთების მოსანიშნად დააჭირე space-ს"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "არაფერი გაისმა. დააჭირე მალსახმობს და ილაპარაკე."
 
@@ -146,9 +113,6 @@ msgstr "დასაწყებად და შესაჩერებლა�
 
 msgid "Progress"
 msgstr "მიმდინარეობა"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate-ის დახურვა"
 
 msgid "Ready. %s"
 msgstr "მზადაა. %s"
@@ -176,9 +140,6 @@ msgstr "იწყება."
 
 msgid "Status"
 msgstr "მდგომარეობა"
-
-msgid "Status heading"
-msgstr "სათაური მდგომარეობა"
 
 msgid "Stopped. %s starts it again."
 msgstr "შეჩერდა. %s ხელახლა ჩართავს."
@@ -225,12 +186,6 @@ msgstr "რა ხდება ახლა"
 msgid "What it hears, as you speak"
 msgstr "რას ისმენს, სანამ ლაპარაკობ"
 
-msgid "What it hears, as you speak, heading"
-msgstr "სათაური რას ისმენს, სანამ ლაპარაკობ"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "რას ისმენს, სანამ ლაპარაკობ. კარნახის დროს ისრებით გადაადგილდი."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s მეგაბაიტი - %s"
 
@@ -239,15 +194,6 @@ msgstr "ჩამოტვირთულია"
 
 msgid "not downloaded"
 msgstr "არ არის ჩამოტვირთული"
-
-msgid "Follow the computer"
-msgstr "კომპიუტერს მიჰყევი"
-
-msgid "Use the language the computer is set to"
-msgstr "გამოიყენე კომპიუტერზე დაყენებული ენა"
-
-msgid "&Interface language"
-msgstr "&ინტერფეისის ენა"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "გადატვირთვის შემდეგ ფანჯარა კომპიუტერის ენას მიჰყვება."
@@ -327,18 +273,17 @@ msgstr "ჩამოტვირთვა"
 msgid "%s megabytes"
 msgstr "%s მეგაბაიტი"
 
-msgid "&File"
-msgstr "&ფაილი"
-
-msgid "&Server"
-msgstr "&სერვერი"
-
-msgid "&Help"
-msgstr "&დახმარება"
-
 msgid "Press it once to start and once to stop"
 msgstr "დასაწყებად ერთხელ დააჭირე, შესაჩერებლად კიდევ ერთხელ"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "სალაპარაკოდ დააჭირე და გეჭიროს, შესაჩერებლად გაუშვი"
 
+msgid "Version %s is available."
+msgstr "ვერსია %s ხელმისაწვდომია."
+
+msgid "Open the download page"
+msgstr "ჩამოტვირთვის გვერდის გახსნა"
+
+msgid "Change hotkey"
+msgstr "მალსახმობის შეცვლა"

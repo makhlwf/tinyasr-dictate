@@ -3,6 +3,48 @@
 What changed in each release, newest first. The version here is the version the app reports,
 which comes from the tag the release was built from.
 
+## 0.3.4 - 18 December 2026
+
+### The window says what it is, so a screen reader can use it
+
+Every control in the Windows window published as a pane with a name: NVDA read "Start listening,
+pane", which tells a listener nothing about what pressing it does. Each control now carries its own
+accessibility role - push button for the buttons, check box for the check boxes, radio button for
+the hotkey mode, combo box for the language, list for the models, text for the transcript, the log
+and the hotkey field, label for every heading - and the window is checked on every build by reading
+the MSAA tree NVDA actually reads.
+
+### One action, and it looks like one
+
+Start listening is a filled control of its own size at the top of the window, the same at every
+window size, instead of a thin bordered rectangle that stretched with the window. Everything else
+is a normal Windows control.
+
+### Sections, short labels, and no empty boxes
+
+The window is a fixed top area with the status and the one action, and a page under it that
+scrolls: What it hears, Language, Models, How the hotkey works, Log, each with a heading and a
+rule. Labels were cut in half by a window smaller than its contents; that cannot happen now. The
+buttons say Download, Change hotkey, Apply settings instead of sentences, and quitting lives in the
+File menu and the tray rather than in the middle of the page.
+
+### Dark mode covers every control
+
+The window follows the system theme in both directions, and every control - panels, fields, lists,
+buttons - is painted for it, so a dark window no longer has white buttons in it.
+
+### The model rows are readable
+
+Each row drew an empty box at each end of every language name: the characters that keep a
+right-to-left name from reordering its sentence have no glyph in the Windows font. They are out of
+the visible text, the rows are taller, and the list is tall enough for all of them, so the page
+scrolls and the list does not.
+
+### The hotkey mode is two radio buttons
+
+"Press it once to start and once to stop" and "Hold it down to talk and let go to stop" are two
+radio buttons now, instead of a dropdown that a screen reader announced as a list to open first.
+
 ## 0.3.3 - 18 December 2026
 
 ### The language line stops listing four languages at once

@@ -42,17 +42,8 @@ msgstr "Скасаваць гэта або закрыць гэта акно"
 msgid "Choose the audio file to transcribe"
 msgstr "Выберыце аўдыяфайл для расшыфроўкі"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Выберыце спалучэнне клавіш, націснуўшы яго"
-
 msgid "Close"
 msgstr "Закрыць"
-
-msgid "Close the window and keep listening"
-msgstr "Закрыць акно і працягваць слухаць"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Закрыць акно і працягваць слухаць у трэі"
 
 msgid "Copied %s"
 msgstr "Скапіравана %s"
@@ -84,32 +75,14 @@ msgstr "Утрымлівайце %s, каб гаварыць."
 msgid "Hotkey %s."
 msgstr "Спалучэнне клавіш %s."
 
-msgid "Hotkey heading"
-msgstr "Загаловак спалучэння клавіш"
-
 msgid "Hotkey not changed: %s"
 msgstr "Спалучэнне клавіш не зменена: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Спалучэнне клавіш, напрыклад control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Спалучэнне клавіш, напрыклад ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "Як працуе спалучэнне клавіш"
 
-msgid "How the hotkey works heading"
-msgstr "Загаловак «Як працуе спалучэнне клавіш»"
-
-msgid "Install the checked models"
-msgstr "Усталяваць пазначаныя мадэлі"
-
 msgid "Language"
 msgstr "Мова"
-
-msgid "Language heading"
-msgstr "Загаловак мовы"
 
 msgid "Language to listen in"
 msgstr "Мова для праслухоўвання"
@@ -129,12 +102,6 @@ msgstr "Журнал, адзін радок на падзею"
 msgid "Models"
 msgstr "Мадэлі"
 
-msgid "Models heading"
-msgstr "Загаловак мадэляў"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Мадэлі. Націсніце прабел, каб пазначыць тыя, што трэба спампаваць"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Нічога не пачута. Націсніце спалучэнне клавіш і гаварыце."
 
@@ -146,9 +113,6 @@ msgstr "Націсніце %s, каб пачаць і спыніць."
 
 msgid "Progress"
 msgstr "Прагрэс"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Выйсці з tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Гатова. %s"
@@ -176,9 +140,6 @@ msgstr "Пачатак."
 
 msgid "Status"
 msgstr "Стан"
-
-msgid "Status heading"
-msgstr "Загаловак стану"
 
 msgid "Stopped. %s starts it again."
 msgstr "Спынена. %s запусціць зноў."
@@ -225,12 +186,6 @@ msgstr "Што адбываецца цяпер"
 msgid "What it hears, as you speak"
 msgstr "Што ён чуе, пакуль вы гаворыце"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Загаловак «Што ён чуе, пакуль вы гаворыце»"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Што ён чуе, пакуль вы гаворыце. Праглядайце стрэлкамі, пакуль дыктуеце."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайтаў - %s"
 
@@ -239,15 +194,6 @@ msgstr "спампавана"
 
 msgid "not downloaded"
 msgstr "не спампавана"
-
-msgid "Follow the computer"
-msgstr "Як у камп'ютары"
-
-msgid "Use the language the computer is set to"
-msgstr "Выкарыстоўваць мову, усталяваную ў камп'ютары"
-
-msgid "&Interface language"
-msgstr "&Мова інтэрфейсу"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Пасля перазапуску акно будзе выкарыстоўваць мову камп'ютара."
@@ -327,18 +273,17 @@ msgstr "Спампаваць"
 msgid "%s megabytes"
 msgstr "%s мегабайтаў"
 
-msgid "&File"
-msgstr "&Файл"
-
-msgid "&Server"
-msgstr "&Сервер"
-
-msgid "&Help"
-msgstr "&Даведка"
-
 msgid "Press it once to start and once to stop"
 msgstr "Націсніце адзін раз, каб пачаць, і яшчэ раз, каб спыніць"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Утрымлівайце, каб гаварыць, і адпусціце, каб спыніць"
 
+msgid "Version %s is available."
+msgstr "Версія %s даступная."
+
+msgid "Open the download page"
+msgstr "Адкрыць старонку спампоўкі"
+
+msgid "Change hotkey"
+msgstr "Змяніць спалучэнне клавіш"

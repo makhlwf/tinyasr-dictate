@@ -7,34 +7,51 @@ use tinyasr_dictate_core::catalog;
 use tinyasr_dictate_core::config::{self, Config};
 use tinyasr_dictate_core::engine::{Cmd, Delivery, Ev};
 use live_region::{announce_with_priority, set_live_region, Priority};
+#[cfg(target_os = "windows")]
+use wxdragon::accessible::AccRole;
 use wxdragon::dialogs::file_dialog::FileDialog;
 use wxdragon::widgets::checklistbox::CheckListBoxEventData;
 use wxdragon::prelude::{
-    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, Frame, Gauge, ID_OK,
+    Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, DeviceContext, Font,
+    FontFamily,
+    FontStyle, FontWeight, Frame, Gauge, ID_OK, MemoryDC,
     ID_YES, Menu,
-    MenuBar, MessageDialog, MessageDialogStyle, Orientation, Panel, Size, SizerFlag, StaticText, SystemOptions,
+    MenuBar, MessageDialog, MessageDialogStyle, Orientation, Panel, ScrolledWindow, Size, SizerFlag,
+    RadioButton, StaticLine, StaticText, SystemOptions,
     TaskBarIcon, TaskBarIconType, TextCtrl, TextCtrlStyle, TextEntryDialog, Timer, Window,
     WindowEventData, WindowEvents, WxWidget,
 };
 use patois::t;
 
+use crate::theme;
+
 const GAP: i32 = 6;
+/// The primary action's own size, in pixels: fixed, so it reads the same at every window size.
+const PRIMARY_WIDTH: i32 = 220;
+const PRIMARY_HEIGHT: i32 = 56;
+/// Room for one row of the model list, tall enough for a script with tall glyphs at the font it
+/// is given below.
+const ROW_HEIGHT: i32 = 22;
 
 pub fn run(app: App) {
     SystemOptions::set_option_by_int("msw.no-manifest-check", 1);
     let result = wxdragon::main(move |wx_app| {
-        // Dark only, never following the system. This has to happen before any window exists:
-        // wxWidgets answers CannotChange once one does. One call covers Windows, macOS and
-        // GTK, since wxWidgets 3.3 carries it on all three; the result is logged, not assumed.
+        // The window follows the system, in both directions. It used to force dark, which made
+        // the app disagree with every other program on the machine and gave it a light that could
+        // not be turned off; and forcing an appearance is not the same as colouring the controls,
+        // which is why the panels stayed white under a dark frame. This has to happen before any
+        // window exists: wxWidgets answers CannotChange once one does. One call covers Windows,
+        // macOS and GTK, since wxWidgets 3.3 carries it on all three; the result is logged, not
+        // assumed.
         {
             use wxdragon::appearance::{Appearance, AppearanceResult};
-            match wxdragon::app::set_appearance(Appearance::Dark) {
-                AppearanceResult::Ok => config::log("appearance: dark, as asked"),
+            match wxdragon::app::set_appearance(Appearance::System) {
+                AppearanceResult::Ok => config::log("appearance: following the system"),
                 AppearanceResult::Failure => config::log(
-                    "appearance: this platform refused dark, so the window follows the system",
+                    "appearance: this platform would not follow the system, so the window keeps its default colours",
                 ),
                 AppearanceResult::CannotChange => config::log(
-                    "appearance: dark was asked for too late, so the window follows the system",
+                    "appearance: it was too late to follow the system, so the window keeps its default colours",
                 ),
             }
         }
@@ -50,6 +67,86 @@ pub fn run(app: App) {
     if let Err(e) = result {
         config::log(&format!("the window could not start: {e}"));
     }
+}
+
+/// A section heading: a rule, then the words. The rule is what groups the controls under it, and it
+/// costs less room than a box drawn around them.
+fn heading<W: WxWidget>(parent: &W, sizer: &BoxSizer, text: &str, palette: &theme::Palette) {
+    let rule = StaticLine::builder(parent).build();
+    theme::paint(&rule, palette, false);
+    sizer.add(
+        &rule,
+        0,
+        SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right | SizerFlag::Top,
+        GAP * 2,
+    );
+    let label = StaticText::builder(parent).with_label(text).build();
+    theme::paint(&label, palette, false);
+    label.set_accessibility_label(text);
+    #[cfg(target_os = "windows")]
+    label.set_accessibility_role(AccRole::StaticText);
+    sizer.add(&label, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+}
+
+/// The face of the primary button, drawn rather than themed.
+///
+/// A Windows push button draws its own face, so SetBackgroundColour on it does nothing: a button
+/// told to be blue stays grey. The one control that has to look like the only thing to press is
+/// therefore drawn into a bitmap and handed to the button as its image. The button's text is empty
+/// on purpose - the words are pixels now - and its name comes from its accessibility object, which
+/// is set separately, so a screen reader still says "Start listening, button".
+#[cfg(target_os = "windows")]
+fn primary_face(label: &str, palette: &theme::Palette) -> Option<Bitmap> {
+    let (r, g, b) = palette.accent();
+    let mut pixels = vec![0u8; (PRIMARY_WIDTH * PRIMARY_HEIGHT * 4) as usize];
+    for pixel in pixels.chunks_mut(4) {
+        pixel[0] = r;
+        pixel[1] = g;
+        pixel[2] = b;
+        pixel[3] = 255;
+    }
+    let mut bitmap = Bitmap::from_rgba(&pixels, PRIMARY_WIDTH as u32, PRIMARY_HEIGHT as u32)?;
+    let mut dc = MemoryDC::new();
+    dc.select_object(&mut bitmap);
+    let font = Font::new_with_details(
+        12,
+        FontFamily::Swiss.as_i32(),
+        FontStyle::Normal.as_i32(),
+        FontWeight::Bold.as_i32(),
+        false,
+        "Segoe UI",
+    )?;
+    dc.set_font(&font);
+    dc.set_text_foreground(palette.on_accent());
+    let (text_width, text_height) = dc.get_text_extent(label);
+    dc.draw_text(
+        label,
+        (PRIMARY_WIDTH - text_width) / 2,
+        (PRIMARY_HEIGHT - text_height) / 2,
+    );
+    Some(bitmap)
+}
+
+/// Put words on the primary button.
+///
+/// The drawn face is a Windows answer to a Windows problem: a push button there paints its own face
+/// and ignores a background colour. GTK and macOS name a button by its label, so there the words
+/// stay the label - which is also why the fill is Windows-only.
+fn set_primary(button: &Button, words: &str, palette: &theme::Palette) {
+    #[cfg(target_os = "windows")]
+    match primary_face(words, palette) {
+        Some(face) => {
+            button.set_bitmap_label(&face);
+            button.set_label("");
+        }
+        None => button.set_label(words),
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = palette;
+        button.set_label(words);
+    }
+    button.set_accessibility_label(words);
 }
 
 fn code_in(choice: &str) -> Option<String> {
@@ -149,6 +246,16 @@ fn model_id_of(row: &str) -> String {
         .unwrap_or_default()
 }
 
+/// The same words with the isolate characters taken out, for a control that draws its own text.
+///
+/// The isolates keep a right-to-left name from reordering the sentence around it, and a screen
+/// reader ignores them. A native Windows control does not: Segoe UI has no glyph for U+2068, so
+/// every row of the model list and the language combo drew an empty box in front of every name.
+/// Windows lays each line out with its own bidi algorithm, so the ordering holds without them.
+fn plain(text: &str) -> String {
+    catalog::without_isolates(text)
+}
+
 fn model_entries(app: &App) -> Vec<String> {
     catalog::MODELS
         .iter()
@@ -164,11 +271,13 @@ fn model_entries(app: &App) -> Vec<String> {
             // get the fragments in the wrong order.
             // "megabytes", not "MB": the row is one sentence a person hears, and a screen reader
             // reads "MB" as two letters.
-            t("%s (%s) - %s megabytes - %s")
-                .replacen("%s", &catalog::display_name(model.id), 1)
-                .replacen("%s", model.id, 1)
-                .replacen("%s", &model.size_mib.to_string(), 1)
-                .replacen("%s", &state, 1)
+            plain(
+                &t("%s (%s) - %s megabytes - %s")
+                    .replacen("%s", &catalog::display_name(model.id), 1)
+                    .replacen("%s", model.id, 1)
+                    .replacen("%s", &model.size_mib.to_string(), 1)
+                    .replacen("%s", &state, 1),
+            )
         })
         .collect()
 }
@@ -306,8 +415,8 @@ fn language_entries(app: &App) -> Vec<String> {
     app.store
         .installed_languages()
         .iter()
-        // The name is isolated: the list mixes right-to-left names with a code in brackets.
-        .map(|l| format!("{} ({})", catalog::isolate(&l.name), l.code))
+        // No isolates here: this string goes into a native control, which draws them as boxes.
+        .map(|l| format!("{} ({})", l.name, l.code))
         .collect()
 }
 
@@ -361,16 +470,33 @@ fn tray_bitmap() -> Bitmap {
 
 fn build(app: App) {
     let settings = app.settings();
+    let palette = theme::Palette::current();
+    config::log(&format!(
+        "window colours: the {} theme",
+        if palette.dark { "dark" } else { "light" }
+    ));
 
     let frame = Frame::builder()
         .with_title("tinyasr-dictate")
-        .with_size(Size::new(880, 780))
+        .with_size(Size::new(720, 700))
         .build();
+    // Every control says what it is, because a wxWidgets window publishes no accessibility object
+    // until one is asked for, and a control with no object is announced as a pane with a name.
+    #[cfg(target_os = "windows")]
+    frame.set_accessibility_role(AccRole::Window);
     let panel = Panel::builder(&frame).build();
-    let root = BoxSizer::builder(Orientation::Vertical).build();
+    theme::paint(&panel, &palette, false);
 
-    let status_caption = StaticText::builder(&panel).with_label(&t("Status")).build();
-    status_caption.set_accessibility_label(&t("Status heading"));
+    // The window is two parts. What the app is doing right now stays where it is, at the top, and
+    // everything that is a setting scrolls under it. It used to be one column in a window of a
+    // fixed size, with more rows than there were pixels, so wxWidgets squeezed the controls to fit:
+    // that is why the labels were cut in half and why four bordered rectangles held nothing.
+    let outer = BoxSizer::builder(Orientation::Vertical).build();
+
+    let top = Panel::builder(&panel).build();
+    theme::paint(&top, &palette, false);
+    let top_sizer = BoxSizer::builder(Orientation::Vertical).build();
+
     // The platform decides what is possible, so it is said up front rather than discovered
     // when a keystroke goes nowhere.
     #[cfg(target_os = "linux")]
@@ -380,239 +506,291 @@ fn build(app: App) {
     #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     let ready = "Ready. Press the hotkey and speak.".to_string();
 
-    let status = StaticText::builder(&panel).with_label(&ready).build();
-    status.set_accessibility_label(&t("Status"));
-    set_live_region(&status);
-    root.add(&status_caption, 0, SizerFlag::All, GAP);
-    root.add(&status, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    // A heading, then the sentence. The heading is the only thing that says "Status"; the line
+    // under it keeps its own words as its name, because a screen reader reads the name, and an
+    // accessibility label of "Status" would replace the sentence with one word.
+    let status_caption = StaticText::builder(&top).with_label(&t("Status")).build();
+    theme::paint(&status_caption, &palette, false);
+    #[cfg(target_os = "windows")]
+    status_caption.set_accessibility_role(AccRole::StaticText);
+    top_sizer.add(
+        &status_caption,
+        0,
+        SizerFlag::Left | SizerFlag::Right | SizerFlag::Top,
+        GAP,
+    );
 
-    let live_caption = StaticText::builder(&panel)
-        .with_label(&t("What it hears, as you speak"))
+    let status = StaticText::builder(&top).with_label(&ready).build();
+    theme::paint(&status, &palette, false);
+    #[cfg(target_os = "windows")]
+    status.set_accessibility_role(AccRole::StaticText);
+    set_live_region(&status);
+    top_sizer.add(
+        &status,
+        0,
+        SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right,
+        GAP,
+    );
+
+    // The one control with weight. Starting and stopping is what this window is for; the hotkey is
+    // the other way in, and it is a line of text rather than the only way in.
+    // A fixed size, so it is the same control at 900 pixels wide and at 1024: it used to stretch
+    // with the window into a thousand-pixel empty bar. Bold, because a Windows button ignores a
+    // background colour - the theme draws its face - so weight has to come from the type and the
+    // size rather than from a fill.
+    let start_button = Button::builder(&top)
+        .with_label("")
+        .with_size(Size::new(PRIMARY_WIDTH, PRIMARY_HEIGHT))
         .build();
-    live_caption.set_accessibility_label(&t("What it hears, as you speak, heading"));
-    let live_box = TextCtrl::builder(&panel)
+    theme::paint(&start_button, &palette, false);
+    #[cfg(target_os = "windows")]
+    start_button.set_accessibility_role(AccRole::PushButton);
+    set_primary(&start_button, &t("Start listening"), &palette);
+    top_sizer.add(
+        &start_button,
+        0,
+        SizerFlag::Left | SizerFlag::Right | SizerFlag::Bottom,
+        GAP,
+    );
+
+    let hotkey_line = StaticText::builder(&top)
+        .with_label(&t("Hotkey %s.").replace("%s", &settings.hotkey))
+        .build();
+    theme::paint(&hotkey_line, &palette, false);
+    #[cfg(target_os = "windows")]
+    hotkey_line.set_accessibility_role(AccRole::StaticText);
+    // No accessibility label here: the line's own words are the hotkey, and a label of "Hotkey
+    // heading" replaced them, so the one thing the line exists to say was never spoken.
+    top_sizer.add(
+        &hotkey_line,
+        0,
+        SizerFlag::Left | SizerFlag::Right | SizerFlag::Bottom,
+        GAP,
+    );
+
+    top.set_sizer(top_sizer, true);
+    outer.add(&top, 0, SizerFlag::Expand, 0);
+
+    let scrolled = ScrolledWindow::builder(&panel).build();
+    theme::paint(&scrolled, &palette, false);
+    let content = BoxSizer::builder(Orientation::Vertical).build();
+
+    heading(&scrolled, &content, &t("What it hears, as you speak"), &palette);
+    let live_box = TextCtrl::builder(&scrolled)
         .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
-        .with_size(Size::new(-1, 110))
+        .with_size(Size::new(-1, 150))
         .build();
-    live_box.set_accessibility_label(&t("What it hears, as you speak. Arrow through it while you dictate."));
-    root.add(&live_caption, 0, SizerFlag::All, GAP);
-    root.add(&live_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    theme::paint(&live_box, &palette, true);
+    #[cfg(target_os = "windows")]
+    live_box.set_accessibility_role(AccRole::Text);
+    // Short name: this control is landed on constantly, and a name that is a paragraph is read out
+    // in full every time. The instruction lives in the heading above it.
+    live_box.set_accessibility_label(&t("What it hears, as you speak"));
+    content.add(
+        &live_box,
+        1,
+        SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right,
+        GAP,
+    );
     let live_shown: std::rc::Rc<std::cell::RefCell<String>> =
         std::rc::Rc::new(std::cell::RefCell::new(String::new()));
 
-    // Close and quit sit at the top, where he can find them without scrolling, and Alt+F4
-    // does exactly what the first of them does.
-    let hide_button = Button::builder(&panel)
-        .with_label(&t("Close the window and keep listening"))
-        .build();
-    hide_button.set_accessibility_label(&t("Close the window and keep listening in the tray"));
-    let quit_button = Button::builder(&panel).with_label(&t("Quit tinyasr-dictate")).build();
-    quit_button.set_accessibility_label(&t("Quit tinyasr-dictate"));
-    root.add(&hide_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    root.add(&quit_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let language_caption = StaticText::builder(&panel).with_label(&t("Language")).build();
-    language_caption.set_accessibility_label(&t("Language heading"));
+    heading(&scrolled, &content, &t("Language"), &palette);
     let languages = language_entries(&app);
-    let language = Choice::builder(&panel)
+    let language = Choice::builder(&scrolled)
         .with_choices(languages.clone())
         .with_selection(if languages.is_empty() { None } else { Some(0) })
+        .with_size(Size::new(320, -1))
         .build();
+    theme::paint(&language, &palette, true);
+    #[cfg(target_os = "windows")]
+    language.set_accessibility_role(AccRole::ComboBox);
     language.set_accessibility_label(&t("Language to listen in"));
-    root.add(&language_caption, 0, SizerFlag::All, GAP);
-    root.add(&language, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    content.add(&language, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let insert = CheckBox::builder(&panel)
-        .with_label(&t("Type the text into the focused window"))
-        .with_value(settings.insert_into_focused)
-        .build();
-    insert.set_accessibility_label(&t("Type the text into the focused window"));
-    root.add(&insert, 0, SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let copy = CheckBox::builder(&panel)
-        .with_label(&t("Also copy it to the clipboard"))
-        .with_value(settings.copy_also)
-        .build();
-    copy.set_accessibility_label(&t("Also copy it to the clipboard"));
-    root.add(&copy, 0, SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let paragraphs = CheckBox::builder(&panel)
-        .with_label(&t("Add paragraphs and line breaks"))
-        .with_value(settings.paragraphs)
-        .build();
-    paragraphs.set_accessibility_label(&t("Add paragraphs and line breaks"));
-    root.add(&paragraphs, 0, SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let follow = CheckBox::builder(&panel)
-        .with_label(&t("Follow the language being spoken, and switch models when it changes"))
-        .with_value(settings.auto_language)
-        .build();
-    follow.set_accessibility_label(&t("Follow the language being spoken"));
-    root.add(&follow, 0, SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let sounds = CheckBox::builder(&panel)
-        .with_label(&t("Play a tone when listening starts and stops"))
-        .with_value(settings.sounds)
-        .build();
-    sounds.set_accessibility_label(&t("Play a tone when listening starts and stops"));
-    root.add(&sounds, 0, SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let hotkey_caption = StaticText::builder(&panel)
-        .with_label(&t("Hotkey, for example ctrl+alt+space"))
-        .build();
-    hotkey_caption.set_accessibility_label(&t("Hotkey heading"));
-    let hotkey = TextCtrl::builder(&panel).with_value(&settings.hotkey).build();
-    hotkey.set_accessibility_label(&t("Hotkey, for example control alt space"));
-    root.add(&hotkey_caption, 0, SizerFlag::All, GAP);
-    root.add(&hotkey, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let mode_caption = StaticText::builder(&panel)
-        .with_label(&t("How the hotkey works"))
-        .build();
-    mode_caption.set_accessibility_label(&t("How the hotkey works heading"));
-    let mode = Choice::builder(&panel)
-        // Through t(): these two are the only words on the panel that reached the screen in
-        // English whatever the interface language was, which the accessibility tree caught.
-        .with_choices(vec![
-            t("Press it once to start and once to stop"),
-            t("Hold it down to talk and let go to stop"),
-        ])
-        .with_selection(Some(if settings.hotkey_hold { 1 } else { 0 }))
-        .build();
-    mode.set_accessibility_label(&t("How the hotkey works"));
-    root.add(&mode_caption, 0, SizerFlag::All, GAP);
-    root.add(&mode, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let shortcut_button = Button::builder(&panel)
-        .with_label(&t("Choose the hotkey by pressing it"))
-        .build();
-    shortcut_button.set_accessibility_label(&t("Choose the hotkey by pressing it"));
-    root.add(&shortcut_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let apply_button = Button::builder(&panel).with_label(&t("Apply settings")).build();
-    apply_button.set_accessibility_label(&t("Apply settings"));
-    root.add(&apply_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-
-    let models_caption = StaticText::builder(&panel).with_label(&t("Models")).build();
-    models_caption.set_accessibility_label(&t("Models heading"));
-    let models = CheckListBox::builder(&panel)
+    // Its own heading: the language combo and the list of models are two groups, and a screen
+    // reader user needs to hear which one they are in before the list of thirty languages starts.
+    heading(&scrolled, &content, &t("Models"), &palette);
+    // The rows are names in scripts with tall glyphs - Amharic, Burmese, Devanagari - and the list
+    // sizes a row from its font, so a small font draws them over each other. One size up gives each
+    // row the height its tallest script needs. The list is then tall enough for every row, so the
+    // page scrolls and the list does not: two scrollbars in one window is a guessing game.
+    let models = CheckListBox::builder(&scrolled)
         .with_choices(model_entries(&app))
-        .with_size(Size::new(-1, 190))
+        .with_size(Size::new(-1, ROW_HEIGHT * catalog::MODELS.len() as i32 + 8))
         .build();
-    models.set_accessibility_label(&t("Models. Press Space to check the ones to download"));
-    let install_button = Button::builder(&panel)
-        .with_label(&t("Install the checked models"))
+    if let Some(mut font) = models.get_font() {
+        font.set_point_size(font.get_point_size() + 2);
+        models.set_font(&font);
+    }
+    theme::paint(&models, &palette, true);
+    #[cfg(target_os = "windows")]
+    models.set_accessibility_role(AccRole::List);
+    models.set_accessibility_label(&t("Models"));
+    content.add(
+        &models,
+        0,
+        SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right,
+        GAP,
+    );
+
+    // Two buttons on one row rather than two full-width rows: they are actions on the list above
+    // them, and a button does not have to be as wide as the window to be pressable.
+    let model_buttons = BoxSizer::builder(Orientation::Horizontal).build();
+    let install_button = Button::builder(&scrolled).with_label(&t("Download")).build();
+    theme::paint(&install_button, &palette, false);
+    #[cfg(target_os = "windows")]
+    install_button.set_accessibility_role(AccRole::PushButton);
+    // The screen shows one word; the screen reader gets the sentence, because "Download" on its own
+    // does not say what will be downloaded.
+    install_button.set_accessibility_label(&t("Download"));
+    let transcribe_button = Button::builder(&scrolled)
+        .with_label(&t("Transcribe an audio file…"))
         .build();
-    install_button.set_accessibility_label(&t("Install the checked models"));
-    root.add(&models_caption, 0, SizerFlag::All, GAP);
-    root.add(&models, 1, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
-    root.add(&install_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    theme::paint(&transcribe_button, &palette, false);
+    #[cfg(target_os = "windows")]
+    transcribe_button.set_accessibility_role(AccRole::PushButton);
+    transcribe_button.set_accessibility_label(&t("Transcribe an audio file"));
+    model_buttons.add(&install_button, 0, SizerFlag::Right, GAP);
+    model_buttons.add(&transcribe_button, 0, SizerFlag::Right, GAP);
+    content.add_sizer(&model_buttons, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
     let download_ui = job_window(&frame, "Downloading models");
     let transcribe_ui = job_window(&frame, "Transcribing an audio file");
 
-    let transcribe_button = Button::builder(&panel)
-        .with_label(&t("Transcribe an audio file…"))
+    heading(&scrolled, &content, &t("How the hotkey works"), &palette);
+    let hotkey = TextCtrl::builder(&scrolled)
+        .with_value(&settings.hotkey)
+        .with_size(Size::new(220, -1))
         .build();
-    transcribe_button.set_accessibility_label(&t("Transcribe an audio file"));
-    root.add(&transcribe_button, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    theme::paint(&hotkey, &palette, true);
+    #[cfg(target_os = "windows")]
+    hotkey.set_accessibility_role(AccRole::Text);
+    hotkey.set_accessibility_label(&t("How the hotkey works"));
+    let shortcut_button = Button::builder(&scrolled)
+        .with_label(&t("Change hotkey"))
+        .build();
+    theme::paint(&shortcut_button, &palette, false);
+    #[cfg(target_os = "windows")]
+    shortcut_button.set_accessibility_role(AccRole::PushButton);
+    shortcut_button.set_accessibility_label(&t("Change hotkey"));
+    let hotkey_row = BoxSizer::builder(Orientation::Horizontal).build();
+    hotkey_row.add(&hotkey, 0, SizerFlag::Right, GAP);
+    hotkey_row.add(&shortcut_button, 0, SizerFlag::Right, GAP);
+    content.add_sizer(&hotkey_row, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let log_caption = StaticText::builder(&panel).with_label(&t("Log")).build();
-    log_caption.set_accessibility_label(&t("Log heading"));
-    let log_box = TextCtrl::builder(&panel)
-        .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
-        .with_size(Size::new(-1, 130))
+    // Two states, so two radio buttons: a dropdown for a yes-or-no choice makes a screen reader
+    // announce a list to open before it will say what the choices are.
+    let mode_toggle = RadioButton::builder(&scrolled)
+        .with_label(&t("Press it once to start and once to stop"))
+        .first_in_group()
         .build();
-    log_box.set_accessibility_label(&t("Log"));
-    root.add(&log_caption, 0, SizerFlag::All, GAP);
-    root.add(&log_box, 0, SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right, GAP);
+    theme::paint(&mode_toggle, &palette, false);
+    #[cfg(target_os = "windows")]
+    mode_toggle.set_accessibility_role(AccRole::RadioButton);
+    mode_toggle.set_accessibility_label(&t("Press it once to start and once to stop"));
+    content.add(&mode_toggle, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+    let mode_hold = RadioButton::builder(&scrolled)
+        .with_label(&t("Hold it down to talk and let go to stop"))
+        .build();
+    theme::paint(&mode_hold, &palette, false);
+    #[cfg(target_os = "windows")]
+    mode_hold.set_accessibility_role(AccRole::RadioButton);
+    mode_hold.set_accessibility_label(&t("Hold it down to talk and let go to stop"));
+    content.add(&mode_hold, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+    // One of them is set last, so the group ends in the state the settings ask for.
+    if settings.hotkey_hold {
+        mode_toggle.set_value(false);
+        mode_hold.set_value(true);
+    } else {
+        mode_hold.set_value(false);
+        mode_toggle.set_value(true);
+    }
 
-    let file_menu = {
-        let builder = Menu::builder()
-            .append_item(
-                MENU_TRANSCRIBE,
-                "Transcribe an audio file…",
-                "Turn a recording into text and write it beside the file",
-            )
-            .append_separator()
-            .append_item(MENU_HIDE, "Hide to the tray icon", "Keep waiting for the hotkey with no window")
-            .append_separator();
-        // On macOS typing into other apps and the hotkey both need Accessibility, and the
-        // switch lives in System Settings, so the app offers the way there rather than
-        // describing where to look.
-        #[cfg(target_os = "macos")]
-        let builder = builder
-            .append_item(
-                MENU_PERMISSION,
-                "Allow typing into other apps…",
-                "Open the macOS Accessibility settings where this app is allowed",
-            )
-            .append_separator();
-        builder
-            .append_item(MENU_QUIT, "Quit tinyasr-dictate", "Stop the app completely")
-            .build()
-    };
-    let server_menu = Menu::builder()
-        .append_item(MENU_SERVER_START, "Start the server", "Serve the OpenAI-compatible endpoint on this machine")
-        .append_item(MENU_SERVER_STOP, "Stop the server", "Stop serving")
-        .append_separator()
-        .append_item(MENU_SERVER_PORT, "Change the port", "Choose the port the server listens on")
-        .append_item(MENU_SERVER_ADDRESS, "Copy the endpoint address", "Put the endpoint on the clipboard")
+    let insert = CheckBox::builder(&scrolled)
+        .with_label(&t("Type the text into the focused window"))
+        .with_value(settings.insert_into_focused)
         .build();
-    let help_menu = Menu::builder()
-        .append_item(
-            MENU_CHECK_UPDATES,
-            "Check for updates",
-            "Ask the releases page whether a newer version exists, and say so either way",
-        )
-        .append_separator()
-        .append_item(MENU_ABOUT, "About tinyasr-dictate", "Version and licence")
+    theme::paint(&insert, &palette, false);
+    #[cfg(target_os = "windows")]
+    insert.set_accessibility_role(AccRole::CheckButton);
+    insert.set_accessibility_label(&t("Type the text into the focused window"));
+    content.add(&insert, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let copy = CheckBox::builder(&scrolled)
+        .with_label(&t("Also copy it to the clipboard"))
+        .with_value(settings.copy_also)
         .build();
-    // The interface language, which is a different thing from the language being dictated: a
-    // person can read the window in Arabic and dictate in English. Each language is listed in its
-    // own words, so it can be found whatever the window is currently showing.
-    let mut language_menu_builder = Menu::builder().append_item(
-        MENU_LANGUAGE_BASE,
-        &t("Follow the computer"),
-        &t("Use the language the computer is set to"),
+    theme::paint(&copy, &palette, false);
+    #[cfg(target_os = "windows")]
+    copy.set_accessibility_role(AccRole::CheckButton);
+    copy.set_accessibility_label(&t("Also copy it to the clipboard"));
+    content.add(&copy, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let paragraphs = CheckBox::builder(&scrolled)
+        .with_label(&t("Add paragraphs and line breaks"))
+        .with_value(settings.paragraphs)
+        .build();
+    theme::paint(&paragraphs, &palette, false);
+    #[cfg(target_os = "windows")]
+    paragraphs.set_accessibility_role(AccRole::CheckButton);
+    paragraphs.set_accessibility_label(&t("Add paragraphs and line breaks"));
+    content.add(&paragraphs, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let follow = CheckBox::builder(&scrolled)
+        .with_label(&t("Follow the language being spoken, and switch models when it changes"))
+        .with_value(settings.auto_language)
+        .build();
+    theme::paint(&follow, &palette, false);
+    #[cfg(target_os = "windows")]
+    follow.set_accessibility_role(AccRole::CheckButton);
+    follow.set_accessibility_label(&t("Follow the language being spoken"));
+    content.add(&follow, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let sounds = CheckBox::builder(&scrolled)
+        .with_label(&t("Play a tone when listening starts and stops"))
+        .with_value(settings.sounds)
+        .build();
+    theme::paint(&sounds, &palette, false);
+    #[cfg(target_os = "windows")]
+    sounds.set_accessibility_role(AccRole::CheckButton);
+    sounds.set_accessibility_label(&t("Play a tone when listening starts and stops"));
+    content.add(&sounds, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+
+    let apply_button = Button::builder(&scrolled)
+        .with_label(&t("Apply settings"))
+        .build();
+    theme::paint(&apply_button, &palette, false);
+    #[cfg(target_os = "windows")]
+    apply_button.set_accessibility_role(AccRole::PushButton);
+    apply_button.set_accessibility_label(&t("Apply settings"));
+    content.add(
+        &apply_button,
+        0,
+        SizerFlag::Left | SizerFlag::Right | SizerFlag::Top,
+        GAP,
     );
-    let interface_languages = patois::LanguageManager::new(env!("CARGO_PKG_NAME")).available();
-    for (index, language) in interface_languages.iter().enumerate() {
-        language_menu_builder = language_menu_builder.append_item(
-            MENU_LANGUAGE_BASE + 1 + index as i32,
-            &language.name,
-            &language.code,
-        );
-    }
-    let language_menu = language_menu_builder.build();
-    let menu_bar = MenuBar::builder()
-        .append(file_menu, &t("&File"))
-        .append(server_menu, &t("&Server"))
-        .append(language_menu, &t("&Interface language"))
-        .append(help_menu, &t("&Help"))
+
+    heading(&scrolled, &content, &t("Log"), &palette);
+    let log_box = TextCtrl::builder(&scrolled)
+        .with_style(TextCtrlStyle::MultiLine | TextCtrlStyle::ReadOnly)
+        .with_size(Size::new(-1, 110))
         .build();
-    frame.set_menu_bar(menu_bar);
+    theme::paint(&log_box, &palette, true);
+    #[cfg(target_os = "windows")]
+    log_box.set_accessibility_role(AccRole::Text);
+    log_box.set_accessibility_label(&t("Log"));
+    content.add(
+        &log_box,
+        0,
+        SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right | SizerFlag::Bottom,
+        GAP,
+    );
 
-    panel.set_sizer(root, true);
+    scrolled.set_sizer(content, true);
+    outer.add(&scrolled, 1, SizerFlag::Expand, 0);
+    panel.set_sizer(outer, true);
 
-    {
-        let app = app.clone();
-        hide_button.on_click(move |_| {
-            frame.show(false);
-            status.set_label(&format!(
-                "Hidden in the tray icon. {} still starts and stops listening; open the window from the tray.",
-                app.settings().hotkey
-            ));
-        });
-    }
-
-    {
-        let app = app.clone();
-        quit_button.on_click(move |_| {
-            app.shutdown();
-            std::process::exit(0);
-        });
-    }
 
     {
         let app = app.clone();
@@ -659,7 +837,7 @@ fn build(app: App) {
         let app = app.clone();
         apply_button.on_click(move |_| {
             let hotkey_text = hotkey.get_value();
-            let hold = mode.get_selection() == Some(1);
+            let hold = mode_hold.get_value();
             let code = language.get_string_selection().and_then(|c| code_in(&c));
             let insert_value = insert.get_value();
             let copy_value = copy.get_value();
@@ -842,6 +1020,9 @@ fn build(app: App) {
             _ => {}
         });
     }
+    // Windows and Linux only: wxdragon has no taskbar mouse events on macOS, where the
+    // tray menu is the way back to the window.
+    #[cfg(any(target_os = "windows", target_os = "linux"))]
     tray.on_left_double_click(move |_| frame.show(true));
 
     let app_for_close = app.clone();
@@ -1103,6 +1284,11 @@ fn build(app: App) {
                     }
                     Ev::Listening(now) => {
                         let hotkey_text = app.settings().hotkey;
+                        set_primary(
+                            &start_button,
+                            &t(if now { "Stop listening" } else { "Start listening" }),
+                            &palette,
+                        );
                         if now {
                             live_box.set_value("");
                             live_shown.borrow_mut().clear();
@@ -1144,11 +1330,31 @@ fn build(app: App) {
 
         });
     }
+    {
+        let app = app.clone();
+        start_button.on_click(move |_| {
+            app.engine.send(Cmd::Toggle);
+        });
+    }
+
     timer.start(250, false);
     std::mem::forget(timer);
 
     frame.show(true);
     frame.centre();
+    theme::theme_native_controls("tinyasr-dictate", palette.dark);
+
+    // The server setting used to be applied only when the window's own control was touched, so an
+    // app started with the server switched on had no server until somebody opened the menu: the
+    // setting said one thing and the process did another. It is applied here, once, before the
+    // window is used, and the outcome is in the log either way.
+    // It goes to the log rather than the log box, because a new sentence in the window would be a
+    // new string in 73 catalogs and this is not worth one.
+    match app.apply_server() {
+        Ok(Some(url)) => config::log(&format!("api listening on {url}, from the saved settings")),
+        Ok(None) => config::log("api: off in the settings"),
+        Err(e) => config::log(&format!("server: {e}")),
+    }
     // Quiet check on startup, and the window comes forward if an update just relaunched us.
     crate::updater::after_start(&frame);
 }

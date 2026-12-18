@@ -42,17 +42,8 @@ msgstr "Отменить это или закрыть это окно"
 msgid "Choose the audio file to transcribe"
 msgstr "Выберите звуковой файл для расшифровки"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Задайте сочетание клавиш, нажав его"
-
 msgid "Close"
 msgstr "Закрыть"
-
-msgid "Close the window and keep listening"
-msgstr "Закрыть окно и продолжать слушать"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Закрыть окно и продолжать слушать в области уведомлений"
 
 msgid "Copied %s"
 msgstr "%s скопировано"
@@ -84,32 +75,14 @@ msgstr "Удерживайте %s, чтобы говорить."
 msgid "Hotkey %s."
 msgstr "Сочетание клавиш %s."
 
-msgid "Hotkey heading"
-msgstr "Заголовок сочетание клавиш"
-
 msgid "Hotkey not changed: %s"
 msgstr "Сочетание клавиш не изменено: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Сочетание клавиш, например control alt пробел"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Сочетание клавиш, например ctrl+alt+пробел"
 
 msgid "How the hotkey works"
 msgstr "Как работает сочетание клавиш"
 
-msgid "How the hotkey works heading"
-msgstr "Заголовок как работает сочетание клавиш"
-
-msgid "Install the checked models"
-msgstr "Установить отмеченные модели"
-
 msgid "Language"
 msgstr "Язык"
-
-msgid "Language heading"
-msgstr "Заголовок язык"
 
 msgid "Language to listen in"
 msgstr "Язык прослушивания"
@@ -129,12 +102,6 @@ msgstr "Журнал, одна строка на событие"
 msgid "Models"
 msgstr "Модели"
 
-msgid "Models heading"
-msgstr "Заголовок модели"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Модели. Нажмите пробел, чтобы отметить те, что нужно скачать"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Ничего не услышано. Нажмите сочетание клавиш и говорите."
 
@@ -146,9 +113,6 @@ msgstr "Нажмите %s, чтобы начать и остановить."
 
 msgid "Progress"
 msgstr "Ход выполнения"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Выйти из tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Готово. %s"
@@ -176,9 +140,6 @@ msgstr "Запуск."
 
 msgid "Status"
 msgstr "Состояние"
-
-msgid "Status heading"
-msgstr "Заголовок состояние"
 
 msgid "Stopped. %s starts it again."
 msgstr "Остановлено. %s запустит снова."
@@ -225,12 +186,6 @@ msgstr "Что происходит сейчас"
 msgid "What it hears, as you speak"
 msgstr "Что он слышит, пока вы говорите"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Заголовок что он слышит, пока вы говорите"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Что он слышит, пока вы говорите. Пролистывайте стрелками во время диктовки."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайт - %s"
 
@@ -239,15 +194,6 @@ msgstr "скачано"
 
 msgid "not downloaded"
 msgstr "не скачано"
-
-msgid "Follow the computer"
-msgstr "Следовать за компьютером"
-
-msgid "Use the language the computer is set to"
-msgstr "Использовать язык, заданный в компьютере"
-
-msgid "&Interface language"
-msgstr "&Язык интерфейса"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "После перезапуска окно будет следовать языку компьютера."
@@ -327,18 +273,17 @@ msgstr "Скачать"
 msgid "%s megabytes"
 msgstr "%s мегабайт"
 
-msgid "&File"
-msgstr "&Файл"
-
-msgid "&Server"
-msgstr "&Сервер"
-
-msgid "&Help"
-msgstr "&Справка"
-
 msgid "Press it once to start and once to stop"
 msgstr "Нажмите один раз, чтобы начать, и ещё раз, чтобы остановить"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Удерживайте, чтобы говорить, отпустите, чтобы остановить"
 
+msgid "Version %s is available."
+msgstr "Доступна версия %s."
+
+msgid "Open the download page"
+msgstr "Открыть страницу загрузки"
+
+msgid "Change hotkey"
+msgstr "Изменить сочетание клавиш"

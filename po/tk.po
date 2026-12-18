@@ -42,17 +42,8 @@ msgstr "Muny ýatyr ýa-da bu penjiräni ýap"
 msgid "Choose the audio file to transcribe"
 msgstr "Tekste öwürmek üçin audio faýly saýla"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Çalt düwmäni basyp bella"
-
 msgid "Close"
 msgstr "Ýap"
-
-msgid "Close the window and keep listening"
-msgstr "Penjiräni ýap we diňlemegi dowam et"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Penjiräni ýap we ulgam hazynasynda diňlemegi dowam et"
 
 msgid "Copied %s"
 msgstr "%s göçürildi"
@@ -84,32 +75,14 @@ msgstr "Gürlemek üçin %s basyp dur."
 msgid "Hotkey %s."
 msgstr "Çalt düwme %s."
 
-msgid "Hotkey heading"
-msgstr "Sözbaşy çalt düwme"
-
 msgid "Hotkey not changed: %s"
 msgstr "Çalt düwme üýtgemändir: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Çalt düwme, meselem control alt boşluk"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Çalt düwme, meselem ctrl+alt+boşluk"
 
 msgid "How the hotkey works"
 msgstr "Çalt düwme nähili işleýär"
 
-msgid "How the hotkey works heading"
-msgstr "Sözbaşy çalt düwme nähili işleýär"
-
-msgid "Install the checked models"
-msgstr "Bellenen modelleri gurna"
-
 msgid "Language"
 msgstr "Dil"
-
-msgid "Language heading"
-msgstr "Sözbaşy dil"
 
 msgid "Language to listen in"
 msgstr "Diňlemek dili"
@@ -129,12 +102,6 @@ msgstr "Žurnal, her waka üçin bir setir"
 msgid "Models"
 msgstr "Modeller"
 
-msgid "Models heading"
-msgstr "Sözbaşy modeller"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeller. Ýüklenejekleri bellemek üçin boşluga bas"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Hiç zat eşidilmedi. Çalt düwmä bas we gürle."
 
@@ -146,9 +113,6 @@ msgstr "Başlamak we saklamak üçin %s bas."
 
 msgid "Progress"
 msgstr "Gidiş"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate-den çykmak"
 
 msgid "Ready. %s"
 msgstr "Taýýar. %s"
@@ -176,9 +140,6 @@ msgstr "Başlanýar."
 
 msgid "Status"
 msgstr "Ýagdaý"
-
-msgid "Status heading"
-msgstr "Sözbaşy ýagdaý"
 
 msgid "Stopped. %s starts it again."
 msgstr "Saklandy. %s ony täzeden başlar."
@@ -225,12 +186,6 @@ msgstr "Häzir näme bolýar"
 msgid "What it hears, as you speak"
 msgstr "Gürläniňde näme eşidýär"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Sözbaşy gürläniňde näme eşidýär"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Gürläniňde näme eşidýär. Diktant wagtynda oklar bilen geç."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabaýt - %s"
 
@@ -239,15 +194,6 @@ msgstr "ýüklendi"
 
 msgid "not downloaded"
 msgstr "ýüklenmedik"
-
-msgid "Follow the computer"
-msgstr "Kompýutere eýer"
-
-msgid "Use the language the computer is set to"
-msgstr "Kompýuterde goýlan dili ulan"
-
-msgid "&Interface language"
-msgstr "&Interfeýs dili"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Täzeden açylandan soň penjire kompýuteriň diline eýerär."
@@ -327,18 +273,17 @@ msgstr "Ýükle"
 msgid "%s megabytes"
 msgstr "%s megabaýt"
 
-msgid "&File"
-msgstr "&Faýl"
-
-msgid "&Server"
-msgstr "&Serwer"
-
-msgid "&Help"
-msgstr "&Kömek"
-
 msgid "Press it once to start and once to stop"
 msgstr "Başlamak üçin bir gezek, saklamak üçin ýene bir gezek bas"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Gürlemek üçin basyp dur, saklamak üçin goýber"
 
+msgid "Version %s is available."
+msgstr "%s wersiýasy bar."
+
+msgid "Open the download page"
+msgstr "Ýükleme sahypasyny aç"
+
+msgid "Change hotkey"
+msgstr "Gysga ýoly üýtget"

@@ -42,17 +42,8 @@ msgstr "ഇത് റദ്ദാക്കുക, അല്ലെങ്കിൽ
 msgid "Choose the audio file to transcribe"
 msgstr "പാഠമാക്കാൻ ഓഡിയോ ഫയൽ തിരഞ്ഞെടുക്കുക"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "അമർത്തി കീബോർഡ് കുറുക്കുവഴി തിരഞ്ഞെടുക്കുക"
-
 msgid "Close"
 msgstr "അടയ്ക്കുക"
-
-msgid "Close the window and keep listening"
-msgstr "ജാലകം അടച്ച് കേൾക്കുന്നത് തുടരുക"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "ജാലകം അടച്ച് ട്രേയിൽ കേൾക്കുന്നത് തുടരുക"
 
 msgid "Copied %s"
 msgstr "%s പകർത്തി"
@@ -84,32 +75,14 @@ msgstr "സംസാരിക്കാൻ %s അമർത്തിപ്പി�
 msgid "Hotkey %s."
 msgstr "കുറുക്കുവഴി %s."
 
-msgid "Hotkey heading"
-msgstr "കുറുക്കുവഴി തലക്കെട്ട്"
-
 msgid "Hotkey not changed: %s"
 msgstr "കുറുക്കുവഴി മാറിയില്ല: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "കുറുക്കുവഴി, ഉദാഹരണത്തിന് control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "കുറുക്കുവഴി, ഉദാഹരണത്തിന് ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "കുറുക്കുവഴി എങ്ങനെ പ്രവർത്തിക്കുന്നു"
 
-msgid "How the hotkey works heading"
-msgstr "കുറുക്കുവഴി എങ്ങനെ പ്രവർത്തിക്കുന്നു തലക്കെട്ട്"
-
-msgid "Install the checked models"
-msgstr "തിരഞ്ഞെടുത്ത മാതൃകകൾ ഇൻസ്റ്റാൾ ചെയ്യുക"
-
 msgid "Language"
 msgstr "ഭാഷ"
-
-msgid "Language heading"
-msgstr "ഭാഷ തലക്കെട്ട്"
 
 msgid "Language to listen in"
 msgstr "കേൾക്കേണ്ട ഭാഷ"
@@ -129,12 +102,6 @@ msgstr "രേഖ, ഓരോ സംഭവത്തിനും ഒരു വര�
 msgid "Models"
 msgstr "മാതൃകകൾ"
 
-msgid "Models heading"
-msgstr "മാതൃകകൾ തലക്കെട്ട്"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "മാതൃകകൾ. ഡൗൺലോഡ് ചെയ്യേണ്ടവ സ്പേസ് അമർത്തി തിരഞ്ഞെടുക്കുക"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ഒന്നും കേട്ടില്ല. കുറുക്കുവഴി അമർത്തി സംസാരിക്കുക."
 
@@ -146,9 +113,6 @@ msgstr "തുടങ്ങാനും നിർത്താനും %s അമ�
 
 msgid "Progress"
 msgstr "പുരോഗതി"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate ൽ നിന്ന് പുറത്തുകടക്കുക"
 
 msgid "Ready. %s"
 msgstr "തയ്യാർ. %s"
@@ -176,9 +140,6 @@ msgstr "തുടങ്ങുന്നു."
 
 msgid "Status"
 msgstr "നില"
-
-msgid "Status heading"
-msgstr "നില തലക്കെട്ട്"
 
 msgid "Stopped. %s starts it again."
 msgstr "നിന്നു. %s വീണ്ടും തുടങ്ങും."
@@ -225,12 +186,6 @@ msgstr "ഇപ്പോൾ എന്ത് സംഭവിക്കുന്ന�
 msgid "What it hears, as you speak"
 msgstr "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത്"
 
-msgid "What it hears, as you speak, heading"
-msgstr "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത് തലക്കെട്ട്"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത്. ഡിക്ടേറ്റ് ചെയ്യുമ്പോൾ അമ്പടയാളങ്ങൾ ഉപയോഗിച്ച് നോക്കുക."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s മെഗാബൈറ്റ് - %s"
 
@@ -239,15 +194,6 @@ msgstr "ഡൗൺലോഡ് ചെയ്തു"
 
 msgid "not downloaded"
 msgstr "ഡൗൺലോഡ് ചെയ്തിട്ടില്ല"
-
-msgid "Follow the computer"
-msgstr "കമ്പ്യൂട്ടറിനെ പിന്തുടരുക"
-
-msgid "Use the language the computer is set to"
-msgstr "കമ്പ്യൂട്ടറിൽ സജ്ജീകരിച്ച ഭാഷ ഉപയോഗിക്കുക"
-
-msgid "&Interface language"
-msgstr "&ഇന്റർഫേസ് ഭാഷ"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "വീണ്ടും തുടങ്ങിയാൽ ജാലകം കമ്പ്യൂട്ടറിന്റെ ഭാഷ പിന്തുടരും."
@@ -327,18 +273,17 @@ msgstr "ഡൗൺലോഡ്"
 msgid "%s megabytes"
 msgstr "%s മെഗാബൈറ്റ്"
 
-msgid "&File"
-msgstr "&ഫയൽ"
-
-msgid "&Server"
-msgstr "&സെർവർ"
-
-msgid "&Help"
-msgstr "&സഹായം"
-
 msgid "Press it once to start and once to stop"
 msgstr "തുടങ്ങാൻ ഒരിക്കൽ, നിർത്താൻ വീണ്ടും ഒരിക്കൽ അമർത്തുക"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "സംസാരിക്കാൻ അമർത്തിപ്പിടിക്കുക, നിർത്താൻ വിടുക"
 
+msgid "Version %s is available."
+msgstr "പതിപ്പ് %s ലഭ്യമാണ്."
+
+msgid "Open the download page"
+msgstr "ഡൗൺലോഡ് പേജ് തുറക്കുക"
+
+msgid "Change hotkey"
+msgstr "കുറുക്കുവഴി മാറ്റുക"

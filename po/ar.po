@@ -42,17 +42,8 @@ msgstr "ألغِ هذا، أو أغلق هذه النافذة"
 msgid "Choose the audio file to transcribe"
 msgstr "اختر الملف الصوتي لتحويله إلى نص"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "اختر مفتاح الاختصار بالضغط عليه"
-
 msgid "Close"
 msgstr "إغلاق"
-
-msgid "Close the window and keep listening"
-msgstr "أغلق النافذة وأكمل الاستماع"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "أغلق النافذة وأكمل الاستماع في شريط النظام"
 
 msgid "Copied %s"
 msgstr "نُسخ %s"
@@ -84,32 +75,14 @@ msgstr "استمر ضاغطاً على %s للتحدث."
 msgid "Hotkey %s."
 msgstr "مفتاح الاختصار %s."
 
-msgid "Hotkey heading"
-msgstr "عنوان مفتاح الاختصار"
-
 msgid "Hotkey not changed: %s"
 msgstr "لم يتغيّر مفتاح الاختصار: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "مفتاح الاختصار، مثلاً control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "مفتاح الاختصار، مثلاً ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "كيف يعمل مفتاح الاختصار"
 
-msgid "How the hotkey works heading"
-msgstr "عنوان: كيف يعمل مفتاح الاختصار"
-
-msgid "Install the checked models"
-msgstr "نزّل النماذج المحددة"
-
 msgid "Language"
 msgstr "اللغة"
-
-msgid "Language heading"
-msgstr "عنوان اللغة"
 
 msgid "Language to listen in"
 msgstr "لغة الاستماع"
@@ -129,12 +102,6 @@ msgstr "السجل، سطر لكل حدث"
 msgid "Models"
 msgstr "النماذج"
 
-msgid "Models heading"
-msgstr "عنوان النماذج"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "النماذج. اضغط مسافة لتحديد ما تريد تنزيله"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "لم يُسمع شيء. اضغط مفتاح الاختصار وتحدّث."
 
@@ -146,9 +113,6 @@ msgstr "اضغط %s للبدء والإيقاف."
 
 msgid "Progress"
 msgstr "التقدّم"
-
-msgid "Quit tinyasr-dictate"
-msgstr "أغلق tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "جاهز. %s"
@@ -176,9 +140,6 @@ msgstr "جارٍ البدء."
 
 msgid "Status"
 msgstr "الحالة"
-
-msgid "Status heading"
-msgstr "عنوان الحالة"
 
 msgid "Stopped. %s starts it again."
 msgstr "توقّف. %s يبدأه من جديد."
@@ -225,12 +186,6 @@ msgstr "ما يحدث الآن"
 msgid "What it hears, as you speak"
 msgstr "ما يسمعه أثناء حديثك"
 
-msgid "What it hears, as you speak, heading"
-msgstr "عنوان: ما يسمعه أثناء حديثك"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "ما يسمعه أثناء حديثك. تنقّل بالأسهم أثناء الإملاء."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s ميغابايت - %s"
 
@@ -239,15 +194,6 @@ msgstr "مُنزّل"
 
 msgid "not downloaded"
 msgstr "غير مُنزّل"
-
-msgid "Follow the computer"
-msgstr "اتبع لغة الحاسوب"
-
-msgid "Use the language the computer is set to"
-msgstr "استخدم اللغة التي عليها الحاسوب"
-
-msgid "&Interface language"
-msgstr "&لغة الواجهة"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "ستتبع النافذة لغة الحاسوب بعد إعادة التشغيل."
@@ -333,12 +279,11 @@ msgstr "اضغطه مرة للبدء ومرة للإيقاف"
 msgid "Hold it down to talk and let go to stop"
 msgstr "أبقِه مضغوطاً للتحدث وأفلته للإيقاف"
 
-msgid "&File"
-msgstr "&ملف"
+msgid "Version %s is available."
+msgstr "النسخة %s متاحة."
 
-msgid "&Server"
-msgstr "&خادم"
+msgid "Open the download page"
+msgstr "افتح صفحة التنزيل"
 
-msgid "&Help"
-msgstr "&مساعدة"
-
+msgid "Change hotkey"
+msgstr "تغيير مفتاح الاختصار"

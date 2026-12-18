@@ -42,17 +42,8 @@ msgstr "Zrušiť toto alebo zavrieť toto okno"
 msgid "Choose the audio file to transcribe"
 msgstr "Vyber zvukový súbor na prepis"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Nastav skratku stlačením"
-
 msgid "Close"
 msgstr "Zavrieť"
-
-msgid "Close the window and keep listening"
-msgstr "Zavri okno a počúvaj ďalej"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Zavri okno a počúvaj ďalej v systémovej oblasti"
 
 msgid "Copied %s"
 msgstr "%s skopírované"
@@ -84,32 +75,14 @@ msgstr "Podrž %s a hovor."
 msgid "Hotkey %s."
 msgstr "Skratka %s."
 
-msgid "Hotkey heading"
-msgstr "Nadpis skratka"
-
 msgid "Hotkey not changed: %s"
 msgstr "Skratka sa nezmenila: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Skratka, napríklad control alt medzerník"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Skratka, napríklad ctrl+alt+medzerník"
 
 msgid "How the hotkey works"
 msgstr "Ako skratka funguje"
 
-msgid "How the hotkey works heading"
-msgstr "Nadpis ako skratka funguje"
-
-msgid "Install the checked models"
-msgstr "Nainštaluj označené modely"
-
 msgid "Language"
 msgstr "Jazyk"
-
-msgid "Language heading"
-msgstr "Nadpis jazyk"
 
 msgid "Language to listen in"
 msgstr "Jazyk počúvania"
@@ -129,12 +102,6 @@ msgstr "Záznam, jeden riadok na udalosť"
 msgid "Models"
 msgstr "Modely"
 
-msgid "Models heading"
-msgstr "Nadpis modely"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modely. Stlač medzerník na označenie tých na stiahnutie"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Nič nebolo počuť. Stlač skratku a hovor."
 
@@ -146,9 +113,6 @@ msgstr "Stlač %s na spustenie a zastavenie."
 
 msgid "Progress"
 msgstr "Priebeh"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Ukončiť tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Pripravené. %s"
@@ -176,9 +140,6 @@ msgstr "Spúšťa sa."
 
 msgid "Status"
 msgstr "Stav"
-
-msgid "Status heading"
-msgstr "Nadpis stav"
 
 msgid "Stopped. %s starts it again."
 msgstr "Zastavené. %s ho spustí znova."
@@ -225,12 +186,6 @@ msgstr "Čo sa deje teraz"
 msgid "What it hears, as you speak"
 msgstr "Čo počuje, keď hovoríš"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Nadpis čo počuje, keď hovoríš"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Čo počuje, keď hovoríš. Počas diktovania sa pohybuj šípkami."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabajtov - %s"
 
@@ -239,15 +194,6 @@ msgstr "stiahnuté"
 
 msgid "not downloaded"
 msgstr "nie je stiahnuté"
-
-msgid "Follow the computer"
-msgstr "Sleduj počítač"
-
-msgid "Use the language the computer is set to"
-msgstr "Použi jazyk nastavený v počítači"
-
-msgid "&Interface language"
-msgstr "&Jazyk rozhrania"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Po reštarte bude okno sledovať jazyk počítača."
@@ -327,18 +273,17 @@ msgstr "Stiahnuť"
 msgid "%s megabytes"
 msgstr "%s megabajtov"
 
-msgid "&File"
-msgstr "&Súbor"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Pomocník"
-
 msgid "Press it once to start and once to stop"
 msgstr "Stlačte raz na spustenie a raz na zastavenie"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Podržte na hovorenie, pustite na zastavenie"
 
+msgid "Version %s is available."
+msgstr "Verzia %s je dostupná."
+
+msgid "Open the download page"
+msgstr "Otvoriť stránku na stiahnutie"
+
+msgid "Change hotkey"
+msgstr "Zmeniť skratku"

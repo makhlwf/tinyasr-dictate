@@ -42,17 +42,8 @@ msgstr "এটি বাতিল করুন, বা এই উইন্ডো
 msgid "Choose the audio file to transcribe"
 msgstr "লেখায় রূপান্তর করার জন্য অডিও ফাইল বেছে নিন"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "চেপে হটকি বেছে নিন"
-
 msgid "Close"
 msgstr "বন্ধ করুন"
-
-msgid "Close the window and keep listening"
-msgstr "উইন্ডো বন্ধ করুন এবং শোনা চালিয়ে যান"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "উইন্ডো বন্ধ করুন এবং ট্রেতে শোনা চালিয়ে যান"
 
 msgid "Copied %s"
 msgstr "%s কপি হয়েছে"
@@ -84,32 +75,14 @@ msgstr "কথা বলতে %s চেপে ধরুন।"
 msgid "Hotkey %s."
 msgstr "হটকি %s।"
 
-msgid "Hotkey heading"
-msgstr "হটকি শিরোনাম"
-
 msgid "Hotkey not changed: %s"
 msgstr "হটকি বদলানো হয়নি: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "হটকি, উদাহরণস্বরূপ control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "হটকি, উদাহরণস্বরূপ ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "হটকি কীভাবে কাজ করে"
 
-msgid "How the hotkey works heading"
-msgstr "হটকি কীভাবে কাজ করে শিরোনাম"
-
-msgid "Install the checked models"
-msgstr "নির্বাচিত মডেল ইনস্টল করুন"
-
 msgid "Language"
 msgstr "ভাষা"
-
-msgid "Language heading"
-msgstr "ভাষা শিরোনাম"
 
 msgid "Language to listen in"
 msgstr "যে ভাষায় শুনবেন"
@@ -129,12 +102,6 @@ msgstr "লগ, প্রতি ঘটনায় একটি লাইন"
 msgid "Models"
 msgstr "মডেল"
 
-msgid "Models heading"
-msgstr "মডেল শিরোনাম"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "মডেল। ডাউনলোড করতে যেগুলো দরকার সেগুলো স্পেস চেপে নির্বাচন করুন"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "কিছু শোনা যায়নি। হটকি চেপে কথা বলুন।"
 
@@ -146,9 +113,6 @@ msgstr "শুরু ও থামাতে %s চাপুন।"
 
 msgid "Progress"
 msgstr "অগ্রগতি"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate থেকে প্রস্থান করুন"
 
 msgid "Ready. %s"
 msgstr "প্রস্তুত। %s"
@@ -176,9 +140,6 @@ msgstr "শুরু হচ্ছে।"
 
 msgid "Status"
 msgstr "অবস্থা"
-
-msgid "Status heading"
-msgstr "অবস্থা শিরোনাম"
 
 msgid "Stopped. %s starts it again."
 msgstr "থেমে গেছে। %s আবার শুরু করবে।"
@@ -225,12 +186,6 @@ msgstr "এখন যা হচ্ছে"
 msgid "What it hears, as you speak"
 msgstr "আপনি বলার সময় যা শোনে"
 
-msgid "What it hears, as you speak, heading"
-msgstr "আপনি বলার সময় যা শোনে শিরোনাম"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "আপনি বলার সময় যা শোনে। ডিক্টেট করার সময় তীর চিহ্ন দিয়ে দেখুন।"
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s মেগাবাইট - %s"
 
@@ -239,15 +194,6 @@ msgstr "ডাউনলোড হয়েছে"
 
 msgid "not downloaded"
 msgstr "ডাউনলোড হয়নি"
-
-msgid "Follow the computer"
-msgstr "কম্পিউটার অনুসরণ করুন"
-
-msgid "Use the language the computer is set to"
-msgstr "কম্পিউটারে যে ভাষা সেট আছে তা ব্যবহার করুন"
-
-msgid "&Interface language"
-msgstr "&ইন্টারফেস ভাষা"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "পুনরায় চালু করার পর উইন্ডোটি কম্পিউটারের ভাষা অনুসরণ করবে।"
@@ -327,18 +273,17 @@ msgstr "ডাউনলোড"
 msgid "%s megabytes"
 msgstr "%s মেগাবাইট"
 
-msgid "&File"
-msgstr "&ফাইল"
-
-msgid "&Server"
-msgstr "&সার্ভার"
-
-msgid "&Help"
-msgstr "&সহায়তা"
-
 msgid "Press it once to start and once to stop"
 msgstr "শুরু করতে একবার, থামাতে আরেকবার চাপুন"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "কথা বলতে চেপে ধরে রাখুন, থামাতে ছেড়ে দিন"
 
+msgid "Version %s is available."
+msgstr "সংস্করণ %s পাওয়া যাচ্ছে।"
+
+msgid "Open the download page"
+msgstr "ডাউনলোড পৃষ্ঠা খুলুন"
+
+msgid "Change hotkey"
+msgstr "শর্টকাট পরিবর্তন করুন"

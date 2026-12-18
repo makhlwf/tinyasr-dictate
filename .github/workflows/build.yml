@@ -182,8 +182,10 @@ jobs:
   # on every tag. The repository variable BUILD_MACOS=false is the off switch if that ever
   # needs to stop, and the dispatch form can still ask for it by hand.
   macos:
-    if: vars.BUILD_MACOS != 'false'
-    runs-on: macos-14
+    # The dispatch input is the other switch: a build asked for by hand says whether it wants
+    # the macOS job, because that is the job most likely to be the reason for asking.
+    if: vars.BUILD_MACOS != 'false' && (github.event_name != 'workflow_dispatch' || inputs.macos)
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
 

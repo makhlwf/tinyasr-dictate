@@ -42,17 +42,8 @@ msgstr "Annuller dette, eller luk dette vindue"
 msgid "Choose the audio file to transcribe"
 msgstr "Vælg lydfilen, der skal skrives ud"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Vælg genvejen ved at trykke på den"
-
 msgid "Close"
 msgstr "Luk"
-
-msgid "Close the window and keep listening"
-msgstr "Luk vinduet, og fortsæt med at lytte"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Luk vinduet, og fortsæt med at lytte i proceslinjen"
 
 msgid "Copied %s"
 msgstr "%s kopieret"
@@ -84,32 +75,14 @@ msgstr "Hold %s nede for at tale."
 msgid "Hotkey %s."
 msgstr "Genvej %s."
 
-msgid "Hotkey heading"
-msgstr "Overskrift genvej"
-
 msgid "Hotkey not changed: %s"
 msgstr "Genvejen blev ikke ændret: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Genvej, for eksempel control alt mellemrum"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Genvej, for eksempel ctrl+alt+mellemrum"
 
 msgid "How the hotkey works"
 msgstr "Sådan virker genvejen"
 
-msgid "How the hotkey works heading"
-msgstr "Overskrift sådan virker genvejen"
-
-msgid "Install the checked models"
-msgstr "Installér de markerede modeller"
-
 msgid "Language"
 msgstr "Sprog"
-
-msgid "Language heading"
-msgstr "Overskrift sprog"
 
 msgid "Language to listen in"
 msgstr "Sprog at lytte på"
@@ -129,12 +102,6 @@ msgstr "Log, én linje pr. hændelse"
 msgid "Models"
 msgstr "Modeller"
 
-msgid "Models heading"
-msgstr "Overskrift modeller"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeller. Tryk på mellemrum for at markere dem, der skal hentes"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Der blev intet hørt. Tryk på genvejen, og tal."
 
@@ -146,9 +113,6 @@ msgstr "Tryk på %s for at starte og stoppe."
 
 msgid "Progress"
 msgstr "Fremgang"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Afslut tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Klar. %s"
@@ -176,9 +140,6 @@ msgstr "Starter."
 
 msgid "Status"
 msgstr "Status"
-
-msgid "Status heading"
-msgstr "Overskrift status"
 
 msgid "Stopped. %s starts it again."
 msgstr "Stoppet. %s starter det igen."
@@ -225,12 +186,6 @@ msgstr "Hvad der sker nu"
 msgid "What it hears, as you speak"
 msgstr "Hvad den hører, mens du taler"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Overskrift hvad den hører, mens du taler"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Hvad den hører, mens du taler. Bladr med piletasterne, mens du dikterer."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"
 
@@ -239,15 +194,6 @@ msgstr "hentet"
 
 msgid "not downloaded"
 msgstr "ikke hentet"
-
-msgid "Follow the computer"
-msgstr "Følg computeren"
-
-msgid "Use the language the computer is set to"
-msgstr "Brug det sprog, computeren er indstillet til"
-
-msgid "&Interface language"
-msgstr "&Grænsefladesprog"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Efter en genstart følger vinduet computerens sprog."
@@ -327,18 +273,17 @@ msgstr "Hent"
 msgid "%s megabytes"
 msgstr "%s megabyte"
 
-msgid "&File"
-msgstr "&Filer"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Hjælp"
-
 msgid "Press it once to start and once to stop"
 msgstr "Tryk én gang for at starte og én gang for at stoppe"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Hold nede for at tale, slip for at stoppe"
 
+msgid "Version %s is available."
+msgstr "Version %s er tilgængelig."
+
+msgid "Open the download page"
+msgstr "Åbn downloadsiden"
+
+msgid "Change hotkey"
+msgstr "Skift genvej"

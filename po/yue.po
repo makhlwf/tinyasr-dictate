@@ -42,17 +42,8 @@ msgstr "取消呢個，或者閂咗呢個視窗"
 msgid "Choose the audio file to transcribe"
 msgstr "揀要轉成文字嘅音檔"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "按落去揀快捷鍵"
-
 msgid "Close"
 msgstr "閂"
-
-msgid "Close the window and keep listening"
-msgstr "閂咗視窗，繼續聽"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "閂咗視窗，喺系統匣繼續聽"
 
 msgid "Copied %s"
 msgstr "已複製 %s"
@@ -84,32 +75,14 @@ msgstr "按住 %s 講嘢。"
 msgid "Hotkey %s."
 msgstr "快捷鍵 %s。"
 
-msgid "Hotkey heading"
-msgstr "快捷鍵標題"
-
 msgid "Hotkey not changed: %s"
 msgstr "快捷鍵冇改到：%s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "快捷鍵，例如 control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "快捷鍵，例如 ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "快捷鍵點運作"
 
-msgid "How the hotkey works heading"
-msgstr "快捷鍵點運作標題"
-
-msgid "Install the checked models"
-msgstr "安裝已揀嘅模型"
-
 msgid "Language"
 msgstr "語言"
-
-msgid "Language heading"
-msgstr "語言標題"
 
 msgid "Language to listen in"
 msgstr "用邊種語言聽"
@@ -129,12 +102,6 @@ msgstr "記錄，每件事一行"
 msgid "Models"
 msgstr "模型"
 
-msgid "Models heading"
-msgstr "模型標題"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "模型。按 Space 揀要下載嘅"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "聽唔到嘢。按快捷鍵再講。"
 
@@ -146,9 +113,6 @@ msgstr "按 %s 開始同停止。"
 
 msgid "Progress"
 msgstr "進度"
-
-msgid "Quit tinyasr-dictate"
-msgstr "離開 tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "準備好。%s"
@@ -176,9 +140,6 @@ msgstr "開始緊。"
 
 msgid "Status"
 msgstr "狀態"
-
-msgid "Status heading"
-msgstr "狀態標題"
 
 msgid "Stopped. %s starts it again."
 msgstr "停咗。%s 會再開始。"
@@ -225,12 +186,6 @@ msgstr "而家發生緊咩事"
 msgid "What it hears, as you speak"
 msgstr "你講嘢嘅時候佢聽到嘅"
 
-msgid "What it hears, as you speak, heading"
-msgstr "你講嘢嘅時候佢聽到嘅標題"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "你講嘢嘅時候佢聽到嘅。語音輸入嘅時候用箭咀睇。"
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s 兆位元組 - %s"
 
@@ -239,15 +194,6 @@ msgstr "已下載"
 
 msgid "not downloaded"
 msgstr "未下載"
-
-msgid "Follow the computer"
-msgstr "跟住部電腦"
-
-msgid "Use the language the computer is set to"
-msgstr "用部電腦設定嘅語言"
-
-msgid "&Interface language"
-msgstr "&介面語言"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "重新開機之後，視窗會跟住部電腦嘅語言。"
@@ -327,18 +273,17 @@ msgstr "下載"
 msgid "%s megabytes"
 msgstr "%s 兆位元組"
 
-msgid "&File"
-msgstr "&檔案"
-
-msgid "&Server"
-msgstr "&伺服器"
-
-msgid "&Help"
-msgstr "&幫助"
-
 msgid "Press it once to start and once to stop"
 msgstr "按一次開始，再按一次停止"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "按住講嘢，放開就停"
 
+msgid "Version %s is available."
+msgstr "版本 %s 有得下載。"
+
+msgid "Open the download page"
+msgstr "開下載頁"
+
+msgid "Change hotkey"
+msgstr "改快捷鍵"

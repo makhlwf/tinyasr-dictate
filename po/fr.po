@@ -42,17 +42,8 @@ msgstr "Annuler, ou fermer cette fenêtre"
 msgid "Choose the audio file to transcribe"
 msgstr "Choisir le fichier audio à transcrire"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Choisir le raccourci en l'appuyant"
-
 msgid "Close"
 msgstr "Fermer"
-
-msgid "Close the window and keep listening"
-msgstr "Fermer la fenêtre et continuer d'écouter"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Fermer la fenêtre et continuer d'écouter dans la zone de notification"
 
 msgid "Copied %s"
 msgstr "%s copié"
@@ -84,32 +75,14 @@ msgstr "Maintenez %s enfoncé pour parler."
 msgid "Hotkey %s."
 msgstr "Raccourci %s."
 
-msgid "Hotkey heading"
-msgstr "Titre raccourci"
-
 msgid "Hotkey not changed: %s"
 msgstr "Raccourci inchangé : %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Raccourci, par exemple contrôle alt espace"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Raccourci, par exemple ctrl+alt+espace"
 
 msgid "How the hotkey works"
 msgstr "Comment fonctionne le raccourci"
 
-msgid "How the hotkey works heading"
-msgstr "Titre comment fonctionne le raccourci"
-
-msgid "Install the checked models"
-msgstr "Installer les modèles sélectionnés"
-
 msgid "Language"
 msgstr "Langue"
-
-msgid "Language heading"
-msgstr "Titre langue"
 
 msgid "Language to listen in"
 msgstr "Langue d'écoute"
@@ -129,12 +102,6 @@ msgstr "Journal, une ligne par événement"
 msgid "Models"
 msgstr "Modèles"
 
-msgid "Models heading"
-msgstr "Titre modèles"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modèles. Appuyez sur espace pour sélectionner ceux à télécharger"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Rien n'a été entendu. Appuyez sur le raccourci et parlez."
 
@@ -146,9 +113,6 @@ msgstr "Appuyez sur %s pour commencer et arrêter."
 
 msgid "Progress"
 msgstr "Progression"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Quitter tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Prêt. %s"
@@ -176,9 +140,6 @@ msgstr "Démarrage."
 
 msgid "Status"
 msgstr "État"
-
-msgid "Status heading"
-msgstr "Titre état"
 
 msgid "Stopped. %s starts it again."
 msgstr "Arrêté. %s le relance."
@@ -225,12 +186,6 @@ msgstr "Ce qui se passe maintenant"
 msgid "What it hears, as you speak"
 msgstr "Ce qu'il entend pendant que vous parlez"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Titre ce qu'il entend pendant que vous parlez"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Ce qu'il entend pendant que vous parlez. Parcourez-le avec les flèches pendant la dictée."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s mégaoctets - %s"
 
@@ -239,15 +194,6 @@ msgstr "téléchargé"
 
 msgid "not downloaded"
 msgstr "non téléchargé"
-
-msgid "Follow the computer"
-msgstr "Suivre l'ordinateur"
-
-msgid "Use the language the computer is set to"
-msgstr "Utiliser la langue de l'ordinateur"
-
-msgid "&Interface language"
-msgstr "&Langue de l'interface"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Après un redémarrage, la fenêtre suivra la langue de l'ordinateur."
@@ -327,18 +273,17 @@ msgstr "Télécharger"
 msgid "%s megabytes"
 msgstr "%s mégaoctets"
 
-msgid "&File"
-msgstr "&Fichier"
-
-msgid "&Server"
-msgstr "&Serveur"
-
-msgid "&Help"
-msgstr "&Aide"
-
 msgid "Press it once to start and once to stop"
 msgstr "Appuyez une fois pour démarrer et une fois pour arrêter"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Maintenez enfoncé pour parler, relâchez pour arrêter"
 
+msgid "Version %s is available."
+msgstr "La version %s est disponible."
+
+msgid "Open the download page"
+msgstr "Ouvrir la page de téléchargement"
+
+msgid "Change hotkey"
+msgstr "Changer le raccourci"

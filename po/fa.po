@@ -42,17 +42,8 @@ msgstr "این را لغو کن یا این پنجره را ببند"
 msgid "Choose the audio file to transcribe"
 msgstr "فایل صوتی را برای تبدیل به متن انتخاب کن"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "کلید میانبر را با فشردن آن تعیین کن"
-
 msgid "Close"
 msgstr "بستن"
-
-msgid "Close the window and keep listening"
-msgstr "پنجره را ببند و به شنیدن ادامه بده"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "پنجره را ببند و در سینی سیستم به شنیدن ادامه بده"
 
 msgid "Copied %s"
 msgstr "%s کپی شد"
@@ -84,32 +75,14 @@ msgstr "برای صحبت %s را نگه دار."
 msgid "Hotkey %s."
 msgstr "کلید میانبر %s."
 
-msgid "Hotkey heading"
-msgstr "عنوان کلید میانبر"
-
 msgid "Hotkey not changed: %s"
 msgstr "کلید میانبر تغییر نکرد: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "کلید میانبر، مثلاً control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "کلید میانبر، مثلاً ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "کلید میانبر چگونه کار می‌کند"
 
-msgid "How the hotkey works heading"
-msgstr "عنوان کلید میانبر چگونه کار می‌کند"
-
-msgid "Install the checked models"
-msgstr "نصب مدل‌های انتخاب‌شده"
-
 msgid "Language"
 msgstr "زبان"
-
-msgid "Language heading"
-msgstr "عنوان زبان"
 
 msgid "Language to listen in"
 msgstr "زبان شنیدن"
@@ -129,12 +102,6 @@ msgstr "گزارش، یک خط برای هر رویداد"
 msgid "Models"
 msgstr "مدل‌ها"
 
-msgid "Models heading"
-msgstr "عنوان مدل‌ها"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "مدل‌ها. برای انتخاب موارد قابل دانلود فاصله را بفشار"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "چیزی شنیده نشد. کلید میانبر را بفشار و صحبت کن."
 
@@ -146,9 +113,6 @@ msgstr "برای شروع و توقف %s را بفشار."
 
 msgid "Progress"
 msgstr "پیشرفت"
-
-msgid "Quit tinyasr-dictate"
-msgstr "بستن tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "آماده. %s"
@@ -176,9 +140,6 @@ msgstr "در حال شروع."
 
 msgid "Status"
 msgstr "وضعیت"
-
-msgid "Status heading"
-msgstr "عنوان وضعیت"
 
 msgid "Stopped. %s starts it again."
 msgstr "متوقف شد. %s دوباره آن را شروع می‌کند."
@@ -225,12 +186,6 @@ msgstr "الان چه اتفاقی می‌افتد"
 msgid "What it hears, as you speak"
 msgstr "چه می‌شنود، همان‌طور که صحبت می‌کنی"
 
-msgid "What it hears, as you speak, heading"
-msgstr "عنوان چه می‌شنود، همان‌طور که صحبت می‌کنی"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "چه می‌شنود، همان‌طور که صحبت می‌کنی. هنگام دیکته با کلیدهای جهت جابه‌جا شو."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s مگابایت - %s"
 
@@ -239,15 +194,6 @@ msgstr "دانلود شده"
 
 msgid "not downloaded"
 msgstr "دانلود نشده"
-
-msgid "Follow the computer"
-msgstr "دنبال کردن رایانه"
-
-msgid "Use the language the computer is set to"
-msgstr "از زبان تنظیم‌شده در رایانه استفاده کن"
-
-msgid "&Interface language"
-msgstr "&زبان رابط"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "پس از راه‌اندازی دوباره، پنجره زبان رایانه را دنبال می‌کند."
@@ -327,18 +273,17 @@ msgstr "دانلود"
 msgid "%s megabytes"
 msgstr "%s مگابایت"
 
-msgid "&File"
-msgstr "&پرونده"
-
-msgid "&Server"
-msgstr "&سرور"
-
-msgid "&Help"
-msgstr "&راهنما"
-
 msgid "Press it once to start and once to stop"
 msgstr "یک بار برای شروع و یک بار برای توقف بفشار"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "برای صحبت نگه دار و برای توقف رها کن"
 
+msgid "Version %s is available."
+msgstr "نسخه %s موجود است."
+
+msgid "Open the download page"
+msgstr "باز کردن صفحه دانلود"
+
+msgid "Change hotkey"
+msgstr "تغییر کلید میانبر"

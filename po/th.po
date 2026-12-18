@@ -42,17 +42,8 @@ msgstr "ยกเลิกสิ่งนี้ หรือปิดหน้�
 msgid "Choose the audio file to transcribe"
 msgstr "เลือกไฟล์เสียงที่จะถอดเป็นข้อความ"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "เลือกปุ่มลัดโดยการกดปุ่มนั้น"
-
 msgid "Close"
 msgstr "ปิด"
-
-msgid "Close the window and keep listening"
-msgstr "ปิดหน้าต่างและฟังต่อไป"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "ปิดหน้าต่างและฟังต่อไปในถาดระบบ"
 
 msgid "Copied %s"
 msgstr "คัดลอก %s แล้ว"
@@ -84,32 +75,14 @@ msgstr "กด %s ค้างไว้เพื่อพูด"
 msgid "Hotkey %s."
 msgstr "ปุ่มลัด %s"
 
-msgid "Hotkey heading"
-msgstr "หัวข้อปุ่มลัด"
-
 msgid "Hotkey not changed: %s"
 msgstr "ปุ่มลัดไม่เปลี่ยน: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "ปุ่มลัด ตัวอย่าง control alt space"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "ปุ่มลัด ตัวอย่าง ctrl+alt+space"
 
 msgid "How the hotkey works"
 msgstr "ปุ่มลัดทำงานอย่างไร"
 
-msgid "How the hotkey works heading"
-msgstr "หัวข้อปุ่มลัดทำงานอย่างไร"
-
-msgid "Install the checked models"
-msgstr "ติดตั้งโมเดลที่เลือก"
-
 msgid "Language"
 msgstr "ภาษา"
-
-msgid "Language heading"
-msgstr "หัวข้อภาษา"
 
 msgid "Language to listen in"
 msgstr "ภาษาที่จะฟัง"
@@ -129,12 +102,6 @@ msgstr "บันทึก หนึ่งบรรทัดต่อหนึ�
 msgid "Models"
 msgstr "โมเดล"
 
-msgid "Models heading"
-msgstr "หัวข้อโมเดล"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "โมเดล กดสเปซเพื่อเลือกอันที่จะดาวน์โหลด"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ไม่ได้ยินอะไรเลย กดปุ่มลัดแล้วพูด"
 
@@ -146,9 +113,6 @@ msgstr "กด %s เพื่อเริ่มและหยุด"
 
 msgid "Progress"
 msgstr "ความคืบหน้า"
-
-msgid "Quit tinyasr-dictate"
-msgstr "ออกจาก tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "พร้อม %s"
@@ -176,9 +140,6 @@ msgstr "กำลังเริ่ม"
 
 msgid "Status"
 msgstr "สถานะ"
-
-msgid "Status heading"
-msgstr "หัวข้อสถานะ"
 
 msgid "Stopped. %s starts it again."
 msgstr "หยุดแล้ว %s จะเริ่มอีกครั้ง"
@@ -225,12 +186,6 @@ msgstr "สิ่งที่กำลังเกิดขึ้นตอนน
 msgid "What it hears, as you speak"
 msgstr "สิ่งที่มันได้ยินขณะที่คุณพูด"
 
-msgid "What it hears, as you speak, heading"
-msgstr "หัวข้อสิ่งที่มันได้ยินขณะที่คุณพูด"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "สิ่งที่มันได้ยินขณะที่คุณพูด ใช้ลูกศรเลื่อนดูขณะเขียนตามเสียง"
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s เมกะไบต์ - %s"
 
@@ -239,15 +194,6 @@ msgstr "ดาวน์โหลดแล้ว"
 
 msgid "not downloaded"
 msgstr "ยังไม่ได้ดาวน์โหลด"
-
-msgid "Follow the computer"
-msgstr "ตามคอมพิวเตอร์"
-
-msgid "Use the language the computer is set to"
-msgstr "ใช้ภาษาที่ตั้งไว้ในคอมพิวเตอร์"
-
-msgid "&Interface language"
-msgstr "&ภาษาของหน้าจอ"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "หน้าต่างจะตามภาษาของคอมพิวเตอร์หลังจากเริ่มใหม่"
@@ -327,18 +273,17 @@ msgstr "ดาวน์โหลด"
 msgid "%s megabytes"
 msgstr "%s เมกะไบต์"
 
-msgid "&File"
-msgstr "&ไฟล์"
-
-msgid "&Server"
-msgstr "&เซิร์ฟเวอร์"
-
-msgid "&Help"
-msgstr "&ช่วยเหลือ"
-
 msgid "Press it once to start and once to stop"
 msgstr "กดหนึ่งครั้งเพื่อเริ่ม และอีกครั้งเพื่อหยุด"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "กดค้างไว้เพื่อพูด และปล่อยเพื่อหยุด"
 
+msgid "Version %s is available."
+msgstr "มีเวอร์ชัน %s แล้ว"
+
+msgid "Open the download page"
+msgstr "เปิดหน้าดาวน์โหลด"
+
+msgid "Change hotkey"
+msgstr "เปลี่ยนคีย์ลัด"

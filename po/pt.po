@@ -42,17 +42,8 @@ msgstr "Cancelar isto ou fechar esta janela"
 msgid "Choose the audio file to transcribe"
 msgstr "Escolher o arquivo de áudio para transcrever"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Escolher a tecla de atalho pressionando-a"
-
 msgid "Close"
 msgstr "Fechar"
-
-msgid "Close the window and keep listening"
-msgstr "Fechar a janela e continuar escutando"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Fechar a janela e continuar escutando na bandeja"
 
 msgid "Copied %s"
 msgstr "%s copiado"
@@ -84,32 +75,14 @@ msgstr "Mantenha %s pressionado para falar."
 msgid "Hotkey %s."
 msgstr "Tecla de atalho %s."
 
-msgid "Hotkey heading"
-msgstr "Cabeçalho tecla de atalho"
-
 msgid "Hotkey not changed: %s"
 msgstr "A tecla de atalho não mudou: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Tecla de atalho, por exemplo control alt espaço"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Tecla de atalho, por exemplo ctrl+alt+espaço"
 
 msgid "How the hotkey works"
 msgstr "Como a tecla de atalho funciona"
 
-msgid "How the hotkey works heading"
-msgstr "Cabeçalho como a tecla de atalho funciona"
-
-msgid "Install the checked models"
-msgstr "Instalar os modelos marcados"
-
 msgid "Language"
 msgstr "Idioma"
-
-msgid "Language heading"
-msgstr "Cabeçalho idioma"
 
 msgid "Language to listen in"
 msgstr "Idioma para escutar"
@@ -129,12 +102,6 @@ msgstr "Registro, uma linha por evento"
 msgid "Models"
 msgstr "Modelos"
 
-msgid "Models heading"
-msgstr "Cabeçalho modelos"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modelos. Pressione espaço para marcar os que baixar"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Nada foi ouvido. Pressione a tecla de atalho e fale."
 
@@ -146,9 +113,6 @@ msgstr "Pressione %s para começar e parar."
 
 msgid "Progress"
 msgstr "Progresso"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Sair do tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Pronto. %s"
@@ -176,9 +140,6 @@ msgstr "Começando."
 
 msgid "Status"
 msgstr "Status"
-
-msgid "Status heading"
-msgstr "Cabeçalho status"
 
 msgid "Stopped. %s starts it again."
 msgstr "Parado. %s inicia de novo."
@@ -225,12 +186,6 @@ msgstr "O que está acontecendo agora"
 msgid "What it hears, as you speak"
 msgstr "O que ele ouve enquanto você fala"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Cabeçalho o que ele ouve enquanto você fala"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "O que ele ouve enquanto você fala. Percorra com as setas enquanto dita."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabytes - %s"
 
@@ -239,15 +194,6 @@ msgstr "baixado"
 
 msgid "not downloaded"
 msgstr "não baixado"
-
-msgid "Follow the computer"
-msgstr "Seguir o computador"
-
-msgid "Use the language the computer is set to"
-msgstr "Usar o idioma configurado no computador"
-
-msgid "&Interface language"
-msgstr "&Idioma da interface"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Depois de reiniciar, a janela seguirá o idioma do computador."
@@ -327,18 +273,17 @@ msgstr "Baixar"
 msgid "%s megabytes"
 msgstr "%s megabytes"
 
-msgid "&File"
-msgstr "&Ficheiro"
-
-msgid "&Server"
-msgstr "&Servidor"
-
-msgid "&Help"
-msgstr "&Ajuda"
-
 msgid "Press it once to start and once to stop"
 msgstr "Carregue uma vez para começar e outra para parar"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Mantenha carregado para falar e solte para parar"
 
+msgid "Version %s is available."
+msgstr "A versão %s está disponível."
+
+msgid "Open the download page"
+msgstr "Abrir a página de download"
+
+msgid "Change hotkey"
+msgstr "Alterar atalho"

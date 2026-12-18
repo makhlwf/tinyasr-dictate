@@ -42,17 +42,8 @@ msgstr "Prekliči to ali zapri to okno"
 msgid "Choose the audio file to transcribe"
 msgstr "Izberi zvočno datoteko za prepis"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Nastavi bližnjico s pritiskom nanjo"
-
 msgid "Close"
 msgstr "Zapri"
-
-msgid "Close the window and keep listening"
-msgstr "Zapri okno in poslušaj naprej"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Zapri okno in poslušaj naprej v sistemski pladnji"
 
 msgid "Copied %s"
 msgstr "%s kopirano"
@@ -84,32 +75,14 @@ msgstr "Drži %s, da govoriš."
 msgid "Hotkey %s."
 msgstr "Bližnjica %s."
 
-msgid "Hotkey heading"
-msgstr "Naslov bližnjica"
-
 msgid "Hotkey not changed: %s"
 msgstr "Bližnjica ni spremenjena: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Bližnjica, na primer control alt preslednica"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Bližnjica, na primer ctrl+alt+preslednica"
 
 msgid "How the hotkey works"
 msgstr "Kako deluje bližnjica"
 
-msgid "How the hotkey works heading"
-msgstr "Naslov kako deluje bližnjica"
-
-msgid "Install the checked models"
-msgstr "Namesti označene modele"
-
 msgid "Language"
 msgstr "Jezik"
-
-msgid "Language heading"
-msgstr "Naslov jezik"
 
 msgid "Language to listen in"
 msgstr "Jezik poslušanja"
@@ -129,12 +102,6 @@ msgstr "Dnevnik, ena vrstica na dogodek"
 msgid "Models"
 msgstr "Modeli"
 
-msgid "Models heading"
-msgstr "Naslov modeli"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeli. Pritisni preslednico, da označiš tiste za prenos"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Nič ni bilo slišati. Pritisni bližnjico in govori."
 
@@ -146,9 +113,6 @@ msgstr "Pritisni %s za začetek in ustavitev."
 
 msgid "Progress"
 msgstr "Napredek"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Zapri tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Pripravljeno. %s"
@@ -176,9 +140,6 @@ msgstr "Zaganjanje."
 
 msgid "Status"
 msgstr "Stanje"
-
-msgid "Status heading"
-msgstr "Naslov stanje"
 
 msgid "Stopped. %s starts it again."
 msgstr "Ustavljeno. %s ga znova zažene."
@@ -225,12 +186,6 @@ msgstr "Kaj se dogaja zdaj"
 msgid "What it hears, as you speak"
 msgstr "Kaj sliši, ko govoriš"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Naslov kaj sliši, ko govoriš"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Kaj sliši, ko govoriš. Listaj s puščicami med narekovanjem."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabajtov - %s"
 
@@ -239,15 +194,6 @@ msgstr "preneseno"
 
 msgid "not downloaded"
 msgstr "ni preneseno"
-
-msgid "Follow the computer"
-msgstr "Sledi računalniku"
-
-msgid "Use the language the computer is set to"
-msgstr "Uporabi jezik, nastavljen v računalniku"
-
-msgid "&Interface language"
-msgstr "&Jezik vmesnika"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Po ponovnem zagonu bo okno sledilo jeziku računalnika."
@@ -327,18 +273,17 @@ msgstr "Prenesi"
 msgid "%s megabytes"
 msgstr "%s megabajtov"
 
-msgid "&File"
-msgstr "&Datoteka"
-
-msgid "&Server"
-msgstr "&Strežnik"
-
-msgid "&Help"
-msgstr "&Pomoč"
-
 msgid "Press it once to start and once to stop"
 msgstr "Pritisni enkrat za začetek in enkrat za ustavitev"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Drži za govor, spusti za ustavitev"
 
+msgid "Version %s is available."
+msgstr "Različica %s je na voljo."
+
+msgid "Open the download page"
+msgstr "Odpri stran za prenos"
+
+msgid "Change hotkey"
+msgstr "Spremeni bližnjico"

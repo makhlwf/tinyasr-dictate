@@ -42,17 +42,8 @@ msgstr "Hætta við þetta eða loka þessum glugga"
 msgid "Choose the audio file to transcribe"
 msgstr "Veldu hljóðskrána sem á að umrita"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Stilltu flýtilykilinn með því að ýta á hann"
-
 msgid "Close"
 msgstr "Loka"
-
-msgid "Close the window and keep listening"
-msgstr "Loka glugganum og halda áfram að hlusta"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Loka glugganum og halda áfram að hlusta í bakkanum"
 
 msgid "Copied %s"
 msgstr "%s afritað"
@@ -84,32 +75,14 @@ msgstr "Haltu %s niðri til að tala."
 msgid "Hotkey %s."
 msgstr "Flýtilykill %s."
 
-msgid "Hotkey heading"
-msgstr "Fyrirsögn flýtilykill"
-
 msgid "Hotkey not changed: %s"
 msgstr "Flýtilykill ekki breyttur: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Flýtilykill, til dæmis control alt bil"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Flýtilykill, til dæmis ctrl+alt+bil"
 
 msgid "How the hotkey works"
 msgstr "Hvernig flýtilykillinn virkar"
 
-msgid "How the hotkey works heading"
-msgstr "Fyrirsögn hvernig flýtilykillinn virkar"
-
-msgid "Install the checked models"
-msgstr "Setja upp merktu líkönin"
-
 msgid "Language"
 msgstr "Tungumál"
-
-msgid "Language heading"
-msgstr "Fyrirsögn tungumál"
 
 msgid "Language to listen in"
 msgstr "Tungumál til að hlusta á"
@@ -129,12 +102,6 @@ msgstr "Annáll, ein lína fyrir hvern atburð"
 msgid "Models"
 msgstr "Líkön"
 
-msgid "Models heading"
-msgstr "Fyrirsögn líkön"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Líkön. Ýttu á bil til að merkja þau sem á að sækja"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Ekkert heyrðist. Ýttu á flýtilykilinn og talaðu."
 
@@ -146,9 +113,6 @@ msgstr "Ýttu á %s til að byrja og stöðva."
 
 msgid "Progress"
 msgstr "Framvinda"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Loka tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Tilbúið. %s"
@@ -176,9 +140,6 @@ msgstr "Byrja."
 
 msgid "Status"
 msgstr "Staða"
-
-msgid "Status heading"
-msgstr "Fyrirsögn staða"
 
 msgid "Stopped. %s starts it again."
 msgstr "Stöðvað. %s byrjar það aftur."
@@ -225,12 +186,6 @@ msgstr "Hvað er að gerast núna"
 msgid "What it hears, as you speak"
 msgstr "Hvað það heyrir þegar þú talar"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Fyrirsögn hvað það heyrir þegar þú talar"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Hvað það heyrir þegar þú talar. Farðu með örvum í gegnum það meðan þú ritar."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabæt - %s"
 
@@ -239,15 +194,6 @@ msgstr "sótt"
 
 msgid "not downloaded"
 msgstr "ekki sótt"
-
-msgid "Follow the computer"
-msgstr "Fylgdu tölvunni"
-
-msgid "Use the language the computer is set to"
-msgstr "Nota tungumálið sem tölvan er stillt á"
-
-msgid "&Interface language"
-msgstr "&Tungumál viðmóts"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Eftir endurræsingu fylgir glugginn tungumáli tölvunnar."
@@ -327,18 +273,17 @@ msgstr "Sækja"
 msgid "%s megabytes"
 msgstr "%s megabæt"
 
-msgid "&File"
-msgstr "&Skrá"
-
-msgid "&Server"
-msgstr "&Þjónn"
-
-msgid "&Help"
-msgstr "&Hjálp"
-
 msgid "Press it once to start and once to stop"
 msgstr "Ýttu einu sinni til að byrja og einu sinni til að stöðva"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Haltu niðri til að tala, slepptu til að stöðva"
 
+msgid "Version %s is available."
+msgstr "Útgáfa %s er í boði."
+
+msgid "Open the download page"
+msgstr "Opna niðurhalssíðu"
+
+msgid "Change hotkey"
+msgstr "Breyta flýtileið"

@@ -42,17 +42,8 @@ msgstr "Мұны болдырмау немесе бұл терезені жаб�
 msgid "Choose the audio file to transcribe"
 msgstr "Мәтінге айналдыратын аудио файлды таңда"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Перне тіркесімін басу арқылы таңда"
-
 msgid "Close"
 msgstr "Жабу"
-
-msgid "Close the window and keep listening"
-msgstr "Терезені жауып, тыңдауды жалғастыр"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Терезені жауып, жүйелік науада тыңдауды жалғастыр"
 
 msgid "Copied %s"
 msgstr "%s көшірілді"
@@ -84,32 +75,14 @@ msgstr "Сөйлеу үшін %s пернесін басып тұр."
 msgid "Hotkey %s."
 msgstr "Перне тіркесімі %s."
 
-msgid "Hotkey heading"
-msgstr "Тақырып перне тіркесімі"
-
 msgid "Hotkey not changed: %s"
 msgstr "Перне тіркесімі өзгермеді: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Перне тіркесімі, мысалы control alt бос орын"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Перне тіркесімі, мысалы ctrl+alt+бос орын"
 
 msgid "How the hotkey works"
 msgstr "Перне тіркесімі қалай жұмыс істейді"
 
-msgid "How the hotkey works heading"
-msgstr "Тақырып перне тіркесімі қалай жұмыс істейді"
-
-msgid "Install the checked models"
-msgstr "Таңдалған модельдерді орнату"
-
 msgid "Language"
 msgstr "Тіл"
-
-msgid "Language heading"
-msgstr "Тақырып тіл"
 
 msgid "Language to listen in"
 msgstr "Тыңдау тілі"
@@ -129,12 +102,6 @@ msgstr "Журнал, әр оқиғаға бір жол"
 msgid "Models"
 msgstr "Модельдер"
 
-msgid "Models heading"
-msgstr "Тақырып модельдер"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Модельдер. Жүктелетіндерді таңдау үшін бос орынды бас"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Ештеңе естілмеді. Перне тіркесімін басып, сөйле."
 
@@ -146,9 +113,6 @@ msgstr "Бастау және тоқтату үшін %s бас."
 
 msgid "Progress"
 msgstr "Барысы"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate бағдарламасынан шығу"
 
 msgid "Ready. %s"
 msgstr "Дайын. %s"
@@ -176,9 +140,6 @@ msgstr "Басталуда."
 
 msgid "Status"
 msgstr "Күйі"
-
-msgid "Status heading"
-msgstr "Тақырып күйі"
 
 msgid "Stopped. %s starts it again."
 msgstr "Тоқтатылды. %s оны қайта бастайды."
@@ -225,12 +186,6 @@ msgstr "Қазір не болып жатыр"
 msgid "What it hears, as you speak"
 msgstr "Сөйлеп жатқанда не естиді"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Тақырып сөйлеп жатқанда не естиді"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Сөйлеп жатқанда не естиді. Диктант кезінде көрсеткілермен қара."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайт - %s"
 
@@ -239,15 +194,6 @@ msgstr "жүктелді"
 
 msgid "not downloaded"
 msgstr "жүктелмеген"
-
-msgid "Follow the computer"
-msgstr "Компьютерге сәйкес"
-
-msgid "Use the language the computer is set to"
-msgstr "Компьютерде орнатылған тілді қолдану"
-
-msgid "&Interface language"
-msgstr "&Интерфейс тілі"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Қайта іске қосқаннан кейін терезе компьютер тілін ұстанады."
@@ -327,18 +273,17 @@ msgstr "Жүктеу"
 msgid "%s megabytes"
 msgstr "%s мегабайт"
 
-msgid "&File"
-msgstr "&Файл"
-
-msgid "&Server"
-msgstr "&Сервер"
-
-msgid "&Help"
-msgstr "&Көмек"
-
 msgid "Press it once to start and once to stop"
 msgstr "Бастау үшін бір рет, тоқтату үшін тағы бір рет бас"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Сөйлеу үшін басып тұр, тоқтату үшін жібер"
 
+msgid "Version %s is available."
+msgstr "%s нұсқасы қолжетімді."
+
+msgid "Open the download page"
+msgstr "Жүктеу бетін ашу"
+
+msgid "Change hotkey"
+msgstr "Пернетақта тіркесін өзгерту"

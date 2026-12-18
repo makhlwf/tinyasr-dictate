@@ -42,17 +42,8 @@ msgstr "Atšaukti tai arba uždaryti šį langą"
 msgid "Choose the audio file to transcribe"
 msgstr "Pasirinkite garso failą, kurį reikia perrašyti"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Nustatykite spartųjį klavišą jį paspausdami"
-
 msgid "Close"
 msgstr "Uždaryti"
-
-msgid "Close the window and keep listening"
-msgstr "Uždaryti langą ir toliau klausytis"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Uždaryti langą ir toliau klausytis dėkle"
 
 msgid "Copied %s"
 msgstr "%s nukopijuota"
@@ -84,32 +75,14 @@ msgstr "Laikykite %s nuspaudę, kad kalbėtumėte."
 msgid "Hotkey %s."
 msgstr "Spartusis klavišas %s."
 
-msgid "Hotkey heading"
-msgstr "Antraštė spartusis klavišas"
-
 msgid "Hotkey not changed: %s"
 msgstr "Spartusis klavišas nepakeistas: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Spartusis klavišas, pavyzdžiui, control alt tarpas"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Spartusis klavišas, pavyzdžiui, ctrl+alt+tarpas"
 
 msgid "How the hotkey works"
 msgstr "Kaip veikia spartusis klavišas"
 
-msgid "How the hotkey works heading"
-msgstr "Antraštė kaip veikia spartusis klavišas"
-
-msgid "Install the checked models"
-msgstr "Įdiegti pažymėtus modelius"
-
 msgid "Language"
 msgstr "Kalba"
-
-msgid "Language heading"
-msgstr "Antraštė kalba"
 
 msgid "Language to listen in"
 msgstr "Klausymosi kalba"
@@ -129,12 +102,6 @@ msgstr "Žurnalas, viena eilutė vienam įvykiui"
 msgid "Models"
 msgstr "Modeliai"
 
-msgid "Models heading"
-msgstr "Antraštė modeliai"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeliai. Spauskite tarpą, kad pažymėtumėte siunčiamus"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Nieko negirdėta. Paspauskite spartųjį klavišą ir kalbėkite."
 
@@ -146,9 +113,6 @@ msgstr "Paspauskite %s, kad pradėtumėte ir sustabdytumėte."
 
 msgid "Progress"
 msgstr "Eiga"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Uždaryti tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Paruošta. %s"
@@ -176,9 +140,6 @@ msgstr "Pradedama."
 
 msgid "Status"
 msgstr "Būsena"
-
-msgid "Status heading"
-msgstr "Antraštė būsena"
 
 msgid "Stopped. %s starts it again."
 msgstr "Sustabdyta. %s ją vėl paleis."
@@ -225,12 +186,6 @@ msgstr "Kas vyksta dabar"
 msgid "What it hears, as you speak"
 msgstr "Ką girdi, kai kalbate"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Antraštė ką girdi, kai kalbate"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Ką girdi, kai kalbate. Diktavimo metu naršykite rodyklėmis."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabaitų - %s"
 
@@ -239,15 +194,6 @@ msgstr "atsisiųsta"
 
 msgid "not downloaded"
 msgstr "neatsisiųsta"
-
-msgid "Follow the computer"
-msgstr "Sekti kompiuterį"
-
-msgid "Use the language the computer is set to"
-msgstr "Naudoti kompiuteryje nustatytą kalbą"
-
-msgid "&Interface language"
-msgstr "&Sąsajos kalba"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Po paleidimo iš naujo langas seks kompiuterio kalbą."
@@ -327,18 +273,17 @@ msgstr "Atsisiųsti"
 msgid "%s megabytes"
 msgstr "%s megabaitų"
 
-msgid "&File"
-msgstr "&Failas"
-
-msgid "&Server"
-msgstr "&Serveris"
-
-msgid "&Help"
-msgstr "&Pagalba"
-
 msgid "Press it once to start and once to stop"
 msgstr "Paspauskite kartą, kad pradėtumėte, ir kartą, kad sustabdytumėte"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Laikykite nuspaudę, kad kalbėtumėte, atleiskite, kad sustotumėte"
 
+msgid "Version %s is available."
+msgstr "Versija %s yra prieinama."
+
+msgid "Open the download page"
+msgstr "Atidaryti atsisiuntimo puslapį"
+
+msgid "Change hotkey"
+msgstr "Keisti spartųjį klavišą"

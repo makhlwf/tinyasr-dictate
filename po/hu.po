@@ -42,17 +42,8 @@ msgstr "Ennek megszakítása, vagy az ablak bezárása"
 msgid "Choose the audio file to transcribe"
 msgstr "Válaszd ki az átírandó hangfájlt"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Állítsd be a gyorsbillentyűt a lenyomásával"
-
 msgid "Close"
 msgstr "Bezárás"
-
-msgid "Close the window and keep listening"
-msgstr "Ablak bezárása és hallgatás tovább"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Ablak bezárása és hallgatás tovább a tálcán"
 
 msgid "Copied %s"
 msgstr "%s másolva"
@@ -84,32 +75,14 @@ msgstr "Tartsd nyomva a %s billentyűt a beszédhez."
 msgid "Hotkey %s."
 msgstr "Gyorsbillentyű: %s."
 
-msgid "Hotkey heading"
-msgstr "Címsor gyorsbillentyű"
-
 msgid "Hotkey not changed: %s"
 msgstr "A gyorsbillentyű nem változott: %s"
-
-msgid "Hotkey, for example control alt space"
-msgstr "Gyorsbillentyű, például control alt szóköz"
-
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Gyorsbillentyű, például ctrl+alt+szóköz"
 
 msgid "How the hotkey works"
 msgstr "Így működik a gyorsbillentyű"
 
-msgid "How the hotkey works heading"
-msgstr "Címsor így működik a gyorsbillentyű"
-
-msgid "Install the checked models"
-msgstr "A bejelölt modellek telepítése"
-
 msgid "Language"
 msgstr "Nyelv"
-
-msgid "Language heading"
-msgstr "Címsor nyelv"
 
 msgid "Language to listen in"
 msgstr "Hallgatás nyelve"
@@ -129,12 +102,6 @@ msgstr "Napló, eseményenként egy sor"
 msgid "Models"
 msgstr "Modellek"
 
-msgid "Models heading"
-msgstr "Címsor modellek"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modellek. Nyomd meg a szóközt a letöltendők bejelöléséhez"
-
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Semmi nem hallatszott. Nyomd meg a gyorsbillentyűt és beszélj."
 
@@ -146,9 +113,6 @@ msgstr "Nyomd meg a %s billentyűt az indításhoz és leállításhoz."
 
 msgid "Progress"
 msgstr "Folyamat"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Kilépés a tinyasr-dictate alkalmazásból"
 
 msgid "Ready. %s"
 msgstr "Kész. %s"
@@ -176,9 +140,6 @@ msgstr "Indítás."
 
 msgid "Status"
 msgstr "Állapot"
-
-msgid "Status heading"
-msgstr "Címsor állapot"
 
 msgid "Stopped. %s starts it again."
 msgstr "Leállt. A %s újraindítja."
@@ -225,12 +186,6 @@ msgstr "Mi történik most"
 msgid "What it hears, as you speak"
 msgstr "Mit hall, miközben beszélsz"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Címsor mit hall, miközben beszélsz"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Mit hall, miközben beszélsz. Diktálás közben lépkedj a nyilakkal."
-
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabájt - %s"
 
@@ -239,15 +194,6 @@ msgstr "letöltve"
 
 msgid "not downloaded"
 msgstr "nincs letöltve"
-
-msgid "Follow the computer"
-msgstr "Kövesd a számítógépet"
-
-msgid "Use the language the computer is set to"
-msgstr "A számítógépen beállított nyelv használata"
-
-msgid "&Interface language"
-msgstr "&Felület nyelve"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Újraindítás után az ablak a számítógép nyelvét követi."
@@ -327,18 +273,17 @@ msgstr "Letöltés"
 msgid "%s megabytes"
 msgstr "%s megabájt"
 
-msgid "&File"
-msgstr "&Fájl"
-
-msgid "&Server"
-msgstr "&Kiszolgáló"
-
-msgid "&Help"
-msgstr "&Súgó"
-
 msgid "Press it once to start and once to stop"
 msgstr "Nyomd meg egyszer az indításhoz és egyszer a leállításhoz"
 
 msgid "Hold it down to talk and let go to stop"
 msgstr "Tartsd nyomva a beszédhez, engedd el a leállításhoz"
 
+msgid "Version %s is available."
+msgstr "A %s verzió elérhető."
+
+msgid "Open the download page"
+msgstr "Letöltési oldal megnyitása"
+
+msgid "Change hotkey"
+msgstr "Gyorsbillentyű módosítása"
