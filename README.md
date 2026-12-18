@@ -110,6 +110,12 @@ GitHub Actions does two different jobs, on purpose:
   emulator to install the app and read the accessibility tree it publishes. It runs on
   every pull request, on demand, and nightly, never on a tag, because a tag can only ship
   code that already passed it.
+- Two of its jobs run the app rather than reading it. On Windows it launches the built
+  window and reads the tree UI Automation publishes, which is the tree NVDA walks, and then
+  transcribes a WAV through the app's own server: a runner has no microphone, so that is the
+  audio path proven without one. On Linux it reads the window's AT-SPI tree, which is what
+  Orca reads. Both run the same checker, so a control that loses its name fails on whichever
+  platform did it.
 
 The Android APK in a release is arm64-v8a only. The emulator's x86_64 build exists only
 inside the test job and is never attached to a release.
