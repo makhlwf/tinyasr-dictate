@@ -524,6 +524,30 @@ notification for everywhere else, PROCESS_TEXT for fixing selected text, and the
 accessibility service as the inserter behind all of them.** Four of those five share one
 insertion engine, and three of them are exempt from the microphone rule.
 
+### Revision after section 10 (18 December 2026)
+
+The order above was written before the deeper pass. With the IME dropped by decision, and
+with section 10 in hand, the order changes to:
+
+1. Fix the accessibility service (append, fallback chain, check the return).
+2. **Warm microphone service.** Start a session from the app or the widget, keep it alive,
+   and let every other trigger only signal it. This is what makes a tile, an overlay button,
+   a back tap or a Tasker intent legal on Android 14+.
+3. Persistent notification with Start, Stop and Restart.
+4. Home screen widget with one big Dictate button, cold-start capable.
+5. **RecognitionService as the system voice input.** Dictation inside any app that has its
+   own microphone button, with no keyboard and no accessibility permission.
+6. ACTION_PROCESS_TEXT, with more than one activity.
+7. **Autofill dataset that dictates and fills.** Narrow (forms, logins, search) but it works
+   where accessibility is blocked.
+8. Floating button, back-tap and Button Mapper as the one-gesture layer on top of the warm
+   service.
+9. App shortcut and a documented automation intent.
+
+The shape is different from the first pass in one important way: the warm service removes
+the microphone exemption as the limiting factor, so the trigger choice becomes a usability
+question rather than a permissions question.
+
 ### Combinations that sound clever and fail
 
 - **Overlay button alone.** Cannot insert text, and on 14+ cannot open the microphone.
@@ -620,3 +644,239 @@ The app itself:
 - Whether a tap on a SYSTEM_ALERT_WINDOW overlay counts as "interacting with a notification"
   or a "widget" for the while-in-use rule: it does not, on the letter of the document, which
   is why the activity hop is the recommendation rather than the overlay alone.
+
+---
+
+# 10. Deeper cuts (added 18 December 2026)
+
+The documented surface is in sections 2 to 7. This section is the part that is not written
+in one place: what the microphone rule actually binds, three routes that need no IME and no
+accessibility service, what blind Android users use in practice, and what gets a dictation
+session started in one gesture on a Poco X5 Pro.
+
+## 10.1 The warm-service trick: the rule binds the first start, not the session
+
+**[doc]** The while-in-use rule is written about *creating* the service: "it cannot create
+the service while the app is in the background", and "you must call
+`Context.startForegroundService()` or `Context.bindService()` while your app has a visible
+activity". <https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start>
+
+That wording matters more than it looks. Once a microphone foreground service exists, it
+keeps running when the app goes to the background, and a running foreground service is what
+keeps the app in the state where while-in-use access applies. This app already proves it on
+the device: background dictation works after the session was started from the visible app.
+
+**[judgement]** So the exemption list in section 1 governs only the *first* start of a
+session. After that, a trigger does not need an exemption at all: it only has to tell the
+running service to start capturing. A Quick Settings tile, an accessibility overlay button,
+a headset button, a back-tap gesture, a Wear message or a Tasker intent can all start
+dictation on Android 14+, as long as a microphone session is already alive.
+
+What that design costs:
+
+- A permanent notification, and a foreground service running all the time. Battery cost of
+  an idle microphone service with no active recording is small but not zero. **[judgement]**
+- On HyperOS the service is the thing that gets killed, so Autostart, no battery
+  restriction, and a recents lock stop being optional (section 5).
+- If the service dies, the next trigger cannot restart it from the background; it has to
+  come from a widget, a notification, or the app itself. So the persistent notification
+  should carry a Restart action, and the widget should be able to start a session cold.
+- **[doc]** A microphone service cannot be started from a `BOOT_COMPLETED` receiver on
+  target Android 14+, so "start it at boot and forget it" is not available.
+  <https://developer.android.com/about/versions/15/changes/foreground-service-types>
+- A microphone-type service with no active recording does not show the microphone indicator.
+  **[judgement]**, worth verifying on the device, because a permanently lit dot would be a
+  privacy problem for a blind user who cannot see it.
+
+This is the single biggest unlock for the "under a second" goal, and it is cheaper to build
+than any new trigger.
+
+## 10.2 Getting a visible activity on screen fast enough to be worth it
+
+When a session is cold, the trigger needs a visible activity, and getting one is governed by
+the background-activity-launch rules. **[doc]** The exceptions include: the app has a visible
+window; it is the current IME; a PendingIntent sent by the system; it holds
+SYSTEM_ALERT_WINDOW; `START_ACTIVITIES_FROM_BACKGROUND`; **it is bound by a service granted
+permission to start background activities**; a launcher or widget interaction.
+<https://developer.android.com/guide/components/activities/background-starts>
+
+That middle clause has a concrete API behind it: **[doc]** `BIND_ALLOW_ACTIVITY_STARTS`, "if
+binding from an app that is visible, the bound service is allowed to start an activity from
+background". <https://developer.android.com/reference/android/content/Context>
+
+**[judgement]** In practice that means: a launcher widget, a system notification, the app
+icon, a share target and PROCESS_TEXT can all put an activity on screen instantly, and a
+small transparent activity that starts the session and finishes is the cheap way to convert
+any of them into a microphone start. Expect a few hundred milliseconds of nothing plus a
+tone; with TalkBack the user hears the tone, not the flash.
+
+The triggers that cannot get an activity on screen without SYSTEM_ALERT_WINDOW are the ones
+that live in another app's process: a tile (tile taps that launch an activity are allowed,
+because the system starts it), an overlay, a hardware key. **[judgement]**
+
+## 10.3 Becoming the system voice input (RecognitionService), no IME and no accessibility
+
+This is the route that is almost never mentioned, and it is the closest thing to "dictation
+everywhere" without shipping a keyboard.
+
+**[doc]** `RecognitionService` is the base class for implementing a speech recognizer: "This
+class should be extended only in case you wish to implement a new speech recognizer", it is
+declared as a service, and it is stateless.
+<https://developer.android.com/reference/android/speech/RecognitionService> The recognition
+request itself comes from `RecognizerIntent`.
+<https://developer.android.com/reference/android/speech/RecognizerIntent>
+
+**[vendor]** A `RecognitionService` becomes the device's voice input provider when the user
+selects it under Settings > System > Language & region > Speech > Voice input, with the ADB
+fallback `settings put secure voice_recognition_service <package>/<service>` for ROMs where
+the menu is hidden. A user asked an offline recognition project for exactly this in 2026,
+with that path and that command, so their engine would serve apps that "use the speech
+recognizer API directly without showing the keyboard".
+<https://github.com/georgernstgraf/polished-recognition/issues/82>
+**[vendor]** A vendor help page confirms the setting exists and that the default provider is
+"Speech Recognition & Synthesis" on Android 13+.
+<https://www.lang-journal.com/en/feature/android-speech-recognition>
+
+What it buys:
+
+- Any app that has its own microphone button and calls `SpeechRecognizer` runs his engine,
+  with no keyboard and no accessibility service: search boxes, note apps, language apps,
+  some assistive tools.
+- **[vendor]** Keyboards whose voice key uses the system recognizer route to him too. The
+  keyboards FUTO documents as working with a third-party offline recogniser are HeliBoard,
+  AnySoftKeyboard, Unexpected Keyboard and OpenBoard.
+  <https://accessibleandroid.com/app/futo-voice-input/>
+- No Play declaration, no restricted-settings step, and it keeps working if accessibility
+  services get switched off by HyperOS, which is the failure mode he actually has.
+
+What it does not do:
+
+- It does not insert text itself. The calling app or keyboard inserts the result, so the
+  field has to be one where that app offers its own voice input.
+- Gboard's microphone does not use the system recognizer; it is tied to Google's own service.
+  **[judgement]**
+- The setting can be hidden on some OEM builds; the ADB command above sets it anyway.
+
+## 10.4 Autofill as an insertion route: dictate, then fill
+
+**[doc]** An autofill service can return a `FillResponse` that requires authentication:
+`FillResponse.Builder().setAuthentication(autofillIds, intentSender, presentation)`. The user
+picks the dataset, the authentication activity runs, and when it finishes with
+`RESULT_OK` plus `EXTRA_AUTHENTICATION_RESULT` containing the dataset, the views are filled.
+<https://developer.android.com/guide/topics/text/autofill-services>
+
+**[judgement]** The authentication screen can be the dictation screen, and the returned
+dataset is the transcript. That is an insertion route with no accessibility service and no
+IME, and autofill is expected by banking and password apps rather than blocked by them.
+
+Limits, and they are real:
+
+- Autofill only fires on fields the app marks autofillable. Chat boxes usually are not; login
+  forms, addresses, search boxes and checkout fields are.
+- The user has to choose the dataset from the autofill strip above the keyboard.
+- **[doc]** "Autofill services must not use information for purposes other than providing
+  suggestions."
+- Verdict: a good answer for forms and logins, not for messaging.
+
+## 10.5 Insertion without accessibility, the honest list
+
+PROCESS_TEXT, share targets that land in a compose field, autofill, the clipboard, per-app
+intents (`sms_body`, `ACTION_SENDTO`, `ACTION_INSERT`) and, on Android 16+, `AppFunctions`.
+That is the whole list. **[judgement]** There is no general text-injection API outside the
+accessibility framework and the input method framework.
+
+- **[doc]** `AppFunctions` (Android 16+, experimental) lets an app publish functions that
+  agents and assistants can call through `AppFunctionManager`, gated by
+  `EXECUTE_APP_FUNCTIONS`. <https://developer.android.com/ai/appfunctions> A "dictate"
+  function would let Gemini start a session. Preview only; not shippable as a primary route.
+- PROCESS_TEXT variations worth building: several activities, so the selection toolbar shows
+  "Dictate" and "Dictate and replace", and one that returns the text unchanged for apps that
+  only allow read-only processing.
+
+## 10.6 What blind Android users actually use
+
+**[vendor]** In 2026 the screen readers are doing the gluing. SReader, a new Android screen
+reader, added "direct dictation" that finds the dictation button on whatever keyboard is up
+and, if it cannot find one, hands off to a voice IME such as Marmalade STT or FUTO Voice
+Input. The same thread names Talk Forward, Backtalk and Jieshuo, and notes that Gboard has
+the most reliable dictation key.
+<https://www.applevis.com/forum/android/sreader-new-screenreader-android>
+
+**[vendor]** FUTO Voice Input is the reference example: fully offline, integrates through
+`ACTION_RECOGNIZE_SPEECH` and as a voice IME, and is documented against HeliBoard,
+AnySoftKeyboard, Unexpected Keyboard and OpenBoard.
+<https://accessibleandroid.com/app/futo-voice-input/>
+
+**[vendor]** Tasker recipes for typing into another app are AutoInput (which drives fields
+through an accessibility service) plus AutoVoice for the trigger; the long-standing pattern
+is "open the app, focus the field, type" with AutoInput doing the typing.
+<https://www.reddit.com/r/tasker/comments/2kebcu/voice_dictation_in_google_keep/>
+
+**[vendor]** Button Mapper remaps a hardware button to an app, shortcut or action, with
+advanced features unlocked by ADB or Shizuku. <https://buttonmapper.com/adb>
+
+**[vendor]** Tap, Tap ports the double-tap-on-the-back gesture to Android 7+, with actions
+including launching an app, launching a shortcut and running a Tasker task.
+<https://github.com/KieronQuinn/TapTap>
+
+**[vendor]** On HyperOS the accessibility leg is the fragile one: users report third-party
+accessibility services being switched off repeatedly even with battery optimisation off,
+Autostart on and the app locked in recents, and the reported workaround is MacroDroid's
+"keep accessibility services active" toggle, which itself needs ADB-granted permissions.
+<https://www.reddit.com/r/HyperOS/comments/1urixal/question_hyperos_cn_rom_keeps_disabling/>
+
+Read together, these say something uncomfortable and useful: the community's answer to
+"dictate into any app" is a keyboard or a voice IME, glued to the screen reader by a magic
+tap. Without a keyboard, his two legs are the accessibility service (which HyperOS keeps
+revoking) and the system voice input (which needs the target app to have its own mic
+button). That is the real cost of dropping the IME, and it is the reason the warm-service
+trick and the system recognizer matter so much.
+
+## 10.7 One gesture on a Poco X5 Pro
+
+Ranked for that device, given everything above:
+
+1. **Home screen widget, one big button.** One double-tap, TalkBack friendly, and it is a
+   documented way to open the microphone cold.
+2. **Tap, Tap (double-tap the back of the phone).** One gesture from any screen, launches a
+   shortcut or a Tasker task. Costs an accessibility permission and a one-time ADB or
+   Shizuku step, which is exactly the permission HyperOS revokes. **[vendor]**
+3. **Button Mapper on a volume-key long press.** Works anywhere, needs the same one-time ADB
+   or Shizuku setup. **[vendor]**
+4. **MIUI Quick ball.** MIUI's own floating shortcut ball, which is an overlay that cannot
+   type but can hold a shortcut to the app. **[judgement]**, and it is another floating
+   thing competing for the same screen.
+5. **Quick Settings tile.** Two swipes; fine as a second entry, not as the main one.
+6. **The persistent notification.** Always there, always works, never fast.
+
+## 10.8 Sources added in this section
+
+- <https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start>
+- <https://developer.android.com/about/versions/15/changes/foreground-service-types>
+- <https://developer.android.com/guide/components/activities/background-starts>
+- <https://developer.android.com/reference/android/content/Context>
+- <https://developer.android.com/reference/android/speech/RecognitionService>
+- <https://developer.android.com/reference/android/speech/RecognizerIntent>
+- <https://developer.android.com/guide/topics/text/autofill-services>
+- <https://developer.android.com/ai/appfunctions>
+- <https://github.com/georgernstgraf/polished-recognition/issues/82>
+- <https://www.lang-journal.com/en/feature/android-speech-recognition>
+- <https://accessibleandroid.com/app/futo-voice-input/>
+- <https://www.applevis.com/forum/android/sreader-new-screenreader-android>
+- <https://www.reddit.com/r/tasker/comments/2kebcu/voice_dictation_in_google_keep/>
+- <https://www.reddit.com/r/HyperOS/comments/1urixal/question_hyperos_cn_rom_keeps_disabling/>
+- <https://buttonmapper.com/adb>
+- <https://github.com/KieronQuinn/TapTap>
+
+## 10.9 Not verified in this section
+
+- The warm-service behaviour is read off the wording of the rule and off this app's own
+  background dictation working; I have not tested a tile or an overlay starting a session on
+  an Android 14+ device.
+- Whether an idle microphone foreground service shows the microphone indicator: not tested.
+- Whether Gboard's microphone can be routed to a third-party recogniser: my judgement that
+  it cannot, not documented.
+- Which apps call `SpeechRecognizer` in 2026: not surveyed; the route only helps those that
+  do.
+- The community tools are described from their own pages and one forum thread each; none
+  were installed or tested on a Poco.
