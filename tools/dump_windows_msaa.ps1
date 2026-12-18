@@ -1,13 +1,17 @@
 # The window's accessibility tree through MSAA - IAccessible - which is what NVDA reads on Windows.
 #
-# Three earlier attempts at this died in PowerShell: a signed id that would not convert to unsigned,
-# then a __ComObject that PowerShell refused to cast to Accessibility.IAccessible. The lesson was not
-# to give up on MSAA, it was to stop doing COM from a scripting language. This is C#, compiled by
-# Add-Type, where the interop is typed: AccessibleObjectFromWindow fills an IntPtr and
-# Marshal.GetTypedObjectForIUnknown turns it into an IAccessible, which is the pattern that works.
+# Two things were wrong before this version, and both were the instrument.
 #
-# Roles are the MSAA constants, written in the same words the Linux AT-SPI dump uses, so one checker
-# reads both trees and a Windows control that says "panel" says it in the same language as a GTK one.
+# The first was PowerShell doing COM: a signed id that would not convert to unsigned, then a
+# __ComObject it refused to cast to Accessibility.IAccessible. This is C# compiled by Add-Type, where
+# the interop is typed - AccessibleObjectFromWindow fills an IntPtr, Marshal.GetTypedObjectForIUnknown
+# turns it into an IAccessible - and nothing throws.
+#
+# The second was walking it through accChildCount from the frame down. A wxWidgets window answers with
+# one anonymous child that way, which reads as an app with no accessibility at all. A screen reader
+# does not ask that question on Windows: it walks the window tree, HWND by HWND, and asks each window
+# for its own IAccessible. So does this. One node per control, with the window class beside the role,
+# so a control that publishes nothing says which window it was.
 #
 # Usage: dump_windows_msaa.ps1 -Exe path\to\tinyasr-dictate.exe -Output tree-msaa.xml [-Seconds 90]
 
@@ -23,6 +27,7 @@ Add-Type -ReferencedAssemblies "Accessibility", "System.Xml" -TypeDefinition @"
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Xml;
 using Accessibility;
 
@@ -30,6 +35,11 @@ public class MsaaDump
 {
     [DllImport("oleacc.dll")]
     private static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint id, ref Guid iid, out IntPtr ppv);
+
+    private delegate bool EnumProc(IntPtr hwnd, IntPtr lParam);
+    [DllImport("user32.dll")] private static extern bool EnumChildWindows(IntPtr parent, EnumProc callback, IntPtr lParam);
+    [DllImport("user32.dll")] private static extern IntPtr GetParent(IntPtr hwnd);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int size);
 
     private static readonly Guid IID_IAccessible = new Guid("618736E0-3C3D-11CF-810C-00AA00389B71");
 
@@ -54,22 +64,22 @@ public class MsaaDump
 
     private static int count;
 
-    public static int Count { get { return count; } }
-
     private static IAccessible FromWindow(IntPtr hwnd)
     {
         IntPtr pointer = IntPtr.Zero;
         Guid iid = IID_IAccessible;
         int hr = AccessibleObjectFromWindow(hwnd, 0xFFFFFFFCu, ref iid, out pointer);
         if (hr != 0 || pointer == IntPtr.Zero) { return null; }
-        return (IAccessible)Marshal.GetTypedObjectForIUnknown(pointer, typeof(IAccessible));
+        try { return (IAccessible)Marshal.GetTypedObjectForIUnknown(pointer, typeof(IAccessible)); }
+        catch { return null; }
     }
 
-    private static int RoleOf(IAccessible acc, object child)
+    private static int RoleOf(IAccessible acc)
     {
+        if (acc == null) { return -1; }
         try
         {
-            object value = acc.get_accRole(child);
+            object value = acc.get_accRole(0);
             if (value is int) { return (int)value; }
             if (value != null) { return Convert.ToInt32(value); }
         }
@@ -77,16 +87,18 @@ public class MsaaDump
         return 0;
     }
 
-    private static string NameOf(IAccessible acc, object child)
+    private static string NameOf(IAccessible acc)
     {
-        try { return acc.get_accName(child) ?? ""; } catch { return ""; }
+        if (acc == null) { return ""; }
+        try { return acc.get_accName(0) ?? ""; } catch { return ""; }
     }
 
-    private static int StateOf(IAccessible acc, object child)
+    private static int StateOf(IAccessible acc)
     {
+        if (acc == null) { return 0; }
         try
         {
-            object value = acc.get_accState(child);
+            object value = acc.get_accState(0);
             if (value is int) { return (int)value; }
             if (value != null) { return Convert.ToInt32(value); }
         }
@@ -94,49 +106,49 @@ public class MsaaDump
         return 0;
     }
 
-    private static string ActionOf(IAccessible acc, object child)
+    private static string ActionOf(IAccessible acc)
     {
-        try { return acc.get_accDefaultAction(child) ?? ""; } catch { return ""; }
+        if (acc == null) { return ""; }
+        try { return acc.get_accDefaultAction(0) ?? ""; } catch { return ""; }
     }
 
-    private static void Walk(IAccessible acc, object child, int depth, XmlWriter writer)
+    private static string ClassOf(IntPtr hwnd)
+    {
+        StringBuilder name = new StringBuilder(256);
+        GetClassName(hwnd, name, name.Capacity);
+        return name.ToString();
+    }
+
+    private static void Collect(IntPtr parent, List<IntPtr> found)
+    {
+        EnumChildWindows(parent, delegate(IntPtr child, IntPtr unused)
+        {
+            found.Add(child);
+            return true;
+        }, IntPtr.Zero);
+    }
+
+    private static void WriteNode(XmlWriter writer, IntPtr hwnd, List<IntPtr> all, int depth)
     {
         if (depth > 40) { return; }
-        int role = RoleOf(acc, child);
-        int state = StateOf(acc, child);
+        IAccessible acc = FromWindow(hwnd);
+        int role = RoleOf(acc);
+        int state = StateOf(acc);
         bool showing = (state & (STATE_SYSTEM_INVISIBLE | STATE_SYSTEM_OFFSCREEN)) == 0;
         bool focusable = (state & STATE_SYSTEM_FOCUSABLE) != 0;
 
         writer.WriteStartElement("node");
-        writer.WriteAttributeString("role", Roles.ContainsKey(role) ? Roles[role] : ("role " + role));
-        writer.WriteAttributeString("name", NameOf(acc, child));
-        writer.WriteAttributeString("text", "");
+        writer.WriteAttributeString("role", role < 0 ? "no accessible object" : (Roles.ContainsKey(role) ? Roles[role] : ("role " + role)));
+        writer.WriteAttributeString("name", NameOf(acc));
+        writer.WriteAttributeString("text", ClassOf(hwnd));
         writer.WriteAttributeString("showing", showing ? "true" : "false");
         writer.WriteAttributeString("focusable", focusable ? "true" : "false");
-        writer.WriteAttributeString("action", ActionOf(acc, child));
+        writer.WriteAttributeString("action", ActionOf(acc));
         count++;
 
-        if (child is int && (int)child != 0)
+        foreach (IntPtr child in all)
         {
-            // A simple child has no children of its own.
-            writer.WriteEndElement();
-            return;
-        }
-
-        int children = 0;
-        try { children = acc.accChildCount; } catch { }
-        for (int index = 1; index <= children; index++)
-        {
-            object next = null;
-            try { next = acc.get_accChild(index); } catch { }
-            if (next == null)
-            {
-                Walk(acc, index, depth + 1, writer);
-            }
-            else if (next is IAccessible)
-            {
-                Walk((IAccessible)next, 0, depth + 1, writer);
-            }
+            if (GetParent(child) == hwnd) { WriteNode(writer, child, all, depth + 1); }
         }
         writer.WriteEndElement();
     }
@@ -144,14 +156,14 @@ public class MsaaDump
     public static int Dump(IntPtr hwnd, string path)
     {
         count = 0;
-        IAccessible root = FromWindow(hwnd);
-        if (root == null) { return -1; }
+        List<IntPtr> all = new List<IntPtr>();
+        Collect(hwnd, all);
         XmlWriterSettings settings = new XmlWriterSettings();
         settings.Indent = true;
         using (XmlWriter writer = XmlWriter.Create(path, settings))
         {
             writer.WriteStartElement("nodes");
-            Walk(root, 0, 0, writer);
+            WriteNode(writer, hwnd, all, 0);
             writer.WriteEndElement();
         }
         return count;
@@ -183,10 +195,6 @@ if ($hwnd -eq [IntPtr]::Zero) {
 try {
     $path = Join-Path (Get-Location) $Output
     $nodes = [MsaaDump]::Dump($hwnd, $path)
-    if ($nodes -lt 0) {
-        Write-Output "MSAA refused the window: AccessibleObjectFromWindow returned no object"
-        exit 3
-    }
     Write-Output "$nodes nodes from 'tinyasr-dictate', written to $Output"
     [xml]$written = Get-Content $path
     $written.SelectNodes("//node") | ForEach-Object { $_.role } | Group-Object |
