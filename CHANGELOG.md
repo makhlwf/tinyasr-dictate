@@ -3,6 +3,34 @@
 What changed in each release, newest first. The version here is the version the app reports,
 which comes from the tag the release was built from.
 
+## 0.3.3 - 18 December 2026
+
+### The language line stops listing four languages at once
+
+With "Follow the language being spoken" switched off, the line still read "Listening language:
+English, Espanol, Italiano, Portugues", which is four languages offered where one is in use. Off
+now names the one language the model is named after. On says what following does, and between
+which languages it switches.
+
+### One background button, not two
+
+"Dictate in the background" and "Stop background dictation" were both on the screen at the same
+time, so the same section offered a start and a stop for one thing. Exactly one of them shows now,
+whichever is true.
+
+### One sentence about what happened, in the words a phone uses
+
+After a recording the screen could say "Nothing was heard. Press the hotkey and speak." with "The
+microphone stopped: error -3" directly under it: two explanations for one failure, one of them
+about a hotkey a phone does not have, and the reader left to work out which was true. A phone now
+says "Nothing was heard. Tap Start listening and speak.", and when the phone's own side has found
+a cause, that cause is the one line on the screen.
+
+### Installing over 0.3.2
+
+Signed with the same release key as 0.3.1 and 0.3.2, so it installs over either without
+uninstalling anything.
+
 ## 0.3.2 - 17 December 2026
 
 ### Choose the language, choose the model
