@@ -24,7 +24,9 @@ After a recording the screen could say "Nothing was heard. Press the hotkey and 
 microphone stopped: error -3" directly under it: two explanations for one failure, one of them
 about a hotkey a phone does not have, and the reader left to work out which was true. A phone now
 says "Nothing was heard. Tap Start listening and speak.", and when the phone's own side has found
-a cause, that cause is the one line on the screen.
+a cause, that cause is the one line on the screen. The cause is a sentence and not an error number:
+"The microphone stopped. Start dictation again." The number is still in the log, where someone can
+look it up, and no longer read aloud on the screen where nobody can do anything with it.
 
 ### Installing over 0.3.2
 

@@ -90,7 +90,14 @@ class DictationService : Service() {
                     // -3 is a call that went wrong, -6 is a recorder that died: either way no
                     // more samples will arrive, so this says so instead of spinning on a read
                     // that keeps failing and leaving the engine to report silence.
-                    failed("The microphone stopped: error $read. Start dictation again.")
+                    //
+                    // The code is for whoever reads the log. Read aloud on the screen it is a
+                    // number the user cannot act on, so the screen gets the sentence and the log
+                    // gets the number.
+                    failed(
+                        "The microphone stopped. Start dictation again.",
+                        detail = "The microphone stopped: error $read. Start dictation again.",
+                    )
                     break
                 }
                 if (read == 0) continue
@@ -161,8 +168,9 @@ class DictationService : Service() {
     }
 
     /** Something bad enough that dictation cannot work: into the log, the screen, and a notification. */
-    private fun failed(text: String) {
-        Engine.note("microphone: $text")
+    /** [text] is what the screen and the notification say; [detail] is the log's version of it. */
+    private fun failed(text: String, detail: String = text) {
+        Engine.note("microphone: $detail")
         Engine.fail(text)
         notify(text)
     }
