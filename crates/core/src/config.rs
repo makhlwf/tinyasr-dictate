@@ -198,6 +198,45 @@ pub fn log(message: &str) {
     logcat(message);
 }
 
+/// The last `wanted` lines of the log, oldest first, each with the time of day in front of it.
+///
+/// The log is a file next to the settings, which is fine on a desktop and useless on a phone:
+/// a user who cannot get to a file cannot tell anyone what went wrong. This is what the phone
+/// shows, and the time is UTC because the engine has no timezone database to consult.
+pub fn log_tail(wanted: usize) -> Vec<String> {
+    let path = data_dir().join("log.txt");
+    match fs::read_to_string(&path) {
+        Ok(text) => format_tail(&text, wanted),
+        Err(_) => Vec::new(),
+    }
+}
+
+/// The last `wanted` lines of a log file's text, each with the time of day in front of it.
+///
+/// Split out from [log_tail] so the arithmetic can be tested without a real log file: a wrong
+/// time on every line would be worse than no time at all, because it looks like evidence.
+pub fn format_tail(text: &str, wanted: usize) -> Vec<String> {
+    let lines: Vec<&str> = text.lines().collect();
+    let start = lines.len().saturating_sub(wanted);
+    lines[start..]
+        .iter()
+        .map(|line| match line.split_once(' ') {
+            Some((stamp, rest))
+                if !stamp.is_empty() && stamp.bytes().all(|b| b.is_ascii_digit()) =>
+            {
+                let seconds: u64 = stamp.parse().unwrap_or(0) % 86_400;
+                format!(
+                    "{:02}:{:02}:{:02} {rest}",
+                    seconds / 3_600,
+                    (seconds % 3_600) / 60,
+                    seconds % 60
+                )
+            }
+            _ => (*line).to_string(),
+        })
+        .collect()
+}
+
 #[cfg(target_os = "android")]
 fn logcat(message: &str) {
     use std::ffi::CString;
@@ -226,6 +265,22 @@ mod tests {
         assert_eq!(back.hotkey, "ctrl+alt+space");
         assert_eq!(back.server_port, 8765);
         assert!(back.insert_into_focused);
+    }
+
+    #[test]
+    fn log_tail_keeps_the_last_lines_and_puts_a_time_on_them() {
+        let text = "1700000000 first\n1700003661 second\nnot stamped\n";
+        assert_eq!(
+            format_tail(text, 10),
+            vec![
+                "22:13:20 first".to_string(),
+                "23:14:21 second".to_string(),
+                "not stamped".to_string(),
+            ]
+        );
+        // Only the last line asked for, so a long log cannot flood the screen it is shown on.
+        assert_eq!(format_tail(text, 1), vec!["not stamped".to_string()]);
+        assert!(format_tail("", 5).is_empty());
     }
 
     #[test]

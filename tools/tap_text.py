@@ -8,6 +8,15 @@ fixed position on the screen.
 import sys
 import xml.etree.ElementTree as ET
 
+# The app wraps every language name in a first-strong isolate and a pop directional isolate, so a
+# right-to-left name cannot drag the rest of the line with it. Those two characters sit between
+# the name and the comma after it, so a search for "English," would miss "\u2068English\u2069,".
+ISOLATES = str.maketrans("", "", "\u2068\u2069")
+
+
+def plain(text: str) -> str:
+    return text.translate(ISOLATES)
+
 
 def centre(bounds: str) -> tuple[int, int]:
     parts = bounds.replace("][", ",").strip("[]").split(",")
@@ -22,7 +31,7 @@ def main(path: str, wanted: str) -> int:
             part for part in ((node.get("text") or "").strip(),
                               (node.get("content-desc") or "").strip()) if part
         )
-        if wanted.lower() in words.lower():
+        if plain(wanted).lower() in plain(words).lower():
             x, y = centre(node.get("bounds") or "")
             print(f"{x} {y}")
             return 0

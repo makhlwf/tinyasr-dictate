@@ -28,6 +28,8 @@ object Engine {
         val status: String = "Starting",
         val error: String? = null,
         val transcript: String = "",
+        /** Whether the microphone service is running, which is what the background buttons show. */
+        val background: Boolean = false,
     )
 
     private val _state = MutableStateFlow(State())
@@ -43,6 +45,15 @@ object Engine {
     /** How far each model's download has got, in bytes: 0 of 0 means "not known yet". */
     private val _progress = MutableStateFlow<Map<String, Pair<Long, Long>>>(emptyMap())
     val progress: StateFlow<Map<String, Pair<Long, Long>>> = _progress
+
+    /**
+     * Whether the user asked for dictation to keep running while the app is not in front.
+     *
+     * The microphone belongs to the service, so a listening session without it hears nothing. The
+     * main button starts the service to get a microphone; this flag decides whether stopping the
+     * session closes it again or leaves it running for the notification to keep alive.
+     */
+    var backgroundWanted = false
 
     private var pollJob: Job? = null
 
@@ -82,7 +93,16 @@ object Engine {
             when (event.optString("event")) {
                 "listening" -> state = state.copy(listening = event.optBoolean("on"))
                 "live" -> state = state.copy(live = event.optString("text"))
-                "status" -> state = state.copy(status = event.optString("text"))
+                "status" -> {
+                    val text = event.optString("text")
+                    val blamesTheMicrophone = text.startsWith("Nothing was heard") ||
+                        text.startsWith("The microphone gave no audio")
+                    state = if (blamesTheMicrophone && micFailure != null) {
+                        state.copy(status = micFailure!!)
+                    } else {
+                        state.copy(status = text)
+                    }
+                }
                 "language" -> state = state.copy(
                     status = Strings.t("Language: %s", event.optString("name")),
                 )
@@ -155,6 +175,40 @@ object Engine {
         Native.nativePushAudio(samples, rate)
     }
 
+    /** One line in the engine's log, for something the phone's own side saw. */
+    fun note(text: String) {
+        Native.nativeNote(text)
+    }
+
+    /**
+     * A failure the phone's side has to show, not just log: a microphone that never opened
+     * looks exactly like a quiet room from the engine's side, so the reason has to come from
+     * here or the user is told nothing useful.
+     */
+    fun fail(text: String) {
+        note(text)
+        // One line, not two: the engine will also finish the session and say it heard nothing, and
+        // two explanations for one failure leave the user to work out which one is true. This one
+        // knows the cause, so it wins.
+        micFailure = text
+        _state.value = _state.value.copy(status = text, error = null)
+    }
+
+    fun clearError() {
+        micFailure = null
+        if (_state.value.error != null) {
+            _state.value = _state.value.copy(error = null)
+        }
+    }
+
+    /** The microphone service tells the screen whether it is running, so one button shows. */
+    fun setBackground(on: Boolean) {
+        _state.value = _state.value.copy(background = on)
+    }
+
+    /** The failure the phone's own side found, while it still applies to this session. */
+    private var micFailure: String? = null
+
     fun setForegroundOurs(ours: Boolean) {
         Native.nativeSetForegroundOurs(ours)
     }
@@ -220,6 +274,13 @@ object Engine {
         JSONObject(Native.nativeTranscribeFile(path, outPath))
 
     fun version(): String = JSONObject(Native.nativeVersion()).optString("version", "?")
+
+    /** The last [lines] lines of the engine's log, oldest first, with the time of day on each. */
+    fun log(lines: Int): List<String> {
+        val reply = JSONObject(Native.nativeLog(lines))
+        val array = reply.optJSONArray("lines") ?: return emptyList()
+        return (0 until array.length()).map { array.getString(it) }
+    }
 }
 
 /// Bytes in a mebibyte, which is the unit the catalogue calls megabytes everywhere else.

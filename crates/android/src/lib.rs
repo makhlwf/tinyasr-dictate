@@ -78,6 +78,10 @@ impl Platform for Phone {
         true
     }
 
+    fn has_hotkey(&self) -> bool {
+        false
+    }
+
     fn start_capture(&self, sink: Sender<Vec<f32>>) -> Result<Box<dyn Capture>, String> {
         let state = STATE
             .get()
@@ -305,6 +309,8 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeModels<'caller>(
                     json!({
                         "id": model.id,
                         "name": tinyasr_dictate_core::catalog::display_name(model.id),
+                        "english": tinyasr_dictate_core::catalog::english_name(model.id),
+                        "primary": tinyasr_dictate_core::catalog::primary_name(model.id),
                         "languages": languages,
                         "installed": state.store.installed(model.id),
                         "sizeMib": model.size_mib,
@@ -540,6 +546,33 @@ pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeTranscribeFile<'cal
         }
     };
     respond(unowned, reply)
+}
+
+/// The last lines of the engine's log, for the screen that shows what happened.
+#[no_mangle]
+pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeLog<'caller>(
+    unowned: EnvUnowned<'caller>,
+    _class: JClass<'caller>,
+    max_lines: i32,
+) -> JString<'caller> {
+    let wanted = max_lines.clamp(1, 500) as usize;
+    respond(unowned, json!({ "ok": true, "lines": config::log_tail(wanted) }))
+}
+
+/// One line in the engine's log, written by the phone's own side.
+///
+/// The microphone, the clipboard and the accessibility service live in Kotlin, and a failure
+/// there used to leave no trace anywhere the user could reach. This puts it in the same log the
+/// app can show on the screen.
+#[no_mangle]
+pub extern "system" fn Java_app_tinyasr_dictate_Native_nativeNote<'caller>(
+    unowned: EnvUnowned<'caller>,
+    _class: JClass<'caller>,
+    text: JString<'caller>,
+) -> JString<'caller> {
+    let message = text.to_string();
+    config::log(&message);
+    respond(unowned, json!({ "ok": true }))
 }
 
 /// The version the app shows, so a bug report says which build it came from.
