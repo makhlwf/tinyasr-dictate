@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "কথা কবলৈ %s টিপি ধৰক।",
   "Hold it down to talk and let go to stop": "কথা কবলৈ টিপি ধৰক আৰু বন্ধ কৰিবলৈ এৰি দিয়ক",
   "Hotkey %s.": "চৰ্টকাট %s।",
-  "Hotkey heading": "চৰ্টকাট শিৰোনাম",
   "Hotkey not changed: %s": "চৰ্টকাট সলনি হোৱা নাই: %s",
-  "Hotkey, for example control alt space": "চৰ্টকাট, উদাহৰণস্বৰূপে control alt space",
   "How the hotkey works": "চৰ্টকাটে কেনেকৈ কাম কৰে",
-  "Install the checked models": "বাছনি কৰা মডেল ইনষ্টল কৰক",
   "Keep dictation running in the background": "ডিক্টেচন পটভূমিত চলি থাকক",
   "Language": "ভাষা",
   "Language to listen in": "যি ভাষাত শুনিব",
@@ -49,7 +46,6 @@
   "Log heading": "লগ শিৰোনাম",
   "Log, one line per event": "লগ, প্ৰতিটো ঘটনাৰ বাবে এটা শাৰী",
   "Models": "মডেল",
-  "Models. Press Space to check the ones to download": "মডেল। ডাউনলোড কৰিবলগীয়াবোৰ স্পেছ টিপি বাছনি কৰক",
   "Nothing was heard. Press the hotkey and speak.": "কিছু শুনা নগ'ল। চৰ্টকাট টিপি কথা কওক।",
   "Open the download page": "ডাউনলোড পৃষ্ঠা খোলক",
   "Play a tone when listening starts and stops": "শুনা আৰম্ভ আৰু বন্ধ হওঁতে এটা সুৰ বজাওক",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "কি ঘটিছে, নতুনটো শেহত",
   "What is happening now": "এতিয়া কি হৈ আছে",
   "What it hears, as you speak": "আপুনি কোৱাৰ সময়ত ই কি শুনে",
-  "What it hears, as you speak. Arrow through it while you dictate.": "আপুনি কোৱাৰ সময়ত ই কি শুনে। ডিক্টেট কৰাৰ সময়ত কাঁড় চিনেৰে চাওক।",
   "downloaded": "ডাউনলোড হৈছে",
   "not downloaded": "ডাউনলোড হোৱা নাই"
 }

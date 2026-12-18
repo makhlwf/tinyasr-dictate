@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Утрымлівайце %s, каб гаварыць.",
   "Hold it down to talk and let go to stop": "Утрымлівайце, каб гаварыць, і адпусціце, каб спыніць",
   "Hotkey %s.": "Спалучэнне клавіш %s.",
-  "Hotkey heading": "Загаловак спалучэння клавіш",
   "Hotkey not changed: %s": "Спалучэнне клавіш не зменена: %s",
-  "Hotkey, for example control alt space": "Спалучэнне клавіш, напрыклад control alt space",
   "How the hotkey works": "Як працуе спалучэнне клавіш",
-  "Install the checked models": "Усталяваць пазначаныя мадэлі",
   "Keep dictation running in the background": "Пакінуць дыктоўку працаваць у фоне",
   "Language": "Мова",
   "Language to listen in": "Мова для праслухоўвання",
@@ -49,7 +46,6 @@
   "Log heading": "Загаловак журнала",
   "Log, one line per event": "Журнал, адзін радок на падзею",
   "Models": "Мадэлі",
-  "Models. Press Space to check the ones to download": "Мадэлі. Націсніце прабел, каб пазначыць тыя, што трэба спампаваць",
   "Nothing was heard. Press the hotkey and speak.": "Нічога не пачута. Націсніце спалучэнне клавіш і гаварыце.",
   "Open the download page": "Адкрыць старонку спампоўкі",
   "Play a tone when listening starts and stops": "Гукаць тон, калі слуханне пачынаецца і спыняецца",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Што адбылося, найноўшае ўнізе",
   "What is happening now": "Што адбываецца цяпер",
   "What it hears, as you speak": "Што ён чуе, пакуль вы гаворыце",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Што ён чуе, пакуль вы гаворыце. Праглядайце стрэлкамі, пакуль дыктуеце.",
   "downloaded": "спампавана",
   "not downloaded": "не спампавана"
 }

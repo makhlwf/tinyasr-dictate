@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Turiet %s nospiestu, lai runātu.",
   "Hold it down to talk and let go to stop": "Turiet nospiestu, lai runātu, atlaidiet, lai apturētu",
   "Hotkey %s.": "Karstais taustiņš %s.",
-  "Hotkey heading": "Virsraksts karstais taustiņš",
   "Hotkey not changed: %s": "Karstais taustiņš nav mainīts: %s",
-  "Hotkey, for example control alt space": "Karstais taustiņš, piemēram, control alt atstarpe",
   "How the hotkey works": "Kā darbojas karstais taustiņš",
-  "Install the checked models": "Instalēt atzīmētos modeļus",
   "Keep dictation running in the background": "Atstāt diktēšanu darboties fonā",
   "Language": "Valoda",
   "Language to listen in": "Klausīšanās valoda",
@@ -49,7 +46,6 @@
   "Log heading": "Virsraksts žurnāls",
   "Log, one line per event": "Žurnāls, viena rinda katram notikumam",
   "Models": "Modeļi",
-  "Models. Press Space to check the ones to download": "Modeļi. Nospiediet atstarpi, lai atzīmētu lejupielādējamos",
   "Nothing was heard. Press the hotkey and speak.": "Neko nedzirdēja. Nospiediet karsto taustiņu un runājiet.",
   "Open the download page": "Atvērt lejupielādes lapu",
   "Play a tone when listening starts and stops": "Atskaņot signālu klausīšanās sākumā un beigās",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Kas noticis, jaunākais apakšā",
   "What is happening now": "Kas notiek tagad",
   "What it hears, as you speak": "Ko tas dzird, kamēr jūs runājat",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Ko tas dzird, kamēr jūs runājat. Diktēšanas laikā pārvietojieties ar bultiņām.",
   "downloaded": "lejupielādēts",
   "not downloaded": "nav lejupielādēts"
 }

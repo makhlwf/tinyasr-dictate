@@ -75,20 +75,11 @@ msgstr "Hoia %s all, et rääkida."
 msgid "Hotkey %s."
 msgstr "Kiirklahv %s."
 
-msgid "Hotkey heading"
-msgstr "Pealkiri kiirklahv"
-
 msgid "Hotkey not changed: %s"
 msgstr "Kiirklahvi ei muudetud: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Kiirklahv, näiteks control alt tühik"
-
 msgid "How the hotkey works"
 msgstr "Kuidas kiirklahv töötab"
-
-msgid "Install the checked models"
-msgstr "Paigalda märgitud mudelid"
 
 msgid "Language"
 msgstr "Keel"
@@ -110,9 +101,6 @@ msgstr "Logi, üks rida sündmuse kohta"
 
 msgid "Models"
 msgstr "Mudelid"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Mudelid. Vajuta tühikut, et märkida allalaaditavad"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Midagi ei kuuldud. Vajuta kiirklahvi ja räägi."
@@ -197,9 +185,6 @@ msgstr "Mis praegu toimub"
 
 msgid "What it hears, as you speak"
 msgstr "Mida see kuuleb, kui räägid"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Mida see kuuleb, kui räägid. Dikteerimise ajal liigu nooltega."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabaiti - %s"

@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Gürlemek üçin %s basyp dur.",
   "Hold it down to talk and let go to stop": "Gürlemek üçin basyp dur, saklamak üçin goýber",
   "Hotkey %s.": "Çalt düwme %s.",
-  "Hotkey heading": "Sözbaşy çalt düwme",
   "Hotkey not changed: %s": "Çalt düwme üýtgemändir: %s",
-  "Hotkey, for example control alt space": "Çalt düwme, meselem control alt boşluk",
   "How the hotkey works": "Çalt düwme nähili işleýär",
-  "Install the checked models": "Bellenen modelleri gurna",
   "Keep dictation running in the background": "Diktanty fonda işledip dur",
   "Language": "Dil",
   "Language to listen in": "Diňlemek dili",
@@ -49,7 +46,6 @@
   "Log heading": "Sözbaşy žurnal",
   "Log, one line per event": "Žurnal, her waka üçin bir setir",
   "Models": "Modeller",
-  "Models. Press Space to check the ones to download": "Modeller. Ýüklenejekleri bellemek üçin boşluga bas",
   "Nothing was heard. Press the hotkey and speak.": "Hiç zat eşidilmedi. Çalt düwmä bas we gürle.",
   "Open the download page": "Ýükleme sahypasyny aç",
   "Play a tone when listening starts and stops": "Diňleme başlanynda we gutaranda ses çykar",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Näme boldy, iň täzesi aşakda",
   "What is happening now": "Häzir näme bolýar",
   "What it hears, as you speak": "Gürläniňde näme eşidýär",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Gürläniňde näme eşidýär. Diktant wagtynda oklar bilen geç.",
   "downloaded": "ýüklendi",
   "not downloaded": "ýüklenmedik"
 }

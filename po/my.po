@@ -75,20 +75,11 @@ msgstr "စကားပြောရန် %s ကို နှိပ်ထား�
 msgid "Hotkey %s."
 msgstr "ခလုတ်အတိုကောက် %s။"
 
-msgid "Hotkey heading"
-msgstr "ခလုတ်အတိုကောက် ခေါင်းစဉ်"
-
 msgid "Hotkey not changed: %s"
 msgstr "ခလုတ်အတိုကောက် မပြောင်းပါ: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "ခလုတ်အတိုကောက် ဥပမာ control alt space"
-
 msgid "How the hotkey works"
 msgstr "ခလုတ်အတိုကောက် ဘယ်လိုအလုပ်လုပ်သည်"
-
-msgid "Install the checked models"
-msgstr "ရွေးထားသော မော်ဒယ်များ ထည့်သွင်းပါ"
 
 msgid "Language"
 msgstr "ဘာသာစကား"
@@ -110,9 +101,6 @@ msgstr "မှတ်တမ်း၊ ဖြစ်ရပ်တစ်ခုလျ�
 
 msgid "Models"
 msgstr "မော်ဒယ်များ"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "မော်ဒယ်များ။ ဒေါင်းလုဒ်လုပ်ရန် လိုအပ်သည်များကို Space နှိပ်၍ ရွေးပါ"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ဘာမှ မကြားရပါ။ ခလုတ်အတိုကောက်ကို နှိပ်ပြီး စကားပြောပါ။"
@@ -197,9 +185,6 @@ msgstr "အခု ဘာဖြစ်နေသည်"
 
 msgid "What it hears, as you speak"
 msgstr "သင်ပြောနေစဉ် ၎င်းကြားသည့်အရာ"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "သင်ပြောနေစဉ် ၎င်းကြားသည့်အရာ။ စာရိုက်နေစဉ် မြှားခလုတ်များဖြင့် ကြည့်ပါ။"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s မီဂါဘိုက် - %s"

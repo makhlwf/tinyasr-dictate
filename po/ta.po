@@ -75,20 +75,11 @@ msgstr "பேச %s ஐ அழுத்திப் பிடி."
 msgid "Hotkey %s."
 msgstr "விசைக்குறுக்கை %s."
 
-msgid "Hotkey heading"
-msgstr "விசைக்குறுக்கை தலைப்பு"
-
 msgid "Hotkey not changed: %s"
 msgstr "விசைக்குறுக்கை மாறவில்லை: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "விசைக்குறுக்கை, எடுத்துக்காட்டாக control alt space"
-
 msgid "How the hotkey works"
 msgstr "விசைக்குறுக்கை எவ்வாறு செயல்படுகிறது"
-
-msgid "Install the checked models"
-msgstr "தேர்ந்தெடுத்த மாதிரிகளை நிறுவு"
 
 msgid "Language"
 msgstr "மொழி"
@@ -110,9 +101,6 @@ msgstr "பதிவு, ஒரு நிகழ்வுக்கு ஒரு �
 
 msgid "Models"
 msgstr "மாதிரிகள்"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "மாதிரிகள். பதிவிறக்க வேண்டியவற்றைத் தேர்ந்தெடுக்க Space அழுத்து"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "எதுவும் கேட்கவில்லை. விசைக்குறுக்கையை அழுத்திப் பேசு."
@@ -197,9 +185,6 @@ msgstr "இப்போது என்ன நடக்கிறது"
 
 msgid "What it hears, as you speak"
 msgstr "நீங்கள் பேசும்போது அது கேட்பது"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "நீங்கள் பேசும்போது அது கேட்பது. கட்டளை எழுத்தின்போது அம்புக்குறிகளால் பார்."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s மெகாபைட் - %s"

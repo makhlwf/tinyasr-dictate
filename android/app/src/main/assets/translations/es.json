@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Mantén %s pulsado para hablar.",
   "Hold it down to talk and let go to stop": "Mantén pulsado para hablar y suelta para parar",
   "Hotkey %s.": "Tecla de acceso %s.",
-  "Hotkey heading": "Encabezado tecla de acceso",
   "Hotkey not changed: %s": "La tecla de acceso no cambió: %s",
-  "Hotkey, for example control alt space": "Tecla de acceso, por ejemplo control alt espacio",
   "How the hotkey works": "Cómo funciona la tecla de acceso",
-  "Install the checked models": "Instalar los modelos marcados",
   "Keep dictation running in the background": "Mantener el dictado en segundo plano",
   "Language": "Idioma",
   "Language to listen in": "Idioma de escucha",
@@ -49,7 +46,6 @@
   "Log heading": "Encabezado registro",
   "Log, one line per event": "Registro, una línea por evento",
   "Models": "Modelos",
-  "Models. Press Space to check the ones to download": "Modelos. Pulsa espacio para marcar los que descargar",
   "Nothing was heard. Press the hotkey and speak.": "No se oyó nada. Pulsa la tecla de acceso y habla.",
   "Open the download page": "Abrir la página de descarga",
   "Play a tone when listening starts and stops": "Reproducir un tono al empezar y al parar la escucha",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Lo que ha pasado, lo más reciente al final",
   "What is happening now": "Lo que pasa ahora",
   "What it hears, as you speak": "Lo que oye mientras hablas",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Lo que oye mientras hablas. Recórrelo con las flechas mientras dictas.",
   "downloaded": "descargado",
   "not downloaded": "no descargado"
 }

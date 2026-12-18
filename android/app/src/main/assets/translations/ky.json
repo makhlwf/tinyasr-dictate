@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Сүйлөө үчүн %s баскычын басып тур.",
   "Hold it down to talk and let go to stop": "Сүйлөө үчүн басып тур, токтотуу үчүн коё бер",
   "Hotkey %s.": "Ыкчам ачкыч %s.",
-  "Hotkey heading": "Аталыш ыкчам ачкыч",
   "Hotkey not changed: %s": "Ыкчам ачкыч өзгөргөн жок: %s",
-  "Hotkey, for example control alt space": "Ыкчам ачкыч, мисалы control alt боштук",
   "How the hotkey works": "Ыкчам ачкыч кантип иштейт",
-  "Install the checked models": "Тандалган моделдерди орнотуу",
   "Keep dictation running in the background": "Диктантты фондо иштеп турсун",
   "Language": "Тил",
   "Language to listen in": "Угуу тили",
@@ -49,7 +46,6 @@
   "Log heading": "Аталыш журнал",
   "Log, one line per event": "Журнал, ар бир окуяга бир сап",
   "Models": "Моделдер",
-  "Models. Press Space to check the ones to download": "Моделдер. Жүктөлө тургандарды тандоо үчүн боштукту бас",
   "Nothing was heard. Press the hotkey and speak.": "Эч нерсе угулган жок. Ыкчам ачкычты басып, сүйлө.",
   "Open the download page": "Жүктөө баракчасын ачуу",
   "Play a tone when listening starts and stops": "Угуу башталганда жана бүткөндө үн чыгар",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Эмне болду, эң жаңысы төмөндө",
   "What is happening now": "Азыр эмне болуп жатат",
   "What it hears, as you speak": "Сүйлөп жатканда эмнени угат",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Сүйлөп жатканда эмнени угат. Диктант учурунда жебелер менен жыл.",
   "downloaded": "жүктөлдү",
   "not downloaded": "жүктөлгөн жок"
 }

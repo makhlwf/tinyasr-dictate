@@ -75,20 +75,11 @@ msgstr "%s을(를) 누르고 있는 동안 말하세요."
 msgid "Hotkey %s."
 msgstr "단축키 %s."
 
-msgid "Hotkey heading"
-msgstr "제목 단축키"
-
 msgid "Hotkey not changed: %s"
 msgstr "단축키를 바꾸지 못했습니다: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "단축키, 예: control alt space"
-
 msgid "How the hotkey works"
 msgstr "단축키 사용 방법"
-
-msgid "Install the checked models"
-msgstr "선택한 모델 설치"
 
 msgid "Language"
 msgstr "언어"
@@ -110,9 +101,6 @@ msgstr "기록, 이벤트마다 한 줄"
 
 msgid "Models"
 msgstr "모델"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "모델. 스페이스를 눌러 내려받을 항목 선택"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "아무 소리도 들리지 않았습니다. 단축키를 누르고 말하세요."
@@ -197,9 +185,6 @@ msgstr "지금 무슨 일이 일어나는지"
 
 msgid "What it hears, as you speak"
 msgstr "말하는 동안 들리는 내용"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "말하는 동안 들리는 내용. 받아쓰는 동안 화살표로 넘겨 보세요."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s 메가바이트 - %s"

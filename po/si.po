@@ -75,20 +75,11 @@ msgstr "කතා කිරීමට %s ඔබා තබා ගන්න."
 msgid "Hotkey %s."
 msgstr "කෙටි යතුර %s."
 
-msgid "Hotkey heading"
-msgstr "කෙටි යතුරු ශීර්ෂය"
-
 msgid "Hotkey not changed: %s"
 msgstr "කෙටි යතුර වෙනස් නොවිණි: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "කෙටි යතුර, උදාහරණයක් ලෙස control alt space"
-
 msgid "How the hotkey works"
 msgstr "කෙටි යතුර ක්‍රියා කරන ආකාරය"
-
-msgid "Install the checked models"
-msgstr "තෝරාගත් ආකෘති ස්ථාපනය කරන්න"
 
 msgid "Language"
 msgstr "භාෂාව"
@@ -110,9 +101,6 @@ msgstr "සටහන, සිදුවීමකට එක් පේළියක�
 
 msgid "Models"
 msgstr "ආකෘති"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "ආකෘති. බාගත කළ යුතු ඒවා තෝරාගැනීමට Space ඔබන්න"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "කිසිවක් ඇසුණේ නැත. කෙටි යතුර ඔබා කතා කරන්න."
@@ -197,9 +185,6 @@ msgstr "දැන් සිදු වන්නේ"
 
 msgid "What it hears, as you speak"
 msgstr "ඔබ කතා කරන විට එය අසන දේ"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "ඔබ කතා කරන විට එය අසන දේ. අකුරු කරන විට ඊතලවලින් බලන්න."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s මෙගාබයිට් - %s"

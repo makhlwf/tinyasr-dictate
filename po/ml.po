@@ -75,20 +75,11 @@ msgstr "സംസാരിക്കാൻ %s അമർത്തിപ്പി�
 msgid "Hotkey %s."
 msgstr "കുറുക്കുവഴി %s."
 
-msgid "Hotkey heading"
-msgstr "കുറുക്കുവഴി തലക്കെട്ട്"
-
 msgid "Hotkey not changed: %s"
 msgstr "കുറുക്കുവഴി മാറിയില്ല: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "കുറുക്കുവഴി, ഉദാഹരണത്തിന് control alt space"
-
 msgid "How the hotkey works"
 msgstr "കുറുക്കുവഴി എങ്ങനെ പ്രവർത്തിക്കുന്നു"
-
-msgid "Install the checked models"
-msgstr "തിരഞ്ഞെടുത്ത മാതൃകകൾ ഇൻസ്റ്റാൾ ചെയ്യുക"
 
 msgid "Language"
 msgstr "ഭാഷ"
@@ -110,9 +101,6 @@ msgstr "രേഖ, ഓരോ സംഭവത്തിനും ഒരു വര�
 
 msgid "Models"
 msgstr "മാതൃകകൾ"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "മാതൃകകൾ. ഡൗൺലോഡ് ചെയ്യേണ്ടവ സ്പേസ് അമർത്തി തിരഞ്ഞെടുക്കുക"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ഒന്നും കേട്ടില്ല. കുറുക്കുവഴി അമർത്തി സംസാരിക്കുക."
@@ -197,9 +185,6 @@ msgstr "ഇപ്പോൾ എന്ത് സംഭവിക്കുന്ന�
 
 msgid "What it hears, as you speak"
 msgstr "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത്"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത്. ഡിക്ടേറ്റ് ചെയ്യുമ്പോൾ അമ്പടയാളങ്ങൾ ഉപയോഗിച്ച് നോക്കുക."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s മെഗാബൈറ്റ് - %s"

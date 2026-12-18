@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "%s gedrückt halten und sprechen.",
   "Hold it down to talk and let go to stop": "Gedrückt halten zum Sprechen, loslassen zum Stoppen",
   "Hotkey %s.": "Tastenkürzel %s.",
-  "Hotkey heading": "Überschrift Tastenkürzel",
   "Hotkey not changed: %s": "Tastenkürzel nicht geändert: %s",
-  "Hotkey, for example control alt space": "Tastenkürzel, zum Beispiel Steuerung Alt Leertaste",
   "How the hotkey works": "So wirkt das Tastenkürzel",
-  "Install the checked models": "Ausgewählte Modelle installieren",
   "Keep dictation running in the background": "Diktat im Hintergrund weiterlaufen lassen",
   "Language": "Sprache",
   "Language to listen in": "Sprache zum Zuhören",
@@ -49,7 +46,6 @@
   "Log heading": "Überschrift Protokoll",
   "Log, one line per event": "Protokoll, eine Zeile pro Ereignis",
   "Models": "Modelle",
-  "Models. Press Space to check the ones to download": "Modelle. Leertaste wählt aus, was heruntergeladen wird",
   "Nothing was heard. Press the hotkey and speak.": "Es war nichts zu hören. Tastenkürzel drücken und sprechen.",
   "Open the download page": "Downloadseite öffnen",
   "Play a tone when listening starts and stops": "Einen Ton abspielen, wenn das Zuhören beginnt und endet",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Was geschehen ist, Neuestes unten",
   "What is happening now": "Was gerade geschieht",
   "What it hears, as you speak": "Was es hört, während Sie sprechen",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Was es hört, während Sie sprechen. Mit den Pfeiltasten durchgehen, während Sie diktieren.",
   "downloaded": "heruntergeladen",
   "not downloaded": "nicht heruntergeladen"
 }

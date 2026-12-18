@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "بولنے کے لیے %s دبا کر رکھیں۔",
   "Hold it down to talk and let go to stop": "بولنے کے لیے دبا کر رکھیں اور بند کرنے کے لیے چھوڑ دیں",
   "Hotkey %s.": "شارٹ کٹ %s۔",
-  "Hotkey heading": "شارٹ کٹ سرخی",
   "Hotkey not changed: %s": "شارٹ کٹ تبدیل نہیں ہوا: %s",
-  "Hotkey, for example control alt space": "شارٹ کٹ، مثلاً control alt space",
   "How the hotkey works": "شارٹ کٹ کیسے کام کرتا ہے",
-  "Install the checked models": "منتخب ماڈل انسٹال کریں",
   "Keep dictation running in the background": "ڈکٹیشن پس منظر میں چلتا رہے",
   "Language": "زبان",
   "Language to listen in": "جس زبان میں سننا ہے",
@@ -49,7 +46,6 @@
   "Log heading": "لاگ سرخی",
   "Log, one line per event": "لاگ، ہر واقعے کے لیے ایک سطر",
   "Models": "ماڈل",
-  "Models. Press Space to check the ones to download": "ماڈل۔ ڈاؤن لوڈ کرنے والے اسپیس دبا کر منتخب کریں",
   "Nothing was heard. Press the hotkey and speak.": "کچھ سنائی نہیں دیا۔ شارٹ کٹ دبائیں اور بولیں۔",
   "Open the download page": "ڈاؤن لوڈ صفحہ کھولیں",
   "Play a tone when listening starts and stops": "سننا شروع اور بند ہونے پر آواز بجائیں",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "کیا ہوا، نیا آخر میں",
   "What is happening now": "ابھی کیا ہو رہا ہے",
   "What it hears, as you speak": "جب آپ بولتے ہیں تو یہ کیا سنتا ہے",
-  "What it hears, as you speak. Arrow through it while you dictate.": "جب آپ بولتے ہیں تو یہ کیا سنتا ہے۔ ڈکٹیٹ کرتے وقت تیر سے دیکھیں۔",
   "downloaded": "ڈاؤن لوڈ ہو گیا",
   "not downloaded": "ڈاؤن لوڈ نہیں ہوا"
 }

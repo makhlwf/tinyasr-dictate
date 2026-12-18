@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "სალაპარაკოდ %s დააჭირე და გეჭიროს.",
   "Hold it down to talk and let go to stop": "სალაპარაკოდ დააჭირე და გეჭიროს, შესაჩერებლად გაუშვი",
   "Hotkey %s.": "მალსახმობი %s.",
-  "Hotkey heading": "სათაური მალსახმობი",
   "Hotkey not changed: %s": "მალსახმობი არ შეიცვალა: %s",
-  "Hotkey, for example control alt space": "მალსახმობი, მაგალითად control alt space",
   "How the hotkey works": "როგორ მუშაობს მალსახმობი",
-  "Install the checked models": "მონიშნული მოდელების დაყენება",
   "Keep dictation running in the background": "დატოვე კარნახი ფონზე მომუშავე",
   "Language": "ენა",
   "Language to listen in": "მოსმენის ენა",
@@ -49,7 +46,6 @@
   "Log heading": "სათაური ჟურნალი",
   "Log, one line per event": "ჟურნალი, ერთი სტრიქონი თითო მოვლენაზე",
   "Models": "მოდელები",
-  "Models. Press Space to check the ones to download": "მოდელები. ჩამოსატვირთების მოსანიშნად დააჭირე space-ს",
   "Nothing was heard. Press the hotkey and speak.": "არაფერი გაისმა. დააჭირე მალსახმობს და ილაპარაკე.",
   "Open the download page": "ჩამოტვირთვის გვერდის გახსნა",
   "Play a tone when listening starts and stops": "დაუკარი ტონი მოსმენის დაწყებისა და დასრულებისას",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "რა მოხდა, უახლესი ბოლოში",
   "What is happening now": "რა ხდება ახლა",
   "What it hears, as you speak": "რას ისმენს, სანამ ლაპარაკობ",
-  "What it hears, as you speak. Arrow through it while you dictate.": "რას ისმენს, სანამ ლაპარაკობ. კარნახის დროს ისრებით გადაადგილდი.",
   "downloaded": "ჩამოტვირთულია",
   "not downloaded": "არ არის ჩამოტვირთული"
 }

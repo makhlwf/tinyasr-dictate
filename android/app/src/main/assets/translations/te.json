@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "మాట్లాడటానికి %s నొక్కి పట్టుకో.",
   "Hold it down to talk and let go to stop": "మాట్లాడటానికి నొక్కి పట్టుకో, ఆపడానికి వదలు",
   "Hotkey %s.": "షార్ట్‌కట్ %s.",
-  "Hotkey heading": "షార్ట్‌కట్ శీర్షిక",
   "Hotkey not changed: %s": "షార్ట్‌కట్ మారలేదు: %s",
-  "Hotkey, for example control alt space": "షార్ట్‌కట్, ఉదాహరణకు control alt space",
   "How the hotkey works": "షార్ట్‌కట్ ఎలా పనిచేస్తుంది",
-  "Install the checked models": "ఎంచుకున్న మాడళ్లను ఇన్‌స్టాల్ చెయ్",
   "Keep dictation running in the background": "డిక్టేషన్ నేపథ్యంలో నడుస్తూ ఉండనివ్వు",
   "Language": "భాష",
   "Language to listen in": "వినవలసిన భాష",
@@ -49,7 +46,6 @@
   "Log heading": "లాగ్ శీర్షిక",
   "Log, one line per event": "లాగ్, ప్రతి సంఘటనకు ఒక పంక్తి",
   "Models": "మాడళ్లు",
-  "Models. Press Space to check the ones to download": "మాడళ్లు. డౌన్‌లోడ్ చేయాల్సినవి ఎంచుకోడానికి Space నొక్కు",
   "Nothing was heard. Press the hotkey and speak.": "ఏమీ వినిపించలేదు. షార్ట్‌కట్ నొక్కి మాట్లాడు.",
   "Open the download page": "డౌన్‌లోడ్ పేజీని తెరవండి",
   "Play a tone when listening starts and stops": "వినడం మొదలవ్వగానూ ఆగినప్పుడూ శబ్దం చెయ్",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "ఏం జరిగింది, కొత్తది చివరన",
   "What is happening now": "ఇప్పుడు ఏం జరుగుతోంది",
   "What it hears, as you speak": "మీరు మాట్లాడుతుండగా అది వినేది",
-  "What it hears, as you speak. Arrow through it while you dictate.": "మీరు మాట్లాడుతుండగా అది వినేది. డిక్టేట్ చేస్తుండగా బాణాలతో చూడు.",
   "downloaded": "డౌన్‌లోడ్ అయింది",
   "not downloaded": "డౌన్‌లోడ్ కాలేదు"
 }

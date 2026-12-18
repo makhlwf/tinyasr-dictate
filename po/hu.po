@@ -75,20 +75,11 @@ msgstr "Tartsd nyomva a %s billentyűt a beszédhez."
 msgid "Hotkey %s."
 msgstr "Gyorsbillentyű: %s."
 
-msgid "Hotkey heading"
-msgstr "Címsor gyorsbillentyű"
-
 msgid "Hotkey not changed: %s"
 msgstr "A gyorsbillentyű nem változott: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Gyorsbillentyű, például control alt szóköz"
-
 msgid "How the hotkey works"
 msgstr "Így működik a gyorsbillentyű"
-
-msgid "Install the checked models"
-msgstr "A bejelölt modellek telepítése"
 
 msgid "Language"
 msgstr "Nyelv"
@@ -110,9 +101,6 @@ msgstr "Napló, eseményenként egy sor"
 
 msgid "Models"
 msgstr "Modellek"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modellek. Nyomd meg a szóközt a letöltendők bejelöléséhez"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Semmi nem hallatszott. Nyomd meg a gyorsbillentyűt és beszélj."
@@ -197,9 +185,6 @@ msgstr "Mi történik most"
 
 msgid "What it hears, as you speak"
 msgstr "Mit hall, miközben beszélsz"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Mit hall, miközben beszélsz. Diktálás közben lépkedj a nyilakkal."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabájt - %s"

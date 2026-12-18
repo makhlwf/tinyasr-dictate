@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Сөйлеу үшін %s пернесін басып тұр.",
   "Hold it down to talk and let go to stop": "Сөйлеу үшін басып тұр, тоқтату үшін жібер",
   "Hotkey %s.": "Перне тіркесімі %s.",
-  "Hotkey heading": "Тақырып перне тіркесімі",
   "Hotkey not changed: %s": "Перне тіркесімі өзгермеді: %s",
-  "Hotkey, for example control alt space": "Перне тіркесімі, мысалы control alt бос орын",
   "How the hotkey works": "Перне тіркесімі қалай жұмыс істейді",
-  "Install the checked models": "Таңдалған модельдерді орнату",
   "Keep dictation running in the background": "Диктантты фонда жұмыс істету",
   "Language": "Тіл",
   "Language to listen in": "Тыңдау тілі",
@@ -49,7 +46,6 @@
   "Log heading": "Тақырып журнал",
   "Log, one line per event": "Журнал, әр оқиғаға бір жол",
   "Models": "Модельдер",
-  "Models. Press Space to check the ones to download": "Модельдер. Жүктелетіндерді таңдау үшін бос орынды бас",
   "Nothing was heard. Press the hotkey and speak.": "Ештеңе естілмеді. Перне тіркесімін басып, сөйле.",
   "Open the download page": "Жүктеу бетін ашу",
   "Play a tone when listening starts and stops": "Тыңдау басталғанда және аяқталғанда дыбыс шығар",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Не болды, ең жаңасы төменде",
   "What is happening now": "Қазір не болып жатыр",
   "What it hears, as you speak": "Сөйлеп жатқанда не естиді",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Сөйлеп жатқанда не естиді. Диктант кезінде көрсеткілермен қара.",
   "downloaded": "жүктелді",
   "not downloaded": "жүктелмеген"
 }

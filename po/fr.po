@@ -75,20 +75,11 @@ msgstr "Maintenez %s enfoncé pour parler."
 msgid "Hotkey %s."
 msgstr "Raccourci %s."
 
-msgid "Hotkey heading"
-msgstr "Titre raccourci"
-
 msgid "Hotkey not changed: %s"
 msgstr "Raccourci inchangé : %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Raccourci, par exemple contrôle alt espace"
-
 msgid "How the hotkey works"
 msgstr "Comment fonctionne le raccourci"
-
-msgid "Install the checked models"
-msgstr "Installer les modèles sélectionnés"
 
 msgid "Language"
 msgstr "Langue"
@@ -110,9 +101,6 @@ msgstr "Journal, une ligne par événement"
 
 msgid "Models"
 msgstr "Modèles"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modèles. Appuyez sur espace pour sélectionner ceux à télécharger"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Rien n'a été entendu. Appuyez sur le raccourci et parlez."
@@ -197,9 +185,6 @@ msgstr "Ce qui se passe maintenant"
 
 msgid "What it hears, as you speak"
 msgstr "Ce qu'il entend pendant que vous parlez"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Ce qu'il entend pendant que vous parlez. Parcourez-le avec les flèches pendant la dictée."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s mégaoctets - %s"

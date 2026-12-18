@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "बोलने के लिए %s दबाए रखें।",
   "Hold it down to talk and let go to stop": "बोलने के लिए दबाए रखें, रोकने के लिए छोड़ें",
   "Hotkey %s.": "शॉर्टकट %s।",
-  "Hotkey heading": "शीर्षक शॉर्टकट",
   "Hotkey not changed: %s": "शॉर्टकट नहीं बदला: %s",
-  "Hotkey, for example control alt space": "शॉर्टकट, उदाहरण के लिए control alt स्पेस",
   "How the hotkey works": "शॉर्टकट कैसे काम करता है",
-  "Install the checked models": "चुने गए मॉडल इंस्टॉल करें",
   "Keep dictation running in the background": "श्रुतलेख को पृष्ठभूमि में चलते रहने दें",
   "Language": "भाषा",
   "Language to listen in": "सुनने की भाषा",
@@ -49,7 +46,6 @@
   "Log heading": "शीर्षक लॉग",
   "Log, one line per event": "लॉग, हर घटना के लिए एक पंक्ति",
   "Models": "मॉडल",
-  "Models. Press Space to check the ones to download": "मॉडल। डाउनलोड करने वाले चुनने के लिए स्पेस दबाएँ",
   "Nothing was heard. Press the hotkey and speak.": "कुछ सुनाई नहीं दिया। शॉर्टकट दबाएँ और बोलें।",
   "Open the download page": "डाउनलोड पेज खोलें",
   "Play a tone when listening starts and stops": "सुनना शुरू और बंद होने पर ध्वनि बजाएँ",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "क्या हुआ, सबसे नया नीचे",
   "What is happening now": "अभी क्या हो रहा है",
   "What it hears, as you speak": "जब आप बोलते हैं तब यह क्या सुनता है",
-  "What it hears, as you speak. Arrow through it while you dictate.": "जब आप बोलते हैं तब यह क्या सुनता है। श्रुतलेख के समय तीर कुंजियों से देखें।",
   "downloaded": "डाउनलोड हुआ",
   "not downloaded": "डाउनलोड नहीं हुआ"
 }

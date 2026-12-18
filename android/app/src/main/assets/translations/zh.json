@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "按住 %s 说话。",
   "Hold it down to talk and let go to stop": "按住说话，松开停止",
   "Hotkey %s.": "快捷键 %s。",
-  "Hotkey heading": "标题 快捷键",
   "Hotkey not changed: %s": "快捷键未更改：%s",
-  "Hotkey, for example control alt space": "快捷键，例如 control alt 空格",
   "How the hotkey works": "快捷键如何工作",
-  "Install the checked models": "安装已选的模型",
   "Keep dictation running in the background": "让听写在后台继续运行",
   "Language": "语言",
   "Language to listen in": "聆听语言",
@@ -49,7 +46,6 @@
   "Log heading": "标题 日志",
   "Log, one line per event": "日志，每个事件一行",
   "Models": "模型",
-  "Models. Press Space to check the ones to download": "模型。按空格选择要下载的项",
   "Nothing was heard. Press the hotkey and speak.": "没有听到声音。按快捷键后说话。",
   "Open the download page": "打开下载页面",
   "Play a tone when listening starts and stops": "开始和结束聆听时播放提示音",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "发生了什么，最新在最后",
   "What is happening now": "现在正在发生什么",
   "What it hears, as you speak": "它听到的内容，也就是你说的话",
-  "What it hears, as you speak. Arrow through it while you dictate.": "它听到的内容。听写时用方向键浏览。",
   "downloaded": "已下载",
   "not downloaded": "未下载"
 }

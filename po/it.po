@@ -75,20 +75,11 @@ msgstr "Tieni premuto %s per parlare."
 msgid "Hotkey %s."
 msgstr "Scorciatoia %s."
 
-msgid "Hotkey heading"
-msgstr "Intestazione scorciatoia"
-
 msgid "Hotkey not changed: %s"
 msgstr "Scorciatoia non cambiata: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Scorciatoia, per esempio control alt spazio"
-
 msgid "How the hotkey works"
 msgstr "Come funziona la scorciatoia"
-
-msgid "Install the checked models"
-msgstr "Installa i modelli selezionati"
 
 msgid "Language"
 msgstr "Lingua"
@@ -110,9 +101,6 @@ msgstr "Registro, una riga per evento"
 
 msgid "Models"
 msgstr "Modelli"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modelli. Premi spazio per selezionare quelli da scaricare"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Non si è sentito nulla. Premi la scorciatoia e parla."
@@ -197,9 +185,6 @@ msgstr "Cosa sta succedendo ora"
 
 msgid "What it hears, as you speak"
 msgstr "Cosa sente mentre parli"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Cosa sente mentre parli. Scorrilo con le frecce mentre detti."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"

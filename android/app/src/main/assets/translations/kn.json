@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "ಮಾತನಾಡಲು %s ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
   "Hold it down to talk and let go to stop": "ಮಾತನಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ನಿಲ್ಲಿಸಲು ಬಿಡಿ",
   "Hotkey %s.": "ಶಾರ್ಟ್‌ಕಟ್ %s.",
-  "Hotkey heading": "ಶಾರ್ಟ್‌ಕಟ್ ಶೀರ್ಷಿಕೆ",
   "Hotkey not changed: %s": "ಶಾರ್ಟ್‌ಕಟ್ ಬದಲಾಗಿಲ್ಲ: %s",
-  "Hotkey, for example control alt space": "ಶಾರ್ಟ್‌ಕಟ್, ಉದಾಹರಣೆಗೆ control alt space",
   "How the hotkey works": "ಶಾರ್ಟ್‌ಕಟ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
-  "Install the checked models": "ಆಯ್ಕೆಯಾದ ಮಾಡೆಲ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಿ",
   "Keep dictation running in the background": "ಡಿಕ್ಟೇಶನ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿರಲಿ",
   "Language": "ಭಾಷೆ",
   "Language to listen in": "ಕೇಳಬೇಕಾದ ಭಾಷೆ",
@@ -49,7 +46,6 @@
   "Log heading": "ಲಾಗ್ ಶೀರ್ಷಿಕೆ",
   "Log, one line per event": "ಲಾಗ್, ಪ್ರತಿ ಘಟನೆಗೆ ಒಂದು ಸಾಲು",
   "Models": "ಮಾಡೆಲ್‌ಗಳು",
-  "Models. Press Space to check the ones to download": "ಮಾಡೆಲ್‌ಗಳು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕಾದವನ್ನು ಸ್ಪೇಸ್ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಿ",
   "Nothing was heard. Press the hotkey and speak.": "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಶಾರ್ಟ್‌ಕಟ್ ಒತ್ತಿ ಮಾತನಾಡಿ.",
   "Open the download page": "ಡೌನ್‌ಲೋಡ್ ಪುಟ ತೆರೆಯಿರಿ",
   "Play a tone when listening starts and stops": "ಕೇಳುವುದು ಪ್ರಾರಂಭ ಮತ್ತು ನಿಲ್ಲುವಾಗ ಶಬ್ದ ಮಾಡಿ",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "ಏನಾಯಿತು, ಹೊಸದು ಕೊನೆಯಲ್ಲಿ",
   "What is happening now": "ಈಗ ಏನಾಗುತ್ತಿದೆ",
   "What it hears, as you speak": "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು",
-  "What it hears, as you speak. Arrow through it while you dictate.": "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು. ಡಿಕ್ಟೇಟ್ ಮಾಡುವಾಗ ಬಾಣಗಳಿಂದ ನೋಡಿ.",
   "downloaded": "ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ",
   "not downloaded": "ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ"
 }

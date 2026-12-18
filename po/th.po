@@ -75,20 +75,11 @@ msgstr "กด %s ค้างไว้เพื่อพูด"
 msgid "Hotkey %s."
 msgstr "ปุ่มลัด %s"
 
-msgid "Hotkey heading"
-msgstr "หัวข้อปุ่มลัด"
-
 msgid "Hotkey not changed: %s"
 msgstr "ปุ่มลัดไม่เปลี่ยน: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "ปุ่มลัด ตัวอย่าง control alt space"
-
 msgid "How the hotkey works"
 msgstr "ปุ่มลัดทำงานอย่างไร"
-
-msgid "Install the checked models"
-msgstr "ติดตั้งโมเดลที่เลือก"
 
 msgid "Language"
 msgstr "ภาษา"
@@ -110,9 +101,6 @@ msgstr "บันทึก หนึ่งบรรทัดต่อหนึ�
 
 msgid "Models"
 msgstr "โมเดล"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "โมเดล กดสเปซเพื่อเลือกอันที่จะดาวน์โหลด"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ไม่ได้ยินอะไรเลย กดปุ่มลัดแล้วพูด"
@@ -197,9 +185,6 @@ msgstr "สิ่งที่กำลังเกิดขึ้นตอนน
 
 msgid "What it hears, as you speak"
 msgstr "สิ่งที่มันได้ยินขณะที่คุณพูด"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "สิ่งที่มันได้ยินขณะที่คุณพูด ใช้ลูกศรเลื่อนดูขณะเขียนตามเสียง"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s เมกะไบต์ - %s"

@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "برای صحبت %s را نگه دار.",
   "Hold it down to talk and let go to stop": "برای صحبت نگه دار و برای توقف رها کن",
   "Hotkey %s.": "کلید میانبر %s.",
-  "Hotkey heading": "عنوان کلید میانبر",
   "Hotkey not changed: %s": "کلید میانبر تغییر نکرد: %s",
-  "Hotkey, for example control alt space": "کلید میانبر، مثلاً control alt space",
   "How the hotkey works": "کلید میانبر چگونه کار می‌کند",
-  "Install the checked models": "نصب مدل‌های انتخاب‌شده",
   "Keep dictation running in the background": "دیکته در پس‌زمینه اجرا شود",
   "Language": "زبان",
   "Language to listen in": "زبان شنیدن",
@@ -49,7 +46,6 @@
   "Log heading": "عنوان گزارش",
   "Log, one line per event": "گزارش، یک خط برای هر رویداد",
   "Models": "مدل‌ها",
-  "Models. Press Space to check the ones to download": "مدل‌ها. برای انتخاب موارد قابل دانلود فاصله را بفشار",
   "Nothing was heard. Press the hotkey and speak.": "چیزی شنیده نشد. کلید میانبر را بفشار و صحبت کن.",
   "Open the download page": "باز کردن صفحه دانلود",
   "Play a tone when listening starts and stops": "پخش صدا هنگام شروع و پایان شنیدن",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "چه اتفاقی افتاده، تازه‌ترین در پایین",
   "What is happening now": "الان چه اتفاقی می‌افتد",
   "What it hears, as you speak": "چه می‌شنود، همان‌طور که صحبت می‌کنی",
-  "What it hears, as you speak. Arrow through it while you dictate.": "چه می‌شنود، همان‌طور که صحبت می‌کنی. هنگام دیکته با کلیدهای جهت جابه‌جا شو.",
   "downloaded": "دانلود شده",
   "not downloaded": "دانلود نشده"
 }

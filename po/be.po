@@ -75,20 +75,11 @@ msgstr "Утрымлівайце %s, каб гаварыць."
 msgid "Hotkey %s."
 msgstr "Спалучэнне клавіш %s."
 
-msgid "Hotkey heading"
-msgstr "Загаловак спалучэння клавіш"
-
 msgid "Hotkey not changed: %s"
 msgstr "Спалучэнне клавіш не зменена: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Спалучэнне клавіш, напрыклад control alt space"
-
 msgid "How the hotkey works"
 msgstr "Як працуе спалучэнне клавіш"
-
-msgid "Install the checked models"
-msgstr "Усталяваць пазначаныя мадэлі"
 
 msgid "Language"
 msgstr "Мова"
@@ -110,9 +101,6 @@ msgstr "Журнал, адзін радок на падзею"
 
 msgid "Models"
 msgstr "Мадэлі"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Мадэлі. Націсніце прабел, каб пазначыць тыя, што трэба спампаваць"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Нічога не пачута. Націсніце спалучэнне клавіш і гаварыце."
@@ -197,9 +185,6 @@ msgstr "Што адбываецца цяпер"
 
 msgid "What it hears, as you speak"
 msgstr "Што ён чуе, пакуль вы гаворыце"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Што ён чуе, пакуль вы гаворыце. Праглядайце стрэлкамі, пакуль дыктуеце."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайтаў - %s"

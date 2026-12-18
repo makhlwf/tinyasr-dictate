@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "بۆ قسەکردن %s دابگرە و ڕایبگرە.",
   "Hold it down to talk and let go to stop": "دابگرە و ڕایبگرە بۆ قسەکردن و بەریدە بۆ وەستان",
   "Hotkey %s.": "کلیلە کورتە %s.",
-  "Hotkey heading": "سەردێڕی کلیلە کورتە",
   "Hotkey not changed: %s": "کلیلە کورتە نەگۆڕدرا: %s",
-  "Hotkey, for example control alt space": "کلیلە کورتە، بۆ نموونە control alt space",
   "How the hotkey works": "کلیلە کورتە چۆن کار دەکات",
-  "Install the checked models": "مۆدێلە هەڵبژێردراوەکان دامەزرێنە",
   "Keep dictation running in the background": "دیکتەیشن لە پاشبنەمدا بەردەوام بێت",
   "Language": "زمان",
   "Language to listen in": "زمانی گوێگرتن",
@@ -49,7 +46,6 @@
   "Log heading": "سەردێڕی تۆمار",
   "Log, one line per event": "تۆمار، یەک دێڕ بۆ هەر ڕووداوێک",
   "Models": "مۆدێلەکان",
-  "Models. Press Space to check the ones to download": "مۆدێلەکان. Space دابگرە بۆ هەڵبژاردنی ئەوانەی دەتەوێت دایبەزێنی",
   "Nothing was heard. Press the hotkey and speak.": "هیچ نەبیسترا. کلیلە کورتەکە دابگرە و قسە بکە.",
   "Open the download page": "پەڕەی داگرتن بکەرەوە",
   "Play a tone when listening starts and stops": "دەنگێک لێبدە کاتێک گوێگرتن دەست پێدەکات و دەوەستێت",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "چی ڕوویدا، نوێترین لە کۆتاییدا",
   "What is happening now": "ئێستا چی ڕوودەدات",
   "What it hears, as you speak": "کاتێک قسە دەکەیت ئەوە چی دەبیستێت",
-  "What it hears, as you speak. Arrow through it while you dictate.": "کاتێک قسە دەکەیت ئەوە چی دەبیستێت. بە تیرەکان سەیری بکە کاتێک دیکتە دەکەیت.",
   "downloaded": "دابەزێنراوە",
   "not downloaded": "نەدابەزێنراوە"
 }

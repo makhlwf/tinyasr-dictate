@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "กด %s ค้างไว้เพื่อพูด",
   "Hold it down to talk and let go to stop": "กดค้างไว้เพื่อพูด และปล่อยเพื่อหยุด",
   "Hotkey %s.": "ปุ่มลัด %s",
-  "Hotkey heading": "หัวข้อปุ่มลัด",
   "Hotkey not changed: %s": "ปุ่มลัดไม่เปลี่ยน: %s",
-  "Hotkey, for example control alt space": "ปุ่มลัด ตัวอย่าง control alt space",
   "How the hotkey works": "ปุ่มลัดทำงานอย่างไร",
-  "Install the checked models": "ติดตั้งโมเดลที่เลือก",
   "Keep dictation running in the background": "ให้การเขียนตามเสียงทำงานอยู่เบื้องหลัง",
   "Language": "ภาษา",
   "Language to listen in": "ภาษาที่จะฟัง",
@@ -49,7 +46,6 @@
   "Log heading": "หัวข้อบันทึก",
   "Log, one line per event": "บันทึก หนึ่งบรรทัดต่อหนึ่งเหตุการณ์",
   "Models": "โมเดล",
-  "Models. Press Space to check the ones to download": "โมเดล กดสเปซเพื่อเลือกอันที่จะดาวน์โหลด",
   "Nothing was heard. Press the hotkey and speak.": "ไม่ได้ยินอะไรเลย กดปุ่มลัดแล้วพูด",
   "Open the download page": "เปิดหน้าดาวน์โหลด",
   "Play a tone when listening starts and stops": "เล่นเสียงเมื่อเริ่มและหยุดฟัง",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "สิ่งที่เกิดขึ้น ใหม่สุดอยู่ท้าย",
   "What is happening now": "สิ่งที่กำลังเกิดขึ้นตอนนี้",
   "What it hears, as you speak": "สิ่งที่มันได้ยินขณะที่คุณพูด",
-  "What it hears, as you speak. Arrow through it while you dictate.": "สิ่งที่มันได้ยินขณะที่คุณพูด ใช้ลูกศรเลื่อนดูขณะเขียนตามเสียง",
   "downloaded": "ดาวน์โหลดแล้ว",
   "not downloaded": "ยังไม่ได้ดาวน์โหลด"
 }

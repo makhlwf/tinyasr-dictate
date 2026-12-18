@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Држи %s за да зборуваш.",
   "Hold it down to talk and let go to stop": "Држи за говор, пушти за запирање",
   "Hotkey %s.": "Кратенка %s.",
-  "Hotkey heading": "Наслов кратенка",
   "Hotkey not changed: %s": "Кратенката не е променета: %s",
-  "Hotkey, for example control alt space": "Кратенка, на пример control alt празно место",
   "How the hotkey works": "Како работи кратенката",
-  "Install the checked models": "Инсталирај ги означените модели",
   "Keep dictation running in the background": "Остави го диктирањето да работи во позадина",
   "Language": "Јазик",
   "Language to listen in": "Јазик за слушање",
@@ -49,7 +46,6 @@
   "Log heading": "Наслов дневник",
   "Log, one line per event": "Дневник, еден ред по настан",
   "Models": "Модели",
-  "Models. Press Space to check the ones to download": "Модели. Притисни празно место за да ги означиш тие за преземање",
   "Nothing was heard. Press the hotkey and speak.": "Ништо не се слушна. Притисни ја кратенката и зборувај.",
   "Open the download page": "Отвори ја страницата за преземање",
   "Play a tone when listening starts and stops": "Пушти тон кога слушањето почнува и завршува",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Што се случило, најновото најдолу",
   "What is happening now": "Што се случува сега",
   "What it hears, as you speak": "Што слуша додека зборуваш",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Што слуша додека зборуваш. Листај со стрелките додека диктираш.",
   "downloaded": "преземено",
   "not downloaded": "не е преземено"
 }

@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Hou %s ingedruk om te praat.",
   "Hold it down to talk and let go to stop": "Hou ingedruk om te praat, los om te stop",
   "Hotkey %s.": "Snelsleutel %s.",
-  "Hotkey heading": "Opskrif snelsleutel",
   "Hotkey not changed: %s": "Snelsleutel nie verander nie: %s",
-  "Hotkey, for example control alt space": "Snelsleutel, byvoorbeeld control alt spasie",
   "How the hotkey works": "Hoe die snelsleutel werk",
-  "Install the checked models": "Installeer die gemerkte modelle",
   "Keep dictation running in the background": "Laat dikteer in die agtergrond loop",
   "Language": "Taal",
   "Language to listen in": "Taal om in te luister",
@@ -49,7 +46,6 @@
   "Log heading": "Opskrif logboek",
   "Log, one line per event": "Logboek, een reël per gebeurtenis",
   "Models": "Modelle",
-  "Models. Press Space to check the ones to download": "Modelle. Druk spasie om dié te merk wat afgelaai moet word",
   "Nothing was heard. Press the hotkey and speak.": "Niks is gehoor nie. Druk die snelsleutel en praat.",
   "Open the download page": "Maak die aflaai-bladsy oop",
   "Play a tone when listening starts and stops": "Speel 'n toon wanneer luister begin en stop",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Wat gebeur het, nuutste onder",
   "What is happening now": "Wat nou gebeur",
   "What it hears, as you speak": "Wat dit hoor terwyl jy praat",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Wat dit hoor terwyl jy praat. Beweeg met die pyltjies daardeur terwyl jy dikteer.",
   "downloaded": "afgelaai",
   "not downloaded": "nie afgelaai nie"
 }

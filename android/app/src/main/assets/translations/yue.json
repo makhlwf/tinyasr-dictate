@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "按住 %s 講嘢。",
   "Hold it down to talk and let go to stop": "按住講嘢，放開就停",
   "Hotkey %s.": "快捷鍵 %s。",
-  "Hotkey heading": "快捷鍵標題",
   "Hotkey not changed: %s": "快捷鍵冇改到：%s",
-  "Hotkey, for example control alt space": "快捷鍵，例如 control alt space",
   "How the hotkey works": "快捷鍵點運作",
-  "Install the checked models": "安裝已揀嘅模型",
   "Keep dictation running in the background": "俾語音輸入喺背景運行",
   "Language": "語言",
   "Language to listen in": "用邊種語言聽",
@@ -49,7 +46,6 @@
   "Log heading": "記錄標題",
   "Log, one line per event": "記錄，每件事一行",
   "Models": "模型",
-  "Models. Press Space to check the ones to download": "模型。按 Space 揀要下載嘅",
   "Nothing was heard. Press the hotkey and speak.": "聽唔到嘢。按快捷鍵再講。",
   "Open the download page": "開下載頁",
   "Play a tone when listening starts and stops": "開始同停止聽嘅時候響一聲",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "發生咗咩事，最新喺最後",
   "What is happening now": "而家發生緊咩事",
   "What it hears, as you speak": "你講嘢嘅時候佢聽到嘅",
-  "What it hears, as you speak. Arrow through it while you dictate.": "你講嘢嘅時候佢聽到嘅。語音輸入嘅時候用箭咀睇。",
   "downloaded": "已下載",
   "not downloaded": "未下載"
 }

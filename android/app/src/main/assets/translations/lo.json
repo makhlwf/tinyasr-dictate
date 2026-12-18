@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "ກົດ %s ຄ້າງໄວ້ ເພື່ອເວົ້າ.",
   "Hold it down to talk and let go to stop": "ກົດຄ້າງໄວ້ເພື່ອເວົ້າ ແລະ ປ່ອຍເພື່ອຢຸດ",
   "Hotkey %s.": "ປຸ່ມລັດ %s.",
-  "Hotkey heading": "ຫົວຂໍ້ປຸ່ມລັດ",
   "Hotkey not changed: %s": "ປຸ່ມລັດບໍ່ປ່ຽນ: %s",
-  "Hotkey, for example control alt space": "ປຸ່ມລັດ ຕົວຢ່າງ control alt space",
   "How the hotkey works": "ປຸ່ມລັດເຮັດວຽກແນວໃດ",
-  "Install the checked models": "ຕິດຕັ້ງໂມເດລທີ່ເລືອກ",
   "Keep dictation running in the background": "ໃຫ້ການຂຽນຕາມສຽງເຮັດວຽກຢູ່ພື້ນຫຼັງ",
   "Language": "ພາສາ",
   "Language to listen in": "ພາສາທີ່ຈະຟັງ",
@@ -49,7 +46,6 @@
   "Log heading": "ຫົວຂໍ້ບັນທຶກ",
   "Log, one line per event": "ບັນທຶກ ໜຶ່ງແຖວຕໍ່ເຫດການ",
   "Models": "ໂມເດລ",
-  "Models. Press Space to check the ones to download": "ໂມເດລ. ກົດ Space ເພື່ອເລືອກອັນທີ່ຈະດາວໂຫຼດ",
   "Nothing was heard. Press the hotkey and speak.": "ບໍ່ໄດ້ຍິນຫຍັງ. ກົດປຸ່ມລັດ ແລ້ວເວົ້າ.",
   "Open the download page": "ເປີດໜ້າດາວໂຫຼດ",
   "Play a tone when listening starts and stops": "ຫຼິ້ນສຽງເມື່ອເລີ່ມ ແລະ ຢຸດຟັງ",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "ເຫດການທີ່ເກີດຂຶ້ນ ໃໝ່ສຸດຢູ່ທ້າຍ",
   "What is happening now": "ສິ່ງທີ່ກຳລັງເກີດຂຶ້ນຕອນນີ້",
   "What it hears, as you speak": "ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ",
-  "What it hears, as you speak. Arrow through it while you dictate.": "ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ. ໃຊ້ລູກສອນເບິ່ງມັນຂະນະທີ່ຂຽນຕາມສຽງ.",
   "downloaded": "ດາວໂຫຼດແລ້ວ",
   "not downloaded": "ຍັງບໍ່ໄດ້ດາວໂຫຼດ"
 }

@@ -75,20 +75,11 @@ msgstr "Haltu %s niðri til að tala."
 msgid "Hotkey %s."
 msgstr "Flýtilykill %s."
 
-msgid "Hotkey heading"
-msgstr "Fyrirsögn flýtilykill"
-
 msgid "Hotkey not changed: %s"
 msgstr "Flýtilykill ekki breyttur: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Flýtilykill, til dæmis control alt bil"
-
 msgid "How the hotkey works"
 msgstr "Hvernig flýtilykillinn virkar"
-
-msgid "Install the checked models"
-msgstr "Setja upp merktu líkönin"
 
 msgid "Language"
 msgstr "Tungumál"
@@ -110,9 +101,6 @@ msgstr "Annáll, ein lína fyrir hvern atburð"
 
 msgid "Models"
 msgstr "Líkön"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Líkön. Ýttu á bil til að merkja þau sem á að sækja"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Ekkert heyrðist. Ýttu á flýtilykilinn og talaðu."
@@ -197,9 +185,6 @@ msgstr "Hvað er að gerast núna"
 
 msgid "What it hears, as you speak"
 msgstr "Hvað það heyrir þegar þú talar"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Hvað það heyrir þegar þú talar. Farðu með örvum í gegnum það meðan þú ritar."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabæt - %s"

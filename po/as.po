@@ -75,20 +75,11 @@ msgstr "কথা কবলৈ %s টিপি ধৰক।"
 msgid "Hotkey %s."
 msgstr "চৰ্টকাট %s।"
 
-msgid "Hotkey heading"
-msgstr "চৰ্টকাট শিৰোনাম"
-
 msgid "Hotkey not changed: %s"
 msgstr "চৰ্টকাট সলনি হোৱা নাই: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "চৰ্টকাট, উদাহৰণস্বৰূপে control alt space"
-
 msgid "How the hotkey works"
 msgstr "চৰ্টকাটে কেনেকৈ কাম কৰে"
-
-msgid "Install the checked models"
-msgstr "বাছনি কৰা মডেল ইনষ্টল কৰক"
 
 msgid "Language"
 msgstr "ভাষা"
@@ -110,9 +101,6 @@ msgstr "লগ, প্ৰতিটো ঘটনাৰ বাবে এটা শ
 
 msgid "Models"
 msgstr "মডেল"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "মডেল। ডাউনলোড কৰিবলগীয়াবোৰ স্পেছ টিপি বাছনি কৰক"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "কিছু শুনা নগ'ল। চৰ্টকাট টিপি কথা কওক।"
@@ -197,9 +185,6 @@ msgstr "এতিয়া কি হৈ আছে"
 
 msgid "What it hears, as you speak"
 msgstr "আপুনি কোৱাৰ সময়ত ই কি শুনে"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "আপুনি কোৱাৰ সময়ত ই কি শুনে। ডিক্টেট কৰাৰ সময়ত কাঁড় চিনেৰে চাওক।"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s মেগাবাইট - %s"

@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Задръжте %s, за да говорите.",
   "Hold it down to talk and let go to stop": "Задръжте, за да говорите, пуснете, за да спрете",
   "Hotkey %s.": "Клавишна комбинация %s.",
-  "Hotkey heading": "Заглавие клавишна комбинация",
   "Hotkey not changed: %s": "Клавишната комбинация не е променена: %s",
-  "Hotkey, for example control alt space": "Клавишна комбинация, например control alt интервал",
   "How the hotkey works": "Как работи клавишната комбинация",
-  "Install the checked models": "Инсталирай избраните модели",
   "Keep dictation running in the background": "Остави диктовката да работи във фонов режим",
   "Language": "Език",
   "Language to listen in": "Език за слушане",
@@ -49,7 +46,6 @@
   "Log heading": "Заглавие дневник",
   "Log, one line per event": "Дневник, един ред на събитие",
   "Models": "Модели",
-  "Models. Press Space to check the ones to download": "Модели. Натиснете интервал, за да изберете кои да се изтеглят",
   "Nothing was heard. Press the hotkey and speak.": "Нищо не се чу. Натиснете комбинацията и говорете.",
   "Open the download page": "Отвори страницата за изтегляне",
   "Play a tone when listening starts and stops": "Издавай звук при начало и край на слушането",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Какво се е случило, най-новото най-долу",
   "What is happening now": "Какво се случва сега",
   "What it hears, as you speak": "Какво чува, докато говорите",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Какво чува, докато говорите. Прелиствайте със стрелките, докато диктувате.",
   "downloaded": "изтеглено",
   "not downloaded": "не е изтеглено"
 }

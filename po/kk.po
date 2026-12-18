@@ -75,20 +75,11 @@ msgstr "Сөйлеу үшін %s пернесін басып тұр."
 msgid "Hotkey %s."
 msgstr "Перне тіркесімі %s."
 
-msgid "Hotkey heading"
-msgstr "Тақырып перне тіркесімі"
-
 msgid "Hotkey not changed: %s"
 msgstr "Перне тіркесімі өзгермеді: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Перне тіркесімі, мысалы control alt бос орын"
-
 msgid "How the hotkey works"
 msgstr "Перне тіркесімі қалай жұмыс істейді"
-
-msgid "Install the checked models"
-msgstr "Таңдалған модельдерді орнату"
 
 msgid "Language"
 msgstr "Тіл"
@@ -110,9 +101,6 @@ msgstr "Журнал, әр оқиғаға бір жол"
 
 msgid "Models"
 msgstr "Модельдер"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Модельдер. Жүктелетіндерді таңдау үшін бос орынды бас"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Ештеңе естілмеді. Перне тіркесімін басып, сөйле."
@@ -197,9 +185,6 @@ msgstr "Қазір не болып жатыр"
 
 msgid "What it hears, as you speak"
 msgstr "Сөйлеп жатқанда не естиді"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Сөйлеп жатқанда не естиді. Диктант кезінде көрсеткілермен қара."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайт - %s"

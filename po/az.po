@@ -75,20 +75,11 @@ msgstr "Danışmaq üçün %s düyməsini basılı saxla."
 msgid "Hotkey %s."
 msgstr "Qısayol %s."
 
-msgid "Hotkey heading"
-msgstr "Başlıq qısayol"
-
 msgid "Hotkey not changed: %s"
 msgstr "Qısayol dəyişdirilmədi: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Qısayol, məsələn control alt boşluq"
-
 msgid "How the hotkey works"
 msgstr "Qısayol necə işləyir"
-
-msgid "Install the checked models"
-msgstr "Seçilmiş modelləri quraşdır"
 
 msgid "Language"
 msgstr "Dil"
@@ -110,9 +101,6 @@ msgstr "Jurnal, hər hadisə üçün bir sətir"
 
 msgid "Models"
 msgstr "Modellər"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modellər. Endiriləcəkləri seçmək üçün boşluq düyməsini bas"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Heç nə eşidilmədi. Qısayolu bas və danış."
@@ -197,9 +185,6 @@ msgstr "İndi nə baş verir"
 
 msgid "What it hears, as you speak"
 msgstr "Danışarkən nə eşidir"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Danışarkən nə eşidir. Diktə edərkən oxlarla bax."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s meqabayt - %s"

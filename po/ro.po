@@ -75,20 +75,11 @@ msgstr "Ține %s apăsat ca să vorbești."
 msgid "Hotkey %s."
 msgstr "Combinație %s."
 
-msgid "Hotkey heading"
-msgstr "Titlu combinație"
-
 msgid "Hotkey not changed: %s"
 msgstr "Combinația nu s-a schimbat: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Combinație, de exemplu control alt spațiu"
-
 msgid "How the hotkey works"
 msgstr "Cum funcționează combinația"
-
-msgid "Install the checked models"
-msgstr "Instalează modelele bifate"
 
 msgid "Language"
 msgstr "Limbă"
@@ -110,9 +101,6 @@ msgstr "Jurnal, o linie pe eveniment"
 
 msgid "Models"
 msgstr "Modele"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modele. Apasă spațiu pentru a le bifa pe cele de descărcat"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Nu s-a auzit nimic. Apasă combinația și vorbește."
@@ -197,9 +185,6 @@ msgstr "Ce se întâmplă acum"
 
 msgid "What it hears, as you speak"
 msgstr "Ce aude în timp ce vorbești"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Ce aude în timp ce vorbești. Parcurge cu săgețile în timp ce dictezi."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megaocteți - %s"

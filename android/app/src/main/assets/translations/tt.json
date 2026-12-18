@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Сөйләшү өчен %s басып тотыгыз.",
   "Hold it down to talk and let go to stop": "Сөйләшү өчен басып тотыгыз, туктату өчен җибәрегез",
   "Hotkey %s.": "Кыска юл %s.",
-  "Hotkey heading": "Кыска юл башлыгы",
   "Hotkey not changed: %s": "Кыска юл үзгәрмәде: %s",
-  "Hotkey, for example control alt space": "Кыска юл, мәсәлән control alt space",
   "How the hotkey works": "Кыска юл ничек эшли",
-  "Install the checked models": "Сайланган модельләрне урнаштыру",
   "Keep dictation running in the background": "Диктовка фонда эшләсен",
   "Language": "Тел",
   "Language to listen in": "Тыңлау теле",
@@ -49,7 +46,6 @@
   "Log heading": "Журнал башлыгы",
   "Log, one line per event": "Журнал, һәр вакыйгага бер юл",
   "Models": "Модельләр",
-  "Models. Press Space to check the ones to download": "Модельләр. Йөкләргә кирәкләрен Space басып сайлагыз",
   "Nothing was heard. Press the hotkey and speak.": "Бернәрсә дә ишетелмәде. Кыска юлны басып сөйләгез.",
   "Open the download page": "Йөкләү битен ачу",
   "Play a tone when listening starts and stops": "Тыңлау башланганда һәм туктаганда тавыш бирү",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Нәрсә булды, иң яңасы ахырда",
   "What is happening now": "Хәзер нәрсә була",
   "What it hears, as you speak": "Сез сөйләгәндә ул нәрсә ишетә",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Сез сөйләгәндә ул нәрсә ишетә. Диктовка вакытында уклар белән карагыз.",
   "downloaded": "йөкләнгән",
   "not downloaded": "йөкләнмәгән"
 }

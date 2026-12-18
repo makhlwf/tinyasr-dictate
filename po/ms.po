@@ -75,20 +75,11 @@ msgstr "Tahan %s untuk bercakap."
 msgid "Hotkey %s."
 msgstr "Kekunci pintas %s."
 
-msgid "Hotkey heading"
-msgstr "Tajuk kekunci pintas"
-
 msgid "Hotkey not changed: %s"
 msgstr "Kekunci pintas tidak diubah: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Kekunci pintas, contohnya control alt ruang"
-
 msgid "How the hotkey works"
 msgstr "Cara kekunci pintas berfungsi"
-
-msgid "Install the checked models"
-msgstr "Pasang model yang ditanda"
 
 msgid "Language"
 msgstr "Bahasa"
@@ -110,9 +101,6 @@ msgstr "Log, satu baris setiap peristiwa"
 
 msgid "Models"
 msgstr "Model"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Model. Tekan ruang untuk menanda yang hendak dimuat turun"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Tiada apa-apa didengar. Tekan kekunci pintas dan bercakap."
@@ -197,9 +185,6 @@ msgstr "Apa yang berlaku sekarang"
 
 msgid "What it hears, as you speak"
 msgstr "Apa yang didengarnya semasa anda bercakap"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Apa yang didengarnya semasa anda bercakap. Gunakan anak panah untuk menelitinya semasa mendikte."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabait - %s"

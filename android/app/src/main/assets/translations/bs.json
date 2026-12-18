@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Drži %s da bi govorio.",
   "Hold it down to talk and let go to stop": "Drži za govor, pusti za zaustavljanje",
   "Hotkey %s.": "Prečica %s.",
-  "Hotkey heading": "Naslov prečica",
   "Hotkey not changed: %s": "Prečica nije promijenjena: %s",
-  "Hotkey, for example control alt space": "Prečica, na primjer control alt razmaknica",
   "How the hotkey works": "Kako prečica radi",
-  "Install the checked models": "Instaliraj označene modele",
   "Keep dictation running in the background": "Pusti diktiranje da radi u pozadini",
   "Language": "Jezik",
   "Language to listen in": "Jezik slušanja",
@@ -49,7 +46,6 @@
   "Log heading": "Naslov dnevnik",
   "Log, one line per event": "Dnevnik, jedan red po događaju",
   "Models": "Modeli",
-  "Models. Press Space to check the ones to download": "Modeli. Pritisni razmaknicu za označavanje onih za preuzimanje",
   "Nothing was heard. Press the hotkey and speak.": "Ništa se nije čulo. Pritisni prečicu i govori.",
   "Open the download page": "Otvori stranicu za preuzimanje",
   "Play a tone when listening starts and stops": "Sviraj ton kad slušanje počne i završi",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Šta se dogodilo, najnovije na dnu",
   "What is happening now": "Šta se sada događa",
   "What it hears, as you speak": "Šta čuje dok govoriš",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Šta čuje dok govoriš. Listaj strelicama tokom diktiranja.",
   "downloaded": "preuzeto",
   "not downloaded": "nije preuzeto"
 }

@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Ține %s apăsat ca să vorbești.",
   "Hold it down to talk and let go to stop": "Ține apăsat pentru a vorbi, eliberează pentru a opri",
   "Hotkey %s.": "Combinație %s.",
-  "Hotkey heading": "Titlu combinație",
   "Hotkey not changed: %s": "Combinația nu s-a schimbat: %s",
-  "Hotkey, for example control alt space": "Combinație, de exemplu control alt spațiu",
   "How the hotkey works": "Cum funcționează combinația",
-  "Install the checked models": "Instalează modelele bifate",
   "Keep dictation running in the background": "Lasă dictarea să ruleze în fundal",
   "Language": "Limbă",
   "Language to listen in": "Limba de ascultare",
@@ -49,7 +46,6 @@
   "Log heading": "Titlu jurnal",
   "Log, one line per event": "Jurnal, o linie pe eveniment",
   "Models": "Modele",
-  "Models. Press Space to check the ones to download": "Modele. Apasă spațiu pentru a le bifa pe cele de descărcat",
   "Nothing was heard. Press the hotkey and speak.": "Nu s-a auzit nimic. Apasă combinația și vorbește.",
   "Open the download page": "Deschide pagina de descărcare",
   "Play a tone when listening starts and stops": "Redă un sunet când ascultarea începe și se termină",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Ce s-a întâmplat, cel mai nou la sfârșit",
   "What is happening now": "Ce se întâmplă acum",
   "What it hears, as you speak": "Ce aude în timp ce vorbești",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Ce aude în timp ce vorbești. Parcurge cu săgețile în timp ce dictezi.",
   "downloaded": "descărcat",
   "not downloaded": "nedescărcat"
 }

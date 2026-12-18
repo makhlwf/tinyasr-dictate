@@ -75,20 +75,11 @@ msgstr "Κρατήστε πατημένο το %s για να μιλήσετε."
 msgid "Hotkey %s."
 msgstr "Συντόμευση %s."
 
-msgid "Hotkey heading"
-msgstr "Επικεφαλίδα συντόμευση"
-
 msgid "Hotkey not changed: %s"
 msgstr "Η συντόμευση δεν άλλαξε: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Συντόμευση, για παράδειγμα control alt διάστημα"
-
 msgid "How the hotkey works"
 msgstr "Πώς λειτουργεί η συντόμευση"
-
-msgid "Install the checked models"
-msgstr "Εγκατάσταση των επιλεγμένων μοντέλων"
 
 msgid "Language"
 msgstr "Γλώσσα"
@@ -110,9 +101,6 @@ msgstr "Μητρώο, μία γραμμή ανά συμβάν"
 
 msgid "Models"
 msgstr "Μοντέλα"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Μοντέλα. Πατήστε διάστημα για να επιλέξετε όσα θα ληφθούν"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Δεν ακούστηκε τίποτα. Πατήστε τη συντόμευση και μιλήστε."
@@ -197,9 +185,6 @@ msgstr "Τι συμβαίνει τώρα"
 
 msgid "What it hears, as you speak"
 msgstr "Τι ακούει όσο μιλάτε"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Τι ακούει όσο μιλάτε. Περιηγηθείτε με τα βέλη όσο υπαγορεύετε."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"

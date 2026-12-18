@@ -75,20 +75,11 @@ msgstr "ਬੋਲਣ ਲਈ %s ਦਬਾ ਕੇ ਰੱਖੋ।"
 msgid "Hotkey %s."
 msgstr "ਹਾਟਕੀ %s।"
 
-msgid "Hotkey heading"
-msgstr "ਹਾਟਕੀ ਸਿਰਲੇਖ"
-
 msgid "Hotkey not changed: %s"
 msgstr "ਹਾਟਕੀ ਨਹੀਂ ਬਦਲੀ: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "ਹਾਟਕੀ, ਉਦਾਹਰਨ ਲਈ control alt space"
-
 msgid "How the hotkey works"
 msgstr "ਹਾਟਕੀ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ"
-
-msgid "Install the checked models"
-msgstr "ਚੁਣੇ ਹੋਏ ਮਾਡਲ ਇੰਸਟਾਲ ਕਰੋ"
 
 msgid "Language"
 msgstr "ਭਾਸ਼ਾ"
@@ -110,9 +101,6 @@ msgstr "ਲਾਗ, ਹਰ ਘਟਨਾ ਲਈ ਇੱਕ ਲਾਈਨ"
 
 msgid "Models"
 msgstr "ਮਾਡਲ"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "ਮਾਡਲ। ਡਾਊਨਲੋਡ ਕਰਨ ਵਾਲੇ ਸਪੇਸ ਦਬਾ ਕੇ ਚੁਣੋ"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ਕੁਝ ਨਹੀਂ ਸੁਣਿਆ। ਹਾਟਕੀ ਦਬਾਓ ਅਤੇ ਬੋਲੋ।"
@@ -197,9 +185,6 @@ msgstr "ਹੁਣ ਕੀ ਹੋ ਰਿਹਾ ਹੈ"
 
 msgid "What it hears, as you speak"
 msgstr "ਤੁਸੀਂ ਬੋਲਦੇ ਸਮੇਂ ਇਹ ਕੀ ਸੁਣਦਾ ਹੈ"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "ਤੁਸੀਂ ਬੋਲਦੇ ਸਮੇਂ ਇਹ ਕੀ ਸੁਣਦਾ ਹੈ। ਡਿਕਟੇਟ ਕਰਦੇ ਸਮੇਂ ਤੀਰਾਂ ਨਾਲ ਵੇਖੋ।"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s ਮੈਗਾਬਾਈਟ - %s"

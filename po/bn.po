@@ -75,20 +75,11 @@ msgstr "কথা বলতে %s চেপে ধরুন।"
 msgid "Hotkey %s."
 msgstr "হটকি %s।"
 
-msgid "Hotkey heading"
-msgstr "হটকি শিরোনাম"
-
 msgid "Hotkey not changed: %s"
 msgstr "হটকি বদলানো হয়নি: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "হটকি, উদাহরণস্বরূপ control alt space"
-
 msgid "How the hotkey works"
 msgstr "হটকি কীভাবে কাজ করে"
-
-msgid "Install the checked models"
-msgstr "নির্বাচিত মডেল ইনস্টল করুন"
 
 msgid "Language"
 msgstr "ভাষা"
@@ -110,9 +101,6 @@ msgstr "লগ, প্রতি ঘটনায় একটি লাইন"
 
 msgid "Models"
 msgstr "মডেল"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "মডেল। ডাউনলোড করতে যেগুলো দরকার সেগুলো স্পেস চেপে নির্বাচন করুন"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "কিছু শোনা যায়নি। হটকি চেপে কথা বলুন।"
@@ -197,9 +185,6 @@ msgstr "এখন যা হচ্ছে"
 
 msgid "What it hears, as you speak"
 msgstr "আপনি বলার সময় যা শোনে"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "আপনি বলার সময় যা শোনে। ডিক্টেট করার সময় তীর চিহ্ন দিয়ে দেখুন।"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s মেগাবাইট - %s"

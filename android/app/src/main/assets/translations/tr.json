@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Konuşmak için %s tuşunu basılı tut.",
   "Hold it down to talk and let go to stop": "Konuşmak için basılı tut, durdurmak için bırak",
   "Hotkey %s.": "Kısayol %s.",
-  "Hotkey heading": "Başlık kısayol",
   "Hotkey not changed: %s": "Kısayol değişmedi: %s",
-  "Hotkey, for example control alt space": "Kısayol, örneğin control alt boşluk",
   "How the hotkey works": "Kısayol nasıl çalışır",
-  "Install the checked models": "Seçili modelleri kur",
   "Keep dictation running in the background": "Dikteyi arka planda çalıştırmaya devam et",
   "Language": "Dil",
   "Language to listen in": "Dinleme dili",
@@ -49,7 +46,6 @@
   "Log heading": "Başlık günlük",
   "Log, one line per event": "Günlük, her olay için bir satır",
   "Models": "Modeller",
-  "Models. Press Space to check the ones to download": "Modeller. İndirilecekleri seçmek için boşluk tuşuna bas",
   "Nothing was heard. Press the hotkey and speak.": "Hiçbir şey duyulmadı. Kısayola bas ve konuş.",
   "Open the download page": "İndirme sayfasını aç",
   "Play a tone when listening starts and stops": "Dinleme başlarken ve biterken bir ton çal",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Ne oldu, en yenisi en altta",
   "What is happening now": "Şu anda ne oluyor",
   "What it hears, as you speak": "Siz konuşurken duyduğu şey",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Siz konuşurken duyduğu şey. Dikte ederken ok tuşlarıyla gezin.",
   "downloaded": "indirildi",
   "not downloaded": "indirilmedi"
 }

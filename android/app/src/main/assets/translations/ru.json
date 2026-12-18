@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Удерживайте %s, чтобы говорить.",
   "Hold it down to talk and let go to stop": "Удерживайте, чтобы говорить, отпустите, чтобы остановить",
   "Hotkey %s.": "Сочетание клавиш %s.",
-  "Hotkey heading": "Заголовок сочетание клавиш",
   "Hotkey not changed: %s": "Сочетание клавиш не изменено: %s",
-  "Hotkey, for example control alt space": "Сочетание клавиш, например control alt пробел",
   "How the hotkey works": "Как работает сочетание клавиш",
-  "Install the checked models": "Установить отмеченные модели",
   "Keep dictation running in the background": "Оставить диктовку работать в фоне",
   "Language": "Язык",
   "Language to listen in": "Язык прослушивания",
@@ -49,7 +46,6 @@
   "Log heading": "Заголовок журнал",
   "Log, one line per event": "Журнал, одна строка на событие",
   "Models": "Модели",
-  "Models. Press Space to check the ones to download": "Модели. Нажмите пробел, чтобы отметить те, что нужно скачать",
   "Nothing was heard. Press the hotkey and speak.": "Ничего не услышано. Нажмите сочетание клавиш и говорите.",
   "Open the download page": "Открыть страницу загрузки",
   "Play a tone when listening starts and stops": "Играть звук при начале и конце прослушивания",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Что произошло, новое внизу",
   "What is happening now": "Что происходит сейчас",
   "What it hears, as you speak": "Что он слышит, пока вы говорите",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Что он слышит, пока вы говорите. Пролистывайте стрелками во время диктовки.",
   "downloaded": "скачано",
   "not downloaded": "не скачано"
 }

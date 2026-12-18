@@ -75,20 +75,11 @@ msgstr "Tahan %s untuk berbicara."
 msgid "Hotkey %s."
 msgstr "Pintasan %s."
 
-msgid "Hotkey heading"
-msgstr "Judul pintasan"
-
 msgid "Hotkey not changed: %s"
 msgstr "Pintasan tidak berubah: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Pintasan, misalnya control alt spasi"
-
 msgid "How the hotkey works"
 msgstr "Cara kerja pintasan"
-
-msgid "Install the checked models"
-msgstr "Pasang model yang dicentang"
 
 msgid "Language"
 msgstr "Bahasa"
@@ -110,9 +101,6 @@ msgstr "Log, satu baris per peristiwa"
 
 msgid "Models"
 msgstr "Model"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Model. Tekan spasi untuk mencentang yang akan diunduh"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Tidak ada yang terdengar. Tekan pintasan dan bicara."
@@ -197,9 +185,6 @@ msgstr "Apa yang terjadi sekarang"
 
 msgid "What it hears, as you speak"
 msgstr "Apa yang didengarnya saat Anda berbicara"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Apa yang didengarnya saat Anda berbicara. Telusuri dengan tombol panah saat mendikte."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabita - %s"

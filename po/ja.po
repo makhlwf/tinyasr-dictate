@@ -75,20 +75,11 @@ msgstr "%s を押したまま話してください。"
 msgid "Hotkey %s."
 msgstr "ショートカット %s。"
 
-msgid "Hotkey heading"
-msgstr "見出し ショートカット"
-
 msgid "Hotkey not changed: %s"
 msgstr "ショートカットは変わりませんでした: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "ショートカット、例: control alt スペース"
-
 msgid "How the hotkey works"
 msgstr "ショートカットの仕組み"
-
-msgid "Install the checked models"
-msgstr "選択したモデルをインストール"
 
 msgid "Language"
 msgstr "言語"
@@ -110,9 +101,6 @@ msgstr "ログ、1 行 1 出来事"
 
 msgid "Models"
 msgstr "モデル"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "モデル。スペースキーでダウンロードするものを選びます"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "何も聞こえませんでした。ショートカットを押して話してください。"
@@ -197,9 +185,6 @@ msgstr "今起きていること"
 
 msgid "What it hears, as you speak"
 msgstr "話している間に聞き取った内容"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "話している間に聞き取った内容。ディクテーション中は矢印キーでたどれます。"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s（%s）- %s メガバイト - %s"

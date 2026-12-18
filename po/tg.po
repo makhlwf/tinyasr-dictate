@@ -75,20 +75,11 @@ msgstr "Барои гап задан %s-ро нигоҳ дор."
 msgid "Hotkey %s."
 msgstr "Калиди тез %s."
 
-msgid "Hotkey heading"
-msgstr "Сарлавҳа калиди тез"
-
 msgid "Hotkey not changed: %s"
 msgstr "Калиди тез тағйир наёфт: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Калиди тез, масалан control alt space"
-
 msgid "How the hotkey works"
 msgstr "Калиди тез чӣ тавр кор мекунад"
-
-msgid "Install the checked models"
-msgstr "Моделҳои интихобшударо насб кун"
 
 msgid "Language"
 msgstr "Забон"
@@ -110,9 +101,6 @@ msgstr "Журнал, барои ҳар рӯйдод як сатр"
 
 msgid "Models"
 msgstr "Моделҳо"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Моделҳо. Барои интихоби боргиришавандаҳо фосиларо пахш кун"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Ҳеҷ чиз шунида нашуд. Калиди тезро пахш кун ва гап зан."
@@ -197,9 +185,6 @@ msgstr "Ҳоло чӣ мешавад"
 
 msgid "What it hears, as you speak"
 msgstr "Чӣ мешунавад, вақте ки гап мезанӣ"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Чӣ мешунавад, вақте ки гап мезанӣ. Ҳангоми диктант бо тирчаҳо ҳаракат кун."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайт - %s"

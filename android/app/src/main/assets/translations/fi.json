@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Pidä %s painettuna ja puhu.",
   "Hold it down to talk and let go to stop": "Pidä painettuna puhuaksesi, vapauta lopettaaksesi",
   "Hotkey %s.": "Pikanäppäin %s.",
-  "Hotkey heading": "Otsikko pikanäppäin",
   "Hotkey not changed: %s": "Pikanäppäintä ei vaihdettu: %s",
-  "Hotkey, for example control alt space": "Pikanäppäin, esimerkiksi control alt välilyönti",
   "How the hotkey works": "Näin pikanäppäin toimii",
-  "Install the checked models": "Asenna valitut mallit",
   "Keep dictation running in the background": "Jätä sanelu käyntiin taustalle",
   "Language": "Kieli",
   "Language to listen in": "Kuuntelukieli",
@@ -49,7 +46,6 @@
   "Log heading": "Otsikko loki",
   "Log, one line per event": "Loki, yksi rivi tapahtumaa kohden",
   "Models": "Mallit",
-  "Models. Press Space to check the ones to download": "Mallit. Paina välilyöntiä valitaksesi ladattavat",
   "Nothing was heard. Press the hotkey and speak.": "Mitään ei kuulunut. Paina pikanäppäintä ja puhu.",
   "Open the download page": "Avaa lataussivu",
   "Play a tone when listening starts and stops": "Toista ääni, kun kuuntelu alkaa ja päättyy",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Mitä on tapahtunut, uusin viimeisenä",
   "What is happening now": "Mitä tapahtuu nyt",
   "What it hears, as you speak": "Mitä se kuulee, kun puhut",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Mitä se kuulee, kun puhut. Selaa nuolilla sanellessasi.",
   "downloaded": "ladattu",
   "not downloaded": "ei ladattu"
 }

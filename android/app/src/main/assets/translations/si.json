@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "කතා කිරීමට %s ඔබා තබා ගන්න.",
   "Hold it down to talk and let go to stop": "කතා කිරීමට ඔබා තබාගෙන, නැවැත්වීමට මුදා හරින්න",
   "Hotkey %s.": "කෙටි යතුර %s.",
-  "Hotkey heading": "කෙටි යතුරු ශීර්ෂය",
   "Hotkey not changed: %s": "කෙටි යතුර වෙනස් නොවිණි: %s",
-  "Hotkey, for example control alt space": "කෙටි යතුර, උදාහරණයක් ලෙස control alt space",
   "How the hotkey works": "කෙටි යතුර ක්‍රියා කරන ආකාරය",
-  "Install the checked models": "තෝරාගත් ආකෘති ස්ථාපනය කරන්න",
   "Keep dictation running in the background": "අකුරු කිරීම පසුබිමේ ක්‍රියාත්මක වීමට ඉඩ දෙන්න",
   "Language": "භාෂාව",
   "Language to listen in": "සවන් දිය යුතු භාෂාව",
@@ -49,7 +46,6 @@
   "Log heading": "සටහන් ශීර්ෂය",
   "Log, one line per event": "සටහන, සිදුවීමකට එක් පේළියක්",
   "Models": "ආකෘති",
-  "Models. Press Space to check the ones to download": "ආකෘති. බාගත කළ යුතු ඒවා තෝරාගැනීමට Space ඔබන්න",
   "Nothing was heard. Press the hotkey and speak.": "කිසිවක් ඇසුණේ නැත. කෙටි යතුර ඔබා කතා කරන්න.",
   "Open the download page": "බාගැනීමේ පිටුව විවෘත කරන්න",
   "Play a tone when listening starts and stops": "සවන් දීම ඇරඹෙන සහ නවතින විට හඬක් වාදනය කරන්න",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "සිදු වූ දේ, අලුත්ම අවසානයේ",
   "What is happening now": "දැන් සිදු වන්නේ",
   "What it hears, as you speak": "ඔබ කතා කරන විට එය අසන දේ",
-  "What it hears, as you speak. Arrow through it while you dictate.": "ඔබ කතා කරන විට එය අසන දේ. අකුරු කරන විට ඊතලවලින් බලන්න.",
   "downloaded": "බාගෙන ඇත",
   "not downloaded": "බාගෙන නැත"
 }

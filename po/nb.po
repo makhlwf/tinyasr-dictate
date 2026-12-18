@@ -75,20 +75,11 @@ msgstr "Hold %s nede for å snakke."
 msgid "Hotkey %s."
 msgstr "Hurtigtast %s."
 
-msgid "Hotkey heading"
-msgstr "Overskrift hurtigtast"
-
 msgid "Hotkey not changed: %s"
 msgstr "Hurtigtasten ble ikke endret: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Hurtigtast, for eksempel control alt mellomrom"
-
 msgid "How the hotkey works"
 msgstr "Slik virker hurtigtasten"
-
-msgid "Install the checked models"
-msgstr "Installer de merkede modellene"
 
 msgid "Language"
 msgstr "Språk"
@@ -110,9 +101,6 @@ msgstr "Logg, én linje per hendelse"
 
 msgid "Models"
 msgstr "Modeller"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeller. Trykk mellomrom for å merke dem som skal lastes ned"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Ingenting ble hørt. Trykk på hurtigtasten og snakk."
@@ -197,9 +185,6 @@ msgstr "Hva som skjer nå"
 
 msgid "What it hears, as you speak"
 msgstr "Hva den hører mens du snakker"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Hva den hører mens du snakker. Bla med piltastene mens du dikterer."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"

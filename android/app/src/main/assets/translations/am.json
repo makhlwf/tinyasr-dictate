@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "ለመናገር %s ተጭነው ይያዙ።",
   "Hold it down to talk and let go to stop": "ለመናገር ተጭነው ይያዙ፣ ለማቆም ይልቀቁ",
   "Hotkey %s.": "የቁልፍ አቋራጭ %s።",
-  "Hotkey heading": "የቁልፍ አቋራጭ አርዕስት",
   "Hotkey not changed: %s": "የቁልፍ አቋራጩ አልተቀየረም፦ %s",
-  "Hotkey, for example control alt space": "የቁልፍ አቋራጭ፣ ለምሳሌ control alt space",
   "How the hotkey works": "የቁልፍ አቋራጩ እንዴት እንደሚሰራ",
-  "Install the checked models": "የተመረጡትን ሞዴሎች ጫን",
   "Keep dictation running in the background": "ዲክቴሽኑ በዳራ ውስጥ እንዲሰራ አድርግ",
   "Language": "ቋንቋ",
   "Language to listen in": "የሚያዳምጡበት ቋንቋ",
@@ -49,7 +46,6 @@
   "Log heading": "የመዝገብ አርዕስት",
   "Log, one line per event": "መዝገብ፣ ለእያንዳንዱ ክስተት አንድ መስመር",
   "Models": "ሞዴሎች",
-  "Models. Press Space to check the ones to download": "ሞዴሎች። ለማውረድ የሚፈልጓቸውን በ Space ምረጡ",
   "Nothing was heard. Press the hotkey and speak.": "ምንም አልተሰማም። የቁልፍ አቋራጩን ተጭነው ይናገሩ።",
   "Open the download page": "የማውረጃ ገጹን ክፈት",
   "Play a tone when listening starts and stops": "ማዳመጥ ሲጀምርና ሲቆም ድምጽ አጫውት",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "የተከሰተው ነገር፣ አዲሱ በመጨረሻ",
   "What is happening now": "አሁን የሚሆነው",
   "What it hears, as you speak": "በሚናገሩበት ጊዜ የሚሰማው",
-  "What it hears, as you speak. Arrow through it while you dictate.": "በሚናገሩበት ጊዜ የሚሰማው። ሲቀርጹ በቀስት ቁልፎች ያስሱት።",
   "downloaded": "ተወርዷል",
   "not downloaded": "አልተወረደም"
 }

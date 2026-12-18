@@ -75,20 +75,11 @@ msgstr "Hou %s ingedruk om te praat."
 msgid "Hotkey %s."
 msgstr "Snelsleutel %s."
 
-msgid "Hotkey heading"
-msgstr "Opskrif snelsleutel"
-
 msgid "Hotkey not changed: %s"
 msgstr "Snelsleutel nie verander nie: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Snelsleutel, byvoorbeeld control alt spasie"
-
 msgid "How the hotkey works"
 msgstr "Hoe die snelsleutel werk"
-
-msgid "Install the checked models"
-msgstr "Installeer die gemerkte modelle"
 
 msgid "Language"
 msgstr "Taal"
@@ -110,9 +101,6 @@ msgstr "Logboek, een reël per gebeurtenis"
 
 msgid "Models"
 msgstr "Modelle"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modelle. Druk spasie om dié te merk wat afgelaai moet word"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Niks is gehoor nie. Druk die snelsleutel en praat."
@@ -197,9 +185,6 @@ msgstr "Wat nou gebeur"
 
 msgid "What it hears, as you speak"
 msgstr "Wat dit hoor terwyl jy praat"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Wat dit hoor terwyl jy praat. Beweeg met die pyltjies daardeur terwyl jy dikteer."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megagrepe - %s"

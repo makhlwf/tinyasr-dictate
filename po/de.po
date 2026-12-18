@@ -75,20 +75,11 @@ msgstr "%s gedrückt halten und sprechen."
 msgid "Hotkey %s."
 msgstr "Tastenkürzel %s."
 
-msgid "Hotkey heading"
-msgstr "Überschrift Tastenkürzel"
-
 msgid "Hotkey not changed: %s"
 msgstr "Tastenkürzel nicht geändert: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Tastenkürzel, zum Beispiel Steuerung Alt Leertaste"
-
 msgid "How the hotkey works"
 msgstr "So wirkt das Tastenkürzel"
-
-msgid "Install the checked models"
-msgstr "Ausgewählte Modelle installieren"
 
 msgid "Language"
 msgstr "Sprache"
@@ -110,9 +101,6 @@ msgstr "Protokoll, eine Zeile pro Ereignis"
 
 msgid "Models"
 msgstr "Modelle"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modelle. Leertaste wählt aus, was heruntergeladen wird"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Es war nichts zu hören. Tastenkürzel drücken und sprechen."
@@ -197,9 +185,6 @@ msgstr "Was gerade geschieht"
 
 msgid "What it hears, as you speak"
 msgstr "Was es hört, während Sie sprechen"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Was es hört, während Sie sprechen. Mit den Pfeiltasten durchgehen, während Sie diktieren."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s Megabyte - %s"

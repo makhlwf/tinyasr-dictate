@@ -75,20 +75,11 @@ msgstr "Turiet %s nospiestu, lai runātu."
 msgid "Hotkey %s."
 msgstr "Karstais taustiņš %s."
 
-msgid "Hotkey heading"
-msgstr "Virsraksts karstais taustiņš"
-
 msgid "Hotkey not changed: %s"
 msgstr "Karstais taustiņš nav mainīts: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Karstais taustiņš, piemēram, control alt atstarpe"
-
 msgid "How the hotkey works"
 msgstr "Kā darbojas karstais taustiņš"
-
-msgid "Install the checked models"
-msgstr "Instalēt atzīmētos modeļus"
 
 msgid "Language"
 msgstr "Valoda"
@@ -110,9 +101,6 @@ msgstr "Žurnāls, viena rinda katram notikumam"
 
 msgid "Models"
 msgstr "Modeļi"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeļi. Nospiediet atstarpi, lai atzīmētu lejupielādējamos"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Neko nedzirdēja. Nospiediet karsto taustiņu un runājiet."
@@ -197,9 +185,6 @@ msgstr "Kas notiek tagad"
 
 msgid "What it hears, as you speak"
 msgstr "Ko tas dzird, kamēr jūs runājat"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Ko tas dzird, kamēr jūs runājat. Diktēšanas laikā pārvietojieties ar bultiņām."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabaiti - %s"

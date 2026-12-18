@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Κρατήστε πατημένο το %s για να μιλήσετε.",
   "Hold it down to talk and let go to stop": "Κρατήστε πατημένο για ομιλία, αφήστε για διακοπή",
   "Hotkey %s.": "Συντόμευση %s.",
-  "Hotkey heading": "Επικεφαλίδα συντόμευση",
   "Hotkey not changed: %s": "Η συντόμευση δεν άλλαξε: %s",
-  "Hotkey, for example control alt space": "Συντόμευση, για παράδειγμα control alt διάστημα",
   "How the hotkey works": "Πώς λειτουργεί η συντόμευση",
-  "Install the checked models": "Εγκατάσταση των επιλεγμένων μοντέλων",
   "Keep dictation running in the background": "Να συνεχίσει η υπαγόρευση στο παρασκήνιο",
   "Language": "Γλώσσα",
   "Language to listen in": "Γλώσσα ακρόασης",
@@ -49,7 +46,6 @@
   "Log heading": "Επικεφαλίδα μητρώο",
   "Log, one line per event": "Μητρώο, μία γραμμή ανά συμβάν",
   "Models": "Μοντέλα",
-  "Models. Press Space to check the ones to download": "Μοντέλα. Πατήστε διάστημα για να επιλέξετε όσα θα ληφθούν",
   "Nothing was heard. Press the hotkey and speak.": "Δεν ακούστηκε τίποτα. Πατήστε τη συντόμευση και μιλήστε.",
   "Open the download page": "Άνοιγμα σελίδας λήψης",
   "Play a tone when listening starts and stops": "Αναπαραγωγή ήχου όταν αρχίζει και σταματά η ακρόαση",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Τι συνέβη, το νεότερο τελευταίο",
   "What is happening now": "Τι συμβαίνει τώρα",
   "What it hears, as you speak": "Τι ακούει όσο μιλάτε",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Τι ακούει όσο μιλάτε. Περιηγηθείτε με τα βέλη όσο υπαγορεύετε.",
   "downloaded": "ελήφθη",
   "not downloaded": "δεν ελήφθη"
 }

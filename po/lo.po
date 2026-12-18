@@ -75,20 +75,11 @@ msgstr "ກົດ %s ຄ້າງໄວ້ ເພື່ອເວົ້າ."
 msgid "Hotkey %s."
 msgstr "ປຸ່ມລັດ %s."
 
-msgid "Hotkey heading"
-msgstr "ຫົວຂໍ້ປຸ່ມລັດ"
-
 msgid "Hotkey not changed: %s"
 msgstr "ປຸ່ມລັດບໍ່ປ່ຽນ: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "ປຸ່ມລັດ ຕົວຢ່າງ control alt space"
-
 msgid "How the hotkey works"
 msgstr "ປຸ່ມລັດເຮັດວຽກແນວໃດ"
-
-msgid "Install the checked models"
-msgstr "ຕິດຕັ້ງໂມເດລທີ່ເລືອກ"
 
 msgid "Language"
 msgstr "ພາສາ"
@@ -110,9 +101,6 @@ msgstr "ບັນທຶກ ໜຶ່ງແຖວຕໍ່ເຫດການ"
 
 msgid "Models"
 msgstr "ໂມເດລ"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "ໂມເດລ. ກົດ Space ເພື່ອເລືອກອັນທີ່ຈະດາວໂຫຼດ"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ບໍ່ໄດ້ຍິນຫຍັງ. ກົດປຸ່ມລັດ ແລ້ວເວົ້າ."
@@ -197,9 +185,6 @@ msgstr "ສິ່ງທີ່ກຳລັງເກີດຂຶ້ນຕອນນ
 
 msgid "What it hears, as you speak"
 msgstr "ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ. ໃຊ້ລູກສອນເບິ່ງມັນຂະນະທີ່ຂຽນຕາມສຽງ."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s ເມກະໄບຕ໌ - %s"

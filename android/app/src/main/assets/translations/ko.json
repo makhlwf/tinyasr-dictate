@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "%s을(를) 누르고 있는 동안 말하세요.",
   "Hold it down to talk and let go to stop": "누르고 있는 동안 말하고 놓으면 멈춥니다",
   "Hotkey %s.": "단축키 %s.",
-  "Hotkey heading": "제목 단축키",
   "Hotkey not changed: %s": "단축키를 바꾸지 못했습니다: %s",
-  "Hotkey, for example control alt space": "단축키, 예: control alt space",
   "How the hotkey works": "단축키 사용 방법",
-  "Install the checked models": "선택한 모델 설치",
   "Keep dictation running in the background": "받아쓰기를 백그라운드에서 계속 실행",
   "Language": "언어",
   "Language to listen in": "듣는 언어",
@@ -49,7 +46,6 @@
   "Log heading": "제목 기록",
   "Log, one line per event": "기록, 이벤트마다 한 줄",
   "Models": "모델",
-  "Models. Press Space to check the ones to download": "모델. 스페이스를 눌러 내려받을 항목 선택",
   "Nothing was heard. Press the hotkey and speak.": "아무 소리도 들리지 않았습니다. 단축키를 누르고 말하세요.",
   "Open the download page": "다운로드 페이지 열기",
   "Play a tone when listening starts and stops": "듣기 시작과 끝에 소리 재생",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "무슨 일이 있었는지, 최신이 아래",
   "What is happening now": "지금 무슨 일이 일어나는지",
   "What it hears, as you speak": "말하는 동안 들리는 내용",
-  "What it hears, as you speak. Arrow through it while you dictate.": "말하는 동안 들리는 내용. 받아쓰는 동안 화살표로 넘겨 보세요.",
   "downloaded": "내려받음",
   "not downloaded": "내려받지 않음"
 }

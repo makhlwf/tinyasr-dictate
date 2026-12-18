@@ -75,20 +75,11 @@ msgstr "Сүйлөө үчүн %s баскычын басып тур."
 msgid "Hotkey %s."
 msgstr "Ыкчам ачкыч %s."
 
-msgid "Hotkey heading"
-msgstr "Аталыш ыкчам ачкыч"
-
 msgid "Hotkey not changed: %s"
 msgstr "Ыкчам ачкыч өзгөргөн жок: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Ыкчам ачкыч, мисалы control alt боштук"
-
 msgid "How the hotkey works"
 msgstr "Ыкчам ачкыч кантип иштейт"
-
-msgid "Install the checked models"
-msgstr "Тандалган моделдерди орнотуу"
 
 msgid "Language"
 msgstr "Тил"
@@ -110,9 +101,6 @@ msgstr "Журнал, ар бир окуяга бир сап"
 
 msgid "Models"
 msgstr "Моделдер"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Моделдер. Жүктөлө тургандарды тандоо үчүн боштукту бас"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Эч нерсе угулган жок. Ыкчам ачкычты басып, сүйлө."
@@ -197,9 +185,6 @@ msgstr "Азыр эмне болуп жатат"
 
 msgid "What it hears, as you speak"
 msgstr "Сүйлөп жатканда эмнени угат"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Сүйлөп жатканда эмнени угат. Диктант учурунда жебелер менен жыл."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s мегабайт - %s"

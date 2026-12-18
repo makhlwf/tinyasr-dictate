@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "କଥା କହିବାକୁ %s ଚାପି ଧରନ୍ତୁ।",
   "Hold it down to talk and let go to stop": "କଥା କହିବାକୁ ଚାପି ଧରନ୍ତୁ ଏବଂ ବନ୍ଦ କରିବାକୁ ଛାଡ଼ନ୍ତୁ",
   "Hotkey %s.": "ହଟକି %s।",
-  "Hotkey heading": "ହଟକି ଶୀର୍ଷକ",
   "Hotkey not changed: %s": "ହଟକି ବଦଳିନାହିଁ: %s",
-  "Hotkey, for example control alt space": "ହଟକି, ଉଦାହରଣ ସ୍ୱରୂପ control alt space",
   "How the hotkey works": "ହଟକି କିପରି କାମ କରେ",
-  "Install the checked models": "ଚୟନିତ ମଡେଲ ସ୍ଥାପନ କରନ୍ତୁ",
   "Keep dictation running in the background": "ଡିକ୍ଟେସନ ପୃଷ୍ଠଭୂମିରେ ଚାଲୁ ରଖନ୍ତୁ",
   "Language": "ଭାଷା",
   "Language to listen in": "ଯେଉଁ ଭାଷାରେ ଶୁଣିବେ",
@@ -49,7 +46,6 @@
   "Log heading": "ଲଗ ଶୀର୍ଷକ",
   "Log, one line per event": "ଲଗ, ପ୍ରତି ଘଟଣାରେ ଏକ ଧାଡ଼ି",
   "Models": "ମଡେଲ",
-  "Models. Press Space to check the ones to download": "ମଡେଲ। ଡାଉନଲୋଡ କରିବାକୁ ଥିବା ସ୍ପେସ ଚାପି ବାଛନ୍ତୁ",
   "Nothing was heard. Press the hotkey and speak.": "କିଛି ଶୁଣାଗଲା ନାହିଁ। ହଟକି ଚାପି କଥା କୁହନ୍ତୁ।",
   "Open the download page": "ଡାଉନଲୋଡ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ",
   "Play a tone when listening starts and stops": "ଶୁଣିବା ଆରମ୍ଭ ଓ ବନ୍ଦ ହେଲାବେଳେ ଏକ ସ୍ୱର ବଜାନ୍ତୁ",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "ଯାହା ଘଟିଲା, ନୂଆଟି ଶେଷରେ",
   "What is happening now": "ବର୍ତ୍ତମାନ ଯାହା ଘଟୁଛି",
   "What it hears, as you speak": "ଆପଣ କହିବା ସମୟରେ ଏହା ଯାହା ଶୁଣେ",
-  "What it hears, as you speak. Arrow through it while you dictate.": "ଆପଣ କହିବା ସମୟରେ ଏହା ଯାହା ଶୁଣେ। ଡିକ୍ଟେଟ କରିବା ସମୟରେ ତୀର ଦ୍ୱାରା ଦେଖନ୍ତୁ।",
   "downloaded": "ଡାଉନଲୋଡ ହୋଇଛି",
   "not downloaded": "ଡାଉନଲୋଡ ହୋଇନାହିଁ"
 }

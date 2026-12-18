@@ -75,20 +75,11 @@ msgstr "మాట్లాడటానికి %s నొక్కి పట్�
 msgid "Hotkey %s."
 msgstr "షార్ట్‌కట్ %s."
 
-msgid "Hotkey heading"
-msgstr "షార్ట్‌కట్ శీర్షిక"
-
 msgid "Hotkey not changed: %s"
 msgstr "షార్ట్‌కట్ మారలేదు: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "షార్ట్‌కట్, ఉదాహరణకు control alt space"
-
 msgid "How the hotkey works"
 msgstr "షార్ట్‌కట్ ఎలా పనిచేస్తుంది"
-
-msgid "Install the checked models"
-msgstr "ఎంచుకున్న మాడళ్లను ఇన్‌స్టాల్ చెయ్"
 
 msgid "Language"
 msgstr "భాష"
@@ -110,9 +101,6 @@ msgstr "లాగ్, ప్రతి సంఘటనకు ఒక పంక్�
 
 msgid "Models"
 msgstr "మాడళ్లు"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "మాడళ్లు. డౌన్‌లోడ్ చేయాల్సినవి ఎంచుకోడానికి Space నొక్కు"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ఏమీ వినిపించలేదు. షార్ట్‌కట్ నొక్కి మాట్లాడు."
@@ -197,9 +185,6 @@ msgstr "ఇప్పుడు ఏం జరుగుతోంది"
 
 msgid "What it hears, as you speak"
 msgstr "మీరు మాట్లాడుతుండగా అది వినేది"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "మీరు మాట్లాడుతుండగా అది వినేది. డిక్టేట్ చేస్తుండగా బాణాలతో చూడు."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s మెగాబైట్ - %s"

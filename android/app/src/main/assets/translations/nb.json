@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Hold %s nede for å snakke.",
   "Hold it down to talk and let go to stop": "Hold nede for å snakke, slipp for å stoppe",
   "Hotkey %s.": "Hurtigtast %s.",
-  "Hotkey heading": "Overskrift hurtigtast",
   "Hotkey not changed: %s": "Hurtigtasten ble ikke endret: %s",
-  "Hotkey, for example control alt space": "Hurtigtast, for eksempel control alt mellomrom",
   "How the hotkey works": "Slik virker hurtigtasten",
-  "Install the checked models": "Installer de merkede modellene",
   "Keep dictation running in the background": "La dikteringen gå i bakgrunnen",
   "Language": "Språk",
   "Language to listen in": "Språk å lytte på",
@@ -49,7 +46,6 @@
   "Log heading": "Overskrift logg",
   "Log, one line per event": "Logg, én linje per hendelse",
   "Models": "Modeller",
-  "Models. Press Space to check the ones to download": "Modeller. Trykk mellomrom for å merke dem som skal lastes ned",
   "Nothing was heard. Press the hotkey and speak.": "Ingenting ble hørt. Trykk på hurtigtasten og snakk.",
   "Open the download page": "Åpne nedlastingssiden",
   "Play a tone when listening starts and stops": "Spill en tone når lyttingen starter og stopper",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Hva som har skjedd, nyeste sist",
   "What is happening now": "Hva som skjer nå",
   "What it hears, as you speak": "Hva den hører mens du snakker",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Hva den hører mens du snakker. Bla med piltastene mens du dikterer.",
   "downloaded": "lastet ned",
   "not downloaded": "ikke lastet ned"
 }

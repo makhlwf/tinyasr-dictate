@@ -75,20 +75,11 @@ msgstr "ለመናገር %s ተጭነው ይያዙ።"
 msgid "Hotkey %s."
 msgstr "የቁልፍ አቋራጭ %s።"
 
-msgid "Hotkey heading"
-msgstr "የቁልፍ አቋራጭ አርዕስት"
-
 msgid "Hotkey not changed: %s"
 msgstr "የቁልፍ አቋራጩ አልተቀየረም፦ %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "የቁልፍ አቋራጭ፣ ለምሳሌ control alt space"
-
 msgid "How the hotkey works"
 msgstr "የቁልፍ አቋራጩ እንዴት እንደሚሰራ"
-
-msgid "Install the checked models"
-msgstr "የተመረጡትን ሞዴሎች ጫን"
 
 msgid "Language"
 msgstr "ቋንቋ"
@@ -110,9 +101,6 @@ msgstr "መዝገብ፣ ለእያንዳንዱ ክስተት አንድ መስመ�
 
 msgid "Models"
 msgstr "ሞዴሎች"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "ሞዴሎች። ለማውረድ የሚፈልጓቸውን በ Space ምረጡ"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ምንም አልተሰማም። የቁልፍ አቋራጩን ተጭነው ይናገሩ።"
@@ -197,9 +185,6 @@ msgstr "አሁን የሚሆነው"
 
 msgid "What it hears, as you speak"
 msgstr "በሚናገሩበት ጊዜ የሚሰማው"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "በሚናገሩበት ጊዜ የሚሰማው። ሲቀርጹ በቀስት ቁልፎች ያስሱት።"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s ሜጋባይት - %s"

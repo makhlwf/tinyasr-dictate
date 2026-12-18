@@ -75,20 +75,11 @@ msgstr "按住 %s 講嘢。"
 msgid "Hotkey %s."
 msgstr "快捷鍵 %s。"
 
-msgid "Hotkey heading"
-msgstr "快捷鍵標題"
-
 msgid "Hotkey not changed: %s"
 msgstr "快捷鍵冇改到：%s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "快捷鍵，例如 control alt space"
-
 msgid "How the hotkey works"
 msgstr "快捷鍵點運作"
-
-msgid "Install the checked models"
-msgstr "安裝已揀嘅模型"
 
 msgid "Language"
 msgstr "語言"
@@ -110,9 +101,6 @@ msgstr "記錄，每件事一行"
 
 msgid "Models"
 msgstr "模型"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "模型。按 Space 揀要下載嘅"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "聽唔到嘢。按快捷鍵再講。"
@@ -197,9 +185,6 @@ msgstr "而家發生緊咩事"
 
 msgid "What it hears, as you speak"
 msgstr "你講嘢嘅時候佢聽到嘅"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "你講嘢嘅時候佢聽到嘅。語音輸入嘅時候用箭咀睇。"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s 兆位元組 - %s"

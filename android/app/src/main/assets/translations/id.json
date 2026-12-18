@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Tahan %s untuk berbicara.",
   "Hold it down to talk and let go to stop": "Tahan untuk berbicara, lepas untuk berhenti",
   "Hotkey %s.": "Pintasan %s.",
-  "Hotkey heading": "Judul pintasan",
   "Hotkey not changed: %s": "Pintasan tidak berubah: %s",
-  "Hotkey, for example control alt space": "Pintasan, misalnya control alt spasi",
   "How the hotkey works": "Cara kerja pintasan",
-  "Install the checked models": "Pasang model yang dicentang",
   "Keep dictation running in the background": "Biarkan dikte berjalan di latar belakang",
   "Language": "Bahasa",
   "Language to listen in": "Bahasa untuk mendengarkan",
@@ -49,7 +46,6 @@
   "Log heading": "Judul log",
   "Log, one line per event": "Log, satu baris per peristiwa",
   "Models": "Model",
-  "Models. Press Space to check the ones to download": "Model. Tekan spasi untuk mencentang yang akan diunduh",
   "Nothing was heard. Press the hotkey and speak.": "Tidak ada yang terdengar. Tekan pintasan dan bicara.",
   "Open the download page": "Buka halaman unduhan",
   "Play a tone when listening starts and stops": "Mainkan nada saat mendengarkan mulai dan berhenti",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Apa yang terjadi, terbaru di bawah",
   "What is happening now": "Apa yang terjadi sekarang",
   "What it hears, as you speak": "Apa yang didengarnya saat Anda berbicara",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Apa yang didengarnya saat Anda berbicara. Telusuri dengan tombol panah saat mendikte.",
   "downloaded": "terunduh",
   "not downloaded": "belum diunduh"
 }

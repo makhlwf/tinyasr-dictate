@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "பேச %s ஐ அழுத்திப் பிடி.",
   "Hold it down to talk and let go to stop": "பேச அழுத்திப் பிடி, நிறுத்த விடு",
   "Hotkey %s.": "விசைக்குறுக்கை %s.",
-  "Hotkey heading": "விசைக்குறுக்கை தலைப்பு",
   "Hotkey not changed: %s": "விசைக்குறுக்கை மாறவில்லை: %s",
-  "Hotkey, for example control alt space": "விசைக்குறுக்கை, எடுத்துக்காட்டாக control alt space",
   "How the hotkey works": "விசைக்குறுக்கை எவ்வாறு செயல்படுகிறது",
-  "Install the checked models": "தேர்ந்தெடுத்த மாதிரிகளை நிறுவு",
   "Keep dictation running in the background": "கட்டளை எழுத்தை பின்னணியில் இயக்கு",
   "Language": "மொழி",
   "Language to listen in": "கேட்க வேண்டிய மொழி",
@@ -49,7 +46,6 @@
   "Log heading": "பதிவு தலைப்பு",
   "Log, one line per event": "பதிவு, ஒரு நிகழ்வுக்கு ஒரு வரி",
   "Models": "மாதிரிகள்",
-  "Models. Press Space to check the ones to download": "மாதிரிகள். பதிவிறக்க வேண்டியவற்றைத் தேர்ந்தெடுக்க Space அழுத்து",
   "Nothing was heard. Press the hotkey and speak.": "எதுவும் கேட்கவில்லை. விசைக்குறுக்கையை அழுத்திப் பேசு.",
   "Open the download page": "பதிவிறக்கப் பக்கத்தைத் திற",
   "Play a tone when listening starts and stops": "கேட்பது தொடங்கும்போதும் நிற்கும்போதும் ஒலி எழுப்பு",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "என்ன நடந்தது, புதியது கடைசியில்",
   "What is happening now": "இப்போது என்ன நடக்கிறது",
   "What it hears, as you speak": "நீங்கள் பேசும்போது அது கேட்பது",
-  "What it hears, as you speak. Arrow through it while you dictate.": "நீங்கள் பேசும்போது அது கேட்பது. கட்டளை எழுத்தின்போது அம்புக்குறிகளால் பார்.",
   "downloaded": "பதிவிறக்கப்பட்டது",
   "not downloaded": "பதிவிறக்கப்படவில்லை"
 }

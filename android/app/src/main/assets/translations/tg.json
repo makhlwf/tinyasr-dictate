@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Барои гап задан %s-ро нигоҳ дор.",
   "Hold it down to talk and let go to stop": "Барои гап задан нигоҳ дор ва барои қатъ раҳо кун",
   "Hotkey %s.": "Калиди тез %s.",
-  "Hotkey heading": "Сарлавҳа калиди тез",
   "Hotkey not changed: %s": "Калиди тез тағйир наёфт: %s",
-  "Hotkey, for example control alt space": "Калиди тез, масалан control alt space",
   "How the hotkey works": "Калиди тез чӣ тавр кор мекунад",
-  "Install the checked models": "Моделҳои интихобшударо насб кун",
   "Keep dictation running in the background": "Диктантро дар замина идома деҳ",
   "Language": "Забон",
   "Language to listen in": "Забони гӯшкунӣ",
@@ -49,7 +46,6 @@
   "Log heading": "Сарлавҳа журнал",
   "Log, one line per event": "Журнал, барои ҳар рӯйдод як сатр",
   "Models": "Моделҳо",
-  "Models. Press Space to check the ones to download": "Моделҳо. Барои интихоби боргиришавандаҳо фосиларо пахш кун",
   "Nothing was heard. Press the hotkey and speak.": "Ҳеҷ чиз шунида нашуд. Калиди тезро пахш кун ва гап зан.",
   "Open the download page": "Саҳифаи боргириро кушодан",
   "Play a tone when listening starts and stops": "Ҳангоми оғоз ва анҷоми гӯшкунӣ овоз навоз",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Чӣ шуд, навтарин дар поён",
   "What is happening now": "Ҳоло чӣ мешавад",
   "What it hears, as you speak": "Чӣ мешунавад, вақте ки гап мезанӣ",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Чӣ мешунавад, вақте ки гап мезанӣ. Ҳангоми диктант бо тирчаҳо ҳаракат кун.",
   "downloaded": "боргирӣ шуд",
   "not downloaded": "боргирӣ нашудааст"
 }

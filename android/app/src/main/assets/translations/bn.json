@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "কথা বলতে %s চেপে ধরুন।",
   "Hold it down to talk and let go to stop": "কথা বলতে চেপে ধরে রাখুন, থামাতে ছেড়ে দিন",
   "Hotkey %s.": "হটকি %s।",
-  "Hotkey heading": "হটকি শিরোনাম",
   "Hotkey not changed: %s": "হটকি বদলানো হয়নি: %s",
-  "Hotkey, for example control alt space": "হটকি, উদাহরণস্বরূপ control alt space",
   "How the hotkey works": "হটকি কীভাবে কাজ করে",
-  "Install the checked models": "নির্বাচিত মডেল ইনস্টল করুন",
   "Keep dictation running in the background": "ডিক্টেশন পটভূমিতে চালু রাখুন",
   "Language": "ভাষা",
   "Language to listen in": "যে ভাষায় শুনবেন",
@@ -49,7 +46,6 @@
   "Log heading": "লগ শিরোনাম",
   "Log, one line per event": "লগ, প্রতি ঘটনায় একটি লাইন",
   "Models": "মডেল",
-  "Models. Press Space to check the ones to download": "মডেল। ডাউনলোড করতে যেগুলো দরকার সেগুলো স্পেস চেপে নির্বাচন করুন",
   "Nothing was heard. Press the hotkey and speak.": "কিছু শোনা যায়নি। হটকি চেপে কথা বলুন।",
   "Open the download page": "ডাউনলোড পৃষ্ঠা খুলুন",
   "Play a tone when listening starts and stops": "শোনা শুরু ও থামার সময় একটি সুর বাজান",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "যা ঘটেছে, নতুনটি শেষে",
   "What is happening now": "এখন যা হচ্ছে",
   "What it hears, as you speak": "আপনি বলার সময় যা শোনে",
-  "What it hears, as you speak. Arrow through it while you dictate.": "আপনি বলার সময় যা শোনে। ডিক্টেট করার সময় তীর চিহ্ন দিয়ে দেখুন।",
   "downloaded": "ডাউনলোড হয়েছে",
   "not downloaded": "ডাউনলোড হয়নি"
 }

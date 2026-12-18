@@ -75,20 +75,11 @@ msgstr "Ji bo axaftinê %s bitikîne û bigire."
 msgid "Hotkey %s."
 msgstr "Kurterê %s."
 
-msgid "Hotkey heading"
-msgstr "Sernavê kurterêyê"
-
 msgid "Hotkey not changed: %s"
 msgstr "Kurterê nehat guhertin: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Kurterê, wek nimûne control alt space"
-
 msgid "How the hotkey works"
 msgstr "Kurterê çawa dixebite"
-
-msgid "Install the checked models"
-msgstr "Modelên hilbijartî saz bike"
 
 msgid "Language"
 msgstr "Ziman"
@@ -110,9 +101,6 @@ msgstr "Tomar, ji bo her bûyerê rêzek"
 
 msgid "Models"
 msgstr "Model"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Model. Space bitikîne da yên ku dixwazî daxînî hilbijêrî"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Tiştek nehat bihîstin. Kurterêyê bitikîne û biaxive."
@@ -197,9 +185,6 @@ msgstr "Niha çi diqewime"
 
 msgid "What it hears, as you speak"
 msgstr "Dema tu diaxivî ew çi dibihîse"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Dema tu diaxivî ew çi dibihîse. Dema dîkte dikî bi tîran lê binêre."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"

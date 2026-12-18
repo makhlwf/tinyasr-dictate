@@ -75,20 +75,11 @@ msgstr "Gürlemek üçin %s basyp dur."
 msgid "Hotkey %s."
 msgstr "Çalt düwme %s."
 
-msgid "Hotkey heading"
-msgstr "Sözbaşy çalt düwme"
-
 msgid "Hotkey not changed: %s"
 msgstr "Çalt düwme üýtgemändir: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Çalt düwme, meselem control alt boşluk"
-
 msgid "How the hotkey works"
 msgstr "Çalt düwme nähili işleýär"
-
-msgid "Install the checked models"
-msgstr "Bellenen modelleri gurna"
 
 msgid "Language"
 msgstr "Dil"
@@ -110,9 +101,6 @@ msgstr "Žurnal, her waka üçin bir setir"
 
 msgid "Models"
 msgstr "Modeller"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeller. Ýüklenejekleri bellemek üçin boşluga bas"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Hiç zat eşidilmedi. Çalt düwmä bas we gürle."
@@ -197,9 +185,6 @@ msgstr "Häzir näme bolýar"
 
 msgid "What it hears, as you speak"
 msgstr "Gürläniňde näme eşidýär"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Gürläniňde näme eşidýär. Diktant wagtynda oklar bilen geç."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabaýt - %s"

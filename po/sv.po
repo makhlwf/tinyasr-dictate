@@ -75,20 +75,11 @@ msgstr "Håll %s nedtryckt för att tala."
 msgid "Hotkey %s."
 msgstr "Kortkommando %s."
 
-msgid "Hotkey heading"
-msgstr "Rubrik kortkommando"
-
 msgid "Hotkey not changed: %s"
 msgstr "Kortkommandot ändrades inte: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Kortkommando, till exempel control alt blanksteg"
-
 msgid "How the hotkey works"
 msgstr "Så fungerar kortkommandot"
-
-msgid "Install the checked models"
-msgstr "Installera de markerade modellerna"
 
 msgid "Language"
 msgstr "Språk"
@@ -110,9 +101,6 @@ msgstr "Logg, en rad per händelse"
 
 msgid "Models"
 msgstr "Modeller"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeller. Tryck på blanksteg för att markera dem som ska hämtas"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Inget hördes. Tryck på kortkommandot och tala."
@@ -197,9 +185,6 @@ msgstr "Vad som händer nu"
 
 msgid "What it hears, as you speak"
 msgstr "Vad den hör medan du talar"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Vad den hör medan du talar. Bläddra med piltangenterna när du dikterar."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"

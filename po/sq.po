@@ -75,20 +75,11 @@ msgstr "Mbaje %s të shtypur për të folur."
 msgid "Hotkey %s."
 msgstr "Shkurtorja %s."
 
-msgid "Hotkey heading"
-msgstr "Titulli shkurtore"
-
 msgid "Hotkey not changed: %s"
 msgstr "Shkurtorja nuk u ndryshua: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Shkurtore, për shembull control alt hapësirë"
-
 msgid "How the hotkey works"
 msgstr "Si funksionon shkurtorja"
-
-msgid "Install the checked models"
-msgstr "Instalo modelet e shënuara"
 
 msgid "Language"
 msgstr "Gjuha"
@@ -110,9 +101,6 @@ msgstr "Regjistri, një rresht për ngjarje"
 
 msgid "Models"
 msgstr "Modelet"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modelet. Shtyp hapësirën për të shënuar ato që do të shkarkohen"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Nuk u dëgjua asgjë. Shtyp shkurtoren dhe fol."
@@ -197,9 +185,6 @@ msgstr "Çfarë po ndodh tani"
 
 msgid "What it hears, as you speak"
 msgstr "Çfarë dëgjon, ndërsa flet"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Çfarë dëgjon, ndërsa flet. Lëviz me shigjetat gjatë diktimit."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabajt - %s"

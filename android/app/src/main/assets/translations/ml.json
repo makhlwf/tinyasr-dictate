@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "സംസാരിക്കാൻ %s അമർത്തിപ്പിടിക്കുക.",
   "Hold it down to talk and let go to stop": "സംസാരിക്കാൻ അമർത്തിപ്പിടിക്കുക, നിർത്താൻ വിടുക",
   "Hotkey %s.": "കുറുക്കുവഴി %s.",
-  "Hotkey heading": "കുറുക്കുവഴി തലക്കെട്ട്",
   "Hotkey not changed: %s": "കുറുക്കുവഴി മാറിയില്ല: %s",
-  "Hotkey, for example control alt space": "കുറുക്കുവഴി, ഉദാഹരണത്തിന് control alt space",
   "How the hotkey works": "കുറുക്കുവഴി എങ്ങനെ പ്രവർത്തിക്കുന്നു",
-  "Install the checked models": "തിരഞ്ഞെടുത്ത മാതൃകകൾ ഇൻസ്റ്റാൾ ചെയ്യുക",
   "Keep dictation running in the background": "ഡിക്ടേഷൻ പശ്ചാത്തലത്തിൽ പ്രവർത്തിക്കട്ടെ",
   "Language": "ഭാഷ",
   "Language to listen in": "കേൾക്കേണ്ട ഭാഷ",
@@ -49,7 +46,6 @@
   "Log heading": "രേഖ തലക്കെട്ട്",
   "Log, one line per event": "രേഖ, ഓരോ സംഭവത്തിനും ഒരു വരി",
   "Models": "മാതൃകകൾ",
-  "Models. Press Space to check the ones to download": "മാതൃകകൾ. ഡൗൺലോഡ് ചെയ്യേണ്ടവ സ്പേസ് അമർത്തി തിരഞ്ഞെടുക്കുക",
   "Nothing was heard. Press the hotkey and speak.": "ഒന്നും കേട്ടില്ല. കുറുക്കുവഴി അമർത്തി സംസാരിക്കുക.",
   "Open the download page": "ഡൗൺലോഡ് പേജ് തുറക്കുക",
   "Play a tone when listening starts and stops": "കേൾക്കൽ തുടങ്ങുമ്പോഴും നിൽക്കുമ്പോഴും ശബ്ദം കേൾപ്പിക്കുക",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "എന്ത് സംഭവിച്ചു, പുതിയത് അവസാനം",
   "What is happening now": "ഇപ്പോൾ എന്ത് സംഭവിക്കുന്നു",
   "What it hears, as you speak": "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത്",
-  "What it hears, as you speak. Arrow through it while you dictate.": "നിങ്ങൾ സംസാരിക്കുമ്പോൾ അത് കേൾക്കുന്നത്. ഡിക്ടേറ്റ് ചെയ്യുമ്പോൾ അമ്പടയാളങ്ങൾ ഉപയോഗിച്ച് നോക്കുക.",
   "downloaded": "ഡൗൺലോഡ് ചെയ്തു",
   "not downloaded": "ഡൗൺലോഡ് ചെയ്തിട്ടില്ല"
 }

@@ -75,20 +75,11 @@ msgstr "Podržte %s a mluvte."
 msgid "Hotkey %s."
 msgstr "Zkratka %s."
 
-msgid "Hotkey heading"
-msgstr "Nadpis zkratka"
-
 msgid "Hotkey not changed: %s"
 msgstr "Zkratka se nezměnila: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Zkratka, například control alt mezerník"
-
 msgid "How the hotkey works"
 msgstr "Jak zkratka funguje"
-
-msgid "Install the checked models"
-msgstr "Nainstalovat vybrané modely"
 
 msgid "Language"
 msgstr "Jazyk"
@@ -110,9 +101,6 @@ msgstr "Protokol, jeden řádek na událost"
 
 msgid "Models"
 msgstr "Modely"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modely. Stisknutím mezerníku vyberte ty ke stažení"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Nic nebylo slyšet. Stiskněte zkratku a mluvte."
@@ -197,9 +185,6 @@ msgstr "Co se děje teď"
 
 msgid "What it hears, as you speak"
 msgstr "Co slyší, když mluvíte"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Co slyší, když mluvíte. Při diktování procházejte šipkami."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabajtů - %s"

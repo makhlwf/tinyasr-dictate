@@ -95,6 +95,7 @@ fn heading<W: WxWidget>(parent: &W, sizer: &BoxSizer, text: &str, palette: &them
 /// therefore drawn into a bitmap and handed to the button as its image. The button's text is empty
 /// on purpose - the words are pixels now - and its name comes from its accessibility object, which
 /// is set separately, so a screen reader still says "Start listening, button".
+#[cfg(target_os = "windows")]
 fn primary_face(label: &str, palette: &theme::Palette) -> Option<Bitmap> {
     let (r, g, b) = palette.accent();
     let mut pixels = vec![0u8; (PRIMARY_WIDTH * PRIMARY_HEIGHT * 4) as usize];
@@ -126,14 +127,24 @@ fn primary_face(label: &str, palette: &theme::Palette) -> Option<Bitmap> {
     Some(bitmap)
 }
 
-/// Put words on the primary button, either as a drawn face or, if the drawing fails, as its label.
+/// Put words on the primary button.
+///
+/// The drawn face is a Windows answer to a Windows problem: a push button there paints its own face
+/// and ignores a background colour. GTK and macOS name a button by its label, so there the words
+/// stay the label - which is also why the fill is Windows-only.
 fn set_primary(button: &Button, words: &str, palette: &theme::Palette) {
+    #[cfg(target_os = "windows")]
     match primary_face(words, palette) {
         Some(face) => {
             button.set_bitmap_label(&face);
             button.set_label("");
         }
         None => button.set_label(words),
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = palette;
+        button.set_label(words);
     }
     button.set_accessibility_label(words);
 }

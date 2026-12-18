@@ -75,20 +75,11 @@ msgstr "Pidä %s painettuna ja puhu."
 msgid "Hotkey %s."
 msgstr "Pikanäppäin %s."
 
-msgid "Hotkey heading"
-msgstr "Otsikko pikanäppäin"
-
 msgid "Hotkey not changed: %s"
 msgstr "Pikanäppäintä ei vaihdettu: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Pikanäppäin, esimerkiksi control alt välilyönti"
-
 msgid "How the hotkey works"
 msgstr "Näin pikanäppäin toimii"
-
-msgid "Install the checked models"
-msgstr "Asenna valitut mallit"
 
 msgid "Language"
 msgstr "Kieli"
@@ -110,9 +101,6 @@ msgstr "Loki, yksi rivi tapahtumaa kohden"
 
 msgid "Models"
 msgstr "Mallit"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Mallit. Paina välilyöntiä valitaksesi ladattavat"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Mitään ei kuulunut. Paina pikanäppäintä ja puhu."
@@ -197,9 +185,6 @@ msgstr "Mitä tapahtuu nyt"
 
 msgid "What it hears, as you speak"
 msgstr "Mitä se kuulee, kun puhut"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Mitä se kuulee, kun puhut. Selaa nuolilla sanellessasi."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megatavua - %s"

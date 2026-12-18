@@ -75,20 +75,11 @@ msgstr "برای صحبت %s را نگه دار."
 msgid "Hotkey %s."
 msgstr "کلید میانبر %s."
 
-msgid "Hotkey heading"
-msgstr "عنوان کلید میانبر"
-
 msgid "Hotkey not changed: %s"
 msgstr "کلید میانبر تغییر نکرد: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "کلید میانبر، مثلاً control alt space"
-
 msgid "How the hotkey works"
 msgstr "کلید میانبر چگونه کار می‌کند"
-
-msgid "Install the checked models"
-msgstr "نصب مدل‌های انتخاب‌شده"
 
 msgid "Language"
 msgstr "زبان"
@@ -110,9 +101,6 @@ msgstr "گزارش، یک خط برای هر رویداد"
 
 msgid "Models"
 msgstr "مدل‌ها"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "مدل‌ها. برای انتخاب موارد قابل دانلود فاصله را بفشار"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "چیزی شنیده نشد. کلید میانبر را بفشار و صحبت کن."
@@ -197,9 +185,6 @@ msgstr "الان چه اتفاقی می‌افتد"
 
 msgid "What it hears, as you speak"
 msgstr "چه می‌شنود، همان‌طور که صحبت می‌کنی"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "چه می‌شنود، همان‌طور که صحبت می‌کنی. هنگام دیکته با کلیدهای جهت جابه‌جا شو."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s مگابایت - %s"

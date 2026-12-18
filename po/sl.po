@@ -75,20 +75,11 @@ msgstr "Drži %s, da govoriš."
 msgid "Hotkey %s."
 msgstr "Bližnjica %s."
 
-msgid "Hotkey heading"
-msgstr "Naslov bližnjica"
-
 msgid "Hotkey not changed: %s"
 msgstr "Bližnjica ni spremenjena: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Bližnjica, na primer control alt preslednica"
-
 msgid "How the hotkey works"
 msgstr "Kako deluje bližnjica"
-
-msgid "Install the checked models"
-msgstr "Namesti označene modele"
 
 msgid "Language"
 msgstr "Jezik"
@@ -110,9 +101,6 @@ msgstr "Dnevnik, ena vrstica na dogodek"
 
 msgid "Models"
 msgstr "Modeli"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modeli. Pritisni preslednico, da označiš tiste za prenos"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Nič ni bilo slišati. Pritisni bližnjico in govori."
@@ -197,9 +185,6 @@ msgstr "Kaj se dogaja zdaj"
 
 msgid "What it hears, as you speak"
 msgstr "Kaj sliši, ko govoriš"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Kaj sliši, ko govoriš. Listaj s puščicami med narekovanjem."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabajtov - %s"

@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Tartsd nyomva a %s billentyűt a beszédhez.",
   "Hold it down to talk and let go to stop": "Tartsd nyomva a beszédhez, engedd el a leállításhoz",
   "Hotkey %s.": "Gyorsbillentyű: %s.",
-  "Hotkey heading": "Címsor gyorsbillentyű",
   "Hotkey not changed: %s": "A gyorsbillentyű nem változott: %s",
-  "Hotkey, for example control alt space": "Gyorsbillentyű, például control alt szóköz",
   "How the hotkey works": "Így működik a gyorsbillentyű",
-  "Install the checked models": "A bejelölt modellek telepítése",
   "Keep dictation running in the background": "Hagyd futni a diktálást a háttérben",
   "Language": "Nyelv",
   "Language to listen in": "Hallgatás nyelve",
@@ -49,7 +46,6 @@
   "Log heading": "Címsor napló",
   "Log, one line per event": "Napló, eseményenként egy sor",
   "Models": "Modellek",
-  "Models. Press Space to check the ones to download": "Modellek. Nyomd meg a szóközt a letöltendők bejelöléséhez",
   "Nothing was heard. Press the hotkey and speak.": "Semmi nem hallatszott. Nyomd meg a gyorsbillentyűt és beszélj.",
   "Open the download page": "Letöltési oldal megnyitása",
   "Play a tone when listening starts and stops": "Hang lejátszása a hallgatás kezdetén és végén",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Mi történt, a legújabb legalul",
   "What is happening now": "Mi történik most",
   "What it hears, as you speak": "Mit hall, miközben beszélsz",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Mit hall, miközben beszélsz. Diktálás közben lépkedj a nyilakkal.",
   "downloaded": "letöltve",
   "not downloaded": "nincs letöltve"
 }

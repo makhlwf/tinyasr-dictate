@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Gapirish uchun %s ni bosib tur.",
   "Hold it down to talk and let go to stop": "Gapirish uchun bosib tur, toʻxtatish uchun qoʻyib yubor",
   "Hotkey %s.": "Tezkor tugma %s.",
-  "Hotkey heading": "Sarlavha tezkor tugma",
   "Hotkey not changed: %s": "Tezkor tugma oʻzgarmadi: %s",
-  "Hotkey, for example control alt space": "Tezkor tugma, masalan control alt probel",
   "How the hotkey works": "Tezkor tugma qanday ishlaydi",
-  "Install the checked models": "Belgilangan modellarni oʻrnatish",
   "Keep dictation running in the background": "Diktovka fonda ishlashda davom etsin",
   "Language": "Til",
   "Language to listen in": "Tinglash tili",
@@ -49,7 +46,6 @@
   "Log heading": "Sarlavha jurnal",
   "Log, one line per event": "Jurnal, har bir hodisaga bir satr",
   "Models": "Modellar",
-  "Models. Press Space to check the ones to download": "Modellar. Yuklanadiganlarini belgilash uchun probelni bos",
   "Nothing was heard. Press the hotkey and speak.": "Hech narsa eshitilmadi. Tezkor tugmani bos va gapir.",
   "Open the download page": "Yuklab olish sahifasini ochish",
   "Play a tone when listening starts and stops": "Tinglash boshlanganda va tugaganda ohang chalinadi",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Nima boʻldi, eng yangisi pastda",
   "What is happening now": "Hozir nima boʻlyapti",
   "What it hears, as you speak": "Gapirayotganingizda nima eshitadi",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Gapirayotganingizda nima eshitadi. Diktovka paytida strelkalar bilan yuring.",
   "downloaded": "yuklandi",
   "not downloaded": "yuklanmagan"
 }

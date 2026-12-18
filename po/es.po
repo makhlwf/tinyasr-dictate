@@ -75,20 +75,11 @@ msgstr "Mantén %s pulsado para hablar."
 msgid "Hotkey %s."
 msgstr "Tecla de acceso %s."
 
-msgid "Hotkey heading"
-msgstr "Encabezado tecla de acceso"
-
 msgid "Hotkey not changed: %s"
 msgstr "La tecla de acceso no cambió: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Tecla de acceso, por ejemplo control alt espacio"
-
 msgid "How the hotkey works"
 msgstr "Cómo funciona la tecla de acceso"
-
-msgid "Install the checked models"
-msgstr "Instalar los modelos marcados"
 
 msgid "Language"
 msgstr "Idioma"
@@ -110,9 +101,6 @@ msgstr "Registro, una línea por evento"
 
 msgid "Models"
 msgstr "Modelos"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modelos. Pulsa espacio para marcar los que descargar"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "No se oyó nada. Pulsa la tecla de acceso y habla."
@@ -197,9 +185,6 @@ msgstr "Lo que pasa ahora"
 
 msgid "What it hears, as you speak"
 msgstr "Lo que oye mientras hablas"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Lo que oye mientras hablas. Recórrelo con las flechas mientras dictas."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabytes - %s"

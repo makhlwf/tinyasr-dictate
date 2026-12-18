@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Haltu %s niðri til að tala.",
   "Hold it down to talk and let go to stop": "Haltu niðri til að tala, slepptu til að stöðva",
   "Hotkey %s.": "Flýtilykill %s.",
-  "Hotkey heading": "Fyrirsögn flýtilykill",
   "Hotkey not changed: %s": "Flýtilykill ekki breyttur: %s",
-  "Hotkey, for example control alt space": "Flýtilykill, til dæmis control alt bil",
   "How the hotkey works": "Hvernig flýtilykillinn virkar",
-  "Install the checked models": "Setja upp merktu líkönin",
   "Keep dictation running in the background": "Leyfa talritun að keyra í bakgrunni",
   "Language": "Tungumál",
   "Language to listen in": "Tungumál til að hlusta á",
@@ -49,7 +46,6 @@
   "Log heading": "Fyrirsögn annáll",
   "Log, one line per event": "Annáll, ein lína fyrir hvern atburð",
   "Models": "Líkön",
-  "Models. Press Space to check the ones to download": "Líkön. Ýttu á bil til að merkja þau sem á að sækja",
   "Nothing was heard. Press the hotkey and speak.": "Ekkert heyrðist. Ýttu á flýtilykilinn og talaðu.",
   "Open the download page": "Opna niðurhalssíðu",
   "Play a tone when listening starts and stops": "Spila tón þegar hlustun byrjar og endar",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Hvað hefur gerst, nýjast neðst",
   "What is happening now": "Hvað er að gerast núna",
   "What it hears, as you speak": "Hvað það heyrir þegar þú talar",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Hvað það heyrir þegar þú talar. Farðu með örvum í gegnum það meðan þú ritar.",
   "downloaded": "sótt",
   "not downloaded": "ekki sótt"
 }

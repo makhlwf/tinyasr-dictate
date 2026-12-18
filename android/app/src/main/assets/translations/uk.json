@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Утримуйте %s, щоб говорити.",
   "Hold it down to talk and let go to stop": "Утримуйте, щоб говорити, відпустіть, щоб зупинити",
   "Hotkey %s.": "Сполучення клавіш %s.",
-  "Hotkey heading": "Заголовок сполучення клавіш",
   "Hotkey not changed: %s": "Сполучення клавіш не змінено: %s",
-  "Hotkey, for example control alt space": "Сполучення клавіш, наприклад control alt пробіл",
   "How the hotkey works": "Як працює сполучення клавіш",
-  "Install the checked models": "Установити позначені моделі",
   "Keep dictation running in the background": "Залишити диктування працювати у фоні",
   "Language": "Мова",
   "Language to listen in": "Мова прослуховування",
@@ -49,7 +46,6 @@
   "Log heading": "Заголовок журнал",
   "Log, one line per event": "Журнал, один рядок на подію",
   "Models": "Моделі",
-  "Models. Press Space to check the ones to download": "Моделі. Натисніть пробіл, щоб позначити ті, що потрібно завантажити",
   "Nothing was heard. Press the hotkey and speak.": "Нічого не почуто. Натисніть сполучення клавіш і говоріть.",
   "Open the download page": "Відкрити сторінку завантаження",
   "Play a tone when listening starts and stops": "Грати звук на початку та в кінці прослуховування",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Що сталося, найновіше внизу",
   "What is happening now": "Що відбувається зараз",
   "What it hears, as you speak": "Що він чує, поки ви говорите",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Що він чує, поки ви говорите. Прогортайте стрілками під час диктування.",
   "downloaded": "завантажено",
   "not downloaded": "не завантажено"
 }

@@ -75,20 +75,11 @@ msgstr "Gapirish uchun %s ni bosib tur."
 msgid "Hotkey %s."
 msgstr "Tezkor tugma %s."
 
-msgid "Hotkey heading"
-msgstr "Sarlavha tezkor tugma"
-
 msgid "Hotkey not changed: %s"
 msgstr "Tezkor tugma oʻzgarmadi: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Tezkor tugma, masalan control alt probel"
-
 msgid "How the hotkey works"
 msgstr "Tezkor tugma qanday ishlaydi"
-
-msgid "Install the checked models"
-msgstr "Belgilangan modellarni oʻrnatish"
 
 msgid "Language"
 msgstr "Til"
@@ -110,9 +101,6 @@ msgstr "Jurnal, har bir hodisaga bir satr"
 
 msgid "Models"
 msgstr "Modellar"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modellar. Yuklanadiganlarini belgilash uchun probelni bos"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Hech narsa eshitilmadi. Tezkor tugmani bos va gapir."
@@ -197,9 +185,6 @@ msgstr "Hozir nima boʻlyapti"
 
 msgid "What it hears, as you speak"
 msgstr "Gapirayotganingizda nima eshitadi"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Gapirayotganingizda nima eshitadi. Diktovka paytida strelkalar bilan yuring."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabayt - %s"

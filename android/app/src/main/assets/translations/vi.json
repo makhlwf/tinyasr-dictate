@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Giữ %s để nói.",
   "Hold it down to talk and let go to stop": "Giữ để nói và thả ra để dừng",
   "Hotkey %s.": "Phím tắt %s.",
-  "Hotkey heading": "Tiêu đề phím tắt",
   "Hotkey not changed: %s": "Phím tắt không đổi: %s",
-  "Hotkey, for example control alt space": "Phím tắt, ví dụ control alt space",
   "How the hotkey works": "Phím tắt hoạt động thế nào",
-  "Install the checked models": "Cài các mô hình đã chọn",
   "Keep dictation running in the background": "Để đọc chính tả chạy nền",
   "Language": "Ngôn ngữ",
   "Language to listen in": "Ngôn ngữ để nghe",
@@ -49,7 +46,6 @@
   "Log heading": "Tiêu đề nhật ký",
   "Log, one line per event": "Nhật ký, mỗi sự kiện một dòng",
   "Models": "Mô hình",
-  "Models. Press Space to check the ones to download": "Mô hình. Nhấn phím cách để chọn những mô hình cần tải",
   "Nothing was heard. Press the hotkey and speak.": "Không nghe thấy gì. Nhấn phím tắt và nói.",
   "Open the download page": "Mở trang tải xuống",
   "Play a tone when listening starts and stops": "Phát tiếng khi bắt đầu và kết thúc nghe",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Đã xảy ra gì, mới nhất ở dưới",
   "What is happening now": "Đang xảy ra gì",
   "What it hears, as you speak": "Nó nghe được gì khi bạn nói",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Nó nghe được gì khi bạn nói. Dùng phím mũi tên khi đọc chính tả.",
   "downloaded": "đã tải",
   "not downloaded": "chưa tải"
 }

@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "Ярихын тулд %s дарж барина уу.",
   "Hold it down to talk and let go to stop": "Ярихын тулд дарж бариад, зогсоохын тулд тавина уу",
   "Hotkey %s.": "Товчлол %s.",
-  "Hotkey heading": "Товчлолын гарчиг",
   "Hotkey not changed: %s": "Товчлол өөрчлөгдсөнгүй: %s",
-  "Hotkey, for example control alt space": "Товчлол, жишээ нь control alt space",
   "How the hotkey works": "Товчлол хэрхэн ажилладаг",
-  "Install the checked models": "Сонгосон загваруудыг суулгах",
   "Keep dictation running in the background": "Диктовкийг арын дэвсгэрт ажиллуулах",
   "Language": "Хэл",
   "Language to listen in": "Сонсох хэл",
@@ -49,7 +46,6 @@
   "Log heading": "Бүртгэлийн гарчиг",
   "Log, one line per event": "Бүртгэл, үйл явдал бүрт нэг мөр",
   "Models": "Загварууд",
-  "Models. Press Space to check the ones to download": "Загварууд. Татахыг хүссэнийг Space дарж сонгоно уу",
   "Nothing was heard. Press the hotkey and speak.": "Юу ч сонсогдсонгүй. Товчлолыг дараад ярина уу.",
   "Open the download page": "Татах хуудсыг нээх",
   "Play a tone when listening starts and stops": "Сонсож эхлэх, зогсох үед дуугаргах",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "Юу болсон, хамгийн шинэ нь төгсгөлд",
   "What is happening now": "Одоо юу болж байна",
   "What it hears, as you speak": "Та ярих үед түүний сонсож буй зүйл",
-  "What it hears, as you speak. Arrow through it while you dictate.": "Та ярих үед түүний сонсож буй зүйл. Диктовк хийх үед сумаар харна уу.",
   "downloaded": "татагдсан",
   "not downloaded": "татагдаагүй"
 }

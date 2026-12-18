@@ -75,20 +75,11 @@ msgstr "Houd %s ingedrukt om te spreken."
 msgid "Hotkey %s."
 msgstr "Sneltoets %s."
 
-msgid "Hotkey heading"
-msgstr "Kop sneltoets"
-
 msgid "Hotkey not changed: %s"
 msgstr "Sneltoets niet gewijzigd: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "Sneltoets, bijvoorbeeld control alt spatie"
-
 msgid "How the hotkey works"
 msgstr "Hoe de sneltoets werkt"
-
-msgid "Install the checked models"
-msgstr "Installeer de aangevinkte modellen"
 
 msgid "Language"
 msgstr "Taal"
@@ -110,9 +101,6 @@ msgstr "Logboek, één regel per gebeurtenis"
 
 msgid "Models"
 msgstr "Modellen"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "Modellen. Druk op spatie om aan te vinken wat gedownload moet worden"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "Er is niets gehoord. Druk op de sneltoets en spreek."
@@ -197,9 +185,6 @@ msgstr "Wat er nu gebeurt"
 
 msgid "What it hears, as you speak"
 msgstr "Wat het hoort terwijl je spreekt"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "Wat het hoort terwijl je spreekt. Blader er met de pijltjes door tijdens het dicteren."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s megabyte - %s"

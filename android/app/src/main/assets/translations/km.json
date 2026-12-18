@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "ចុច %s ឱ្យជាប់ ដើម្បីនិយាយ។",
   "Hold it down to talk and let go to stop": "ចុចឱ្យជាប់ដើម្បីនិយាយ ហើយលែងដើម្បីបញ្ឈប់",
   "Hotkey %s.": "គ្រាប់ចុចខ្លី %s។",
-  "Hotkey heading": "ចំណងជើងគ្រាប់ចុចខ្លី",
   "Hotkey not changed: %s": "គ្រាប់ចុចខ្លីមិនបានប្តូរទេ៖ %s",
-  "Hotkey, for example control alt space": "គ្រាប់ចុចខ្លី ឧទាហរណ៍ control alt space",
   "How the hotkey works": "របៀបដែលគ្រាប់ចុចខ្លីដំណើរការ",
-  "Install the checked models": "ដំឡើងម៉ូដែលដែលបានជ្រើសរើស",
   "Keep dictation running in the background": "ទុកការសរសេរតាមសំឡេងដំណើរការក្នុងផ្ទៃខាងក្រោយ",
   "Language": "ភាសា",
   "Language to listen in": "ភាសាសម្រាប់ស្តាប់",
@@ -49,7 +46,6 @@
   "Log heading": "ចំណងជើងកំណត់ហេតុ",
   "Log, one line per event": "កំណត់ហេតុ មួយបន្ទាត់ក្នុងមួយព្រឹត្តិការណ៍",
   "Models": "ម៉ូដែល",
-  "Models. Press Space to check the ones to download": "ម៉ូដែល។ ចុច Space ដើម្បីជ្រើសរើសវាដែលត្រូវទាញយក",
   "Nothing was heard. Press the hotkey and speak.": "គ្មានអ្វីត្រូវបានឮទេ។ ចុចគ្រាប់ចុចខ្លី ហើយនិយាយ។",
   "Open the download page": "បើកទំព័រទាញយក",
   "Play a tone when listening starts and stops": "លេងសំឡេងនៅពេលចាប់ផ្តើម និងបញ្ឈប់ការស្តាប់",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "អ្វីដែលបានកើតឡើង ថ្មីបំផុតនៅចុងក្រោយ",
   "What is happening now": "អ្វីដែលកំពុងកើតឡើងឥឡូវ",
   "What it hears, as you speak": "អ្វីដែលវាឮ ពេលអ្នកនិយាយ",
-  "What it hears, as you speak. Arrow through it while you dictate.": "អ្វីដែលវាឮ ពេលអ្នកនិយាយ។ ប្រើព្រួញដើម្បីមើលវាពេលអ្នកសរសេរតាមសំឡេង។",
   "downloaded": "បានទាញយក",
   "not downloaded": "មិនបានទាញយក"
 }

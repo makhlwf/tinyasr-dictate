@@ -34,11 +34,8 @@
   "Hold %s down to talk.": "יש להחזיק את %s כדי לדבר.",
   "Hold it down to talk and let go to stop": "החזק לחוץ כדי לדבר, שחרר כדי לעצור",
   "Hotkey %s.": "קיצור דרך %s.",
-  "Hotkey heading": "כותרת קיצור דרך",
   "Hotkey not changed: %s": "קיצור הדרך לא השתנה: %s",
-  "Hotkey, for example control alt space": "קיצור דרך, למשל control alt רווח",
   "How the hotkey works": "איך קיצור הדרך עובד",
-  "Install the checked models": "להתקין את המודלים המסומנים",
   "Keep dictation running in the background": "להשאיר את ההכתבה פועלת ברקע",
   "Language": "שפה",
   "Language to listen in": "שפת האזנה",
@@ -49,7 +46,6 @@
   "Log heading": "כותרת יומן",
   "Log, one line per event": "יומן, שורה לכל אירוע",
   "Models": "מודלים",
-  "Models. Press Space to check the ones to download": "מודלים. יש ללחוץ רווח כדי לסמן את אלה להורדה",
   "Nothing was heard. Press the hotkey and speak.": "לא נשמע דבר. יש ללחוץ על קיצור הדרך ולדבר.",
   "Open the download page": "פתח את עמוד ההורדה",
   "Play a tone when listening starts and stops": "להשמיע צליל כשההאזנה מתחילה ומסתיימת",
@@ -93,7 +89,6 @@
   "What has happened, newest last": "מה קרה, החדש בסוף",
   "What is happening now": "מה קורה עכשיו",
   "What it hears, as you speak": "מה הוא שומע בזמן שאתם מדברים",
-  "What it hears, as you speak. Arrow through it while you dictate.": "מה הוא שומע בזמן שאתם מדברים. אפשר לעבור עם החצים בזמן ההכתבה.",
   "downloaded": "הורד",
   "not downloaded": "לא הורד"
 }

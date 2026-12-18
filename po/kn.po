@@ -75,20 +75,11 @@ msgstr "ಮಾತನಾಡಲು %s ಒತ್ತಿ ಹಿಡಿಯಿರಿ."
 msgid "Hotkey %s."
 msgstr "ಶಾರ್ಟ್‌ಕಟ್ %s."
 
-msgid "Hotkey heading"
-msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಶೀರ್ಷಿಕೆ"
-
 msgid "Hotkey not changed: %s"
 msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಬದಲಾಗಿಲ್ಲ: %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "ಶಾರ್ಟ್‌ಕಟ್, ಉದಾಹರಣೆಗೆ control alt space"
-
 msgid "How the hotkey works"
 msgstr "ಶಾರ್ಟ್‌ಕಟ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ"
-
-msgid "Install the checked models"
-msgstr "ಆಯ್ಕೆಯಾದ ಮಾಡೆಲ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಿ"
 
 msgid "Language"
 msgstr "ಭಾಷೆ"
@@ -110,9 +101,6 @@ msgstr "ಲಾಗ್, ಪ್ರತಿ ಘಟನೆಗೆ ಒಂದು ಸಾಲ�
 
 msgid "Models"
 msgstr "ಮಾಡೆಲ್‌ಗಳು"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "ಮಾಡೆಲ್‌ಗಳು. ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕಾದವನ್ನು ಸ್ಪೇಸ್ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಿ"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ಶಾರ್ಟ್‌ಕಟ್ ಒತ್ತಿ ಮಾತನಾಡಿ."
@@ -197,9 +185,6 @@ msgstr "ಈಗ ಏನಾಗುತ್ತಿದೆ"
 
 msgid "What it hears, as you speak"
 msgstr "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "ನೀವು ಮಾತನಾಡುವಾಗ ಅದು ಕೇಳುವುದು. ಡಿಕ್ಟೇಟ್ ಮಾಡುವಾಗ ಬಾಣಗಳಿಂದ ನೋಡಿ."
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s ಮೆಗಾಬೈಟ್ - %s"

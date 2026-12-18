@@ -75,20 +75,11 @@ msgstr "ចុច %s ឱ្យជាប់ ដើម្បីនិយាយ។"
 msgid "Hotkey %s."
 msgstr "គ្រាប់ចុចខ្លី %s។"
 
-msgid "Hotkey heading"
-msgstr "ចំណងជើងគ្រាប់ចុចខ្លី"
-
 msgid "Hotkey not changed: %s"
 msgstr "គ្រាប់ចុចខ្លីមិនបានប្តូរទេ៖ %s"
 
-msgid "Hotkey, for example control alt space"
-msgstr "គ្រាប់ចុចខ្លី ឧទាហរណ៍ control alt space"
-
 msgid "How the hotkey works"
 msgstr "របៀបដែលគ្រាប់ចុចខ្លីដំណើរការ"
-
-msgid "Install the checked models"
-msgstr "ដំឡើងម៉ូដែលដែលបានជ្រើសរើស"
 
 msgid "Language"
 msgstr "ភាសា"
@@ -110,9 +101,6 @@ msgstr "កំណត់ហេតុ មួយបន្ទាត់ក្នុ�
 
 msgid "Models"
 msgstr "ម៉ូដែល"
-
-msgid "Models. Press Space to check the ones to download"
-msgstr "ម៉ូដែល។ ចុច Space ដើម្បីជ្រើសរើសវាដែលត្រូវទាញយក"
 
 msgid "Nothing was heard. Press the hotkey and speak."
 msgstr "គ្មានអ្វីត្រូវបានឮទេ។ ចុចគ្រាប់ចុចខ្លី ហើយនិយាយ។"
@@ -197,9 +185,6 @@ msgstr "អ្វីដែលកំពុងកើតឡើងឥឡូវ"
 
 msgid "What it hears, as you speak"
 msgstr "អ្វីដែលវាឮ ពេលអ្នកនិយាយ"
-
-msgid "What it hears, as you speak. Arrow through it while you dictate."
-msgstr "អ្វីដែលវាឮ ពេលអ្នកនិយាយ។ ប្រើព្រួញដើម្បីមើលវាពេលអ្នកសរសេរតាមសំឡេង។"
 
 msgid "%s (%s) - %s megabytes - %s"
 msgstr "%s (%s) - %s មេកាបៃ - %s"
