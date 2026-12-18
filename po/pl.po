@@ -42,17 +42,8 @@ msgstr "Anuluj albo zamknij to okno"
 msgid "Choose the audio file to transcribe"
 msgstr "Wybierz plik dźwiękowy do przepisania"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Ustaw skrót, naciskając go"
-
 msgid "Close"
 msgstr "Zamknij"
-
-msgid "Close the window and keep listening"
-msgstr "Zamknij okno i słuchaj dalej"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Zamknij okno i słuchaj dalej w zasobniku"
 
 msgid "Copied %s"
 msgstr "Skopiowano %s"
@@ -93,23 +84,14 @@ msgstr "Skrót nie został zmieniony: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Skrót, na przykład control alt spacja"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Skrót, na przykład ctrl+alt+spacja"
-
 msgid "How the hotkey works"
 msgstr "Jak działa skrót"
-
-msgid "How the hotkey works heading"
-msgstr "Nagłówek jak działa skrót"
 
 msgid "Install the checked models"
 msgstr "Zainstaluj zaznaczone modele"
 
 msgid "Language"
 msgstr "Język"
-
-msgid "Language heading"
-msgstr "Nagłówek język"
 
 msgid "Language to listen in"
 msgstr "Język słuchania"
@@ -129,9 +111,6 @@ msgstr "Dziennik, jedna linia na zdarzenie"
 msgid "Models"
 msgstr "Modele"
 
-msgid "Models heading"
-msgstr "Nagłówek modele"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Modele. Naciśnij spację, aby zaznaczyć te do pobrania"
 
@@ -146,9 +125,6 @@ msgstr "Naciśnij %s, aby zacząć i zatrzymać."
 
 msgid "Progress"
 msgstr "Postęp"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Zakończ tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Gotowe. %s"
@@ -176,9 +152,6 @@ msgstr "Uruchamianie."
 
 msgid "Status"
 msgstr "Stan"
-
-msgid "Status heading"
-msgstr "Nagłówek stan"
 
 msgid "Stopped. %s starts it again."
 msgstr "Zatrzymano. %s uruchomi ponownie."
@@ -225,9 +198,6 @@ msgstr "Co dzieje się teraz"
 msgid "What it hears, as you speak"
 msgstr "Co słyszy, gdy mówisz"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Nagłówek co słyszy, gdy mówisz"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Co słyszy, gdy mówisz. Przewijaj strzałkami podczas dyktowania."
 
@@ -239,15 +209,6 @@ msgstr "pobrano"
 
 msgid "not downloaded"
 msgstr "nie pobrano"
-
-msgid "Follow the computer"
-msgstr "Podążaj za komputerem"
-
-msgid "Use the language the computer is set to"
-msgstr "Użyj języka ustawionego w komputerze"
-
-msgid "&Interface language"
-msgstr "&Język interfejsu"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Po ponownym uruchomieniu okno będzie podążać za językiem komputera."
@@ -327,15 +288,6 @@ msgstr "Pobierz"
 msgid "%s megabytes"
 msgstr "%s megabajtów"
 
-msgid "&File"
-msgstr "&Plik"
-
-msgid "&Server"
-msgstr "&Serwer"
-
-msgid "&Help"
-msgstr "&Pomoc"
-
 msgid "Press it once to start and once to stop"
 msgstr "Naciśnij raz, aby zacząć, i raz, aby zatrzymać"
 
@@ -347,3 +299,6 @@ msgstr "Wersja %s jest dostępna."
 
 msgid "Open the download page"
 msgstr "Otwórz stronę pobierania"
+
+msgid "Change hotkey"
+msgstr "Zmień skrót"

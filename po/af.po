@@ -42,17 +42,8 @@ msgstr "Kanselleer dit, of maak hierdie venster toe"
 msgid "Choose the audio file to transcribe"
 msgstr "Kies die klanklêer om te transkribe"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Stel die snelsleutel in deur dit te druk"
-
 msgid "Close"
 msgstr "Maak toe"
-
-msgid "Close the window and keep listening"
-msgstr "Maak die venster toe en hou aan luister"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Maak die venster toe en hou aan luister in die systeemlaai"
 
 msgid "Copied %s"
 msgstr "%s gekopieer"
@@ -93,23 +84,14 @@ msgstr "Snelsleutel nie verander nie: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Snelsleutel, byvoorbeeld control alt spasie"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Snelsleutel, byvoorbeeld ctrl+alt+spasie"
-
 msgid "How the hotkey works"
 msgstr "Hoe die snelsleutel werk"
-
-msgid "How the hotkey works heading"
-msgstr "Opskrif hoe die snelsleutel werk"
 
 msgid "Install the checked models"
 msgstr "Installeer die gemerkte modelle"
 
 msgid "Language"
 msgstr "Taal"
-
-msgid "Language heading"
-msgstr "Opskrif taal"
 
 msgid "Language to listen in"
 msgstr "Taal om in te luister"
@@ -129,9 +111,6 @@ msgstr "Logboek, een reël per gebeurtenis"
 msgid "Models"
 msgstr "Modelle"
 
-msgid "Models heading"
-msgstr "Opskrif modelle"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Modelle. Druk spasie om dié te merk wat afgelaai moet word"
 
@@ -146,9 +125,6 @@ msgstr "Druk %s om te begin en te stop."
 
 msgid "Progress"
 msgstr "Vordering"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Sluit tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Gereed. %s"
@@ -176,9 +152,6 @@ msgstr "Begin tans."
 
 msgid "Status"
 msgstr "Status"
-
-msgid "Status heading"
-msgstr "Opskrif status"
 
 msgid "Stopped. %s starts it again."
 msgstr "Gestop. %s begin dit weer."
@@ -225,9 +198,6 @@ msgstr "Wat nou gebeur"
 msgid "What it hears, as you speak"
 msgstr "Wat dit hoor terwyl jy praat"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Opskrif wat dit hoor terwyl jy praat"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Wat dit hoor terwyl jy praat. Beweeg met die pyltjies daardeur terwyl jy dikteer."
 
@@ -239,15 +209,6 @@ msgstr "afgelaai"
 
 msgid "not downloaded"
 msgstr "nie afgelaai nie"
-
-msgid "Follow the computer"
-msgstr "Volg die rekenaar"
-
-msgid "Use the language the computer is set to"
-msgstr "Gebruik die taal waarvoor die rekenaar gestel is"
-
-msgid "&Interface language"
-msgstr "&Koppelvlaktaal"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Ná 'n herbegin sal die venster die rekenaar se taal volg."
@@ -327,15 +288,6 @@ msgstr "Laai af"
 msgid "%s megabytes"
 msgstr "%s megagrepe"
 
-msgid "&File"
-msgstr "&Lêer"
-
-msgid "&Server"
-msgstr "&Bediener"
-
-msgid "&Help"
-msgstr "&Hulp"
-
 msgid "Press it once to start and once to stop"
 msgstr "Druk een keer om te begin en een keer om te stop"
 
@@ -347,3 +299,6 @@ msgstr "Weergawe %s is beskikbaar."
 
 msgid "Open the download page"
 msgstr "Maak die aflaai-bladsy oop"
+
+msgid "Change hotkey"
+msgstr "Verander snelsleutel"

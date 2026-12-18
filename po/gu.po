@@ -42,17 +42,8 @@ msgstr "આ રદ કરો, અથવા આ વિન્ડો બંધ ક�
 msgid "Choose the audio file to transcribe"
 msgstr "લખાણમાં ફેરવવા માટે ઑડિયો ફાઇલ પસંદ કરો"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "દબાવીને હોટકી પસંદ કરો"
-
 msgid "Close"
 msgstr "બંધ કરો"
-
-msgid "Close the window and keep listening"
-msgstr "વિન્ડો બંધ કરો અને સાંભળવાનું ચાલુ રાખો"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "વિન્ડો બંધ કરો અને ટ્રેમાં સાંભળવાનું ચાલુ રાખો"
 
 msgid "Copied %s"
 msgstr "%s કૉપિ થયું"
@@ -93,23 +84,14 @@ msgstr "હોટકી બદલાઈ નથી: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "હોટકી, ઉદાહરણ તરીકે control alt space"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "હોટકી, ઉદાહરણ તરીકે ctrl+alt+space"
-
 msgid "How the hotkey works"
 msgstr "હોટકી કેવી રીતે કામ કરે છે"
-
-msgid "How the hotkey works heading"
-msgstr "હોટકી કેવી રીતે કામ કરે છે શીર્ષક"
 
 msgid "Install the checked models"
 msgstr "પસંદ કરેલ મોડેલ ઇન્સ્ટોલ કરો"
 
 msgid "Language"
 msgstr "ભાષા"
-
-msgid "Language heading"
-msgstr "ભાષા શીર્ષક"
 
 msgid "Language to listen in"
 msgstr "જે ભાષામાં સાંભળવું છે"
@@ -129,9 +111,6 @@ msgstr "લોગ, દરેક ઘટના માટે એક લીટી"
 msgid "Models"
 msgstr "મોડેલ"
 
-msgid "Models heading"
-msgstr "મોડેલ શીર્ષક"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "મોડેલ. ડાઉનલોડ કરવાના હોય તે સ્પેસ દબાવીને પસંદ કરો"
 
@@ -146,9 +125,6 @@ msgstr "શરૂ અને બંધ કરવા %s દબાવો."
 
 msgid "Progress"
 msgstr "પ્રગતિ"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate બંધ કરો"
 
 msgid "Ready. %s"
 msgstr "તૈયાર. %s"
@@ -176,9 +152,6 @@ msgstr "શરૂ થઈ રહ્યું છે."
 
 msgid "Status"
 msgstr "સ્થિતિ"
-
-msgid "Status heading"
-msgstr "સ્થિતિ શીર્ષક"
 
 msgid "Stopped. %s starts it again."
 msgstr "બંધ થયું. %s ફરી શરૂ કરશે."
@@ -225,9 +198,6 @@ msgstr "અત્યારે શું થઈ રહ્યું છે"
 msgid "What it hears, as you speak"
 msgstr "તમે બોલો ત્યારે તે શું સાંભળે છે"
 
-msgid "What it hears, as you speak, heading"
-msgstr "તમે બોલો ત્યારે તે શું સાંભળે છે શીર્ષક"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "તમે બોલો ત્યારે તે શું સાંભળે છે. ડિક્ટેટ કરતી વખતે તીર વડે જુઓ."
 
@@ -239,15 +209,6 @@ msgstr "ડાઉનલોડ થયું"
 
 msgid "not downloaded"
 msgstr "ડાઉનલોડ થયું નથી"
-
-msgid "Follow the computer"
-msgstr "કમ્પ્યુટરને અનુસરો"
-
-msgid "Use the language the computer is set to"
-msgstr "કમ્પ્યુટર જે ભાષા પર સેટ છે તે વાપરો"
-
-msgid "&Interface language"
-msgstr "&ઇન્ટરફેસ ભાષા"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "ફરી શરૂ કર્યા પછી વિન્ડો કમ્પ્યુટરની ભાષા અનુસરશે."
@@ -327,15 +288,6 @@ msgstr "ડાઉનલોડ"
 msgid "%s megabytes"
 msgstr "%s મેગાબાઇટ"
 
-msgid "&File"
-msgstr "&ફાઇલ"
-
-msgid "&Server"
-msgstr "&સર્વર"
-
-msgid "&Help"
-msgstr "&મદદ"
-
 msgid "Press it once to start and once to stop"
 msgstr "શરૂ કરવા એક વાર અને બંધ કરવા ફરી એક વાર દબાવો"
 
@@ -347,3 +299,6 @@ msgstr "આવૃત્તિ %s ઉપલબ્ધ છે."
 
 msgid "Open the download page"
 msgstr "ડાઉનલોડ પૃષ્ઠ ખોલો"
+
+msgid "Change hotkey"
+msgstr "શોર્ટકટ બદલો"

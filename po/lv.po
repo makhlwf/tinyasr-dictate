@@ -42,17 +42,8 @@ msgstr "Atcelt šo vai aizvērt šo logu"
 msgid "Choose the audio file to transcribe"
 msgstr "Izvēlieties audio failu pārrakstīšanai"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Iestatiet karsto taustiņu, to nospiežot"
-
 msgid "Close"
 msgstr "Aizvērt"
-
-msgid "Close the window and keep listening"
-msgstr "Aizvērt logu un turpināt klausīties"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Aizvērt logu un turpināt klausīties sistēmas teknē"
 
 msgid "Copied %s"
 msgstr "%s nokopēts"
@@ -93,23 +84,14 @@ msgstr "Karstais taustiņš nav mainīts: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Karstais taustiņš, piemēram, control alt atstarpe"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Karstais taustiņš, piemēram, ctrl+alt+atstarpe"
-
 msgid "How the hotkey works"
 msgstr "Kā darbojas karstais taustiņš"
-
-msgid "How the hotkey works heading"
-msgstr "Virsraksts kā darbojas karstais taustiņš"
 
 msgid "Install the checked models"
 msgstr "Instalēt atzīmētos modeļus"
 
 msgid "Language"
 msgstr "Valoda"
-
-msgid "Language heading"
-msgstr "Virsraksts valoda"
 
 msgid "Language to listen in"
 msgstr "Klausīšanās valoda"
@@ -129,9 +111,6 @@ msgstr "Žurnāls, viena rinda katram notikumam"
 msgid "Models"
 msgstr "Modeļi"
 
-msgid "Models heading"
-msgstr "Virsraksts modeļi"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Modeļi. Nospiediet atstarpi, lai atzīmētu lejupielādējamos"
 
@@ -146,9 +125,6 @@ msgstr "Nospiediet %s, lai sāktu un apturētu."
 
 msgid "Progress"
 msgstr "Gaita"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Aizvērt tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Gatavs. %s"
@@ -176,9 +152,6 @@ msgstr "Sāk."
 
 msgid "Status"
 msgstr "Statuss"
-
-msgid "Status heading"
-msgstr "Virsraksts statuss"
 
 msgid "Stopped. %s starts it again."
 msgstr "Apturēts. %s to atsāks."
@@ -225,9 +198,6 @@ msgstr "Kas notiek tagad"
 msgid "What it hears, as you speak"
 msgstr "Ko tas dzird, kamēr jūs runājat"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Virsraksts ko tas dzird, kamēr jūs runājat"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Ko tas dzird, kamēr jūs runājat. Diktēšanas laikā pārvietojieties ar bultiņām."
 
@@ -239,15 +209,6 @@ msgstr "lejupielādēts"
 
 msgid "not downloaded"
 msgstr "nav lejupielādēts"
-
-msgid "Follow the computer"
-msgstr "Sekot datoram"
-
-msgid "Use the language the computer is set to"
-msgstr "Lietot datorā iestatīto valodu"
-
-msgid "&Interface language"
-msgstr "&Saskarnes valoda"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Pēc pārstartēšanas logs sekos datora valodai."
@@ -327,15 +288,6 @@ msgstr "Lejupielādēt"
 msgid "%s megabytes"
 msgstr "%s megabaiti"
 
-msgid "&File"
-msgstr "&Fails"
-
-msgid "&Server"
-msgstr "&Serveris"
-
-msgid "&Help"
-msgstr "&Palīdzība"
-
 msgid "Press it once to start and once to stop"
 msgstr "Nospiediet vienreiz, lai sāktu, un vienreiz, lai apturētu"
 
@@ -347,3 +299,6 @@ msgstr "Versija %s ir pieejama."
 
 msgid "Open the download page"
 msgstr "Atvērt lejupielādes lapu"
+
+msgid "Change hotkey"
+msgstr "Mainīt īsinājumtaustiņu"

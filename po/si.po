@@ -42,17 +42,8 @@ msgstr "මෙය අවලංගු කරන්න, නැතහොත් ම�
 msgid "Choose the audio file to transcribe"
 msgstr "පෙළට හැරවීමට ශ්‍රව්‍ය ගොනුව තෝරන්න"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "එබීමෙන් කෙටි යතුර තෝරන්න"
-
 msgid "Close"
 msgstr "වසන්න"
-
-msgid "Close the window and keep listening"
-msgstr "කවුළුව වසා දිගටම සවන් දෙන්න"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "කවුළුව වසා තැටියේ දිගටම සවන් දෙන්න"
 
 msgid "Copied %s"
 msgstr "%s පිටපත් කර ඇත"
@@ -93,23 +84,14 @@ msgstr "කෙටි යතුර වෙනස් නොවිණි: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "කෙටි යතුර, උදාහරණයක් ලෙස control alt space"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "කෙටි යතුර, උදාහරණයක් ලෙස ctrl+alt+space"
-
 msgid "How the hotkey works"
 msgstr "කෙටි යතුර ක්‍රියා කරන ආකාරය"
-
-msgid "How the hotkey works heading"
-msgstr "කෙටි යතුර ක්‍රියා කරන ආකාරය ශීර්ෂය"
 
 msgid "Install the checked models"
 msgstr "තෝරාගත් ආකෘති ස්ථාපනය කරන්න"
 
 msgid "Language"
 msgstr "භාෂාව"
-
-msgid "Language heading"
-msgstr "භාෂා ශීර්ෂය"
 
 msgid "Language to listen in"
 msgstr "සවන් දිය යුතු භාෂාව"
@@ -129,9 +111,6 @@ msgstr "සටහන, සිදුවීමකට එක් පේළියක�
 msgid "Models"
 msgstr "ආකෘති"
 
-msgid "Models heading"
-msgstr "ආකෘති ශීර්ෂය"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "ආකෘති. බාගත කළ යුතු ඒවා තෝරාගැනීමට Space ඔබන්න"
 
@@ -146,9 +125,6 @@ msgstr "ඇරඹීමට සහ නැවැත්වීමට %s ඔබන්
 
 msgid "Progress"
 msgstr "ප්‍රගතිය"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate වෙතින් ඉවත් වන්න"
 
 msgid "Ready. %s"
 msgstr "සූදානම්. %s"
@@ -176,9 +152,6 @@ msgstr "ඇරඹෙමින්."
 
 msgid "Status"
 msgstr "තත්ත්වය"
-
-msgid "Status heading"
-msgstr "තත්ත්ව ශීර්ෂය"
 
 msgid "Stopped. %s starts it again."
 msgstr "නැවතිණි. %s නැවත අරඹයි."
@@ -225,9 +198,6 @@ msgstr "දැන් සිදු වන්නේ"
 msgid "What it hears, as you speak"
 msgstr "ඔබ කතා කරන විට එය අසන දේ"
 
-msgid "What it hears, as you speak, heading"
-msgstr "ඔබ කතා කරන විට එය අසන දේ ශීර්ෂය"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "ඔබ කතා කරන විට එය අසන දේ. අකුරු කරන විට ඊතලවලින් බලන්න."
 
@@ -239,15 +209,6 @@ msgstr "බාගෙන ඇත"
 
 msgid "not downloaded"
 msgstr "බාගෙන නැත"
-
-msgid "Follow the computer"
-msgstr "පරිගණකය අනුගමනය කරන්න"
-
-msgid "Use the language the computer is set to"
-msgstr "පරිගණකයේ සකසා ඇති භාෂාව භාවිත කරන්න"
-
-msgid "&Interface language"
-msgstr "&අතුරුමුහුණත් භාෂාව"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "නැවත ඇරඹීමෙන් පසු කවුළුව පරිගණකයේ භාෂාව අනුගමනය කරයි."
@@ -327,15 +288,6 @@ msgstr "බාගන්න"
 msgid "%s megabytes"
 msgstr "%s මෙගාබයිට්"
 
-msgid "&File"
-msgstr "&ගොනුව"
-
-msgid "&Server"
-msgstr "&සේවාදායකය"
-
-msgid "&Help"
-msgstr "&උදව්"
-
 msgid "Press it once to start and once to stop"
 msgstr "ඇරඹීමට එක් වරක්, නැවැත්වීමට තවත් වරක් ඔබන්න"
 
@@ -347,3 +299,6 @@ msgstr "අනුවාදය %s ලබා ගත හැක."
 
 msgid "Open the download page"
 msgstr "බාගැනීමේ පිටුව විවෘත කරන්න"
+
+msgid "Change hotkey"
+msgstr "කෙටිමඟ වෙනස් කරන්න"

@@ -42,17 +42,8 @@ msgstr "Avbryt detta, eller stäng det här fönstret"
 msgid "Choose the audio file to transcribe"
 msgstr "Välj ljudfilen som ska skrivas ut"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Välj kortkommandot genom att trycka på det"
-
 msgid "Close"
 msgstr "Stäng"
-
-msgid "Close the window and keep listening"
-msgstr "Stäng fönstret och fortsätt lyssna"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Stäng fönstret och fortsätt lyssna i aktivitetsfältet"
 
 msgid "Copied %s"
 msgstr "%s kopierades"
@@ -93,23 +84,14 @@ msgstr "Kortkommandot ändrades inte: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Kortkommando, till exempel control alt blanksteg"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Kortkommando, till exempel ctrl+alt+blanksteg"
-
 msgid "How the hotkey works"
 msgstr "Så fungerar kortkommandot"
-
-msgid "How the hotkey works heading"
-msgstr "Rubrik så fungerar kortkommandot"
 
 msgid "Install the checked models"
 msgstr "Installera de markerade modellerna"
 
 msgid "Language"
 msgstr "Språk"
-
-msgid "Language heading"
-msgstr "Rubrik språk"
 
 msgid "Language to listen in"
 msgstr "Språk att lyssna på"
@@ -129,9 +111,6 @@ msgstr "Logg, en rad per händelse"
 msgid "Models"
 msgstr "Modeller"
 
-msgid "Models heading"
-msgstr "Rubrik modeller"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Modeller. Tryck på blanksteg för att markera dem som ska hämtas"
 
@@ -146,9 +125,6 @@ msgstr "Tryck på %s för att börja och sluta."
 
 msgid "Progress"
 msgstr "Förlopp"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Avsluta tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Klar. %s"
@@ -176,9 +152,6 @@ msgstr "Startar."
 
 msgid "Status"
 msgstr "Status"
-
-msgid "Status heading"
-msgstr "Rubrik status"
 
 msgid "Stopped. %s starts it again."
 msgstr "Stoppat. %s startar det igen."
@@ -225,9 +198,6 @@ msgstr "Vad som händer nu"
 msgid "What it hears, as you speak"
 msgstr "Vad den hör medan du talar"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Rubrik vad den hör medan du talar"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Vad den hör medan du talar. Bläddra med piltangenterna när du dikterar."
 
@@ -239,15 +209,6 @@ msgstr "hämtad"
 
 msgid "not downloaded"
 msgstr "inte hämtad"
-
-msgid "Follow the computer"
-msgstr "Följ datorn"
-
-msgid "Use the language the computer is set to"
-msgstr "Använd språket datorn är inställd på"
-
-msgid "&Interface language"
-msgstr "&Gränssnittsspråk"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Efter en omstart följer fönstret datorns språk."
@@ -327,15 +288,6 @@ msgstr "Hämta"
 msgid "%s megabytes"
 msgstr "%s megabyte"
 
-msgid "&File"
-msgstr "&Arkiv"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Hjälp"
-
 msgid "Press it once to start and once to stop"
 msgstr "Tryck en gång för att starta och en gång för att stoppa"
 
@@ -347,3 +299,6 @@ msgstr "Version %s är tillgänglig."
 
 msgid "Open the download page"
 msgstr "Öppna nedladdningssidan"
+
+msgid "Change hotkey"
+msgstr "Ändra snabbkommando"

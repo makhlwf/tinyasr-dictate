@@ -42,17 +42,8 @@ msgstr "اسے منسوخ کریں، یا یہ ونڈو بند کریں"
 msgid "Choose the audio file to transcribe"
 msgstr "متن میں بدلنے کے لیے آڈیو فائل منتخب کریں"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "دبا کر شارٹ کٹ منتخب کریں"
-
 msgid "Close"
 msgstr "بند کریں"
-
-msgid "Close the window and keep listening"
-msgstr "ونڈو بند کریں اور سننا جاری رکھیں"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "ونڈو بند کریں اور ٹرے میں سننا جاری رکھیں"
 
 msgid "Copied %s"
 msgstr "%s نقل ہو گیا"
@@ -93,23 +84,14 @@ msgstr "شارٹ کٹ تبدیل نہیں ہوا: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "شارٹ کٹ، مثلاً control alt space"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "شارٹ کٹ، مثلاً ctrl+alt+space"
-
 msgid "How the hotkey works"
 msgstr "شارٹ کٹ کیسے کام کرتا ہے"
-
-msgid "How the hotkey works heading"
-msgstr "شارٹ کٹ کیسے کام کرتا ہے سرخی"
 
 msgid "Install the checked models"
 msgstr "منتخب ماڈل انسٹال کریں"
 
 msgid "Language"
 msgstr "زبان"
-
-msgid "Language heading"
-msgstr "زبان سرخی"
 
 msgid "Language to listen in"
 msgstr "جس زبان میں سننا ہے"
@@ -129,9 +111,6 @@ msgstr "لاگ، ہر واقعے کے لیے ایک سطر"
 msgid "Models"
 msgstr "ماڈل"
 
-msgid "Models heading"
-msgstr "ماڈل سرخی"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "ماڈل۔ ڈاؤن لوڈ کرنے والے اسپیس دبا کر منتخب کریں"
 
@@ -146,9 +125,6 @@ msgstr "شروع اور بند کرنے کے لیے %s دبائیں۔"
 
 msgid "Progress"
 msgstr "پیش رفت"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate سے باہر نکلیں"
 
 msgid "Ready. %s"
 msgstr "تیار۔ %s"
@@ -176,9 +152,6 @@ msgstr "شروع ہو رہا ہے۔"
 
 msgid "Status"
 msgstr "حالت"
-
-msgid "Status heading"
-msgstr "حالت سرخی"
 
 msgid "Stopped. %s starts it again."
 msgstr "بند ہو گیا۔ %s دوبارہ شروع کرے گا۔"
@@ -225,9 +198,6 @@ msgstr "ابھی کیا ہو رہا ہے"
 msgid "What it hears, as you speak"
 msgstr "جب آپ بولتے ہیں تو یہ کیا سنتا ہے"
 
-msgid "What it hears, as you speak, heading"
-msgstr "جب آپ بولتے ہیں تو یہ کیا سنتا ہے سرخی"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "جب آپ بولتے ہیں تو یہ کیا سنتا ہے۔ ڈکٹیٹ کرتے وقت تیر سے دیکھیں۔"
 
@@ -239,15 +209,6 @@ msgstr "ڈاؤن لوڈ ہو گیا"
 
 msgid "not downloaded"
 msgstr "ڈاؤن لوڈ نہیں ہوا"
-
-msgid "Follow the computer"
-msgstr "کمپیوٹر کی پیروی کریں"
-
-msgid "Use the language the computer is set to"
-msgstr "کمپیوٹر پر مقرر زبان استعمال کریں"
-
-msgid "&Interface language"
-msgstr "&انٹرفیس زبان"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "دوبارہ شروع ہونے کے بعد ونڈو کمپیوٹر کی زبان استعمال کرے گی۔"
@@ -327,15 +288,6 @@ msgstr "ڈاؤن لوڈ"
 msgid "%s megabytes"
 msgstr "%s میگا بائٹ"
 
-msgid "&File"
-msgstr "&فائل"
-
-msgid "&Server"
-msgstr "&سرور"
-
-msgid "&Help"
-msgstr "&مدد"
-
 msgid "Press it once to start and once to stop"
 msgstr "شروع کرنے کے لیے ایک بار اور بند کرنے کے لیے دوبارہ دبائیں"
 
@@ -347,3 +299,6 @@ msgstr "ورژن %s دستیاب ہے۔"
 
 msgid "Open the download page"
 msgstr "ڈاؤن لوڈ صفحہ کھولیں"
+
+msgid "Change hotkey"
+msgstr "شارٹ کٹ بدلیں"

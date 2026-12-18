@@ -42,17 +42,8 @@ msgstr "ဒါကို မလုပ်တော့ပါ၊ သို့မဟ�
 msgid "Choose the audio file to transcribe"
 msgstr "စာသားအဖြစ် ပြောင်းရန် အသံဖိုင် ရွေးပါ"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "နှိပ်၍ ခလုတ်အတိုကောက် ရွေးပါ"
-
 msgid "Close"
 msgstr "ပိတ်ပါ"
-
-msgid "Close the window and keep listening"
-msgstr "ဝင်းဒိုးကို ပိတ်ပြီး ဆက်နားထောင်ပါ"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "ဝင်းဒိုးကို ပိတ်ပြီး ထရေးတွင် ဆက်နားထောင်ပါ"
 
 msgid "Copied %s"
 msgstr "%s ကူးယူပြီးပါပြီ"
@@ -93,23 +84,14 @@ msgstr "ခလုတ်အတိုကောက် မပြောင်းပ�
 msgid "Hotkey, for example control alt space"
 msgstr "ခလုတ်အတိုကောက် ဥပမာ control alt space"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "ခလုတ်အတိုကောက် ဥပမာ ctrl+alt+space"
-
 msgid "How the hotkey works"
 msgstr "ခလုတ်အတိုကောက် ဘယ်လိုအလုပ်လုပ်သည်"
-
-msgid "How the hotkey works heading"
-msgstr "ခလုတ်အတိုကောက် ဘယ်လိုအလုပ်လုပ်သည် ခေါင်းစဉ်"
 
 msgid "Install the checked models"
 msgstr "ရွေးထားသော မော်ဒယ်များ ထည့်သွင်းပါ"
 
 msgid "Language"
 msgstr "ဘာသာစကား"
-
-msgid "Language heading"
-msgstr "ဘာသာစကား ခေါင်းစဉ်"
 
 msgid "Language to listen in"
 msgstr "နားထောင်မည့် ဘာသာစကား"
@@ -129,9 +111,6 @@ msgstr "မှတ်တမ်း၊ ဖြစ်ရပ်တစ်ခုလျ�
 msgid "Models"
 msgstr "မော်ဒယ်များ"
 
-msgid "Models heading"
-msgstr "မော်ဒယ်များ ခေါင်းစဉ်"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "မော်ဒယ်များ။ ဒေါင်းလုဒ်လုပ်ရန် လိုအပ်သည်များကို Space နှိပ်၍ ရွေးပါ"
 
@@ -146,9 +125,6 @@ msgstr "စတင်ရန်နှင့် ရပ်ရန် %s ကို န
 
 msgid "Progress"
 msgstr "တိုးတက်မှု"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate မှ ထွက်ပါ"
 
 msgid "Ready. %s"
 msgstr "အသင့်ရှိပါပြီ။ %s"
@@ -176,9 +152,6 @@ msgstr "စတင်နေသည်။"
 
 msgid "Status"
 msgstr "အခြေအနေ"
-
-msgid "Status heading"
-msgstr "အခြေအနေ ခေါင်းစဉ်"
 
 msgid "Stopped. %s starts it again."
 msgstr "ရပ်သွားပါပြီ။ %s က ပြန်စတင်ပါမည်။"
@@ -225,9 +198,6 @@ msgstr "အခု ဘာဖြစ်နေသည်"
 msgid "What it hears, as you speak"
 msgstr "သင်ပြောနေစဉ် ၎င်းကြားသည့်အရာ"
 
-msgid "What it hears, as you speak, heading"
-msgstr "သင်ပြောနေစဉ် ၎င်းကြားသည့်အရာ ခေါင်းစဉ်"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "သင်ပြောနေစဉ် ၎င်းကြားသည့်အရာ။ စာရိုက်နေစဉ် မြှားခလုတ်များဖြင့် ကြည့်ပါ။"
 
@@ -239,15 +209,6 @@ msgstr "ဒေါင်းလုဒ်လုပ်ပြီး"
 
 msgid "not downloaded"
 msgstr "ဒေါင်းလုဒ် မလုပ်ရသေး"
-
-msgid "Follow the computer"
-msgstr "ကွန်ပျူတာကို လိုက်နာပါ"
-
-msgid "Use the language the computer is set to"
-msgstr "ကွန်ပျူတာတွင် သတ်မှတ်ထားသော ဘာသာစကားကို သုံးပါ"
-
-msgid "&Interface language"
-msgstr "&မျက်နှာပြင် ဘာသာစကား"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "ပြန်စပြီးနောက် ဝင်းဒိုးသည် ကွန်ပျူတာ၏ ဘာသာစကားကို လိုက်နာမည်။"
@@ -327,15 +288,6 @@ msgstr "ဒေါင်းလုဒ်"
 msgid "%s megabytes"
 msgstr "%s မီဂါဘိုက်"
 
-msgid "&File"
-msgstr "&ဖိုင်"
-
-msgid "&Server"
-msgstr "&ဆာဗာ"
-
-msgid "&Help"
-msgstr "&အကူအညီ"
-
 msgid "Press it once to start and once to stop"
 msgstr "စတင်ရန် တစ်ချက်၊ ရပ်ရန် နောက်တစ်ချက် နှိပ်ပါ"
 
@@ -347,3 +299,6 @@ msgstr "ဗားရှင်း %s ရနိုင်သည်။"
 
 msgid "Open the download page"
 msgstr "ဒေါင်းလုဒ်စာမျက်နှာ ဖွင့်ရန်"
+
+msgid "Change hotkey"
+msgstr "အတိုချုံ့ကီး ပြောင်းရန်"

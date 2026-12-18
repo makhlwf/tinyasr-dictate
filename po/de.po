@@ -42,17 +42,8 @@ msgstr "Abbrechen oder dieses Fenster schließen"
 msgid "Choose the audio file to transcribe"
 msgstr "Audiodatei zum Umwandeln auswählen"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Tastenkürzel durch Drücken festlegen"
-
 msgid "Close"
 msgstr "Schließen"
-
-msgid "Close the window and keep listening"
-msgstr "Fenster schließen und weiter zuhören"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Fenster schließen und im Infobereich weiter zuhören"
 
 msgid "Copied %s"
 msgstr "%s kopiert"
@@ -93,23 +84,14 @@ msgstr "Tastenkürzel nicht geändert: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Tastenkürzel, zum Beispiel Steuerung Alt Leertaste"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Tastenkürzel, zum Beispiel ctrl+alt+space"
-
 msgid "How the hotkey works"
 msgstr "So wirkt das Tastenkürzel"
-
-msgid "How the hotkey works heading"
-msgstr "Überschrift So wirkt das Tastenkürzel"
 
 msgid "Install the checked models"
 msgstr "Ausgewählte Modelle installieren"
 
 msgid "Language"
 msgstr "Sprache"
-
-msgid "Language heading"
-msgstr "Überschrift Sprache"
 
 msgid "Language to listen in"
 msgstr "Sprache zum Zuhören"
@@ -129,9 +111,6 @@ msgstr "Protokoll, eine Zeile pro Ereignis"
 msgid "Models"
 msgstr "Modelle"
 
-msgid "Models heading"
-msgstr "Überschrift Modelle"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Modelle. Leertaste wählt aus, was heruntergeladen wird"
 
@@ -146,9 +125,6 @@ msgstr "%s drücken zum Starten und Beenden."
 
 msgid "Progress"
 msgstr "Fortschritt"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate beenden"
 
 msgid "Ready. %s"
 msgstr "Bereit. %s"
@@ -176,9 +152,6 @@ msgstr "Startet."
 
 msgid "Status"
 msgstr "Status"
-
-msgid "Status heading"
-msgstr "Überschrift Status"
 
 msgid "Stopped. %s starts it again."
 msgstr "Gestoppt. %s startet es wieder."
@@ -225,9 +198,6 @@ msgstr "Was gerade geschieht"
 msgid "What it hears, as you speak"
 msgstr "Was es hört, während Sie sprechen"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Überschrift Was es hört, während Sie sprechen"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Was es hört, während Sie sprechen. Mit den Pfeiltasten durchgehen, während Sie diktieren."
 
@@ -239,15 +209,6 @@ msgstr "heruntergeladen"
 
 msgid "not downloaded"
 msgstr "nicht heruntergeladen"
-
-msgid "Follow the computer"
-msgstr "Dem Computer folgen"
-
-msgid "Use the language the computer is set to"
-msgstr "Die Sprache verwenden, auf die der Computer eingestellt ist"
-
-msgid "&Interface language"
-msgstr "&Oberflächensprache"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Das Fenster folgt nach einem Neustart der Sprache des Computers."
@@ -327,15 +288,6 @@ msgstr "Herunterladen"
 msgid "%s megabytes"
 msgstr "%s Megabyte"
 
-msgid "&File"
-msgstr "&Datei"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Hilfe"
-
 msgid "Press it once to start and once to stop"
 msgstr "Einmal drücken zum Starten und Stoppen"
 
@@ -347,3 +299,6 @@ msgstr "Version %s ist verfügbar."
 
 msgid "Open the download page"
 msgstr "Downloadseite öffnen"
+
+msgid "Change hotkey"
+msgstr "Tastenkürzel ändern"

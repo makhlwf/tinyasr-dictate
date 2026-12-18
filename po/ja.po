@@ -42,17 +42,8 @@ msgstr "キャンセル、またはこの画面を閉じる"
 msgid "Choose the audio file to transcribe"
 msgstr "文字起こしする音声ファイルを選ぶ"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "キーを押してショートカットを決める"
-
 msgid "Close"
 msgstr "閉じる"
-
-msgid "Close the window and keep listening"
-msgstr "画面を閉じて聞き続ける"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "画面を閉じて通知領域で聞き続ける"
 
 msgid "Copied %s"
 msgstr "%s をコピーしました"
@@ -93,23 +84,14 @@ msgstr "ショートカットは変わりませんでした: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "ショートカット、例: control alt スペース"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "ショートカット、例: ctrl+alt+スペース"
-
 msgid "How the hotkey works"
 msgstr "ショートカットの仕組み"
-
-msgid "How the hotkey works heading"
-msgstr "見出し ショートカットの仕組み"
 
 msgid "Install the checked models"
 msgstr "選択したモデルをインストール"
 
 msgid "Language"
 msgstr "言語"
-
-msgid "Language heading"
-msgstr "見出し 言語"
 
 msgid "Language to listen in"
 msgstr "聞き取りの言語"
@@ -129,9 +111,6 @@ msgstr "ログ、1 行 1 出来事"
 msgid "Models"
 msgstr "モデル"
 
-msgid "Models heading"
-msgstr "見出し モデル"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "モデル。スペースキーでダウンロードするものを選びます"
 
@@ -146,9 +125,6 @@ msgstr "%s を押すと開始と停止。"
 
 msgid "Progress"
 msgstr "進捗"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate を終了"
 
 msgid "Ready. %s"
 msgstr "準備完了。%s"
@@ -176,9 +152,6 @@ msgstr "起動しています。"
 
 msgid "Status"
 msgstr "状態"
-
-msgid "Status heading"
-msgstr "見出し 状態"
 
 msgid "Stopped. %s starts it again."
 msgstr "停止しました。%s で再開します。"
@@ -225,9 +198,6 @@ msgstr "今起きていること"
 msgid "What it hears, as you speak"
 msgstr "話している間に聞き取った内容"
 
-msgid "What it hears, as you speak, heading"
-msgstr "見出し 話している間に聞き取った内容"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "話している間に聞き取った内容。ディクテーション中は矢印キーでたどれます。"
 
@@ -239,15 +209,6 @@ msgstr "ダウンロード済み"
 
 msgid "not downloaded"
 msgstr "未ダウンロード"
-
-msgid "Follow the computer"
-msgstr "コンピューターに合わせる"
-
-msgid "Use the language the computer is set to"
-msgstr "コンピューターに設定された言語を使う"
-
-msgid "&Interface language"
-msgstr "&画面の言語"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "再起動後、画面はコンピューターの言語に合わせます。"
@@ -327,15 +288,6 @@ msgstr "ダウンロード"
 msgid "%s megabytes"
 msgstr "%s メガバイト"
 
-msgid "&File"
-msgstr "&ファイル"
-
-msgid "&Server"
-msgstr "&サーバー"
-
-msgid "&Help"
-msgstr "&ヘルプ"
-
 msgid "Press it once to start and once to stop"
 msgstr "1回押すと開始、もう1回で停止"
 
@@ -347,3 +299,6 @@ msgstr "バージョン %s が利用できます。"
 
 msgid "Open the download page"
 msgstr "ダウンロードページを開く"
+
+msgid "Change hotkey"
+msgstr "ショートカットを変更"

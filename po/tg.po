@@ -42,17 +42,8 @@ msgstr "Инро бекор кун ё ин равзанаро пӯш"
 msgid "Choose the audio file to transcribe"
 msgstr "Файли садоро барои ба матн табдилдиҳӣ интихоб кун"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Калиди тезро бо пахш кардани он таъин кун"
-
 msgid "Close"
 msgstr "Пӯшидан"
-
-msgid "Close the window and keep listening"
-msgstr "Равзанаро пӯш ва гӯш карданро идома деҳ"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Равзанаро пӯш ва дар табақи система гӯш карданро идома деҳ"
 
 msgid "Copied %s"
 msgstr "%s нусха бардошта шуд"
@@ -93,23 +84,14 @@ msgstr "Калиди тез тағйир наёфт: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Калиди тез, масалан control alt space"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Калиди тез, масалан ctrl+alt+space"
-
 msgid "How the hotkey works"
 msgstr "Калиди тез чӣ тавр кор мекунад"
-
-msgid "How the hotkey works heading"
-msgstr "Сарлавҳа калиди тез чӣ тавр кор мекунад"
 
 msgid "Install the checked models"
 msgstr "Моделҳои интихобшударо насб кун"
 
 msgid "Language"
 msgstr "Забон"
-
-msgid "Language heading"
-msgstr "Сарлавҳа забон"
 
 msgid "Language to listen in"
 msgstr "Забони гӯшкунӣ"
@@ -129,9 +111,6 @@ msgstr "Журнал, барои ҳар рӯйдод як сатр"
 msgid "Models"
 msgstr "Моделҳо"
 
-msgid "Models heading"
-msgstr "Сарлавҳа моделҳо"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Моделҳо. Барои интихоби боргиришавандаҳо фосиларо пахш кун"
 
@@ -146,9 +125,6 @@ msgstr "Барои оғоз ва қатъ %s-ро пахш кун."
 
 msgid "Progress"
 msgstr "Пешрафт"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Баромад аз tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Омода. %s"
@@ -176,9 +152,6 @@ msgstr "Оғоз мешавад."
 
 msgid "Status"
 msgstr "Ҳолат"
-
-msgid "Status heading"
-msgstr "Сарлавҳа ҳолат"
 
 msgid "Stopped. %s starts it again."
 msgstr "Қатъ шуд. %s онро аз нав оғоз мекунад."
@@ -225,9 +198,6 @@ msgstr "Ҳоло чӣ мешавад"
 msgid "What it hears, as you speak"
 msgstr "Чӣ мешунавад, вақте ки гап мезанӣ"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Сарлавҳа чӣ мешунавад, вақте ки гап мезанӣ"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Чӣ мешунавад, вақте ки гап мезанӣ. Ҳангоми диктант бо тирчаҳо ҳаракат кун."
 
@@ -239,15 +209,6 @@ msgstr "боргирӣ шуд"
 
 msgid "not downloaded"
 msgstr "боргирӣ нашудааст"
-
-msgid "Follow the computer"
-msgstr "Пайравӣ ба компютер"
-
-msgid "Use the language the computer is set to"
-msgstr "Забони дар компютер гузошташударо истифода бар"
-
-msgid "&Interface language"
-msgstr "&Забони интерфейс"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Баъди аз нав оғоз равзана забони компютерро пайравӣ мекунад."
@@ -327,15 +288,6 @@ msgstr "Боргирӣ"
 msgid "%s megabytes"
 msgstr "%s мегабайт"
 
-msgid "&File"
-msgstr "&Файл"
-
-msgid "&Server"
-msgstr "&Сервер"
-
-msgid "&Help"
-msgstr "&Кӯмак"
-
 msgid "Press it once to start and once to stop"
 msgstr "Як бор барои оғоз ва як бор барои қатъ пахш кун"
 
@@ -347,3 +299,6 @@ msgstr "Нусхаи %s дастрас аст."
 
 msgid "Open the download page"
 msgstr "Саҳифаи боргириро кушодан"
+
+msgid "Change hotkey"
+msgstr "Миёнбурро иваз кунед"

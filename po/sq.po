@@ -42,17 +42,8 @@ msgstr "Anulo këtë ose mbyll këtë dritare"
 msgid "Choose the audio file to transcribe"
 msgstr "Zgjidh skedarin audio për transkriptim"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Vendos shkurtoren duke e shtypur"
-
 msgid "Close"
 msgstr "Mbyll"
-
-msgid "Close the window and keep listening"
-msgstr "Mbyll dritaren dhe vazhdo dëgjimin"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Mbyll dritaren dhe vazhdo dëgjimin në panelin e sistemit"
 
 msgid "Copied %s"
 msgstr "%s u kopjua"
@@ -93,23 +84,14 @@ msgstr "Shkurtorja nuk u ndryshua: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Shkurtore, për shembull control alt hapësirë"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Shkurtore, për shembull ctrl+alt+hapësirë"
-
 msgid "How the hotkey works"
 msgstr "Si funksionon shkurtorja"
-
-msgid "How the hotkey works heading"
-msgstr "Titulli si funksionon shkurtorja"
 
 msgid "Install the checked models"
 msgstr "Instalo modelet e shënuara"
 
 msgid "Language"
 msgstr "Gjuha"
-
-msgid "Language heading"
-msgstr "Titulli gjuha"
 
 msgid "Language to listen in"
 msgstr "Gjuha për dëgjim"
@@ -129,9 +111,6 @@ msgstr "Regjistri, një rresht për ngjarje"
 msgid "Models"
 msgstr "Modelet"
 
-msgid "Models heading"
-msgstr "Titulli modelet"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Modelet. Shtyp hapësirën për të shënuar ato që do të shkarkohen"
 
@@ -146,9 +125,6 @@ msgstr "Shtyp %s për të nisur dhe ndalur."
 
 msgid "Progress"
 msgstr "Përparimi"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Dil nga tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Gati. %s"
@@ -176,9 +152,6 @@ msgstr "Po nis."
 
 msgid "Status"
 msgstr "Gjendja"
-
-msgid "Status heading"
-msgstr "Titulli gjendja"
 
 msgid "Stopped. %s starts it again."
 msgstr "Ndalur. %s e nis përsëri."
@@ -225,9 +198,6 @@ msgstr "Çfarë po ndodh tani"
 msgid "What it hears, as you speak"
 msgstr "Çfarë dëgjon, ndërsa flet"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Titulli çfarë dëgjon, ndërsa flet"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Çfarë dëgjon, ndërsa flet. Lëviz me shigjetat gjatë diktimit."
 
@@ -239,15 +209,6 @@ msgstr "u shkarkua"
 
 msgid "not downloaded"
 msgstr "nuk u shkarkua"
-
-msgid "Follow the computer"
-msgstr "Ndiq kompjuterin"
-
-msgid "Use the language the computer is set to"
-msgstr "Përdor gjuhën e vendosur në kompjuter"
-
-msgid "&Interface language"
-msgstr "&Gjuha e ndërfaqes"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Pas rinisjes dritarja do të ndjekë gjuhën e kompjuterit."
@@ -327,15 +288,6 @@ msgstr "Shkarko"
 msgid "%s megabytes"
 msgstr "%s megabajt"
 
-msgid "&File"
-msgstr "&Skedar"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Ndihmë"
-
 msgid "Press it once to start and once to stop"
 msgstr "Shtyp një herë për të nisur dhe një herë për të ndalur"
 
@@ -347,3 +299,6 @@ msgstr "Versioni %s është i disponueshëm."
 
 msgid "Open the download page"
 msgstr "Hap faqen e shkarkimit"
+
+msgid "Change hotkey"
+msgstr "Ndrysho shkurtoren"

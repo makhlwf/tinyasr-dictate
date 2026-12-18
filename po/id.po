@@ -42,17 +42,8 @@ msgstr "Batalkan ini, atau tutup jendela ini"
 msgid "Choose the audio file to transcribe"
 msgstr "Pilih berkas audio untuk ditranskripsikan"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Pilih pintasan dengan menekannya"
-
 msgid "Close"
 msgstr "Tutup"
-
-msgid "Close the window and keep listening"
-msgstr "Tutup jendela dan terus mendengarkan"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Tutup jendela dan terus mendengarkan di baki sistem"
 
 msgid "Copied %s"
 msgstr "%s disalin"
@@ -93,23 +84,14 @@ msgstr "Pintasan tidak berubah: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Pintasan, misalnya control alt spasi"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Pintasan, misalnya ctrl+alt+spasi"
-
 msgid "How the hotkey works"
 msgstr "Cara kerja pintasan"
-
-msgid "How the hotkey works heading"
-msgstr "Judul cara kerja pintasan"
 
 msgid "Install the checked models"
 msgstr "Pasang model yang dicentang"
 
 msgid "Language"
 msgstr "Bahasa"
-
-msgid "Language heading"
-msgstr "Judul bahasa"
 
 msgid "Language to listen in"
 msgstr "Bahasa untuk mendengarkan"
@@ -129,9 +111,6 @@ msgstr "Log, satu baris per peristiwa"
 msgid "Models"
 msgstr "Model"
 
-msgid "Models heading"
-msgstr "Judul model"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Model. Tekan spasi untuk mencentang yang akan diunduh"
 
@@ -146,9 +125,6 @@ msgstr "Tekan %s untuk mulai dan berhenti."
 
 msgid "Progress"
 msgstr "Kemajuan"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Keluar dari tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Siap. %s"
@@ -176,9 +152,6 @@ msgstr "Memulai."
 
 msgid "Status"
 msgstr "Status"
-
-msgid "Status heading"
-msgstr "Judul status"
 
 msgid "Stopped. %s starts it again."
 msgstr "Berhenti. %s memulainya lagi."
@@ -225,9 +198,6 @@ msgstr "Apa yang terjadi sekarang"
 msgid "What it hears, as you speak"
 msgstr "Apa yang didengarnya saat Anda berbicara"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Judul apa yang didengarnya saat Anda berbicara"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Apa yang didengarnya saat Anda berbicara. Telusuri dengan tombol panah saat mendikte."
 
@@ -239,15 +209,6 @@ msgstr "terunduh"
 
 msgid "not downloaded"
 msgstr "belum diunduh"
-
-msgid "Follow the computer"
-msgstr "Ikuti komputer"
-
-msgid "Use the language the computer is set to"
-msgstr "Gunakan bahasa yang diatur di komputer"
-
-msgid "&Interface language"
-msgstr "&Bahasa antarmuka"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Setelah dimulai ulang, jendela mengikuti bahasa komputer."
@@ -327,15 +288,6 @@ msgstr "Unduh"
 msgid "%s megabytes"
 msgstr "%s megabita"
 
-msgid "&File"
-msgstr "&Berkas"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Bantuan"
-
 msgid "Press it once to start and once to stop"
 msgstr "Tekan sekali untuk mulai dan sekali untuk berhenti"
 
@@ -347,3 +299,6 @@ msgstr "Versi %s tersedia."
 
 msgid "Open the download page"
 msgstr "Buka halaman unduhan"
+
+msgid "Change hotkey"
+msgstr "Ubah pintasan"

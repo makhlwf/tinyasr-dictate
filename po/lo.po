@@ -42,17 +42,8 @@ msgstr "ຍົກເລີກອັນນີ້ ຫຼື ປິດໜ້າຕ�
 msgid "Choose the audio file to transcribe"
 msgstr "ເລືອກໄຟລ໌ສຽງເພື່ອຖອດຂໍ້ຄວາມ"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "ເລືອກປຸ່ມລັດໂດຍການກົດມັນ"
-
 msgid "Close"
 msgstr "ປິດ"
-
-msgid "Close the window and keep listening"
-msgstr "ປິດໜ້າຕ່າງ ແລະ ສືບຕໍ່ຟັງ"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "ປິດໜ້າຕ່າງ ແລະ ສືບຕໍ່ຟັງໃນຖາດ"
 
 msgid "Copied %s"
 msgstr "ສຳເນົາແລ້ວ %s"
@@ -93,23 +84,14 @@ msgstr "ປຸ່ມລັດບໍ່ປ່ຽນ: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "ປຸ່ມລັດ ຕົວຢ່າງ control alt space"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "ປຸ່ມລັດ ຕົວຢ່າງ ctrl+alt+space"
-
 msgid "How the hotkey works"
 msgstr "ປຸ່ມລັດເຮັດວຽກແນວໃດ"
-
-msgid "How the hotkey works heading"
-msgstr "ຫົວຂໍ້ປຸ່ມລັດເຮັດວຽກແນວໃດ"
 
 msgid "Install the checked models"
 msgstr "ຕິດຕັ້ງໂມເດລທີ່ເລືອກ"
 
 msgid "Language"
 msgstr "ພາສາ"
-
-msgid "Language heading"
-msgstr "ຫົວຂໍ້ພາສາ"
 
 msgid "Language to listen in"
 msgstr "ພາສາທີ່ຈະຟັງ"
@@ -129,9 +111,6 @@ msgstr "ບັນທຶກ ໜຶ່ງແຖວຕໍ່ເຫດການ"
 msgid "Models"
 msgstr "ໂມເດລ"
 
-msgid "Models heading"
-msgstr "ຫົວຂໍ້ໂມເດລ"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "ໂມເດລ. ກົດ Space ເພື່ອເລືອກອັນທີ່ຈະດາວໂຫຼດ"
 
@@ -146,9 +125,6 @@ msgstr "ກົດ %s ເພື່ອເລີ່ມ ແລະ ຢຸດ."
 
 msgid "Progress"
 msgstr "ຄວາມຄືບໜ້າ"
-
-msgid "Quit tinyasr-dictate"
-msgstr "ອອກຈາກ tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "ພ້ອມແລ້ວ. %s"
@@ -176,9 +152,6 @@ msgstr "ກຳລັງເລີ່ມ."
 
 msgid "Status"
 msgstr "ສະຖານະ"
-
-msgid "Status heading"
-msgstr "ຫົວຂໍ້ສະຖານະ"
 
 msgid "Stopped. %s starts it again."
 msgstr "ຢຸດແລ້ວ. %s ຈະເລີ່ມມັນອີກ."
@@ -225,9 +198,6 @@ msgstr "ສິ່ງທີ່ກຳລັງເກີດຂຶ້ນຕອນນ
 msgid "What it hears, as you speak"
 msgstr "ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ"
 
-msgid "What it hears, as you speak, heading"
-msgstr "ຫົວຂໍ້ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "ສິ່ງທີ່ມັນໄດ້ຍິນ ຂະນະທີ່ທ່ານເວົ້າ. ໃຊ້ລູກສອນເບິ່ງມັນຂະນະທີ່ຂຽນຕາມສຽງ."
 
@@ -239,15 +209,6 @@ msgstr "ດາວໂຫຼດແລ້ວ"
 
 msgid "not downloaded"
 msgstr "ຍັງບໍ່ໄດ້ດາວໂຫຼດ"
-
-msgid "Follow the computer"
-msgstr "ຕາມຄອມພິວເຕີ"
-
-msgid "Use the language the computer is set to"
-msgstr "ໃຊ້ພາສາທີ່ຄອມພິວເຕີຕັ້ງໄວ້"
-
-msgid "&Interface language"
-msgstr "&ພາສາໜ້າຈໍ"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "ໜ້າຕ່າງຈະຕາມພາສາຂອງຄອມພິວເຕີຫຼັງຈາກເລີ່ມໃໝ່."
@@ -327,15 +288,6 @@ msgstr "ດາວໂຫຼດ"
 msgid "%s megabytes"
 msgstr "%s ເມກະໄບຕ໌"
 
-msgid "&File"
-msgstr "&ໄຟລ໌"
-
-msgid "&Server"
-msgstr "&ເຊີບເວີ"
-
-msgid "&Help"
-msgstr "&ຊ່ວຍເຫຼືອ"
-
 msgid "Press it once to start and once to stop"
 msgstr "ກົດໜຶ່ງເທື່ອເພື່ອເລີ່ມ ແລະ ອີກເທື່ອໜຶ່ງເພື່ອຢຸດ"
 
@@ -347,3 +299,6 @@ msgstr "ລຸ້ນ %s ມີໃຫ້ໃຊ້."
 
 msgid "Open the download page"
 msgstr "ເປີດໜ້າດາວໂຫຼດ"
+
+msgid "Change hotkey"
+msgstr "ປ່ຽນປຸ່ມລັດ"

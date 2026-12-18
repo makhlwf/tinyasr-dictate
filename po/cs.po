@@ -42,17 +42,8 @@ msgstr "Zrušit toto, nebo zavřít toto okno"
 msgid "Choose the audio file to transcribe"
 msgstr "Vyberte zvukový soubor k přepisu"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Nastavte zkratku jejím stisknutím"
-
 msgid "Close"
 msgstr "Zavřít"
-
-msgid "Close the window and keep listening"
-msgstr "Zavřít okno a dál poslouchat"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Zavřít okno a dál poslouchat v oznamovací oblasti"
 
 msgid "Copied %s"
 msgstr "%s zkopírováno"
@@ -93,23 +84,14 @@ msgstr "Zkratka se nezměnila: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Zkratka, například control alt mezerník"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Zkratka, například ctrl+alt+mezerník"
-
 msgid "How the hotkey works"
 msgstr "Jak zkratka funguje"
-
-msgid "How the hotkey works heading"
-msgstr "Nadpis jak zkratka funguje"
 
 msgid "Install the checked models"
 msgstr "Nainstalovat vybrané modely"
 
 msgid "Language"
 msgstr "Jazyk"
-
-msgid "Language heading"
-msgstr "Nadpis jazyk"
 
 msgid "Language to listen in"
 msgstr "Jazyk poslechu"
@@ -129,9 +111,6 @@ msgstr "Protokol, jeden řádek na událost"
 msgid "Models"
 msgstr "Modely"
 
-msgid "Models heading"
-msgstr "Nadpis modely"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Modely. Stisknutím mezerníku vyberte ty ke stažení"
 
@@ -146,9 +125,6 @@ msgstr "Stiskněte %s pro spuštění a zastavení."
 
 msgid "Progress"
 msgstr "Průběh"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Ukončit tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Připraveno. %s"
@@ -176,9 +152,6 @@ msgstr "Spouští se."
 
 msgid "Status"
 msgstr "Stav"
-
-msgid "Status heading"
-msgstr "Nadpis stav"
 
 msgid "Stopped. %s starts it again."
 msgstr "Zastaveno. %s ho spustí znovu."
@@ -225,9 +198,6 @@ msgstr "Co se děje teď"
 msgid "What it hears, as you speak"
 msgstr "Co slyší, když mluvíte"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Nadpis co slyší, když mluvíte"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Co slyší, když mluvíte. Při diktování procházejte šipkami."
 
@@ -239,15 +209,6 @@ msgstr "staženo"
 
 msgid "not downloaded"
 msgstr "nestaženo"
-
-msgid "Follow the computer"
-msgstr "Sledovat počítač"
-
-msgid "Use the language the computer is set to"
-msgstr "Použít jazyk nastavený v počítači"
-
-msgid "&Interface language"
-msgstr "&Jazyk rozhraní"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Po restartu bude okno sledovat jazyk počítače."
@@ -327,15 +288,6 @@ msgstr "Stáhnout"
 msgid "%s megabytes"
 msgstr "%s megabajtů"
 
-msgid "&File"
-msgstr "&Soubor"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Nápověda"
-
 msgid "Press it once to start and once to stop"
 msgstr "Stiskněte jednou pro spuštění a jednou pro zastavení"
 
@@ -347,3 +299,6 @@ msgstr "Verze %s je k dispozici."
 
 msgid "Open the download page"
 msgstr "Otevřít stránku ke stažení"
+
+msgid "Change hotkey"
+msgstr "Změnit zkratku"

@@ -42,17 +42,8 @@ msgstr "Peruuta tämä tai sulje tämä ikkuna"
 msgid "Choose the audio file to transcribe"
 msgstr "Valitse purettava äänitiedosto"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Valitse pikanäppäin painamalla sitä"
-
 msgid "Close"
 msgstr "Sulje"
-
-msgid "Close the window and keep listening"
-msgstr "Sulje ikkuna ja jatka kuuntelua"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Sulje ikkuna ja jatka kuuntelua ilmaisinalueella"
 
 msgid "Copied %s"
 msgstr "%s kopioitu"
@@ -93,23 +84,14 @@ msgstr "Pikanäppäintä ei vaihdettu: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Pikanäppäin, esimerkiksi control alt välilyönti"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Pikanäppäin, esimerkiksi ctrl+alt+välilyönti"
-
 msgid "How the hotkey works"
 msgstr "Näin pikanäppäin toimii"
-
-msgid "How the hotkey works heading"
-msgstr "Otsikko näin pikanäppäin toimii"
 
 msgid "Install the checked models"
 msgstr "Asenna valitut mallit"
 
 msgid "Language"
 msgstr "Kieli"
-
-msgid "Language heading"
-msgstr "Otsikko kieli"
 
 msgid "Language to listen in"
 msgstr "Kuuntelukieli"
@@ -129,9 +111,6 @@ msgstr "Loki, yksi rivi tapahtumaa kohden"
 msgid "Models"
 msgstr "Mallit"
 
-msgid "Models heading"
-msgstr "Otsikko mallit"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Mallit. Paina välilyöntiä valitaksesi ladattavat"
 
@@ -146,9 +125,6 @@ msgstr "Paina %s aloittaaksesi ja lopettaaksesi."
 
 msgid "Progress"
 msgstr "Edistyminen"
-
-msgid "Quit tinyasr-dictate"
-msgstr "Lopeta tinyasr-dictate"
 
 msgid "Ready. %s"
 msgstr "Valmis. %s"
@@ -176,9 +152,6 @@ msgstr "Käynnistetään."
 
 msgid "Status"
 msgstr "Tila"
-
-msgid "Status heading"
-msgstr "Otsikko tila"
 
 msgid "Stopped. %s starts it again."
 msgstr "Pysäytetty. %s käynnistää sen uudelleen."
@@ -225,9 +198,6 @@ msgstr "Mitä tapahtuu nyt"
 msgid "What it hears, as you speak"
 msgstr "Mitä se kuulee, kun puhut"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Otsikko mitä se kuulee, kun puhut"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Mitä se kuulee, kun puhut. Selaa nuolilla sanellessasi."
 
@@ -239,15 +209,6 @@ msgstr "ladattu"
 
 msgid "not downloaded"
 msgstr "ei ladattu"
-
-msgid "Follow the computer"
-msgstr "Seuraa tietokonetta"
-
-msgid "Use the language the computer is set to"
-msgstr "Käytä kieltä, joka tietokoneelle on asetettu"
-
-msgid "&Interface language"
-msgstr "&Käyttöliittymän kieli"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Uudelleenkäynnistyksen jälkeen ikkuna seuraa tietokoneen kieltä."
@@ -327,15 +288,6 @@ msgstr "Lataa"
 msgid "%s megabytes"
 msgstr "%s megatavua"
 
-msgid "&File"
-msgstr "&Tiedosto"
-
-msgid "&Server"
-msgstr "&Palvelin"
-
-msgid "&Help"
-msgstr "&Ohje"
-
 msgid "Press it once to start and once to stop"
 msgstr "Paina kerran aloittaaksesi ja kerran lopettaaksesi"
 
@@ -347,3 +299,6 @@ msgstr "Versio %s on saatavilla."
 
 msgid "Open the download page"
 msgstr "Avaa lataussivu"
+
+msgid "Change hotkey"
+msgstr "Vaihda pikakuvake"

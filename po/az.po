@@ -42,17 +42,8 @@ msgstr "Bunu ləğv et və ya bu pəncərəni bağla"
 msgid "Choose the audio file to transcribe"
 msgstr "Transkripsiya üçün audio fayl seç"
 
-msgid "Choose the hotkey by pressing it"
-msgstr "Qısayolu ona basaraq təyin et"
-
 msgid "Close"
 msgstr "Bağla"
-
-msgid "Close the window and keep listening"
-msgstr "Pəncərəni bağla və dinləməyə davam et"
-
-msgid "Close the window and keep listening in the tray"
-msgstr "Pəncərəni bağla və sistem tepsisində dinləməyə davam et"
 
 msgid "Copied %s"
 msgstr "%s kopyalandı"
@@ -93,23 +84,14 @@ msgstr "Qısayol dəyişdirilmədi: %s"
 msgid "Hotkey, for example control alt space"
 msgstr "Qısayol, məsələn control alt boşluq"
 
-msgid "Hotkey, for example ctrl+alt+space"
-msgstr "Qısayol, məsələn ctrl+alt+boşluq"
-
 msgid "How the hotkey works"
 msgstr "Qısayol necə işləyir"
-
-msgid "How the hotkey works heading"
-msgstr "Başlıq qısayol necə işləyir"
 
 msgid "Install the checked models"
 msgstr "Seçilmiş modelləri quraşdır"
 
 msgid "Language"
 msgstr "Dil"
-
-msgid "Language heading"
-msgstr "Başlıq dil"
 
 msgid "Language to listen in"
 msgstr "Dinləmə dili"
@@ -129,9 +111,6 @@ msgstr "Jurnal, hər hadisə üçün bir sətir"
 msgid "Models"
 msgstr "Modellər"
 
-msgid "Models heading"
-msgstr "Başlıq modellər"
-
 msgid "Models. Press Space to check the ones to download"
 msgstr "Modellər. Endiriləcəkləri seçmək üçün boşluq düyməsini bas"
 
@@ -146,9 +125,6 @@ msgstr "Başlamaq və dayandırmaq üçün %s bas."
 
 msgid "Progress"
 msgstr "Gedişat"
-
-msgid "Quit tinyasr-dictate"
-msgstr "tinyasr-dictate proqramından çıx"
 
 msgid "Ready. %s"
 msgstr "Hazırdır. %s"
@@ -176,9 +152,6 @@ msgstr "Başlayır."
 
 msgid "Status"
 msgstr "Vəziyyət"
-
-msgid "Status heading"
-msgstr "Başlıq vəziyyət"
 
 msgid "Stopped. %s starts it again."
 msgstr "Dayandırıldı. %s onu yenidən başladacaq."
@@ -225,9 +198,6 @@ msgstr "İndi nə baş verir"
 msgid "What it hears, as you speak"
 msgstr "Danışarkən nə eşidir"
 
-msgid "What it hears, as you speak, heading"
-msgstr "Başlıq danışarkən nə eşidir"
-
 msgid "What it hears, as you speak. Arrow through it while you dictate."
 msgstr "Danışarkən nə eşidir. Diktə edərkən oxlarla bax."
 
@@ -239,15 +209,6 @@ msgstr "endirildi"
 
 msgid "not downloaded"
 msgstr "endirilməyib"
-
-msgid "Follow the computer"
-msgstr "Kompüteri izlə"
-
-msgid "Use the language the computer is set to"
-msgstr "Kompüterdə təyin edilmiş dildən istifadə et"
-
-msgid "&Interface language"
-msgstr "&İnterfeys dili"
 
 msgid "The window will follow the computer's language after a restart."
 msgstr "Yenidən başlatdıqdan sonra pəncərə kompüterin dilini izləyəcək."
@@ -327,15 +288,6 @@ msgstr "Endir"
 msgid "%s megabytes"
 msgstr "%s meqabayt"
 
-msgid "&File"
-msgstr "&Fayl"
-
-msgid "&Server"
-msgstr "&Server"
-
-msgid "&Help"
-msgstr "&Kömək"
-
 msgid "Press it once to start and once to stop"
 msgstr "Başlamaq üçün bir dəfə, dayandırmaq üçün bir dəfə bas"
 
@@ -347,3 +299,6 @@ msgstr "%s versiyası mövcuddur."
 
 msgid "Open the download page"
 msgstr "Yükləmə səhifəsini aç"
+
+msgid "Change hotkey"
+msgstr "Qısayolu dəyiş"
