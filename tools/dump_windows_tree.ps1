@@ -101,7 +101,11 @@ function Msaa-Root($hwnd) {
         Write-Output "MSAA refused the window: AccessibleObjectFromWindow returned $hr"
         return $null
     }
-    return [Accessibility.IAccessible]$pointer
+    # No cast to [Accessibility.IAccessible]: the object oleacc hands back is a __ComObject
+    # transparent proxy, and PowerShell refuses that cast with "Cannot convert the System.__ComObject
+    # value". IAccessible is IDispatch-based, so late binding calls accRole, accName and accChild on
+    # it exactly as the cast would have.
+    return $pointer
 }
 
 function Msaa-Write($acc, $childId, $depth) {
@@ -134,10 +138,12 @@ function Msaa-Write($acc, $childId, $depth) {
             $child = $null
             try { $child = $acc.accChild($index) } catch { continue }
             if ($child -eq $null) { continue }
-            if ($child -is [Accessibility.IAccessible]) {
-                Msaa-Write $child 0 ($depth + 1)
-            } else {
+            # A child is either a simple child id - a number - or an object with its own tree.
+            # The number test is the reliable one here, for the same reason as above.
+            if ($child -is [int] -or $child -is [long] -or $child -is [double] -or $child -is [string]) {
                 Msaa-Write $acc ([int]$child) ($depth + 1)
+            } else {
+                Msaa-Write $child 0 ($depth + 1)
             }
         }
     }
