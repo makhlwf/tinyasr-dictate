@@ -82,6 +82,14 @@ def main(argv: list[str]) -> int:
     shown = [node for node in ordered if node.get("showing") == "true"]
     print(f"{len(ordered)} nodes, {len(shown)} showing")
 
+    # A dump in which every node has the same role cannot tell a button from a label, so the rules
+    # below about silent controls and named controls have nothing to bite on. That is a fault in
+    # the instrument, not in the window, and it is said out loud rather than passed over.
+    roles = {node.get("role") for node in shown}
+    if len(roles) < 3:
+        print(f"\nWARNING: only {len(roles)} distinct role(s) in this dump ({', '.join(sorted(roles))}),")
+        print("so the role-based checks below prove nothing about this window.")
+
     for node in shown:
         words = words_of(node)
         if words:

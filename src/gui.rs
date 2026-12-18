@@ -1153,6 +1153,18 @@ fn build(app: App) {
 
     frame.show(true);
     frame.centre();
+
+    // The server setting used to be applied only when the window's own control was touched, so an
+    // app started with the server switched on had no server until somebody opened the menu: the
+    // setting said one thing and the process did another. It is applied here, once, before the
+    // window is used, and the outcome is in the log either way.
+    // It goes to the log rather than the log box, because a new sentence in the window would be a
+    // new string in 73 catalogs and this is not worth one.
+    match app.apply_server() {
+        Ok(Some(url)) => config::log(&format!("api listening on {url}, from the saved settings")),
+        Ok(None) => config::log("api: off in the settings"),
+        Err(e) => config::log(&format!("server: {e}")),
+    }
     // Quiet check on startup, and the window comes forward if an update just relaunched us.
     crate::updater::after_start(&frame);
 }

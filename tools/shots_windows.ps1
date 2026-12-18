@@ -1,14 +1,15 @@
 # Pictures of the running window, at the size it opens and maximised.
 #
-# The design argument is not settled by reading code: it is settled by looking at the window. This
-# launches the app, waits for its window, captures it with PrintWindow (which asks the window to
-# draw itself, so a covered or unfocused window still comes out right), maximises it and captures
-# it again. A second capture of the same rectangle straight off the screen is written beside each
-# one: PrintWindow can come back blank for a window that has not painted yet, and a blank picture
-# must not be mistaken for a dark one.
+# The design argument is not settled by reading code: it is settled by looking at the window.
 #
-# The theme comes from the system, so the caller sets it before launching: the app follows the
-# system appearance and does not switch it itself.
+# The first attempt captured the window's own rectangle, and both ways of doing that failed for the
+# same reason: the window opens 880 by 780, the runner's screen is smaller than that, so part of the
+# window sat off-screen and the capture was a black rectangle with a slice of the app in it.
+# PrintWindow, which asks the window to draw itself, came back black for every child control.
+#
+# So this moves the window to the top left corner at a size that fits the screen, brings it to the
+# front, and photographs the screen. What the screen shows is what a person would see, which is the
+# only thing worth arguing about.
 #
 # Usage: shots_windows.ps1 -Exe path\to\tinyasr-dictate.exe -Prefix window-dark [-Seconds 90]
 
@@ -20,6 +21,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
+Add-Type -AssemblyName System.Windows.Forms
 
 Add-Type -TypeDefinition @"
 using System;
@@ -31,31 +33,32 @@ public class WindowShot {
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hWnd, IntPtr hdc, uint flags);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int command);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
 }
 "@
 
 [WindowShot]::SetProcessDPIAware() | Out-Null
 
-function Capture($hwnd, $path, $fromScreen) {
-    $rect = New-Object WindowShot+RECT
-    [WindowShot]::GetWindowRect($hwnd, [ref]$rect) | Out-Null
-    $width = $rect.Right - $rect.Left
-    $height = $rect.Bottom - $rect.Top
-    if ($width -le 0 -or $height -le 0) { throw "the window has no size to capture" }
-    $bitmap = New-Object System.Drawing.Bitmap $width, $height
+$screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+Write-Output "screen: $($screen.Width) x $($screen.Height) at $($screen.X),$($screen.Y)"
+
+# The whole screen, so the picture cannot be a slice of the window taken from the wrong corner.
+function Capture-Screen($path) {
+    $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+    $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
     $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
-    if ($fromScreen) {
-        $graphics.CopyFromScreen($rect.Left, $rect.Top, 0, 0, (New-Object System.Drawing.Size $width, $height))
-    } else {
-        $hdc = $graphics.GetHdc()
-        [WindowShot]::PrintWindow($hwnd, $hdc, 2) | Out-Null
-        $graphics.ReleaseHdc($hdc)
-    }
+    $graphics.CopyFromScreen($bounds.X, $bounds.Y, 0, 0, (New-Object System.Drawing.Size $bounds.Width, $bounds.Height))
     $graphics.Dispose()
     $bitmap.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
     $bitmap.Dispose()
-    Write-Output "captured $path ($width x $height)"
+    Write-Output "captured $path ($($bounds.Width) x $($bounds.Height))"
+}
+
+function Window-Rect($hwnd) {
+    $rect = New-Object WindowShot+RECT
+    [WindowShot]::GetWindowRect($hwnd, [ref]$rect) | Out-Null
+    return "$($rect.Left),$($rect.Top) to $($rect.Right),$($rect.Bottom)"
 }
 
 $process = Start-Process -FilePath $Exe -PassThru
@@ -80,15 +83,19 @@ if ($hwnd -eq [IntPtr]::Zero) {
 }
 
 try {
+    # Fit it on the screen first: a window taller than the display cannot be photographed whole.
+    $width = [Math]::Min(900, $screen.Width - 20)
+    $height = [Math]::Min(700, $screen.Height - 60)
+    [WindowShot]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, $width, $height, 0x0040) | Out-Null
     [WindowShot]::SetForegroundWindow($hwnd) | Out-Null
     Start-Sleep -Seconds 3
-    Capture $hwnd "$Prefix-default.png" $false
-    Capture $hwnd "$Prefix-default-screen.png" $true
+    Write-Output "window at $width x $height, rect $(Window-Rect $hwnd)"
+    Capture-Screen "$Prefix-default.png"
 
     [WindowShot]::ShowWindow($hwnd, 3) | Out-Null
     Start-Sleep -Seconds 3
-    Capture $hwnd "$Prefix-max.png" $false
-    Capture $hwnd "$Prefix-max-screen.png" $true
+    Write-Output "maximised, rect $(Window-Rect $hwnd)"
+    Capture-Screen "$Prefix-max.png"
 } finally {
     try { Stop-Process -Id $process.Id -Force } catch { }
     Start-Sleep -Seconds 1

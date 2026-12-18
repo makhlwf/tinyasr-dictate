@@ -108,8 +108,14 @@ function Role-Of($element) {
     if ($legacy -ne $null) {
         $role = 0
         try { $role = [int]$legacy.Current.Role } catch { }
-        if ($role -ne 0 -and $script:Roles.ContainsKey($role)) { return $script:Roles[$role] }
-        if ($role -ne 0) { return "role $role" }
+        if ($role -ne 0 -and $script:Roles.ContainsKey($role)) {
+            $script:LegacyRoles++
+            return $script:Roles[$role]
+        }
+        if ($role -ne 0) {
+            $script:LegacyRoles++
+            return "role $role"
+        }
     }
     try {
         $type = $element.Current.ControlType
@@ -173,6 +179,9 @@ function Flag-Of($element, $which) {
 
 $script:Writer = [System.Xml.XmlWriter]::Create($Output)
 $script:Count = 0
+# How many nodes got their role from the legacy bridge. If this is zero, the dump has names but no
+# roles, and "no focus stop is silent" was not really checked.
+$script:LegacyRoles = 0
 
 function Write-Node($element, $depth) {
     if ($depth -gt 40) { return }
@@ -230,7 +239,7 @@ try {
     $script:Writer.WriteEndDocument()
     $script:Writer.Flush()
     $script:Writer.Close()
-    Write-Output "$($script:Count) nodes written to $Output"
+    Write-Output "$($script:Count) nodes written to $Output, $($script:LegacyRoles) of them with a role from the legacy bridge"
 } finally {
     try { Stop-Process -Id $process.Id -Force } catch { }
     Start-Sleep -Seconds 2
