@@ -13,7 +13,7 @@ use wxdragon::prelude::{
     Bitmap, BoxSizer, Button, ButtonEvents, CheckBox, CheckListBox, Choice, Frame, Gauge, ID_OK,
     ID_YES, Menu,
     MenuBar, MessageDialog, MessageDialogStyle, Orientation, Panel, ScrolledWindow, Size, SizerFlag,
-    StaticLine, StaticText, SystemOptions,
+    RadioButton, StaticLine, StaticText, SystemOptions,
     TaskBarIcon, TaskBarIconType, TextCtrl, TextCtrlStyle, TextEntryDialog, Timer, Window,
     WindowEventData, WindowEvents, WxWidget,
 };
@@ -22,6 +22,12 @@ use patois::t;
 use crate::theme;
 
 const GAP: i32 = 6;
+/// The primary action's own size, in pixels: fixed, so it reads the same at every window size.
+const PRIMARY_WIDTH: i32 = 220;
+const PRIMARY_HEIGHT: i32 = 56;
+/// Room for one row of the model list, tall enough for a script with tall glyphs at the font it
+/// is given below.
+const ROW_HEIGHT: i32 = 22;
 
 pub fn run(app: App) {
     SystemOptions::set_option_by_int("msw.no-manifest-check", 1);
@@ -173,6 +179,16 @@ fn model_id_of(row: &str) -> String {
         .unwrap_or_default()
 }
 
+/// The same words with the isolate characters taken out, for a control that draws its own text.
+///
+/// The isolates keep a right-to-left name from reordering the sentence around it, and a screen
+/// reader ignores them. A native Windows control does not: Segoe UI has no glyph for U+2068, so
+/// every row of the model list and the language combo drew an empty box in front of every name.
+/// Windows lays each line out with its own bidi algorithm, so the ordering holds without them.
+fn plain(text: &str) -> String {
+    catalog::without_isolates(text)
+}
+
 fn model_entries(app: &App) -> Vec<String> {
     catalog::MODELS
         .iter()
@@ -188,11 +204,13 @@ fn model_entries(app: &App) -> Vec<String> {
             // get the fragments in the wrong order.
             // "megabytes", not "MB": the row is one sentence a person hears, and a screen reader
             // reads "MB" as two letters.
-            t("%s (%s) - %s megabytes - %s")
-                .replacen("%s", &catalog::display_name(model.id), 1)
-                .replacen("%s", model.id, 1)
-                .replacen("%s", &model.size_mib.to_string(), 1)
-                .replacen("%s", &state, 1)
+            plain(
+                &t("%s (%s) - %s megabytes - %s")
+                    .replacen("%s", &catalog::display_name(model.id), 1)
+                    .replacen("%s", model.id, 1)
+                    .replacen("%s", &model.size_mib.to_string(), 1)
+                    .replacen("%s", &state, 1),
+            )
         })
         .collect()
 }
@@ -330,8 +348,8 @@ fn language_entries(app: &App) -> Vec<String> {
     app.store
         .installed_languages()
         .iter()
-        // The name is isolated: the list mixes right-to-left names with a code in brackets.
-        .map(|l| format!("{} ({})", catalog::isolate(&l.name), l.code))
+        // No isolates here: this string goes into a native control, which draws them as boxes.
+        .map(|l| format!("{} ({})", l.name, l.code))
         .collect()
 }
 
@@ -441,16 +459,25 @@ fn build(app: App) {
 
     // The one control with weight. Starting and stopping is what this window is for; the hotkey is
     // the other way in, and it is a line of text rather than the only way in.
+    // A fixed size, so it is the same control at 900 pixels wide and at 1024: it used to stretch
+    // with the window into a thousand-pixel empty bar. Bold, because a Windows button ignores a
+    // background colour - the theme draws its face - so weight has to come from the type and the
+    // size rather than from a fill.
     let start_button = Button::builder(&top)
         .with_label(&t("Start listening"))
-        .with_size(Size::new(-1, 44))
+        .with_size(Size::new(PRIMARY_WIDTH, PRIMARY_HEIGHT))
         .build();
+    if let Some(mut font) = start_button.get_font() {
+        font.set_point_size(font.get_point_size() + 3);
+        font.make_bold();
+        start_button.set_font(&font);
+    }
     theme::paint(&start_button, &palette, false);
     start_button.set_accessibility_label(&t("Start listening"));
     top_sizer.add(
         &start_button,
         0,
-        SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right | SizerFlag::Bottom,
+        SizerFlag::Left | SizerFlag::Right | SizerFlag::Bottom,
         GAP,
     );
 
@@ -505,10 +532,18 @@ fn build(app: App) {
     // Its own heading: the language combo and the list of models are two groups, and a screen
     // reader user needs to hear which one they are in before the list of thirty languages starts.
     heading(&scrolled, &content, &t("Models"), &palette);
+    // The rows are names in scripts with tall glyphs - Amharic, Burmese, Devanagari - and the list
+    // sizes a row from its font, so a small font draws them over each other. One size up gives each
+    // row the height its tallest script needs. The list is then tall enough for every row, so the
+    // page scrolls and the list does not: two scrollbars in one window is a guessing game.
     let models = CheckListBox::builder(&scrolled)
         .with_choices(model_entries(&app))
-        .with_size(Size::new(-1, 150))
+        .with_size(Size::new(-1, ROW_HEIGHT * catalog::MODELS.len() as i32 + 8))
         .build();
+    if let Some(mut font) = models.get_font() {
+        font.set_point_size(font.get_point_size() + 2);
+        models.set_font(&font);
+    }
     theme::paint(&models, &palette, true);
     models.set_accessibility_label(&t("Models. Press Space to check the ones to download"));
     content.add(
@@ -555,19 +590,29 @@ fn build(app: App) {
     hotkey_row.add(&shortcut_button, 0, SizerFlag::Right, GAP);
     content.add_sizer(&hotkey_row, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
-    let mode = Choice::builder(&scrolled)
-        // Through t(): these two are the only words on the panel that reached the screen in
-        // English whatever the interface language was, which the accessibility tree caught.
-        .with_choices(vec![
-            t("Press it once to start and once to stop"),
-            t("Hold it down to talk and let go to stop"),
-        ])
-        .with_selection(Some(if settings.hotkey_hold { 1 } else { 0 }))
-        .with_size(Size::new(320, -1))
+    // Two states, so two radio buttons: a dropdown for a yes-or-no choice makes a screen reader
+    // announce a list to open before it will say what the choices are.
+    let mode_toggle = RadioButton::builder(&scrolled)
+        .with_label(&t("Press it once to start and once to stop"))
+        .first_in_group()
         .build();
-    theme::paint(&mode, &palette, true);
-    mode.set_accessibility_label(&t("How the hotkey works"));
-    content.add(&mode, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+    theme::paint(&mode_toggle, &palette, false);
+    mode_toggle.set_accessibility_label(&t("Press it once to start and once to stop"));
+    content.add(&mode_toggle, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+    let mode_hold = RadioButton::builder(&scrolled)
+        .with_label(&t("Hold it down to talk and let go to stop"))
+        .build();
+    theme::paint(&mode_hold, &palette, false);
+    mode_hold.set_accessibility_label(&t("Hold it down to talk and let go to stop"));
+    content.add(&mode_hold, 0, SizerFlag::Left | SizerFlag::Right, GAP);
+    // One of them is set last, so the group ends in the state the settings ask for.
+    if settings.hotkey_hold {
+        mode_toggle.set_value(false);
+        mode_hold.set_value(true);
+    } else {
+        mode_hold.set_value(false);
+        mode_toggle.set_value(true);
+    }
 
     let insert = CheckBox::builder(&scrolled)
         .with_label(&t("Type the text into the focused window"))
@@ -685,7 +730,7 @@ fn build(app: App) {
         let app = app.clone();
         apply_button.on_click(move |_| {
             let hotkey_text = hotkey.get_value();
-            let hold = mode.get_selection() == Some(1);
+            let hold = mode_hold.get_value();
             let code = language.get_string_selection().and_then(|c| code_in(&c));
             let insert_value = insert.get_value();
             let copy_value = copy.get_value();

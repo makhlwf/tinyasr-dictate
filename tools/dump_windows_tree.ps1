@@ -1,4 +1,8 @@
-# The window's accessibility tree, read the way a screen reader reads it on Windows.
+# The window's accessibility tree as a UI Automation client sees it.
+#
+# This is not the tree NVDA reads: NVDA reads MSAA, and tools/dump_windows_msaa.ps1 is that one.
+# This file is kept because a UIA client asks a different question, and the two trees disagreeing is
+# information about the app, not noise.
 #
 # This used to walk MSAA (IAccessible) through oleacc, declared by hand as COM interop. That was the
 # wrong instrument: three separate runs died inside the interop - a signed id that would not convert

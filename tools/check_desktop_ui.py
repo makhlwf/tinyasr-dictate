@@ -12,6 +12,13 @@ Usage: check_desktop_ui.py <tree.xml> [--language ar]
 """
 import re
 import sys
+
+# The tree carries names in every script, and the bidi isolates NVDA and TalkBack use. A Windows
+# console is cp1252 and raises on them, which turned a readable tree into a crashed job.
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+except Exception:
+    pass
 import xml.etree.ElementTree as ET
 
 # The desktop window is hotkey-driven, so there is no listening button: the controls that matter
@@ -25,6 +32,15 @@ REQUIRED = [
     "Change hotkey",
     "Apply settings",
 ]
+
+# A name is not enough. NVDA says "Start listening, button"; a window whose controls are all
+# published as panes says "Start listening, pane", and the person cannot tell what will happen when
+# they press it. The Linux AT-SPI dump calls a push button "button", MSAA calls it "push button",
+# and the minimum counts below are read from the window as built.
+ROLE_AT_LEAST = {"push button": 5, "check box": 5, "combo box": 1}
+
+# The same role under the other name the two dumps use for it.
+ROLE_ALIASES = {"button": "push button", "toggle button": "push button"}
 
 # Roles a person activates, and therefore the ones that must have a name.
 FATAL_ROLES = {
@@ -118,6 +134,21 @@ def main(argv: list[str]) -> int:
         failures.append("status line is not a sentence")
     else:
         print(f"\nthe status line is a sentence: {status!r}")
+
+    counts = {}
+    for node in ordered:
+        role = ROLE_ALIASES.get(node.get("role") or "", node.get("role") or "")
+        counts[role] = counts.get(role, 0) + 1
+    thin = [
+        f"{role} (found {counts.get(role, 0)}, need {least})"
+        for role, least in ROLE_AT_LEAST.items()
+        if counts.get(role, 0) < least
+    ]
+    if thin:
+        print("\nroles a screen reader needs, and what the window publishes:")
+        for line in thin:
+            print(f"  {line}")
+        failures.append(f"{len(thin)} role(s) missing or too few")
 
     bare = [
         words_of(node)

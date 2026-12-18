@@ -334,7 +334,10 @@ jobs:
           $models = Join-Path $data "models"
           New-Item -ItemType Directory -Force -Path $models | Out-Null
           $upstream = "https://raw.githubusercontent.com/dkaraush/tinyasr/8b01c3b21473ace649920802c28b4af8032a249e/models"
-          foreach ($name in @("en-es-it-pt.tzf", "silero_vad.onnx")) {
+          # en-ru-uk is what the engine resolves for language "en" when the config names no model,
+          # and the transcription step failed with "the en-ru-uk model is not available" because
+          # only en-es-it-pt had been downloaded.
+          foreach ($name in @("en-es-it-pt.tzf", "en-ru-uk.tzf", "silero_vad.onnx")) {
             $gz = Join-Path $env:TEMP "$name.gz"
             Invoke-WebRequest -Uri "$upstream/$name.gz" -OutFile $gz
             $in = [System.IO.File]::OpenRead($gz)
@@ -370,13 +373,23 @@ jobs:
           if (Test-Path $appearance) { Write-Output "--- what the app said about the appearance:"; Select-String -Path $appearance -Pattern "appearance" | ForEach-Object { $_.Line } }
           Get-ChildItem window-*.png | Format-Table Name, Length
 
-      - name: Read the tree NVDA reads
+      # NVDA reads MSAA, so MSAA is the tree that has to be right, and it is the one the checker
+      # judges. UI Automation is read beside it because a UIA client asks a different question and
+      # the two disagreeing is worth knowing.
+      - name: Read the tree a screen reader reads, through MSAA
+        if: always()
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/dump_windows_msaa.ps1 `
+            -Exe (Resolve-Path .\target\debug\tinyasr-dictate.exe) -Output tree-windows.xml -Seconds 120
+          Get-Content tree-windows.xml -TotalCount 3
+
+      - name: Read the tree a UI Automation client sees
         if: always()
         shell: pwsh
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass -File tools/dump_windows_tree.ps1 `
-            -Exe (Resolve-Path .\target\debug\tinyasr-dictate.exe) -Output tree-windows.xml -Seconds 120
-          Get-Content tree-windows.xml -TotalCount 3
+            -Exe (Resolve-Path .\target\debug\tinyasr-dictate.exe) -Output tree-uia.xml -Seconds 120
 
       - name: Check the window the way a screen reader would read it
         if: always()
@@ -410,6 +423,7 @@ jobs:
           name: tinyasr-dictate-desktop-windows
           path: |
             tree-windows.xml*
+            tree-uia.xml*
             window-*.png
 
   check-macos:
