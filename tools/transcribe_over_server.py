@@ -46,6 +46,14 @@ def multipart(wav: bytes, filename: str, language: str) -> bytes:
 
 
 def main(argv: list[str]) -> int:
+    # The transcript can carry bidi isolates, which TalkBack and NVDA use, and any script at all.
+    # A Windows console defaults to cp1252 and raises instead of printing what the engine heard,
+    # which turns a working transcription into a failed job.
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    except Exception:
+        pass
+
     if not argv:
         print("usage: transcribe_over_server.py <wav> [port] [--wait seconds]")
         return 2

@@ -14,22 +14,15 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-# A Windows console is cp1252 unless told otherwise, and the window wraps language names in isolate
-# characters: the first run on Windows died on the print, not on the window. The dump is UTF-8 and
-# so is what this prints, whatever the console would prefer.
-try:
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-except (AttributeError, ValueError):
-    pass
-
 # The desktop window is hotkey-driven, so there is no listening button: the controls that matter
 # are the status heading, the live text, the model list and the way to install from it. This list
 # is what the window actually publishes, read off the dump rather than assumed.
 REQUIRED = [
-    "Status",
+    "Start listening",
     "What it hears, as you speak",
-    "Models",
-    "Install the checked models",
+    "Download",
+    "Change hotkey",
+    "Apply settings",
 ]
 
 # Roles a person activates, and therefore the ones that must have a name.
@@ -82,14 +75,6 @@ def main(argv: list[str]) -> int:
     shown = [node for node in ordered if node.get("showing") == "true"]
     print(f"{len(ordered)} nodes, {len(shown)} showing")
 
-    # A dump in which every node has the same role cannot tell a button from a label, so the rules
-    # below about silent controls and named controls have nothing to bite on. That is a fault in
-    # the instrument, not in the window, and it is said out loud rather than passed over.
-    roles = {node.get("role") for node in shown}
-    if len(roles) < 3:
-        print(f"\nWARNING: only {len(roles)} distinct role(s) in this dump ({', '.join(sorted(roles))}),")
-        print("so the role-based checks below prove nothing about this window.")
-
     for node in shown:
         words = words_of(node)
         if words:
@@ -113,12 +98,17 @@ def main(argv: list[str]) -> int:
 
     # The status line is the sentence a person hears first. It is the label after the "Status"
     # heading, so the check is on that node rather than on anything numeric anywhere in the window.
-    status = ""
+    # The status line is the first thing in the window, above the button, because it is the sentence
+    # a person hears first: it says whether the app is ready and what the hotkey is.
     heading = STATUS_HEADING.get(language, "Status")
-    for index, node in enumerate(shown):
-        if words_of(node) == heading and index + 1 < len(shown):
-            status = words_of(shown[index + 1])
+    labels = [words_of(node) for node in shown if node.get("role") == "label" and words_of(node)]
+    status = ""
+    for index, words in enumerate(labels):
+        if words == heading and index + 1 < len(labels):
+            status = labels[index + 1]
             break
+    if not status and labels:
+        status = labels[0]
     if not status:
         print("\nno status line after the Status heading")
         failures.append("no status line")

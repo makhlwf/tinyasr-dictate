@@ -417,11 +417,27 @@ fn build(app: App) {
     #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     let ready = "Ready. Press the hotkey and speak.".to_string();
 
+    // A heading, then the sentence. The heading is the only thing that says "Status"; the line
+    // under it keeps its own words as its name, because a screen reader reads the name, and an
+    // accessibility label of "Status" would replace the sentence with one word.
+    let status_caption = StaticText::builder(&top).with_label(&t("Status")).build();
+    theme::paint(&status_caption, &palette, false);
+    top_sizer.add(
+        &status_caption,
+        0,
+        SizerFlag::Left | SizerFlag::Right | SizerFlag::Top,
+        GAP,
+    );
+
     let status = StaticText::builder(&top).with_label(&ready).build();
     theme::paint(&status, &palette, false);
-    status.set_accessibility_label(&t("Status"));
     set_live_region(&status);
-    top_sizer.add(&status, 0, SizerFlag::Expand | SizerFlag::All, GAP);
+    top_sizer.add(
+        &status,
+        0,
+        SizerFlag::Expand | SizerFlag::Left | SizerFlag::Right,
+        GAP,
+    );
 
     // The one control with weight. Starting and stopping is what this window is for; the hotkey is
     // the other way in, and it is a line of text rather than the only way in.
