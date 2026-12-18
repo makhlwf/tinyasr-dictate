@@ -451,7 +451,7 @@ fn build(app: App) {
     );
 
     top.set_sizer(top_sizer, true);
-    outer.add(&top, 0, SizerFlag::Expand);
+    outer.add(&top, 0, SizerFlag::Expand, 0);
 
     let scrolled = ScrolledWindow::builder(&panel).build();
     theme::paint(&scrolled, &palette, false);
@@ -617,7 +617,7 @@ fn build(app: App) {
     );
 
     scrolled.set_sizer(content, true);
-    outer.add(&scrolled, 1, SizerFlag::Expand);
+    outer.add(&scrolled, 1, SizerFlag::Expand, 0);
     panel.set_sizer(outer, true);
 
 

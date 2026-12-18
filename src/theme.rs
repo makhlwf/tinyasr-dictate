@@ -10,6 +10,7 @@
 //! on a themed button does nothing; SetWindowTheme with the Explorer dark theme is what turns the
 //! face of a button, a field and a list dark, so the whole window is walked and each child set.
 
+#[cfg(target_os = "windows")]
 use tinyasr_dictate_core::config;
 use wxdragon::color::Colour;
 use wxdragon::ffi;
