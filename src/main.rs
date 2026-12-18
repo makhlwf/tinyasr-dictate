@@ -12,6 +12,7 @@ mod capture;
 mod diag;
 #[cfg(feature = "gui")]
 mod gui;
+#[cfg(feature = "gui")]
 mod theme;
 mod hotkey;
 mod inject;

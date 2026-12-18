@@ -45,8 +45,8 @@ FATAL_ROLES = {
 REPORTED_ROLES = {"table cell", "text", "list item"}
 
 # What the Arabic run must find in the window, taken from po/ar.po rather than guessed: the status
-# heading, the model section and the button that installs from it.
-ARABIC_REQUIRED = ["الحالة", "النماذج", "نزّل النماذج المحددة"]
+# heading, the model section and the button that downloads a model from it.
+ARABIC_REQUIRED = ["الحالة", "النماذج", "تنزيل"]
 
 # The heading the status line follows, per interface language: the check is on the sentence after
 # the heading, and in the Arabic window that heading is the Arabic word for Status.

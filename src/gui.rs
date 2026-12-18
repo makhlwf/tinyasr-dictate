@@ -865,6 +865,9 @@ fn build(app: App) {
             _ => {}
         });
     }
+    // Windows and Linux only: wxdragon has no taskbar mouse events on macOS, where the
+    // tray menu is the way back to the window.
+    #[cfg(any(target_os = "windows", target_os = "linux"))]
     tray.on_left_double_click(move |_| frame.show(true));
 
     let app_for_close = app.clone();
