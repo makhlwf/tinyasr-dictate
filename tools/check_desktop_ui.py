@@ -14,6 +14,14 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+# A Windows console is cp1252 unless told otherwise, and the window wraps language names in isolate
+# characters: the first run on Windows died on the print, not on the window. The dump is UTF-8 and
+# so is what this prints, whatever the console would prefer.
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, ValueError):
+    pass
+
 # The desktop window is hotkey-driven, so there is no listening button: the controls that matter
 # are the status heading, the live text, the model list and the way to install from it. This list
 # is what the window actually publishes, read off the dump rather than assumed.

@@ -358,6 +358,26 @@ jobs:
       - name: Check the window the way a screen reader would read it
         run: python tools/check_desktop_ui.py tree-windows.xml
 
+      # The design argument is settled by looking at the window, not by reading the code that drew
+      # it. Both themes, because the app follows the system now and a dark frame over light panels
+      # is exactly the defect a single dark picture hides.
+      - name: Take pictures of the window, in both themes and both sizes
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path .\target\debug\tinyasr-dictate.exe).Path
+          $personalize = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+          if (-not (Test-Path $personalize)) { New-Item -Path $personalize -Force | Out-Null }
+          foreach ($theme in @(@{ name = "dark"; light = 0 }, @{ name = "light"; light = 1 })) {
+            Set-ItemProperty -Path $personalize -Name AppsUseLightTheme -Value $theme.light -Type DWord
+            Start-Sleep -Seconds 2
+            powershell -NoProfile -ExecutionPolicy Bypass -File tools/shots_windows.ps1 `
+              -Exe $exe -Prefix "window-$($theme.name)" -Seconds 120
+            if ($LASTEXITCODE -ne 0) { throw "no pictures of the window in $($theme.name)" }
+          }
+          $appearance = Join-Path $env:LOCALAPPDATA "tinyasr-dictate\log.txt"
+          if (Test-Path $appearance) { Write-Output "--- what the app said about the appearance:"; Select-String -Path $appearance -Pattern "appearance" | ForEach-Object { $_.Line } }
+          Get-ChildItem window-*.png | Format-Table Name, Length
+
       - name: Prove the audio path without a microphone
         shell: pwsh
         run: |
@@ -378,6 +398,7 @@ jobs:
           name: tinyasr-dictate-desktop-windows
           path: |
             tree-windows.xml
+            window-*.png
 
   check-macos:
     name: type-check on macOS

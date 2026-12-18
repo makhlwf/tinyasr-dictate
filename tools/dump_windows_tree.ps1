@@ -20,52 +20,101 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 
-# UI Automation control types, in the words the Linux dump uses, so one checker reads both.
+# The MSAA role numbers, in the words the Linux dump uses, so one checker reads both.
+#
+# wxWidgets controls are plain Win32 controls, and what NVDA reads from them is MSAA, not UI
+# Automation: UIA reaches them through the legacy bridge, whose ControlType for every one of them
+# comes back as Pane. The first dump of this window was 27 nodes and all 27 were panes, which would
+# have said "the window publishes no buttons" about a window full of buttons. LegacyIAccessible is
+# the bridge's own answer, and its Role is the number a screen reader actually gets.
 $script:Roles = @{
-    "ControlType.Button"       = "push button"
-    "ControlType.Calendar"     = "calendar"
-    "ControlType.CheckBox"     = "check box"
-    "ControlType.ComboBox"     = "combo box"
-    "ControlType.Edit"         = "entry"
-    "ControlType.Hyperlink"    = "link"
-    "ControlType.Image"        = "image"
-    "ControlType.ListItem"     = "list item"
-    "ControlType.List"         = "list"
-    "ControlType.Menu"         = "menu"
-    "ControlType.MenuBar"      = "menu bar"
-    "ControlType.MenuItem"     = "menu item"
-    "ControlType.ProgressBar"  = "progress bar"
-    "ControlType.RadioButton"  = "radio button"
-    "ControlType.ScrollBar"    = "scroll bar"
-    "ControlType.Slider"       = "slider"
-    "ControlType.Spinner"      = "spin button"
-    "ControlType.StatusBar"    = "status bar"
-    "ControlType.Tab"          = "page tab"
-    "ControlType.TabItem"      = "page tab"
-    "ControlType.Text"         = "label"
-    "ControlType.ToolBar"      = "tool bar"
-    "ControlType.ToolTip"      = "tool tip"
-    "ControlType.Tree"         = "tree"
-    "ControlType.TreeItem"     = "tree item"
-    "ControlType.Custom"       = "panel"
-    "ControlType.Group"        = "panel"
-    "ControlType.Pane"         = "panel"
-    "ControlType.Header"       = "heading"
-    "ControlType.HeaderItem"   = "heading"
-    "ControlType.Separator"    = "separator"
-    "ControlType.Table"        = "table"
-    "ControlType.DataGrid"     = "table"
-    "ControlType.DataItem"     = "table cell"
-    "ControlType.Document"     = "document"
-    "ControlType.Window"       = "frame"
-    "ControlType.TitleBar"     = "title bar"
+    0x1  = "title bar"
+    0x2  = "menu bar"
+    0x3  = "scroll bar"
+    0x8  = "alert"
+    0x9  = "frame"
+    0xA  = "panel"
+    0xB  = "menu"
+    0xC  = "menu item"
+    0xD  = "tool tip"
+    0xF  = "document"
+    0x10 = "panel"
+    0x14 = "panel"
+    0x16 = "tool bar"
+    0x17 = "status bar"
+    0x1D = "table cell"
+    0x1E = "link"
+    0x21 = "list"
+    0x22 = "list item"
+    0x23 = "tree"
+    0x24 = "table"
+    0x25 = "page tab"
+    0x29 = "label"
+    0x2A = "entry"
+    0x2B = "push button"
+    0x2C = "check box"
+    0x2D = "radio button"
+    0x2E = "combo box"
+    0x30 = "progress bar"
+    0x33 = "slider"
+    0x3C = "page tab"
+}
+
+# UI Automation's own control types, for the controls that do have a native UIA provider.
+$script:ControlTypes = @{
+    "ControlType.Button"      = "push button"
+    "ControlType.CheckBox"    = "check box"
+    "ControlType.ComboBox"    = "combo box"
+    "ControlType.Edit"        = "entry"
+    "ControlType.Hyperlink"   = "link"
+    "ControlType.List"        = "list"
+    "ControlType.ListItem"    = "list item"
+    "ControlType.MenuBar"     = "menu bar"
+    "ControlType.MenuItem"    = "menu item"
+    "ControlType.ProgressBar" = "progress bar"
+    "ControlType.RadioButton" = "radio button"
+    "ControlType.Slider"      = "slider"
+    "ControlType.StatusBar"   = "status bar"
+    "ControlType.Tab"         = "page tab"
+    "ControlType.TabItem"     = "page tab"
+    "ControlType.Text"        = "label"
+    "ControlType.ToolBar"     = "tool bar"
+    "ControlType.Tree"        = "tree"
+    "ControlType.TreeItem"    = "tree item"
+    "ControlType.Window"      = "frame"
+    "ControlType.Pane"        = "panel"
+    "ControlType.Group"       = "panel"
+    "ControlType.Custom"      = "panel"
+    "ControlType.Document"    = "document"
+    "ControlType.DataGrid"    = "table"
+    "ControlType.DataItem"    = "table cell"
+}
+
+# MSAA state bits, which is how the legacy bridge says "you can tab to this" and "it is on screen".
+$STATE_SYSTEM_FOCUSABLE = 0x00100000
+$STATE_SYSTEM_INVISIBLE = 0x00008000
+$STATE_SYSTEM_OFFSCREEN = 0x00010000
+
+function Legacy-Of($element) {
+    try {
+        return $element.GetCurrentPattern([System.Windows.Automation.LegacyIAccessiblePattern]::Pattern)
+    } catch {
+        return $null
+    }
 }
 
 function Role-Of($element) {
+    $legacy = Legacy-Of $element
+    if ($legacy -ne $null) {
+        $role = 0
+        try { $role = [int]$legacy.Current.Role } catch { }
+        if ($role -ne 0 -and $script:Roles.ContainsKey($role)) { return $script:Roles[$role] }
+        if ($role -ne 0) { return "role $role" }
+    }
     try {
         $type = $element.Current.ControlType
-        if ($type -ne $null -and $script:Roles.ContainsKey($type.ProgrammaticName)) {
-            return $script:Roles[$type.ProgrammaticName]
+        if ($type -ne $null -and $script:ControlTypes.ContainsKey($type.ProgrammaticName)) {
+            return $script:ControlTypes[$type.ProgrammaticName]
         }
         if ($type -ne $null) { return $type.ProgrammaticName }
     } catch { }
@@ -88,10 +137,34 @@ function Text-Of($element) {
 }
 
 function Name-Of($element) {
+    $legacy = Legacy-Of $element
+    if ($legacy -ne $null) {
+        try {
+            $name = [string]$legacy.Current.Name
+            if ($name) { return $name }
+        } catch { }
+    }
     try { return [string]$element.Current.Name } catch { return "" }
 }
 
+function Action-Of($element) {
+    $legacy = Legacy-Of $element
+    if ($legacy -ne $null) {
+        try { return [string]$legacy.Current.DefaultAction } catch { }
+    }
+    return ""
+}
+
 function Flag-Of($element, $which) {
+    $legacy = Legacy-Of $element
+    if ($legacy -ne $null) {
+        try {
+            $state = [int]$legacy.Current.State
+            if ($which -eq "focusable") { return (($state -band $STATE_SYSTEM_FOCUSABLE) -ne 0) }
+            $hidden = (($state -band $STATE_SYSTEM_INVISIBLE) -ne 0) -or (($state -band $STATE_SYSTEM_OFFSCREEN) -ne 0)
+            return (-not $hidden)
+        } catch { }
+    }
     try {
         if ($which -eq "focusable") { return [bool]$element.Current.IsKeyboardFocusable }
         return -not [bool]$element.Current.IsOffscreen
@@ -111,6 +184,7 @@ function Write-Node($element, $depth) {
     $script:Writer.WriteAttributeString("text", (Text-Of $element))
     $script:Writer.WriteAttributeString("showing", $(if (Flag-Of $element "showing") { "true" } else { "false" }))
     $script:Writer.WriteAttributeString("focusable", $(if (Flag-Of $element "focusable") { "true" } else { "false" }))
+    $script:Writer.WriteAttributeString("action", (Action-Of $element))
     try {
         $walker = [System.Windows.Automation.TreeWalker]::ControlViewWalker
         $child = $walker.GetFirstChild($element)

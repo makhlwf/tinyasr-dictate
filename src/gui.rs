@@ -23,18 +23,22 @@ const GAP: i32 = 6;
 pub fn run(app: App) {
     SystemOptions::set_option_by_int("msw.no-manifest-check", 1);
     let result = wxdragon::main(move |wx_app| {
-        // Dark only, never following the system. This has to happen before any window exists:
-        // wxWidgets answers CannotChange once one does. One call covers Windows, macOS and
-        // GTK, since wxWidgets 3.3 carries it on all three; the result is logged, not assumed.
+        // The window follows the system, in both directions. It used to force dark, which made
+        // the app disagree with every other program on the machine and gave it a light that could
+        // not be turned off; and forcing an appearance is not the same as colouring the controls,
+        // which is why the panels stayed white under a dark frame. This has to happen before any
+        // window exists: wxWidgets answers CannotChange once one does. One call covers Windows,
+        // macOS and GTK, since wxWidgets 3.3 carries it on all three; the result is logged, not
+        // assumed.
         {
             use wxdragon::appearance::{Appearance, AppearanceResult};
-            match wxdragon::app::set_appearance(Appearance::Dark) {
-                AppearanceResult::Ok => config::log("appearance: dark, as asked"),
+            match wxdragon::app::set_appearance(Appearance::System) {
+                AppearanceResult::Ok => config::log("appearance: following the system"),
                 AppearanceResult::Failure => config::log(
-                    "appearance: this platform refused dark, so the window follows the system",
+                    "appearance: this platform would not follow the system, so the window keeps its default colours",
                 ),
                 AppearanceResult::CannotChange => config::log(
-                    "appearance: dark was asked for too late, so the window follows the system",
+                    "appearance: it was too late to follow the system, so the window keeps its default colours",
                 ),
             }
         }
