@@ -96,7 +96,7 @@ function Start-The-App {
 function Msaa-Root($hwnd) {
     $iid = [Guid]"618736E0-3C3D-11CF-810C-00AA00389B71"   # IID_IAccessible
     $pointer = $null
-    $hr = [Msaa]::AccessibleObjectFromWindow($hwnd, [uint32]0xFFFFFFFC, [ref]$iid, [ref]$pointer)  # OBJID_CLIENT
+    $hr = [Msaa]::AccessibleObjectFromWindow($hwnd, 4294967292, [ref]$iid, [ref]$pointer)  # OBJID_CLIENT
     if ($hr -ne 0 -or $pointer -eq $null) {
         Write-Output "MSAA refused the window: AccessibleObjectFromWindow returned $hr"
         return $null

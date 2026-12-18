@@ -502,6 +502,9 @@ fn build(app: App) {
     language.set_accessibility_label(&t("Language to listen in"));
     content.add(&language, 0, SizerFlag::Left | SizerFlag::Right, GAP);
 
+    // Its own heading: the language combo and the list of models are two groups, and a screen
+    // reader user needs to hear which one they are in before the list of thirty languages starts.
+    heading(&scrolled, &content, &t("Models"), &palette);
     let models = CheckListBox::builder(&scrolled)
         .with_choices(model_entries(&app))
         .with_size(Size::new(-1, 150))

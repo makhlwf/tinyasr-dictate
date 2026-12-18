@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 REQUIRED = [
     "Start listening",
     "What it hears, as you speak",
+    "Models",
     "Download",
     "Change hotkey",
     "Apply settings",
