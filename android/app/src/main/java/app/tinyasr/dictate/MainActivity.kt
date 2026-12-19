@@ -104,6 +104,11 @@ class MainActivity : ComponentActivity() {
             askMicrophone.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         Engine.start(this, lifecycleScope)
+        // The way in is on the screen from the moment the app is first opened, and stays there
+        // until the microphone is open. Opening the app is not listening: the notification says so.
+        if (!Engine.state.value.listening) {
+            TriggerNotification.showIdle(this)
+        }
         setContent {
             MaterialTheme(colorScheme = DarkColors) {
                 Surface(modifier = Modifier.fillMaxSize()) {

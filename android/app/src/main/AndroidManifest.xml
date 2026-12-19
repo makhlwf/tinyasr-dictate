@@ -9,6 +9,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The way in has to come back after a reboot, or a blind user finds it gone and has no way
+         to know why. Nothing is started from the boot broadcast: only the notification is put back. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:label="@string/app_name"
@@ -25,10 +28,60 @@
             </intent-filter>
         </activity>
 
+        <!-- The app as the phone's own voice input: once chosen in the phone's settings, any app
+             that asks the system to recognise speech runs this engine. No keyboard, no
+             accessibility service, and it keeps working when HyperOS turns the latter off. -->
+        <service
+            android:name=".RecognizerService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SPEECH_RECOGNITION_SERVICE">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+        </service>
+
+        <!-- Dictate into the app you are already in, from its own text selection menu. -->
+        <activity
+            android:name=".ProcessTextActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@style/Theme.TinyasrDictate.Invisible">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".DictationService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
+
+        <!-- The door when the app is not open: a notification with Start dictation on it, and the
+             home screen widget beside it. Both are user taps, which is what lets Android 14 open the
+             microphone from them. -->
+        <receiver
+            android:name=".TriggerNotification$Boot"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".DictateWidget"
+            android:exported="false"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dictate_info" />
+        </receiver>
 
         <service
             android:name=".InsertService"
