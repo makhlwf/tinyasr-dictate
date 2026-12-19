@@ -54,8 +54,10 @@ class RecognizerService : RecognitionService() {
             return
         }
         val results = Bundle()
+        // The key is the one the caller reads, and it is SpeechRecognizer's constant: the
+        // RecognitionService class in the SDK does not carry it.
         results.putStringArrayList(
-            RecognitionService.RESULTS_RECOGNITION,
+            SpeechRecognizer.RESULTS_RECOGNITION,
             arrayListOf(text),
         )
         callback.results(results)
