@@ -41,6 +41,12 @@ object Engine {
     var copyText: (String) -> Unit = { }
     /** Set by the service: a short tone or vibration. */
     var tone: (String) -> Unit = { }
+    /**
+     * Set when the words belong to a caller rather than to the focused field: the phone's speech
+     * recogniser and the selection-menu activity both take the transcript here and return true, so
+     * it is not typed into whatever app happens to be in front.
+     */
+    var onTranscript: ((String) -> Boolean)? = null
 
     /** How far each model's download has got, in bytes: 0 of 0 means "not known yet". */
     private val _progress = MutableStateFlow<Map<String, Pair<Long, Long>>>(emptyMap())
@@ -116,7 +122,8 @@ object Engine {
             when (action.optString("do")) {
                 "insert" -> {
                     val text = action.optString("text")
-                    if (!insertText(text)) copyText(text)
+                    val taken = onTranscript?.invoke(text) ?: false
+                    if (!taken && !insertText(text)) copyText(text)
                 }
                 "clipboard" -> copyText(action.optString("text"))
                 "tone" -> tone(action.optString("tone"))

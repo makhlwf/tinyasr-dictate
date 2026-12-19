@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One button, and it says what it does. The text is the label a screen reader reads, so it is
+     the action and not the app's name. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="@android:color/background_dark">
+
+    <Button
+        android:id="@+id/widget_dictate_button"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="@string/widget_dictate"
+        android:textSize="18sp"
+        android:contentDescription="@string/widget_dictate_description" />
+</LinearLayout>

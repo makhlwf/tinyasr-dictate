@@ -5,4 +5,7 @@
     <style name="Theme.TinyasrDictate" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/background_dark</item>
     </style>
+
+    <!-- The selection-menu activity has no screen: it exists to take the words and give them back. -->
+    <style name="Theme.TinyasrDictate.Invisible" parent="@android:style/Theme.Translucent.NoTitleBar" />
 </resources>

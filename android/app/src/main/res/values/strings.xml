@@ -9,4 +9,8 @@
     <string name="status_caption">Status</string>
     <string name="models_caption">Models</string>
     <string name="insert_permission">Turn on tinyasr dictate under Settings, Accessibility, Installed apps, so the words can be typed into other apps. Without it the transcript goes to the clipboard.</string>
+    <!-- The home screen widget: one button, and its label is what a screen reader reads. -->
+    <string name="widget_label">Dictate</string>
+    <string name="widget_dictate">Dictate</string>
+    <string name="widget_dictate_description">Start dictation</string>
 </resources>

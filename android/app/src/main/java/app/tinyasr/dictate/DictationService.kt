@@ -44,6 +44,8 @@ class DictationService : Service() {
         Engine.start(this, scope)
         // Always true while this service runs, which is what the notification is for.
         startForeground(NOTIFICATION_ID, notification(Strings.t("The microphone is open.")))
+        // The microphone is open, so the door that starts it is no longer the way in.
+        TriggerNotification.hideIdle(this)
         Engine.setBackground(true)
         startRecording()
     }
@@ -252,6 +254,9 @@ class DictationService : Service() {
     }
 
     override fun onDestroy() {
+        // Whatever ended the session, the way back in is put on the screen again: a phone that has
+        // no notification and no app running is a phone where dictation cannot be started at all.
+        TriggerNotification.showIdle(this)
         recording?.cancel()
         record?.let {
             if (it.recordingState == AudioRecord.RECORDSTATE_RECORDING) it.stop()
@@ -265,6 +270,9 @@ class DictationService : Service() {
 
     companion object {
         const val ACTION_STOP = "app.tinyasr.dictate.STOP"
+
+        /** A tap on the notification action or the widget. */
+        const val ACTION_START = "app.tinyasr.dictate.START"
         private const val CHANNEL = "dictation"
         private const val NOTIFICATION_ID = 42
         private const val RATE = 16000

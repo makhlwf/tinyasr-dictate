@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- updatePeriodMillis is zero: nothing here needs refreshing, because the widget only sends a
+     tap somewhere. A widget that asked to be updated would wake the app for no reason. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="48dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_dictate"
+    android:previewLayout="@layout/widget_dictate"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />
