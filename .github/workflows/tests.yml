@@ -89,7 +89,7 @@ jobs:
       # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
       # across ten entries, so entries kept being evicted and nothing was ever warm.
       - name: Cache compiled crates
-        uses: mozilla-actions/sccache-action@v0.0.9
+        uses: mozilla-actions/sccache-action@v0.0.11
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
@@ -143,7 +143,7 @@ jobs:
       # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
       # across ten entries, so entries kept being evicted and nothing was ever warm.
       - name: Cache compiled crates
-        uses: mozilla-actions/sccache-action@v0.0.9
+        uses: mozilla-actions/sccache-action@v0.0.11
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
@@ -195,7 +195,7 @@ jobs:
       # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
       # across ten entries, so entries kept being evicted and nothing was ever warm.
       - name: Cache compiled crates
-        uses: mozilla-actions/sccache-action@v0.0.9
+        uses: mozilla-actions/sccache-action@v0.0.11
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
@@ -235,7 +235,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Cache compiled crates
-        uses: mozilla-actions/sccache-action@v0.0.9
+        uses: mozilla-actions/sccache-action@v0.0.11
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
@@ -302,7 +302,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Cache compiled crates
-        uses: mozilla-actions/sccache-action@v0.0.9
+        uses: mozilla-actions/sccache-action@v0.0.11
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
@@ -440,7 +440,7 @@ jobs:
       # execute process `sccache rustc -vV` (never executed)". This job never ran on a Mac before,
       # so nothing had ever said so.
       - name: Cache compiled crates
-        uses: mozilla-actions/sccache-action@v0.0.9
+        uses: mozilla-actions/sccache-action@v0.0.11
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
@@ -486,7 +486,7 @@ jobs:
       # could never all fit: the whole allowance is 10 GB and the repository was holding 26 GB
       # across ten entries, so entries kept being evicted and nothing was ever warm.
       - name: Cache compiled crates
-        uses: mozilla-actions/sccache-action@v0.0.9
+        uses: mozilla-actions/sccache-action@v0.0.11
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
